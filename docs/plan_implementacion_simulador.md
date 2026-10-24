@@ -1,7 +1,7 @@
 # Plan de implementación del simulador (modelo de Deichmann et al., 2023)
 
-> **Estado:** planificación. Todavía no hay código: este documento define qué se va a programar, en qué orden y cómo se va a comprobar que quedó bien.
-> **Fecha:** 24 de octubre de 2026.
+> **Estado (24-10-2026): implementado.** Las 10 fases están programadas en el paquete `t1dsim/` y sus 121 pruebas pasan. Qué se hizo y cómo se comprobó: [`simulador_explicado.md`](simulador_explicado.md). Números: [`resultados_validacion.md`](resultados_validacion.md). Las decisiones abiertas se tomaron como indica la sección 11.
+> **Fecha del plan:** 24 de octubre de 2026.
 > **Documentos base:** artículo de Deichmann et al. (2023), Propuesta de modelamiento, Informe de Avance oficial y la guía de implementación hecha con IA (todos en [`docs/`](README.md)).
 
 ---
@@ -87,6 +87,7 @@ Revisamos el código de los autores antes de planificar. Estos hallazgos cambian
 9. **El código de personalización no está publicado.** Solo están los parámetros resultantes. Implementaremos el ajuste nosotros y lo validaremos reproduciendo la Tabla 1.
 10. **El repositorio trae salidas ya calculadas.** `suppl/results_validation/BGpred_*.csv` son 261 trayectorias por estudio de validación, calculadas con `params_T1D-V1_pred.csv`. Sirven como referencia exacta **sin tener que ejecutar** el código original. Ese mismo archivo de 261 conjuntos de parámetros es una buena fuente para los rangos de aleatorización del RL y de los escenarios del MPC.
 11. **Riesgo numérico.** Cuando $q_{4h} = 0$ (V1 y pacientes) y el régimen de alta intensidad se activa, $q_3/q_4$ es una división por cero. En el código original no explota solo porque $\beta = 0$ multiplica ese término. Nuestra implementación lo protegerá explícitamente.
+12. **El código original es reproducible hoy** (comprobado al ejecutar D1). Con Python 3.13, numpy 2.5 y scipy 1.18 da las mismas trayectorias que guardaron los autores (diferencia < $1.4\cdot10^{-6}$ mg/dL). Su replay reproduce la Tabla 1 en 9 de 10 días; en el niño #5, día 2, da RMSD 42.0 en vez de 43.1 mg/dL, diferencia que no logramos explicar (detalle en [`reference/README.md`](../reference/README.md)).
 
 ---
 
@@ -243,8 +244,8 @@ Cada fase tiene: **idea** (qué y por qué), **qué se hace**, **pruebas de acep
    - los de cada niño, con sus comidas.
 
    Agregar una tabla con la unidad y el significado de cada parámetro (Anexo A).
-3. Copiar a `reference/` los datos públicos del repositorio oficial que se usarán en las pruebas: entradas y datos de los estudios de validación, las trayectorias `BGpred_*.csv` y los datos de los 5 niños (CC BY-NC 4.0, con atribución). *Requiere confirmar la decisión D2 (sección 11).*
-4. Referencia de la Fig. 4: si se autoriza (D1), ejecutar el código original sin modificaciones y guardar sus 15 trayectorias en `reference/`. Si no, la Fig. 4 se verifica con las tendencias cualitativas y con la equivalencia en los otros escenarios.
+3. ✅ **Hecho (D2).** Datos públicos del repositorio oficial en [`reference/deichmann2023/`](../reference/README.md): estudios de validación, trayectorias `BGpred_*.csv`, datos de los 5 niños (CC BY-NC 4.0, con atribución) y todos los archivos de parámetros.
+4. ✅ **Hecho (D1).** `reference/make_reference.py` ejecuta el código original sin modificarlo y guarda en `reference/outputs/` las 15 trayectorias de la Fig. 4, el replay de los 10 días de los niños y las trayectorias ajustadas de los 13 estudios de validación.
 
 **Pruebas.**
 
@@ -281,11 +282,11 @@ Cada fase tiene: **idea** (qué y por qué), **qué se hace**, **pruebas de acep
 
 - **V1, equilibrio:** 48 h sin comidas, bolos ni ejercicio desde el equilibrio ⇒ $\max|G - G_b| < 0.01$ mg/dL.
 - **V2, equivalencia con el original:** en los 13 estudios de validación, nuestras trayectorias con los 261 conjuntos de `params_T1D-V1_pred.csv` coinciden con `BGpred_*.csv` ⇒ $\max|\Delta G| < 0.5$ mg/dL. *Es la prueba más importante de la fase.*
-- **V3, Fig. 4:** con referencia (D1), $\max|\Delta G| < 0.5$ mg/dL en las 15 trayectorias. Sin referencia, las tendencias del artículo:
+- **V3, Fig. 4:** $\max|\Delta G| < 0.5$ mg/dL en las 15 trayectorias de `reference/outputs/fig4/`, incluidos los bolos que calcula la calculadora. Además, las tendencias del artículo:
   - más intensidad y duración ⇒ más caída;
   - al 90 % la glucosa sube durante la sesión y después baja más que con ejercicio moderado;
   - la sesión de la tarde deja la glucosa nocturna más baja que la de la mañana.
-- **V4, Tabla 1:** el *replay* de cada niño con sus parámetros publicados da un RMSD y un MARD de 24 h a menos de 1 mg/dL y 1 punto de la Tabla 1. Donde la tabla excluye excursiones, se compara con el valor entre paréntesis. Si hay diferencias, se explican por escrito.
+- **V4, replay de los niños:** $\max|\Delta G| < 0.5$ mg/dL contra `reference/outputs/patients/`. Con eso el RMSD y el MARD coinciden con la Tabla 1, salvo la pequeña diferencia ya documentada del niño #5, día 2.
 - **V5, fisiología:**
   - escalón de $AC = 3000$ ⇒ $Y(5\text{ min}) \approx 0.632 \cdot 3000$;
   - en reposo, $Z(t+600)/Z(t) \approx e^{-1}$;
@@ -633,16 +634,16 @@ Estructura prevista:
 
 | ID | Decisión | Por qué importa | Propuesta |
 |---|---|---|---|
-| D1 | ¿Autorizan ejecutar el código original (licencia BSD-3) para generar la referencia de la Fig. 4? | Es la única figura sin salidas precalculadas en el repo oficial | Sí: se ejecuta sin modificar y solo se guardan sus salidas |
-| D2 | ¿Incluimos en `reference/` los datos públicos del repo oficial (estudios de validación y 5 niños, CC BY-NC 4.0)? | Son la base de las pruebas V2, V4 y P2 | Sí, con atribución y licencia; el repo es privado y el uso es académico |
-| D3 | Esquema de la «tabla de modelamiento» de la plataforma: columnas, unidades, zona horaria y marcas de calidad | Para escribir el adaptador de datos reales | Mientras tanto, usar el formato propio de la Fase 6 |
-| D4 | Perfil de FC de cada paciente ($FC_{rep}$, $FC_{máx}$, $VO_2^{máx}$): ¿prueba de esfuerzo o estimaciones del reloj o de los datos? | Un error de 5 latidos en $FC_{máx}$ cambia el régimen del modelo | $FC_{máx}$: máximo observado en esfuerzos máximos; $FC_{rep}$: mínima nocturna; $VO_2^{máx}$: estimación del reloj |
-| D5 | En HUPA-UCM (FC continua de Fitbit), ¿cómo se definen las sesiones de ejercicio si no vienen marcadas? | Fuera de las sesiones $AC = 0$; sin sesiones no hay ejercicio en el modelo | Regla con FC de reserva sostenida y pasos (por definir con los datos) |
-| D6 | Peso corporal de cada paciente | Es una entrada del modelo ($BW$) | Pedirlo en la plataforma; revisar si HUPA-UCM lo trae |
-| D7 | Tipo y hora de la insulina basal del Paciente 1 | La basal constante es más fiel para degludec que para glargina | Documentar la limitación; el modelo PK queda como trabajo futuro |
-| D8 | Parámetros del ruido del sensor para Libre 2 | Afectan lo que ven el MPC y el RL | Partir de la literatura y calibrar con los residuos del ajuste |
-| D9 | Cotas de personalización y valores de comida para el modo predicción | Ver C5 y C6 | Cotas de la Fase 6; comidas futuras con la mediana del paciente |
-| D10 | ¿Merge inmediato de cada fase al pasar sus pruebas, o revisión del equipo antes? | Ritmo de trabajo | A definir por el equipo |
+| D1 | ¿Autorizan ejecutar el código original (licencia BSD-3) para generar la referencia de la Fig. 4? | Es la única figura sin salidas precalculadas en el repo oficial | ✅ **Autorizado y hecho** (24-10-2026): `reference/outputs/` |
+| D2 | ¿Incluimos en `reference/` los datos públicos del repo oficial (estudios de validación y 5 niños, CC BY-NC 4.0)? | Son la base de las pruebas V2, V4 y P2 | ✅ **Autorizado y hecho** (24-10-2026): `reference/deichmann2023/` |
+| D3 | Esquema de la «tabla de modelamiento» de la plataforma: columnas, unidades, zona horaria y marcas de calidad | Para escribir el adaptador de datos reales | ✅ **Tomada:** formato común `DayData` (`t1dsim/data/schema.py`), con adaptador para los niños del artículo. La plataforma expone sus datos por un servidor MCP (`gemelo`, `https://api.dm1lab.cl/mcp`, con token y Cloudflare Access). **No cambia el modelo**: solo falta el adaptador. Las credenciales nunca van al repo. ⏳ **Pendiente:** el entorno en la nube de Claude bloquea ese dominio; se revisa al final |
+| D4 | Perfil de FC de cada paciente ($FC_{rep}$, $FC_{máx}$, $VO_2^{máx}$): ¿prueba de esfuerzo o estimaciones del reloj o de los datos? | Un error de 5 latidos en $FC_{máx}$ cambia el régimen del modelo | ✅ **Tomada:** prueba de esfuerzo si existe. Si no, `estimate_hr_profile`: $FC_{máx}$ = percentil 99.5 en sesiones; $FC_{rep}$ = percentil 5 de toda la FC; $VO_2^{máx}$ = 45 mL/kg/min si falta |
+| D5 | En HUPA-UCM (FC continua de Fitbit), ¿cómo se definen las sesiones de ejercicio si no vienen marcadas? | Fuera de las sesiones $AC = 0$; sin sesiones no hay ejercicio en el modelo | ✅ **Tomada:** `detect_sessions`, con FC de reserva ≥ 30 % durante ≥ 10 min, uniendo cortes ≤ 5 min. A revisar cuando se tengan los datos |
+| D6 | Peso corporal de cada paciente | Es una entrada del modelo ($BW$) | ✅ **Tomada:** obligatorio en `DayData`. Sin dato, `DEFAULT_WEIGHT_KG = 70` (paciente estándar), anotado en `info["weight_assumed"]` |
+| D7 | Tipo y hora de la insulina basal del Paciente 1 | La basal constante es más fiel para degludec que para glargina | ✅ **Tomada:** basal constante (Informe); limitación documentada |
+| D8 | Parámetros del ruido del sensor para Libre 2 | Afectan lo que ven el MPC y el RL | ✅ **Tomada:** Breton-Kovatchev con los parámetros de simglucose (verificados en su código) y retardo de 10 min; calibrar con datos reales |
+| D9 | Cotas de personalización y valores de comida para el modo predicción | Ver C5 y C6 | ✅ **Tomada:** cotas de la Fase 6 y comidas futuras con la mediana del paciente. Tras medir la identificabilidad se agregó una configuración recomendada: ventana de 3 días con $p_1$ y $p_3$ comunes, más un resorte suave sobre las comidas (`RECOMMENDED_SETTINGS`) |
+| D10 | ¿Merge inmediato de cada fase al pasar sus pruebas, o revisión del equipo antes? | Ritmo de trabajo | ✅ **Tomada:** merge a `main` al terminar la implementación, con todas las pruebas en verde (instrucción del usuario) |
 
 ---
 

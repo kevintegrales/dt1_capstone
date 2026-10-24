@@ -1,0 +1,457 @@
+{
+  "generated_utc": "2026-10-24T18:01:47+00:00",
+  "original_code": {
+    "repository": "https://gitlab.com/csb.ethz/t1d-exercise-model",
+    "commit": "6bc0a4f6b728a274a51d271a79cb59c24848b19a",
+    "files_used": [
+      "functions/PAmodel.py",
+      "functions/compute_Ra.py",
+      "functions/compute_ub.py",
+      "functions/bolus_calc.py"
+    ],
+    "license": "BSD-3-Clause (ver deichmann2023/LICENSE)"
+  },
+  "environment": {
+    "python": "3.13.17",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "pandas": "3.1.0"
+  },
+  "state_columns": [
+    "x1",
+    "x2",
+    "I",
+    "X",
+    "Q1",
+    "Q2",
+    "Y",
+    "Z",
+    "rGU",
+    "rGP",
+    "tPA",
+    "PAint",
+    "rdepl",
+    "th",
+    "G"
+  ],
+  "time_unit": "min",
+  "fig4": {
+    "description": "Fig. 4: día completo desde las 6:00 (t = 0), paciente estándar",
+    "params_file": "parameters/params_standard.csv",
+    "Gb_mg_dl": 120,
+    "Ib_uU_ml": 12,
+    "weight_kg": 70,
+    "ub_uU_min": 10121.767854545455,
+    "meals_min": [
+      60,
+      420,
+      780
+    ],
+    "meals_mg": [
+      40000.0,
+      60000.0,
+      50000.0
+    ],
+    "bolus_calculator": {
+      "Gt_mg_dl": 120,
+      "ICR_g_per_U": 17,
+      "CF_mg_dl_per_U": 28,
+      "rounding_U": 0.5
+    },
+    "scenarios": [
+      {
+        "file": "fig4/rest.csv",
+        "pa_start_min": null,
+        "pa_duration_min": 0,
+        "AC_counts_per_min": 0.0,
+        "vo2max_pct": 0,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 2.0
+        },
+        "G_min": 93.72671341853368,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0240_dur030_vo230.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 2.5,
+          "780": 2.0
+        },
+        "G_min": 85.8475559115447,
+        "G_max": 197.47782091330976
+      },
+      {
+        "file": "fig4/pa0240_dur030_vo260.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 2.0,
+          "780": 2.0
+        },
+        "G_min": 72.86385120134169,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0240_dur030_vo290.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 6539.0,
+        "vo2max_pct": 90,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 2.0,
+          "780": 2.0
+        },
+        "G_min": 76.14937824742513,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0240_dur060_vo230.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 60,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 2.0,
+          "780": 2.0
+        },
+        "G_min": 74.01372675786435,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0240_dur060_vo260.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 60,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 1.5,
+          "780": 1.5
+        },
+        "G_min": 55.919964903068546,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0240_dur180_vo230.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 180,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 1.0,
+          "780": 1.5
+        },
+        "G_min": 45.617676267445596,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0240_dur180_vo260.csv",
+        "pa_start_min": 240,
+        "pa_duration_min": 180,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "780": 1.0
+        },
+        "G_min": 25.905949352047827,
+        "G_max": 187.40687610670756
+      },
+      {
+        "file": "fig4/pa0600_dur030_vo230.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 2.0
+        },
+        "G_min": 82.92913560821799,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur030_vo260.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 1.5
+        },
+        "G_min": 70.3060383084551,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur030_vo290.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 30,
+        "AC_counts_per_min": 6539.0,
+        "vo2max_pct": 90,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 1.5
+        },
+        "G_min": 72.26544787319828,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur060_vo230.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 60,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 1.5
+        },
+        "G_min": 71.26972438602566,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur060_vo260.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 60,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0,
+          "780": 1.0
+        },
+        "G_min": 53.66056628373085,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur180_vo230.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 180,
+        "AC_counts_per_min": 2095.0,
+        "vo2max_pct": 30,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0
+        },
+        "G_min": 44.06326600095736,
+        "G_max": 206.53933263390752
+      },
+      {
+        "file": "fig4/pa0600_dur180_vo260.csv",
+        "pa_start_min": 600,
+        "pa_duration_min": 180,
+        "AC_counts_per_min": 4317.0,
+        "vo2max_pct": 60,
+        "boluses_U_at_min": {
+          "60": 2.5,
+          "420": 3.0
+        },
+        "G_min": 25.148609152655965,
+        "G_max": 206.53933263390752
+      }
+    ]
+  },
+  "patients": {
+    "description": "Fig. 5 y Tabla 1: replay de 24 h desde la primera lectura de CGM; RMSD y MARD sobre todas las lecturas",
+    "days": [
+      {
+        "file": "patients/patient1_day1.csv",
+        "Gb_mg_dl": 167.7,
+        "Ib_uU_ml": 30.602361608293396,
+        "G0_mg_dl": 41.44186,
+        "weight_kg": 34.7,
+        "rmsd_mg_dl": 11.43,
+        "mard_pct": 6.66,
+        "table1_rmsd_mg_dl": 11.4,
+        "table1_mard_pct": 6.7
+      },
+      {
+        "file": "patients/patient1_day2.csv",
+        "Gb_mg_dl": 30.0,
+        "Ib_uU_ml": 30.602361608293396,
+        "G0_mg_dl": 66.66734000000001,
+        "weight_kg": 34.7,
+        "rmsd_mg_dl": 84.65,
+        "mard_pct": 22.17,
+        "table1_rmsd_mg_dl": 84.6,
+        "table1_mard_pct": 22.0
+      },
+      {
+        "file": "patients/patient2_day1.csv",
+        "Gb_mg_dl": 60.7,
+        "Ib_uU_ml": 28.008941133014293,
+        "G0_mg_dl": 99.1001,
+        "weight_kg": 58.8,
+        "rmsd_mg_dl": 34.17,
+        "mard_pct": 7.79,
+        "table1_rmsd_mg_dl": 34.2,
+        "table1_mard_pct": 7.8
+      },
+      {
+        "file": "patients/patient2_day2.csv",
+        "Gb_mg_dl": 69.1,
+        "Ib_uU_ml": 28.008941133014293,
+        "G0_mg_dl": 214.41658,
+        "weight_kg": 58.8,
+        "rmsd_mg_dl": 36.6,
+        "mard_pct": 15.7,
+        "table1_rmsd_mg_dl": 36.6,
+        "table1_mard_pct": 15.7
+      },
+      {
+        "file": "patients/patient3_day1.csv",
+        "Gb_mg_dl": 149.6,
+        "Ib_uU_ml": 20.74736380223281,
+        "G0_mg_dl": 88.28918,
+        "weight_kg": 56.3,
+        "rmsd_mg_dl": 9.33,
+        "mard_pct": 5.91,
+        "table1_rmsd_mg_dl": 9.3,
+        "table1_mard_pct": 5.9
+      },
+      {
+        "file": "patients/patient3_day2.csv",
+        "Gb_mg_dl": 120.0,
+        "Ib_uU_ml": 20.74736380223281,
+        "G0_mg_dl": 158.56016000000002,
+        "weight_kg": 56.3,
+        "rmsd_mg_dl": 15.84,
+        "mard_pct": 7.64,
+        "table1_rmsd_mg_dl": 15.8,
+        "table1_mard_pct": 7.6
+      },
+      {
+        "file": "patients/patient4_day1.csv",
+        "Gb_mg_dl": 176.9,
+        "Ib_uU_ml": 23.974731504802357,
+        "G0_mg_dl": 248.65116,
+        "weight_kg": 31.6,
+        "rmsd_mg_dl": 11.01,
+        "mard_pct": 5.35,
+        "table1_rmsd_mg_dl": 11.0,
+        "table1_mard_pct": 5.3
+      },
+      {
+        "file": "patients/patient4_day2.csv",
+        "Gb_mg_dl": 108.3,
+        "Ib_uU_ml": 23.974731504802357,
+        "G0_mg_dl": 106.30738000000001,
+        "weight_kg": 31.6,
+        "rmsd_mg_dl": 16.8,
+        "mard_pct": 10.68,
+        "table1_rmsd_mg_dl": 16.8,
+        "table1_mard_pct": 10.7
+      },
+      {
+        "file": "patients/patient5_day1.csv",
+        "Gb_mg_dl": 94.0,
+        "Ib_uU_ml": 16.597891041786248,
+        "G0_mg_dl": 43.24368,
+        "weight_kg": 38.8,
+        "rmsd_mg_dl": 12.82,
+        "mard_pct": 10.12,
+        "table1_rmsd_mg_dl": 12.8,
+        "table1_mard_pct": 10.1
+      },
+      {
+        "file": "patients/patient5_day2.csv",
+        "Gb_mg_dl": 60.6,
+        "Ib_uU_ml": 16.597891041786248,
+        "G0_mg_dl": 216.2184,
+        "weight_kg": 38.8,
+        "rmsd_mg_dl": 42.02,
+        "mard_pct": 15.67,
+        "table1_rmsd_mg_dl": 43.1,
+        "table1_mard_pct": 15.9
+      }
+    ]
+  },
+  "validation": {
+    "description": "Trayectorias ajustadas de los 13 estudios de validación (parámetros de params_validation.csv)",
+    "drift_check": "Primeros 10 conjuntos de params_T1D-V1_pred.csv recalculados y comparados con results_validation/BGpred_*.csv",
+    "studies": [
+      {
+        "file": "validation/RabasaLhoret_1.csv",
+        "params_row": 0,
+        "max_abs_diff_vs_BGpred_mg_dl": 2.6653026452549966e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_2.csv",
+        "params_row": 1,
+        "max_abs_diff_vs_BGpred_mg_dl": 1.8995365280716214e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_3.csv",
+        "params_row": 2,
+        "max_abs_diff_vs_BGpred_mg_dl": 3.6827714211540297e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_4.csv",
+        "params_row": 3,
+        "max_abs_diff_vs_BGpred_mg_dl": 1.8143282431992702e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_5.csv",
+        "params_row": 4,
+        "max_abs_diff_vs_BGpred_mg_dl": 5.358856469683815e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_6.csv",
+        "params_row": 5,
+        "max_abs_diff_vs_BGpred_mg_dl": 5.598110419668956e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_7.csv",
+        "params_row": 6,
+        "max_abs_diff_vs_BGpred_mg_dl": 3.779717872021138e-09
+      },
+      {
+        "file": "validation/RabasaLhoret_8.csv",
+        "params_row": 7,
+        "max_abs_diff_vs_BGpred_mg_dl": 3.718383823070326e-09
+      },
+      {
+        "file": "validation/Maran.csv",
+        "params_row": 8,
+        "max_abs_diff_vs_BGpred_mg_dl": 1.412239470255372e-06
+      },
+      {
+        "file": "validation/Iscoe.csv",
+        "params_row": 9,
+        "max_abs_diff_vs_BGpred_mg_dl": 2.6687985155149363e-09
+      },
+      {
+        "file": "validation/Zaharieva.csv",
+        "params_row": 10,
+        "max_abs_diff_vs_BGpred_mg_dl": 4.1654857341200113e-10
+      },
+      {
+        "file": "validation/Dube1.csv",
+        "params_row": 11,
+        "max_abs_diff_vs_BGpred_mg_dl": 4.906496542389505e-09
+      },
+      {
+        "file": "validation/Dube2.csv",
+        "params_row": 12,
+        "max_abs_diff_vs_BGpred_mg_dl": 4.906496542389505e-09
+      }
+    ]
+  }
+}
