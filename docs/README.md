@@ -1,0 +1,16 @@
+# Documentación del proyecto
+
+## `referencias/` — literatura base
+
+| Archivo | Qué es |
+|---|---|
+| `Deichmann2023_PLOSCompBiol.pdf` | Artículo original: Deichmann et al. (2023), *New model of glucose-insulin regulation characterizes effects of physical activity…*, PLoS Comput Biol 19(2): e1010289. Licencia CC BY 4.0. Código oficial: <https://gitlab.com/csb.ethz/t1d-exercise-model>. |
+| `Deichmann2023_anotado.pdf` | El mismo artículo con notas al margen del equipo (conceptos matemáticos, código y dónde entra la propuesta RL + MPC). |
+
+## `proyecto/` — documentos del equipo
+
+| Archivo | Qué es |
+|---|---|
+| `Propuesta_modelamiento_RL_MPC.pdf` | Propuesta de modelamiento (4 oct 2026): asesor de bolos con RL y MPC sobre el simulador de Deichmann, con la lista completa de modificaciones posibles y sus prioridades. |
+| `Informe_Avance_Oficial.pdf` | Informe de Avance oficial (16 oct 2026). Define **las modificaciones elegidas para la primera iteración** del simulador (Sección 5.2 y Anexo A). |
+| `Guia_implementacion_simulador_IA.pdf` | Guía de implementación generada con IA (13 oct 2026). Se revisa y corrige en el plan de implementación. |
