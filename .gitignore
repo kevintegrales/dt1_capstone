@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Datos de participantes y credenciales: nunca al repositorio (Informe de Avance, secc. 3.4)
+datos_locales/
+.env
+secrets/
+MCP_claude*.txt
