@@ -2,7 +2,7 @@
 
 ## Simulador
 
-- [`simulador_explicado.md`](simulador_explicado.md): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`).
+- [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). El PDF se regenera con `bash scripts/build_pdf.sh`.
 - [`resultados_validacion.md`](resultados_validacion.md): resultados numéricos (generado por `scripts/validation_report.py`).
 - [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA, lo que necesitarán el MPC y el RL, y las decisiones tomadas.
 
