@@ -1,5 +1,9 @@
 # Documentación del proyecto
 
+## Planificación
+
+- [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA y lo que necesitarán el MPC y el RL.
+
 ## `referencias/` — literatura base
 
 | Archivo | Qué es |
