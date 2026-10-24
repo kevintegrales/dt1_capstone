@@ -1,8 +1,10 @@
 # Documentación del proyecto
 
-## Planificación
+## Simulador
 
-- [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA y lo que necesitarán el MPC y el RL.
+- [`simulador_explicado.md`](simulador_explicado.md): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`).
+- [`resultados_validacion.md`](resultados_validacion.md): resultados numéricos (generado por `scripts/validation_report.py`).
+- [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA, lo que necesitarán el MPC y el RL, y las decisiones tomadas.
 
 ## `referencias/` — literatura base
 

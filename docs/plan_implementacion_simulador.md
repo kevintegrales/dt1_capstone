@@ -1,7 +1,7 @@
 # Plan de implementación del simulador (modelo de Deichmann et al., 2023)
 
-> **Estado:** planificación. Este documento define qué se va a programar, en qué orden y cómo se va a comprobar que quedó bien. El simulador aún no tiene código; lo único hecho son las decisiones D1 y D2 (sección 11): la carpeta [`reference/`](../reference/README.md) ya tiene el código original, sus datos públicos y sus salidas de referencia.
-> **Fecha:** 24 de octubre de 2026.
+> **Estado (24-10-2026): implementado.** Las 10 fases están programadas en el paquete `t1dsim/` y sus 121 pruebas pasan. Qué se hizo y cómo se comprobó: [`simulador_explicado.md`](simulador_explicado.md). Números: [`resultados_validacion.md`](resultados_validacion.md). Las decisiones abiertas se tomaron como indica la sección 11.
+> **Fecha del plan:** 24 de octubre de 2026.
 > **Documentos base:** artículo de Deichmann et al. (2023), Propuesta de modelamiento, Informe de Avance oficial y la guía de implementación hecha con IA (todos en [`docs/`](README.md)).
 
 ---
@@ -636,14 +636,14 @@ Estructura prevista:
 |---|---|---|---|
 | D1 | ¿Autorizan ejecutar el código original (licencia BSD-3) para generar la referencia de la Fig. 4? | Es la única figura sin salidas precalculadas en el repo oficial | ✅ **Autorizado y hecho** (24-10-2026): `reference/outputs/` |
 | D2 | ¿Incluimos en `reference/` los datos públicos del repo oficial (estudios de validación y 5 niños, CC BY-NC 4.0)? | Son la base de las pruebas V2, V4 y P2 | ✅ **Autorizado y hecho** (24-10-2026): `reference/deichmann2023/` |
-| D3 | Esquema de la «tabla de modelamiento» de la plataforma: columnas, unidades, zona horaria y marcas de calidad | Para escribir el adaptador de datos reales | La plataforma expone sus datos por un servidor MCP (`gemelo`, `https://api.dm1lab.cl/mcp`, con token y Cloudflare Access). **No cambia el modelo**: solo el adaptador de la Fase 6. Las credenciales nunca van al repo. El entorno en la nube de Claude bloquea ese dominio, así que hay que agregarlo a los dominios permitidos para leer el esquema desde ahí. Mientras tanto, se usa el formato propio de la Fase 6 |
-| D4 | Perfil de FC de cada paciente ($FC_{rep}$, $FC_{máx}$, $VO_2^{máx}$): ¿prueba de esfuerzo o estimaciones del reloj o de los datos? | Un error de 5 latidos en $FC_{máx}$ cambia el régimen del modelo | $FC_{máx}$: máximo observado en esfuerzos máximos; $FC_{rep}$: mínima nocturna; $VO_2^{máx}$: estimación del reloj |
-| D5 | En HUPA-UCM (FC continua de Fitbit), ¿cómo se definen las sesiones de ejercicio si no vienen marcadas? | Fuera de las sesiones $AC = 0$; sin sesiones no hay ejercicio en el modelo | Regla con FC de reserva sostenida y pasos (por definir con los datos) |
-| D6 | Peso corporal de cada paciente | Es una entrada del modelo ($BW$) | Pedirlo en la plataforma; revisar si HUPA-UCM lo trae |
-| D7 | Tipo y hora de la insulina basal del Paciente 1 | La basal constante es más fiel para degludec que para glargina | Documentar la limitación; el modelo PK queda como trabajo futuro |
-| D8 | Parámetros del ruido del sensor para Libre 2 | Afectan lo que ven el MPC y el RL | Partir de la literatura y calibrar con los residuos del ajuste |
-| D9 | Cotas de personalización y valores de comida para el modo predicción | Ver C5 y C6 | Cotas de la Fase 6; comidas futuras con la mediana del paciente |
-| D10 | ¿Merge inmediato de cada fase al pasar sus pruebas, o revisión del equipo antes? | Ritmo de trabajo | A definir por el equipo |
+| D3 | Esquema de la «tabla de modelamiento» de la plataforma: columnas, unidades, zona horaria y marcas de calidad | Para escribir el adaptador de datos reales | ✅ **Tomada:** formato común `DayData` (`t1dsim/data/schema.py`), con adaptador para los niños del artículo. La plataforma expone sus datos por un servidor MCP (`gemelo`, `https://api.dm1lab.cl/mcp`, con token y Cloudflare Access). **No cambia el modelo**: solo falta el adaptador. Las credenciales nunca van al repo. ⏳ **Pendiente:** el entorno en la nube de Claude bloquea ese dominio; se revisa al final |
+| D4 | Perfil de FC de cada paciente ($FC_{rep}$, $FC_{máx}$, $VO_2^{máx}$): ¿prueba de esfuerzo o estimaciones del reloj o de los datos? | Un error de 5 latidos en $FC_{máx}$ cambia el régimen del modelo | ✅ **Tomada:** prueba de esfuerzo si existe. Si no, `estimate_hr_profile`: $FC_{máx}$ = percentil 99.5 en sesiones; $FC_{rep}$ = percentil 5 de toda la FC; $VO_2^{máx}$ = 45 mL/kg/min si falta |
+| D5 | En HUPA-UCM (FC continua de Fitbit), ¿cómo se definen las sesiones de ejercicio si no vienen marcadas? | Fuera de las sesiones $AC = 0$; sin sesiones no hay ejercicio en el modelo | ✅ **Tomada:** `detect_sessions`, con FC de reserva ≥ 30 % durante ≥ 10 min, uniendo cortes ≤ 5 min. A revisar cuando se tengan los datos |
+| D6 | Peso corporal de cada paciente | Es una entrada del modelo ($BW$) | ✅ **Tomada:** obligatorio en `DayData`. Sin dato, `DEFAULT_WEIGHT_KG = 70` (paciente estándar), anotado en `info["weight_assumed"]` |
+| D7 | Tipo y hora de la insulina basal del Paciente 1 | La basal constante es más fiel para degludec que para glargina | ✅ **Tomada:** basal constante (Informe); limitación documentada |
+| D8 | Parámetros del ruido del sensor para Libre 2 | Afectan lo que ven el MPC y el RL | ✅ **Tomada:** Breton-Kovatchev con los parámetros de simglucose (verificados en su código) y retardo de 10 min; calibrar con datos reales |
+| D9 | Cotas de personalización y valores de comida para el modo predicción | Ver C5 y C6 | ✅ **Tomada:** cotas de la Fase 6 y comidas futuras con la mediana del paciente. Tras medir la identificabilidad se agregó una configuración recomendada: ventana de 3 días con $p_1$ y $p_3$ comunes, más un resorte suave sobre las comidas (`RECOMMENDED_SETTINGS`) |
+| D10 | ¿Merge inmediato de cada fase al pasar sus pruebas, o revisión del equipo antes? | Ritmo de trabajo | ✅ **Tomada:** merge a `main` al terminar la implementación, con todas las pruebas en verde (instrucción del usuario) |
 
 ---
 

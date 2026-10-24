@@ -1,0 +1,616 @@
+# El simulador explicado paso a paso
+
+Este documento explica, sin entrar en cada ecuación, **qué se programó, por qué y cómo
+sabemos que funciona**. Acompaña al [plan de implementación](plan_implementacion_simulador.md)
+y a los [resultados de validación](resultados_validacion.md). Los resultados se generan con un
+script: si cambia el código, se vuelven a calcular.
+
+Cada fase tiene el mismo formato:
+
+- **Idea**: qué problema resuelve.
+- **Qué se hizo**: qué archivo y qué hace.
+- **Cómo sabemos que funciona**: pruebas y figuras.
+- **Limitaciones**: lo que no resuelve.
+
+---
+
+## 0. En una página
+
+**Qué es.** Un paquete de Python, `t1dsim`, que simula la glucosa de una persona con DT1
+minuto a minuto. Sus entradas son la insulina (bolos y basal), las comidas y el ejercicio.
+Implementa el modelo de Deichmann et al. (2023) y las modificaciones elegidas en el Informe de
+Avance.
+
+**Para qué sirve.** Es la pieza que comparten las tres partes del proyecto:
+
+| Quién lo usa | Para qué |
+|---|---|
+| **Gemelo digital** | Personalizarlo con los datos de un paciente y predecir su glucosa |
+| **MPC** | Copiar el estado del paciente y probar todas las acciones posibles antes de recomendar |
+| **RL** | Entrenar una política con millones de días simulados |
+| **Mundo de prueba** | Evaluar MPC y RL en un «paciente» con efectos que ellos no conocen |
+
+**Estado.**
+
+- **Las 10 fases del plan están implementadas**, con **121 pruebas automáticas** que pasan.
+- **El modelo base reproduce al código original de los autores:**
+  - diferencia máxima de 0.09 mg/dL con el integrador rápido (RK4);
+  - de $10^{-5}$ mg/dL con el integrador de referencia.
+- **Es rápido.** Una decisión completa del MPC tarda ~0.5 s: 3.960 simulaciones de 6 h, más 1.000 para certificar. El Informe estimaba decenas de segundos.
+- **Para el MPC y el RL no hubo que cambiar las ecuaciones.** Solo se agregó un término de perturbación $d(t)$, que vale cero por defecto.
+
+**Tres hallazgos importantes** (detalle en la Fase 6):
+
+1. Con **un solo día** de CGM, la sensibilidad a la insulina $p_3$ queda mal determinada (error típico ~30 %). Ajustar **3 días juntos**, con un «resorte» suave sobre las comidas, la baja a ~10 %.
+2. En los niños del artículo, el modo «como el artículo» cumple la meta en promedio (RMSD 22 mg/dL en el día 2). En ese modo, las comidas del día predicho se reajustan con sus propios datos.
+3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual da algo parecido a la persistencia a 30 min y algo mejor a 2–4 h. Estos datos de niños son muy volátiles; el filtro de Kalman del MPC debería mejorar este punto.
+
+---
+
+## 1. El modelo en cinco bloques
+
+El modelo es un sistema de **14 ecuaciones diferenciales**. Cada una dice cómo cambia una
+cantidad (un «estado») en el tiempo. Simular es avanzar todas juntas, paso a paso. Se leen
+en cinco bloques:
+
+| Bloque | Estados | Qué representa |
+|---|---|---|
+| 1. Glucosa | $Q_1$, $Q_2$ | Glucosa en la sangre y en un compartimento remoto (tejidos), que se intercambian. La glucosa en sangre es $G = Q_1/V_g$. |
+| 2. Acción de la insulina | $X$ | La insulina no actúa al instante: $X$ la sigue con retardo y hace desaparecer glucosa. |
+| 3. Insulina inyectada | $x_1 \to x_2 \to I$ | La insulina pasa por dos depósitos bajo la piel antes de llegar a la sangre ($I$). |
+| 4. «Memoria» del ejercicio | $Y$, $t_{PA}$, $PA_{int}$, $t_h$ | Intensidad suavizada, duración de la sesión, intensidad acumulada y tiempo en alta intensidad. |
+| 5. Efectos del ejercicio | $r_{GU}$, $r_{GP}$, $r_{depl}$, $Z$ | Durante la sesión: más captación y más producción de glucosa (independientes de la insulina) y, si la sesión es larga, agotamiento del glucógeno. Después, por horas: más sensibilidad a la insulina ($Z$), causa de la hipoglicemia tardía. |
+
+La ecuación central (ec. 1 del artículo) dice cómo cambia la glucosa en sangre:
+
+$$\frac{dQ_1}{dt} = -\big[p_1 + r_{GU} - (r_{GP} - r_{depl}) + (1+Z)\,X\big]\,Q_1 - p_4 Q_1 + p_5 Q_2 + (p_1 + X_b)\,Q_{1b} + \frac{Ra}{BW}$$
+
+En palabras: la glucosa baja por su propio efecto ($p_1$), por la insulina ($X$, amplificada
+por el ejercicio con $1+Z$) y por el ejercicio ($r_{GU}$). Sube por la producción del hígado
+(el término basal y $r_{GP}$) y por las comidas ($Ra$).
+
+**Los «interruptores suaves».** Muchos efectos del ejercicio se encienden y apagan con la
+función
+
+$$f(x;\,p,\,n) = \frac{(x/p)^n}{1 + (x/p)^n},$$
+
+que vale casi 0 cuando $x < p$ y casi 1 cuando $x > p$. Por ejemplo, «¿hay ejercicio?» se
+pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavidad de las ecuaciones.
+
+**Lo que hay que saber del modelo** (Anexo A del plan tiene todos los parámetros):
+
+- **El ejercicio entra como counts de acelerómetro (AC).** Es la «moneda interna» del modelo; la Fase 5 la calcula desde la frecuencia cardíaca.
+- **$p_1$ y $p_3$ son los que se personalizan.** $p_1$ es la efectividad de la glucosa y $p_3$ (junto con $p_2$) la sensibilidad a la insulina.
+- **$G_b$ es la glucosa basal del paciente.** Es un parámetro, no una consecuencia de la basal.
+
+---
+
+## 2. Cómo se programó
+
+### Mapa de archivos
+
+| Archivo | Qué hace | Fase |
+|---|---|---|
+| `t1dsim/layout.py` | Qué significa cada posición de los arreglos de estados y entradas | 0 |
+| `t1dsim/params.py` | Parámetros con su unidad y descripción; carga los archivos oficiales | 0 |
+| `t1dsim/model.py` | **Las ecuaciones** (el único lugar donde están escritas) | 1 |
+| `t1dsim/integrate.py` | Integradores: RK4 rápido y el de referencia (odeint) | 1–2 |
+| `t1dsim/steady_state.py` | Condición inicial: el paciente en reposo con su basal | 1 |
+| `t1dsim/inputs.py` | De eventos (bolo, comida, sesión) a series por minuto | 1, 3 |
+| `t1dsim/bolus_calculator.py` | Calculadora de bolo del código original | 1 |
+| `t1dsim/datasets.py` | Casos del repositorio oficial listos para simular | 1 |
+| `t1dsim/simulator.py` | La clase `Simulator`: avanzar, pausar, copiar, observar | 2, 8 |
+| `t1dsim/insulin_carbs.py` | Insulina activa (IOB) y carbohidratos activos (COB) | 3 |
+| `t1dsim/sensor.py` | Sensor CGM: retardo, ruido y muestreo | 4 |
+| `t1dsim/exercise_hr.py` | Frecuencia cardíaca → %VO₂máx → AC | 5 |
+| `t1dsim/data/schema.py` | Formato común de un día de datos reales (`DayData`) | 6 |
+| `t1dsim/fit.py` | Personalización (mínimos cuadrados) e incertidumbre | 6 |
+| `t1dsim/validation.py` | «Ajustar un día, predecir el siguiente», por tipo de sesión | 6 |
+| `t1dsim/metrics.py` | RMSD, MARD, TIR, TBR, TAR, LBGI, HBGI, CV | 6 |
+| `t1dsim/synthetic.py` | Días sintéticos con parámetros conocidos (para probar) | 6 |
+| `t1dsim/anaerobic.py` | Residuo anaeróbico | 7 |
+| `t1dsim/test_world.py` | Mundo de prueba | 9 |
+| `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
+| `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
+| `tests/` | Las 121 pruebas automáticas | todas |
+| `scripts/` | Figuras, tiempos y reporte de resultados | — |
+
+### Cuatro ideas de diseño
+
+1. **El estado es un arreglo de números.** Copiar al paciente es copiar un arreglo. Por eso el MPC puede probar 198 acciones partiendo exactamente del mismo estado.
+2. **Todo se calcula por lotes.** El simulador recibe $N$ casos a la vez (pacientes, escenarios o acciones), cada uno con sus parámetros y entradas.
+3. **Las ecuaciones se escriben una sola vez**, para una fila y con números simples, lo más parecido al artículo (`model.py`). La librería **numba** las traduce a código de máquina y recorre las filas en paralelo. Sin numba, el mismo código corre como Python normal, solo que más lento.
+4. **Las entradas son constantes dentro de cada minuto**, igual que en el código original. Es necesario para reproducirlo y además simplifica todo.
+
+---
+
+## 3. Fases 0 y 1 — Deichmann *vanilla* y cómo sabemos que es fiel
+
+**Idea.** Antes de modificar nada, el modelo base debe ser exactamente el del artículo. Si
+algo falla más adelante, así sabemos que el error no está en la base.
+
+**Qué se hizo.**
+
+- Se copió el código oficial de los autores a [`reference/`](../reference/README.md), sin modificarlo (licencia BSD-3), junto con sus datos públicos: estudios de validación y 5 niños.
+- `reference/make_reference.py` **ejecuta ese código original** y guarda sus trayectorias (decisión D1). Son la «respuesta correcta».
+- Se programaron las ecuaciones (`model.py`) y un integrador que avanza minuto a minuto con el mismo método del original (`odeint`).
+
+**Lo que encontramos en el código original** y no está en el artículo:
+
+- **Falta un parámetro.** La producción basal de glucosa del agotamiento de glucógeno es $r_{GPb} = (1-\alpha)(p_1 + X_b)$, con $\alpha = 0.27$.
+- **El «paciente estándar» no es V1.** Es `params_standard.csv`, que incluye alta intensidad y depleción de glucógeno; en V1 están apagadas.
+- **Las comidas también se mantienen constantes dentro de cada minuto**, igual que las demás entradas.
+- **La Fig. 4 decide los bolos durante la simulación.** Una calculadora usa la glucosa simulada en el momento de cada comida.
+
+**Cómo sabemos que funciona.** Comparamos con todo lo que el código original produce:
+
+| Conjunto | Integrador de referencia | RK4 (Fase 2) |
+|---|---|---|
+| 13 estudios de validación | $3\cdot10^{-6}$ mg/dL | 0.09 mg/dL |
+| 13 × 261 trayectorias guardadas por los autores | $5\cdot10^{-6}$ mg/dL | 0.09 mg/dL |
+| Fig. 4: 15 días completos (bolos idénticos) | $3\cdot10^{-6}$ mg/dL | 0.06 mg/dL |
+| Replay de 5 niños × 2 días | $2\cdot10^{-5}$ mg/dL | 0.04 mg/dL |
+
+![Validación](figuras/validacion_rabasa.png)
+
+*Las 8 condiciones del estudio de Rabasa-Lhoret:*
+
+- *gris grueso: código original;*
+- *azul: nuestra implementación (encima, coinciden);*
+- *banda: intervalo de predicción;*
+- *puntos: datos.*
+
+![Fig. 4](figuras/fig4_dia_completo.png)
+
+*Fig. 4 del artículo reproducida. Se ven las tendencias que el artículo describe:*
+
+- *más intensidad y duración, más caída;*
+- *al 90 % la glucosa sube durante la sesión y después baja más;*
+- *180 min llevan a hipoglicemia por agotamiento del glucógeno;*
+- *el ejercicio de la tarde deja la noche más baja.*
+
+*Estas tendencias también son pruebas automáticas.*
+
+![Niños](figuras/ninos_replay.png)
+
+*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. El RMSD y el
+MARD de los 10 días coinciden con la Tabla 1 del artículo. La única excepción es el niño #5,
+día 2: 42.0 en vez de 43.1 mg/dL. El propio código original da 42.0, así que es una
+diferencia del artículo, no nuestra.*
+
+**Limitaciones.** El artículo no valida de forma independiente el régimen de alta intensidad
+(> 80 % VO₂máx), y la depleción de glucógeno se calibró con personas sin diabetes.
+
+---
+
+## 4. Fase 2 — RK4 de paso fijo, vectorizado *(Informe, ajuste 4)*
+
+**Idea.** El integrador de referencia es preciso pero lento: elige solo el tamaño de sus
+pasos. El MPC necesita miles de simulaciones por decisión y el RL, millones.
+
+**Qué se hizo.**
+
+- **RK4 con paso fijo de 1 minuto.** RK4 estima la pendiente cuatro veces por paso (al inicio, dos veces a la mitad y al final) y las promedia. Con el mismo paso es mucho más preciso que avanzar con una sola pendiente.
+- **Vectorizado y en paralelo.** Simula muchas filas a la vez.
+- **Se puede pausar.** `advance(minutos)` avanza y se detiene; así se decide algo (un bolo) y se sigue. La Fig. 4 se reprodujo así, y es lo mismo que necesitan la política base del MPC y los pasos del RL.
+
+**Cómo sabemos que funciona.**
+
+- La tabla de arriba: RK4 difiere menos de 0.1 mg/dL del original (meta: 0.5).
+- Pruebas que se cumplen:
+  - simular por lotes da lo mismo que fila por fila;
+  - avanzar por tramos da lo mismo que de una vez;
+  - copiar el estado y seguir reproduce exactamente la trayectoria.
+- **Tiempos** (contenedor con 4 núcleos):
+
+| Carga | Tiempo |
+|---|---|
+| 1 paciente × 1 día | 0.002 s |
+| MPC: 198 acciones × 20 escenarios × 6 h | 0.45 s |
+| MPC: certificar 5 acciones × 200 escenarios | 0.10 s |
+| RL: 1000 pacientes × 1 día | 0.24 s |
+
+---
+
+## 5. Fase 3 — Insulina con lápiz y basal constante *(Informe, ajuste 3)*
+
+**Idea.** El artículo trabaja con bomba de insulina. Nuestros pacientes usan lápices: cada
+bolo es un pinchazo y la basal es una inyección de acción prolongada.
+
+**Qué se hizo.**
+
+- **Bolo.** Un pulso de 1 minuto con la dosis completa en el primer depósito, $x_1$. Hay redondeo opcional a la escala del lápiz (1 o 0.5 U).
+- **Basal.** Tasa constante, $u_b = \text{dosis diaria} \cdot 10^6/1440$ μU/min (decisión del Informe). Con ella se calcula la insulina basal de equilibrio $I_b$.
+- **Insulina activa (IOB).** Cuánta insulina rápida sigue bajo la piel, con la misma cinética del modelo y solo con los bolos **registrados**. Tiene fórmula cerrada: tras un bolo de $d$ U, a los $s$ minutos queda $d\cdot r(s)$, con $r(0) = 1$.
+- **Carbohidratos activos (COB).** Lo que falta por absorber de cada comida: $f\,D\,(1 + s/\tau_m)\,e^{-s/\tau_m}$. Se usan los gramos **informados**, no los verdaderos.
+
+**Cómo sabemos que funciona.**
+
+- El bolo integra exactamente la dosis.
+- La basal constante es un equilibrio (48 h quietas).
+- La IOB coincide con la insulina del modelo (diferencia < 1.5 % de la dosis, por el pulso de 1 minuto).
+- El COB es exactamente lo que aparece en la sangre.
+- La insulina de dos bolos es la suma de la de cada uno (superposición).
+
+**Limitación.** Una basal constante describe bien la degludec, pero no los picos y valles de la
+glargina. El modelo farmacocinético de glargina queda como trabajo futuro (plan, C7).
+
+---
+
+## 6. Fase 4 — Sensor CGM *(Informe, ajuste 2)*
+
+**Idea.** El modelo entrega la glucosa en sangre, pero el CGM mide la del líquido intersticial:
+va unos 10 minutos atrasada, tiene ruido y llega cada 5 o 15 minutos. El MPC y el RL solo
+verán esa señal.
+
+**Qué se hizo.**
+
+1. **Retardo.** Un estado extra sigue a la glucosa con 10 min de atraso (parámetro `tau_s`): $\frac{dG_{CGM}}{dt} = (G - G_{CGM})/\tau_s$. No afecta al resto del modelo.
+2. **Ruido** de Breton y Kovatchev (2008), el mismo que usa el simulador abierto simglucose (verificamos sus valores en su código):
+   - un proceso aleatorio con memoria, cada 15 min;
+   - transformado para tener «colas» realistas (distribución Johnson SU);
+   - en promedio da +0.7 mg/dL con desviación estándar de ~11.7 mg/dL.
+3. **Muestreo** cada 5 o 15 min, recorte al rango 40–400 mg/dL, redondeo y pérdidas de señal opcionales.
+4. **Ruido reproducible.** Cada fila tiene su propio generador aleatorio con semilla: la misma semilla da exactamente el mismo ruido.
+
+![Sensor](figuras/sensor.png)
+
+**Cómo sabemos que funciona.**
+
+- Ante un escalón, el retardo llega al 63 % en $\tau_s$ minutos (5, 10 y 15).
+- La media, la desviación y la correlación del ruido coinciden con las fórmulas teóricas.
+- Sin ruido, la lectura es la glucosa redondeada.
+- El sensor no cambia la glucosa en sangre.
+
+**Limitación.** Los parámetros del ruido son de sensores Dexcom y Guardian. Para el FreeStyle
+Libre 2 hay que calibrarlos con los residuos de la personalización (decisión D8).
+
+---
+
+## 7. Fase 5 — Ejercicio desde la frecuencia cardíaca *(Informe, ajuste 1)*
+
+**Idea.** El modelo mide el ejercicio en counts de acelerómetro, pero los pacientes registran
+frecuencia cardíaca (FC). Los parámetros del modelo se calibraron convirtiendo %VO₂máx a counts
+con una recta (ec. 12 del artículo). Basta con estimar el %VO₂máx desde la FC e invertir esa recta.
+
+**Qué se hizo.** La cadena de Swain y Leutholtz (1997):
+
+$$HRR = \frac{FC - FC_{rep}}{FC_{máx} - FC_{rep}}, \qquad
+\%VO_2^{máx} = 100\left[HRR + (1-HRR)\frac{3.5}{VO_2^{máx}}\right], \qquad
+AC = \frac{\%VO_2^{máx} - 1.7228}{0.0135}$$
+
+Además:
+
+- **Cualquier resolución.** Las series de FC pueden venir cada segundo o agregadas cada 5 min (como las entrega la plataforma), y se llevan a una grilla de 1 minuto.
+- **Limpieza.** Se descartan valores imposibles y se interpolan huecos cortos; una sesión con huecos largos se marca incompleta.
+- **Fuera de las sesiones registradas, AC = 0.** El estrés, el café o el calor suben la FC sin que haya ejercicio.
+- **Detección de sesiones** en FC continua (para HUPA-UCM, decisión D5): 10 min o más con FC de reserva ≥ 30 %.
+
+![FC a AC](figuras/fc_a_ac.png)
+
+*$FC_{rep}$ y $FC_{máx}$ importan mucho; el VO₂máx, poco. Con FC 155: si la FC máxima es 190,
+el AC queda bajo el umbral de alta intensidad (5536). Si es 185, queda sobre él (5730).*
+
+**Cómo sabemos que funciona.**
+
+- El ejemplo numérico del plan da exacto: 76.46 % → AC 5536.
+- La FC de reposo da AC ≈ 304: no cuenta como ejercicio.
+- La conversión es monótona, y la ida y vuelta con la ec. (12) es exacta.
+
+**Limitación.** En sesiones largas la FC sube aunque el ritmo sea constante (deriva cardíaca).
+En intervalos y fuerza, la FC suaviza los picos; eso lo cubre el residuo anaeróbico (Fase 7).
+
+---
+
+## 8. Fase 6 — Personalización y validación
+
+**Idea.** El modelo poblacional describe a una persona promedio. Para que sea el gemelo de
+*un* paciente se ajustan los pocos parámetros que el CGM sí permite determinar:
+
+- $p_1$ (efectividad de la glucosa);
+- $p_3$ (sensibilidad a la insulina);
+- $G_b$ (glucosa basal);
+- $f$ y $\tau_m$ de cada comida (cuánto se absorbe y qué tan rápido).
+
+Los parámetros del ejercicio quedan poblacionales, como decidió el Informe.
+
+### Cómo se ajusta
+
+**Mínimos cuadrados.** Se buscan los parámetros que hacen que la glucosa del modelo pase lo
+más cerca posible de las lecturas del CGM: se minimiza la suma de los errores al cuadrado.
+Detalles:
+
+- Solo se usan lecturas **medidas**, nunca interpoladas.
+- Se parte desde varios puntos distintos, para no quedar atrapados en un mal resultado.
+- Para que sea rápido, la sensibilidad del error a cada parámetro se calcula con **una sola simulación en lote**. Un ajuste de un día tarda ~0.4 s.
+
+**Incertidumbre.** Además del valor, cada ajuste entrega un intervalo de confianza. El MPC lo
+usará para muestrear escenarios y el mundo de prueba para crear el paciente «real». Como los
+errores del sensor tienen memoria, el intervalo se ensancha para no ser optimista.
+
+**Comidas sospechosas.** Las comidas con $f > 2$ se marcan como posiblemente mal registradas.
+
+### Hallazgo 1: un día no alcanza para conocer la sensibilidad
+
+Con días sintéticos de parámetros conocidos:
+
+- **Sin ruido de sensor**, el ajuste recupera los parámetros exactos. El método funciona.
+- **Con ruido realista**, $p_3$ se recupera con un error típico de ~30 %.
+
+La razón: una subida grande de glucosa se puede explicar con más carbohidratos absorbidos
+($f$ alto) **o** con menos sensibilidad ($p_3$ bajo). Con cada comida libre, ambos se
+compensan.
+
+![Identificabilidad](figuras/identificabilidad.png)
+
+Dos remedios, que se combinan en la **configuración recomendada**:
+
+1. **Un «resorte» suave** que tira $f$ hacia 1 y $\tau_m$ hacia 45 min. Las comidas siguen
+   ajustándose; solo cuesta más alejarlas de lo típico.
+2. **Ajustar varios días juntos** con $p_1$ y $p_3$ comunes, y $G_b$ y comidas propios de cada día.
+
+| Configuración | Error típico de $p_3$ |
+|---|---|
+| 1 día, comidas libres (como el artículo) | 30 % |
+| 1 día, con resorte | 20 % |
+| **3 días, con resorte (recomendada)** | **10 %** |
+
+En los datos reales de los niños, el resorte empeora el ajuste menos de 0.5 mg/dL.
+
+### Hallazgo 2: qué tan bien predice el gemelo
+
+Se usaron los 5 niños del artículo (2 días cada uno). Los datos de HUPA-UCM no se pudieron
+descargar desde este entorno. En tres modos:
+
+| Modo | Qué significa | RMSD medio, día 2 |
+|---|---|---|
+| Ajuste del día 1 (como el artículo) | Qué tan bien se ajusta el modelo a un día | **9.8 mg/dL** (Tabla 1: 15.7) |
+| **Modo artículo** | Día 2 con $p_1$ y $p_3$ del día 1, reajustando $G_b$ y comidas con el día 2 | **22.2 mg/dL** (Tabla 1: 39.4) |
+| **Modo predicción** | Día 2 completo con todo fijo desde el día 1, sin ver el CGM | 67.1 mg/dL |
+
+- **Modo artículo:** cumple en promedio la meta del Informe (< 25 mg/dL). Es comparable con el artículo, que validó así.
+- **Modo predicción:** el error es mucho mayor. Los niños cambian mucho de un día a otro (el propio artículo estimó $G_b$ = 168 un día y 30 el otro para el niño #1), y la absorción de las comidas futuras no se conoce.
+
+![Personalización](figuras/personalizacion.png)
+
+**Lo que importa para el MPC** no es predecir un día entero a ciegas, sino unas horas
+partiendo de la lectura actual. Se agregó un tercer modo, `horizon_forecast`: en cada momento
+se corrige la glucosa del modelo con el CGM y se predicen 30 min a 4 h.
+
+![Horizonte](figuras/horizonte.png)
+
+*Con estos datos, el gemelo es parecido a la persistencia («la glucosa se queda igual») a
+30 min y algo mejor a 2–4 h. Los días de los niños son muy volátiles: la persistencia misma
+falla por 31 mg/dL a 30 min. La corrección usada aquí es muy simple; el filtro de Kalman del
+MPC, con la perturbación $d(t)$, debería mejorarla. Hay que repetir esta medición con los
+datos del Paciente 1.*
+
+### Re-ajuste cada 24 h y validación por tipo de sesión
+
+- **`rolling_validation`.** Avanza día a día: ajusta con los últimos días (1, o 3 en la configuración recomendada) y predice el siguiente. Solo usa días válidos.
+- **`stratified_report`.** Mide el error en ventanas de 1 h antes a 6 h después de cada sesión, separado por tipo:
+  - sin ejercicio;
+  - aeróbico < 80 %;
+  - aeróbico ≥ 80 %;
+  - intervalos;
+  - fuerza.
+- **Marca de respaldo.** Si un tipo tiene RMSD ≥ 25 mg/dL, el `Simulator` la expone con `fallback_active(tipo)`. Ahí la capa de decisión usará la calculadora de bolo con las reducciones de Riddell. En los niños, todas las sesiones son aeróbicas moderadas y en modo predicción quedan marcadas.
+
+**Limitaciones.**
+
+- Faltan datos reales del proyecto. Los resultados de este documento son con los niños del artículo y con días sintéticos.
+- Con datos del Paciente 1 (5 o 15 min, adultos, runner) los números pueden cambiar; por eso todo se calcula con un script.
+
+---
+
+## 9. Fase 7 — Residuo anaeróbico *(Informe, Anexo A.1)*
+
+**Idea.** El modelo solo cubre ejercicio aeróbico, y no hay un modelo fisiológico validado de
+intervalos y fuerza en DT1. Lo que el modelo no explica en esas sesiones se representa con una
+forma simple, ajustada a las sesiones del propio paciente: un escalón de altura $A$ durante la
+sesión que se apaga con escala $T$ después.
+
+![Residuo](figuras/anaerobico.png)
+
+**Qué se hizo.**
+
+- Ajuste de $(A, T)$ por sesión, restando el sesgo previo.
+- Una biblioteca de pares por tipo de sesión, que se muestrean completos (así se conserva la relación entre $A$ y $T$).
+- `Simulator.add_anaerobic`, que suma el residuo a lo que ve el sensor.
+
+**Cómo sabemos que funciona.**
+
+- Se recuperan $(A, T)$ conocidos a pesar del ruido.
+- El residuo cambia lo que ve el sensor, pero no la glucosa en sangre.
+
+**Limitación.** El residuo no cambia la dinámica del modelo. Faltan sesiones reales de
+intervalos y fuerza para calibrarlo.
+
+---
+
+## 10. Fase 8 — El `Simulator`, la interfaz para el MPC y el RL
+
+**Idea.** El MPC, el RL y el gemelo usan el mismo simulador de formas distintas:
+
+- **el RL** avanza decisión por decisión;
+- **el MPC** copia el estado y prueba muchas acciones;
+- **el gemelo** reconstruye el estado de hoy a partir de lo registrado.
+
+```python
+from t1dsim import load_original
+from t1dsim.simulator import Simulator
+
+sim = Simulator(load_original("standard"), horizon=1440, tod0=360)  # parte a las 6:00
+sim.add_meal(60, 45)          # 45 g a las 7:00
+sim.add_bolus(60, 3.0)        # 3 U con la comida
+sim.add_exercise(600, 660, 4317)  # 1 h al 60 % VO2máx a las 16:00
+sim.advance(420)              # avanzar hasta las 13:00
+sim.add_meal(420, 70)         # llega el almuerzo: 70 g
+obs = sim.observe()           # lo que ve el paciente: CGM, IOB, COB, hora...
+copia = sim.replicate(11)     # 11 copias del paciente
+copia.add_bolus(420, range(11))  # cada copia prueba una dosis distinta (0 a 10 U)
+copia.advance(360)            # 6 h hacia adelante
+```
+
+![MPC](figuras/mpc_demo.png)
+
+*Lo que hará el MPC en cada decisión: probar todas las dosis desde el mismo estado y elegir
+la mejor que no cause hipoglicemia.*
+
+**Operaciones disponibles:**
+
+| Grupo | Operaciones |
+|---|---|
+| Inicio | `reset` (equilibrio basal) |
+| Eventos | `add_bolus`, `add_meal`, `add_exercise`, `set_basal`, `add_perturbation` (la $d(t)$ del UKF), `add_anaerobic`, `schedule` |
+| Avanzar | `advance`, `advance_to` |
+| Copiar | `get_state` / `set_state`, `replicate`, `select`, `set_params` |
+| Mirar | `observe` (solo lo que vería el paciente, con valores **informados**) y `truth` (lo oculto, solo para evaluar) |
+| Reconstruir | `Simulator.from_history(params, día, hasta)`: simula lo registrado y deja el simulador «en el presente», con la insulina activa, el efecto del ejercicio y las comidas que aún se absorben |
+| Para el UKF | `GLUCOSE_STATES` y `OPEN_LOOP_STATES`, para que el filtro corrija solo $X$, $Q_1$ y $Q_2$ |
+| Respaldo | `fallback_active(tipo)` |
+
+**Cómo sabemos que funciona.**
+
+- Reconstruir partiendo de glucosas iniciales distintas (80 y 200 mg/dL) termina en la misma glucosa tras 24 h (diferencia < 1 mg/dL): lo que pasó antes se olvida.
+- `observe` no contiene información oculta: un bolo no registrado no aparece en la IOB.
+- Un episodio de 2 días con decisiones cada 30 min corre sin errores.
+- Una decisión del tamaño del MPC tarda ~0.5 s (la prueba exige menos de 30 s, para no depender de la máquina).
+
+---
+
+## 11. Fase 9 — Mundo de prueba *(Informe, secc. 5.4)*
+
+**Idea.** Evaluar una estrategia en el mismo modelo con que decide infla los resultados. El
+mundo de prueba agrega efectos que el MPC y el RL **no** conocen. Se usa solo para evaluar,
+nunca para planificar ni para entrenar.
+
+**Qué se hizo** (cada efecto con su interruptor, apagado por defecto):
+
+1. **Contrarregulación por glucagón.** Bajo un umbral (70–90 mg/dL), el hígado produce glucosa extra, más mientras más baja la glucosa.
+2. **Sensibilidad que varía en el día**, con mínimo cerca de las 6:00 (fenómeno del alba). Su promedio diario no cambia.
+3. **El ejercicio acelera la absorción de la insulina inyectada.**
+4. **Un paciente «real» distinto del estimado:**
+   - para el MPC, parámetros muestreados de la incertidumbre del ajuste;
+   - para el RL, parámetros ±30 % fuera de su rango;
+   - en ambos casos, un sensor más ruidoso.
+
+![Mundo de prueba](figuras/mundo_prueba.png)
+
+**Cómo sabemos que funciona.**
+
+- Con los interruptores apagados, todo da lo mismo que el modelo base.
+- Con glucagón, tras una sobredosis el mínimo es más alto.
+- Con sensibilidad variable y sin comidas, la glucosa oscila con período de 24 h.
+- Con absorción acelerada, el pico de insulina es mayor y más temprano.
+
+**Limitación.** Son formas simplificadas, inspiradas en la literatura, con parámetros
+muestreados en rangos amplios. Sirven para probar robustez, no son modelos validados.
+
+---
+
+## 12. Cómo usarlo
+
+```bash
+pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
+pytest                                     # corre las 121 pruebas (~30 s)
+python scripts/make_figures.py             # regenera las figuras de este documento
+python scripts/validation_report.py        # regenera docs/resultados_validacion.md
+python scripts/timing.py                   # mide tiempos
+python reference/make_reference.py         # regenera las salidas del código original
+```
+
+Personalizar con datos propios:
+
+```python
+from t1dsim.data.schema import DayData
+from t1dsim.fit import RECOMMENDED_SETTINGS, fit_days
+from t1dsim.params import load_original
+
+dias = [DayData(...), DayData(...), DayData(...)]  # CGM, bolos, comidas, basal, AC, peso
+ajuste = fit_days(dias, load_original("T1D-V1"), RECOMMENDED_SETTINGS)
+print(ajuste.days[-1].summary())                   # p1, p3, Gb con intervalos
+```
+
+---
+
+## 13. Qué queda para el MPC y el RL
+
+**Las ecuaciones no hubo que tocarlas.** Lo único nuevo en ellas es la perturbación $d(t)$,
+que vale 0 salvo que el filtro de Kalman del MPC la use.
+
+Todo lo que el MPC y el RL necesitan del simulador ya existe:
+
+- simulación por lotes con parámetros por fila;
+- pausar, copiar y restaurar;
+- observación sin información oculta;
+- IOB y COB;
+- sensor reproducible;
+- reconstrucción del estado;
+- incertidumbre de los parámetros;
+- marcas de respaldo;
+- mundo de prueba.
+
+Lo que falta, y es de esas etapas (plan, secc. 7):
+
+- generador de escenarios con eventos verdaderos e informados;
+- muestreador de pacientes virtuales;
+- filtro de Kalman (UKF) y test NIS;
+- escudo de seguridad y reducciones de Riddell;
+- entorno Gymnasium.
+
+---
+
+## 14. Decisiones tomadas para completar la implementación
+
+| ID | Decisión |
+|---|---|
+| D1, D2 | Se ejecutó el código original y se incluyeron sus datos públicos (autorizado). |
+| D3 | Formato común `DayData`. El adaptador de la plataforma queda pendiente: el acceso por MCP está bloqueado por la red de este entorno (se revisa al final). |
+| D4 | Perfil de FC: prueba de esfuerzo si existe. Si no, `estimate_hr_profile`: FC máx = percentil 99.5 en sesiones; FC reposo = percentil 5; VO₂máx = 45 si falta. |
+| D5 | Sesiones en FC continua: FC de reserva ≥ 30 % durante ≥ 10 min, uniendo cortes ≤ 5 min. |
+| D6 | El peso es obligatorio en `DayData`. Sin dato, se usa `DEFAULT_WEIGHT_KG = 70` (paciente estándar) y se anota `info["weight_assumed"] = True`. |
+| D7 | Basal constante (Informe); la limitación con glargina queda documentada. |
+| D8 | Ruido de Breton-Kovatchev con parámetros de simglucose y retardo de 10 min; calibrar para Libre 2 con datos. |
+| D9 | Dos configuraciones de ajuste con nombre: `PAPER_SETTINGS` (como el artículo) y `RECOMMENDED_SETTINGS` (resorte en comidas), con ventana de 3 días. Las comidas futuras usan la mediana de las comidas ajustadas del paciente. |
+| D10 | Merge a `main` al terminar con todas las pruebas en verde (instrucción del usuario). |
+| C16 | Se usa numba: la personalización lo necesita para ser rápida. Sin numba, el código sigue funcionando, más lento. |
+| — | Se agregaron dos piezas no previstas en el plan: el ajuste de varios días (`fit_days`) y el pronóstico a horizonte (`horizon_forecast`). Ambas responden a los hallazgos de la Fase 6. |
+
+---
+
+## 15. Limitaciones y próximos pasos
+
+1. **Datos reales del proyecto.**
+   - Todo se validó con los niños del artículo y con días sintéticos.
+   - Falta conectar la plataforma (MCP) y repetir el reporte con el Paciente 1 y HUPA-UCM.
+   - Si los números difieren, se ajustarán:
+     - las cotas de los parámetros;
+     - el resorte de las comidas;
+     - el ruido del sensor;
+     - la detección de sesiones.
+2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
+3. **Predicción a horizonte.** Medirla de nuevo con el filtro de Kalman del MPC.
+4. **Privacidad.** Los datos del Paciente 1 se procesan en el servidor del equipo y nunca entran al repositorio.
+
+---
+
+## Glosario
+
+| Término | Qué significa |
+|---|---|
+| **Ecuación diferencial (EDO)** | Una regla que dice cuánto cambia una cantidad por minuto según el estado actual. |
+| **Integrar / simular** | Avanzar el estado en el tiempo aplicando esas reglas paso a paso. |
+| **RK4** | Método de integración que en cada paso estima la pendiente 4 veces y las promedia; preciso con pasos grandes. |
+| **Vectorizar / lote** | Simular muchos casos a la vez con las mismas instrucciones. |
+| **Entradas constantes por minuto (ZOH)** | Dentro de cada minuto, la insulina, las comidas y el ejercicio no cambian. |
+| **Función de Hill** | Interruptor suave entre 0 y 1; con exponente grande, casi un escalón. |
+| **Mínimos cuadrados** | Elegir parámetros que minimizan la suma de los errores al cuadrado. |
+| **Identificabilidad** | Si los datos alcanzan para determinar un parámetro. Si dos parámetros se compensan, no se pueden separar. |
+| **Intervalo de confianza 95 %** | Rango de valores del parámetro compatibles con los datos. |
+| **RMSD / MARD** | Error típico en mg/dL / error relativo medio en %. Metas del artículo: < 25 mg/dL y < 10 %. |
+| **TIR / TBR / TAR** | % del tiempo en rango 70–180 / bajo 70 (y 54) / sobre 180 (y 250) mg/dL. |
+| **IOB / COB** | Insulina activa / carbohidratos que aún se absorben. |
+| **Persistencia** | Predicción trivial: «la glucosa seguirá igual». Sirve de vara mínima. |
+| **Mundo de prueba** | Versión del simulador con efectos extra, solo para evaluar. |
+| **UKF** | Filtro de Kalman *unscented*: combina lo simulado con lo medido para estimar el estado (etapa del MPC). |
