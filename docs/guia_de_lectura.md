@@ -19,20 +19,20 @@ El repositorio tiene tres piezas:
 
 ```
                  datos de la plataforma (CGM, comidas, bolos, ejercicio)
-                                  │  t1dsim/data/  (adaptador; credenciales solo por entorno)
+                                  │  t1dsim/data/ (credenciales solo por entorno)
                                   ▼
  ┌─────────────────────────────────────────────┐
- │ t1dsim: el simulador (gemelo digital)       │  modelo de Deichmann et al. (2023) + las
- │  ecuaciones · integrador · sensor · FC      │  modificaciones del Informe de Avance
+ │ t1dsim: el simulador (gemelo digital)       │  Deichmann et al. (2023) +
+ │  ecuaciones · integrador · sensor · FC      │  modificaciones del Informe
  │  personalización (fit) · mundo de prueba    │
  └─────────────────────────────────────────────┘
                                   │  el MPC lo usa para simular «qué pasaría si…»
                                   ▼
  ┌─────────────────────────────────────────────┐
- │ mpc: el controlador predictivo              │  eventos · escudo de seguridad · calculadora ·
- │  (la estrategia principal del Informe)      │  filtro de Kalman · escenarios · selección
+ │ mpc: el controlador predictivo              │  eventos · escudo · calculadora ·
+ │  (la estrategia principal del Informe)      │  Kalman · escenarios · selección
  └─────────────────────────────────────────────┘
-                                  │  se evalúa en lazo cerrado contra calculadoras de bolo
+                                  │  se evalúa contra calculadoras de bolo
                                   ▼
                   docs/resultados_mpc*.md  (generados por scripts/)
 ```
