@@ -2,13 +2,16 @@
 
 Asistente digital para la dosificación de insulina en personas con diabetes tipo 1 (IMT2116, PUC, 2° semestre 2026).
 
-Este repositorio contiene el **simulador glucosa-insulina con ejercicio** (`t1dsim`), basado en el modelo de Deichmann et al. (2023) con las modificaciones elegidas en el Informe de Avance. Es el gemelo digital sobre el que se construirán el MPC y el RL.
+Este repositorio contiene:
+
+- el **simulador glucosa-insulina con ejercicio** (`t1dsim`), basado en el modelo de Deichmann et al. (2023) con las modificaciones elegidas en el Informe de Avance. Es el gemelo digital del proyecto;
+- el **MPC** (`mpc`), la estrategia principal del Informe: en cada evento estima el estado del paciente con un filtro de Kalman, simula las acciones seguras en escenarios inciertos y recomienda la que deja menos tiempo sobre 180 mg/dL con la hipoglicemia acotada.
 
 ## Empezar
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 129 pruebas, ~30 s
+pytest                    # 163 pruebas, ~50 s
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -23,11 +26,36 @@ python scripts/platform_validation.py --codigo HUPA-0027   # escribe docs/result
 
 Los datos descargados quedan en `datos_locales/`, una caché local que git ignora.
 
+## El MPC
+
+```python
+from mpc import MPCStrategy, Event
+from mpc.virtual_patients import hupa_0027
+from mpc.calibration import calibrate_calculator
+
+p = hupa_0027()
+p = p.with_calc(calibrate_calculator(p)[0])   # calculadora calibrada (línea base y política base)
+mpc = MPCStrategy(p)
+mpc.start(tod0=720.0, G0=140.0)               # 12:00
+mpc.observe(0, 140.0)                         # cada lectura de CGM
+mpc.announce_meal(0, 45.0)
+decision = mpc.decide(Event("meal", 0, meal_grams=45.0))
+print(decision.text)                          # recomendación, trayectoria prevista y riesgo
+```
+
+```bash
+python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
+python scripts/mpc_decision_figure.py     # figura de una decisión
+```
+
 ## Documentación
 
 | Documento | Para qué |
 |---|---|
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
+| [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
+| [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M21) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
@@ -38,6 +66,7 @@ Los datos descargados quedan en `datos_locales/`, una caché local que git ignor
 
 ```
 t1dsim/       paquete del simulador (ecuaciones, integradores, Simulator, sensor, FC, personalización...)
+mpc/          el MPC (eventos, escudo, calculadora, UKF, escenarios, rollout, controlador, lazo cerrado)
 tests/        pruebas automáticas por fase
 scripts/      figuras, reporte de validación y tiempos
 reference/    código original de Deichmann et al., sus datos públicos y salidas de referencia

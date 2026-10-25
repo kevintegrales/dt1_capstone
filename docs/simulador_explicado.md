@@ -435,6 +435,7 @@ datos del Paciente 1.*
   1. el filtro de Kalman con la perturbación $d(t)$, que corrige nivel y tendencia con cada lectura;
   2. escenarios con una incertidumbre amplia en las comidas;
   3. la regla de respaldo, que con estos números queda activa para el estrato «sin ejercicio».
+- **Con el filtro de Kalman del MPC** (agregado después, ver [`mpc_explicado.md`](mpc_explicado.md)), el pronóstico mejora en todos los horizontes: 19.8 / 30.7 / 43.6 / 54.4 mg/dL a 30 / 60 / 120 / 240 min. **Pero todavía no supera a la persistencia** (16.3 / 26.8 / 39.3 / 47.8). Con este paciente, el cuello de botella es la personalización (comidas mal registradas, $p_3$ inestable), no el filtro.
 - **Ruido del sensor (D8).** Los residuos del ajuste tienen desviación de 16.7 mg/dL y autocorrelación de 0.87 entre lecturas seguidas. Ese residuo mezcla el error del modelo con el del sensor, así que todavía no se recalibra el ruido.
 
 ### Re-ajuste cada 24 h y validación por tipo de sesión
@@ -545,7 +546,7 @@ nunca para planificar ni para entrenar.
 4. **Un paciente «real» distinto del estimado:**
    - para el MPC, parámetros muestreados de la incertidumbre del ajuste;
    - para el RL, parámetros ±30 % fuera de su rango;
-   - en ambos casos, un sensor más ruidoso.
+   - en ambos casos, un sensor más ruidoso: desviación del ruido ≈ 18 mg/dL contra 12 del planificador (MARD ≈ 9 %, del orden del FreeStyle Libre 2).
 
 ![Mundo de prueba](figuras/mundo_prueba.png)
 

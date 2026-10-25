@@ -2,10 +2,16 @@
 
 ## Simulador
 
-- [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). El PDF se regenera con `bash scripts/build_pdf.sh`.
+- [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). Los PDF se regeneran con `bash scripts/build_pdf.sh`.
 - [`resultados_validacion.md`](resultados_validacion.md): resultados numéricos (generado por `scripts/validation_report.py`).
 - [`resultados_plataforma.md`](resultados_plataforma.md): validación con datos reales de la plataforma, HUPA-0027 (generado por `scripts/platform_validation.py`; solo agregados).
 - [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA, lo que necesitarán el MPC y el RL, y las decisiones tomadas.
+
+## MPC
+
+- [`mpc_explicado.md`](mpc_explicado.md) ([PDF](mpc_explicado.pdf)): **cómo decide el MPC**, cómo se validó y qué resultó.
+- [`resultados_mpc.md`](resultados_mpc.md): MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`).
+- [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 
 ## `referencias/` — literatura base
 

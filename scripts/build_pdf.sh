@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
-# Genera docs/simulador_explicado.pdf desde docs/simulador_explicado.md.
-# Requiere pandoc y Node con Playwright (Chromium). Uso: bash scripts/build_pdf.sh
+# Genera el PDF de un documento de docs/ (por defecto, los dos explicativos).
+# Requiere pandoc y Node con Playwright (Chromium).
+# Uso: bash scripts/build_pdf.sh [simulador_explicado | mpc_explicado ...]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TMP="$(mktemp -d)"
+DOCS=("$@")
+if [ ${#DOCS[@]} -eq 0 ]; then DOCS=(simulador_explicado mpc_explicado); fi
 cd "$ROOT/docs"
-pandoc simulador_explicado.md --from gfm+tex_math_dollars --to html5 --standalone --mathml \
-  --embed-resources --metadata title="El simulador explicado paso a paso" \
-  --css "$ROOT/scripts/pdf.css" -o "$TMP/doc.html"
-node "$ROOT/scripts/html_to_pdf.js" "$TMP/doc.html" "$ROOT/docs/simulador_explicado.pdf"
-rm -rf "$TMP"
-echo "Listo: docs/simulador_explicado.pdf"
+for NAME in "${DOCS[@]}"; do
+  TMP="$(mktemp -d)"
+  TITLE="$(head -1 "$NAME.md" | sed 's/^# //')"
+  pandoc "$NAME.md" --from gfm+tex_math_dollars --to html5 --standalone --mathml \
+    --embed-resources --metadata title="$TITLE" \
+    --css "$ROOT/scripts/pdf.css" -o "$TMP/doc.html"
+  node "$ROOT/scripts/html_to_pdf.js" "$TMP/doc.html" "$ROOT/docs/$NAME.pdf"
+  rm -rf "$TMP"
+  echo "Listo: docs/$NAME.pdf"
+done
