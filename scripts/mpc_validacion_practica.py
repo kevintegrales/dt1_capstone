@@ -382,7 +382,8 @@ def write_report(args, settings, preps, runs, elapsed, suffix=""):
           "| MPC | contra | Δ TIR [puntos] | Δ TBR < 70 [puntos] | Δ TAR > 180 [puntos] | Personas en que gana |",
           "|---|---|---|---|---|---|"]
     pairs = [(MAIN, RULES), (MAIN, RULES_1500), (MAIN, HABITUAL), (MAIN, TWIN_CALC),
-             (MAIN + PREBOLUS, RULES + PREBOLUS), (MAIN + PREBOLUS, HABITUAL + PREBOLUS), (ORACLE, HABITUAL)]
+             (MAIN + PREBOLUS, RULES + PREBOLUS), (MAIN + PREBOLUS, HABITUAL + PREBOLUS), (ORACLE, HABITUAL),
+             (mpc_name(0.08), RULES), (mpc_name(0.08), HABITUAL), (mpc_name(0.12), HABITUAL)]
     for a, b in pairs:
         if a not in strat_names or b not in strat_names:
             continue
@@ -525,21 +526,29 @@ def make_figures(preps, runs, suffix=""):
     fig.tight_layout()
     save(fig, f"practica{suffix}_frontera.png")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 1.2 + 0.32 * len(persons)), sharey=True)
+    extra = {}
+    for person, _, _, strat, out in runs:
+        extra.setdefault((person, strat), []).append(out.carbs_extra)
+    fig, axes = plt.subplots(1, 3, figsize=(12, 1.2 + 0.32 * len(persons)), sharey=True)
     y = np.arange(len(persons))
-    for ax, key, title in ((axes[0], "tir_pct", "Δ tiempo en rango [puntos] (MPC − calculadora)"),
-                           (axes[1], "tbr70_pct", "Δ tiempo bajo 70 [puntos] (MPC − calculadora)")):
+    series = ((MAIN, BLUE, "MPC, límite nominal 4 %"), (mpc_name(0.08), ORANGE, "MPC, límite nominal 8 %"))
+    panels = (("tir_pct", "Δ tiempo en rango [puntos]"), ("tbr70_pct", "Δ tiempo bajo 70 [puntos]"),
+              ("carbs", "Δ carbohidratos extra [g/día]"))
+    for ax, (key, title) in zip(axes, panels):
         ax.axvline(0, color=REF, lw=1)
-        for off, (b, color, label) in zip((-0.15, 0.15), ((HABITUAL, BLUE, "contra la habitual (titulada)"),
-                                                          (RULES, AQUA, "contra las reglas 500/1800"))):
-            d = [table[p][MAIN][key] - table[p][b][key] for p in persons]
+        for off, (a, color, label) in zip((-0.15, 0.15), series):
+            if key == "carbs":
+                d = [np.mean(extra[(p, a)]) - np.mean(extra[(p, HABITUAL)]) for p in persons]
+            else:
+                d = [table[p][a][key] - table[p][HABITUAL][key] for p in persons]
             ax.plot(d, y + off, "o", color=color, ms=7, label=label, markeredgecolor="white", markeredgewidth=1)
         ax.set_title(title)
         ax.set_yticks(y)
         ax.set_yticklabels(persons)
         ax.invert_yaxis()
     axes[0].legend(loc="lower right", fontsize=7)
-    fig.suptitle("MPC (TBR ≤ 4 %) con el gemelo ajustado, persona por persona", fontsize=9, fontweight="bold")
+    fig.suptitle("MPC con el gemelo ajustado menos la calculadora habitual (titulada), persona por persona",
+                 fontsize=9, fontweight="bold")
     fig.tight_layout()
     save(fig, f"practica{suffix}_personas.png")
 
