@@ -246,18 +246,16 @@ def write_report(args, patients, runs, calib, elapsed):
 
 def make_figures(runs, examples, patients):
     import matplotlib.pyplot as plt
-    from _style import AQUA, BLUE, ORANGE, REF, SHADE, save, setup
+    from matplotlib.ticker import FuncFormatter
+    from _style import AQUA, BLUE, RAMP3, REF, SHADE, save, setup
 
     setup()
-
-    def color(name):
-        if name == "calculadora":
-            return REF
-        if "sin UKF" in name:
-            return AQUA
-        return ORANGE if "ε = 5 %" in name else BLUE
-
-    colors = {r[3]: color(r[3]) for r in runs}
+    strat_names = list(dict.fromkeys(r[3] for r in runs))
+    mpc_eps = [n for n in strat_names if n.startswith("MPC") and "sin UKF" not in n]
+    ramp = RAMP3 if len(mpc_eps) == 3 else [BLUE] * len(mpc_eps)   # ε es ordinal: un tono, de claro a oscuro
+    colors = {"calculadora": REF, **dict(zip(mpc_eps, ramp))}
+    colors.update({n: AQUA for n in strat_names if "sin UKF" in n})
+    clock = FuncFormatter(lambda x, _: f"{x % 24:.0f}:00")
     if examples:
         fig, ax = plt.subplots(figsize=(10, 3.6))
         ax.axhspan(70, 180, color="#eef5ee", zorder=0, lw=0)
@@ -269,14 +267,14 @@ def make_figures(runs, examples, patients):
         for name, (out, _) in examples.items():
             hours = 6 + np.arange(len(out.G)) / 60
             ax.plot(hours, out.G, label=name, color=colors.get(name, BLUE), lw=1.6)
+        ax.xaxis.set_major_formatter(clock)
         ax.set_xlabel("hora del día (líneas punteadas: comidas; banda gris: ejercicio)")
         ax.set_ylabel("glucosa en sangre [mg/dL]")
         ax.set_title(f"Un mismo día de {patients[-1].name} con ejercicio aeróbico, con cada estrategia")
-        ax.legend(loc="upper right", ncol=3)
+        ax.legend(loc="upper right", ncol=2)
         fig.tight_layout()
         save(fig, "mpc_ejemplo.png")
 
-    strat_names = list(dict.fromkeys(r[3] for r in runs))
     names = [p.name for p in patients]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.4))
     width = 0.8 / len(strat_names)
@@ -294,7 +292,7 @@ def make_figures(runs, examples, patients):
     for ax in axes:
         ax.set_xticks(np.arange(len(names)))
         ax.set_xticklabels(names, rotation=20)
-    axes[0].legend(loc="lower left")
+    axes[1].legend(loc="upper right")
     fig.tight_layout()
     save(fig, "mpc_pacientes.png")
 

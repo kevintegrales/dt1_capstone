@@ -182,12 +182,13 @@ def explain(dec, cfg):
     head = f"{dec.event.label.capitalize()}: {a.describe()}."
     body = (f" Con esta acción, la glucosa prevista se mantiene entre {lo:.0f} y {hi:.0f} mg/dL en las próximas "
             f"{hours:.1f} h (80 % de los escenarios); tiempo esperado sobre {cfg.hyper:.0f}: {dec.J:.0f} min.")
+    event = f"una hipoglicemia ({cfg.hypo_min_duration} min o más bajo {cfg.hypo:.0f} mg/dL)"
     if dec.certified:
-        risk = (f" Probabilidad de bajar de {cfg.hypo:.0f} mg/dL: menor que {100 * dec.p_hypo_upper:.1f} % "
+        risk = (f" Probabilidad de {event}: menor que {100 * dec.p_hypo_upper:.1f} % "
                 f"(cota al {100 * cfg.confidence:.0f} %).")
     else:
         risk = (f" Atención: ninguna opción cumple la meta de seguridad; esta es la más segura (cota de "
-                f"{100 * dec.p_hypo_upper:.0f} % de bajar de {cfg.hypo:.0f} mg/dL). Revise la glucosa pronto.")
+                f"{100 * dec.p_hypo_upper:.0f} % de {event}). Revise la glucosa pronto.")
     extra = ""
     if dec.notes:
         extra = " Reglas activas: " + "; ".join(dec.notes) + "."

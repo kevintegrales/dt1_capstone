@@ -313,6 +313,7 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 | M21 | Las rondas de certificación crecen: 5, 10, 20 y 40 candidatas | El orden por J pone primero muchas variantes de las dosis más altas (cada dosis × 3 instantes); con rondas fijas de 5, la búsqueda no llegaba a la mejor dosis certificable y caía en el respaldo más seguro |
 | M22 | El UKF estima también la sensibilidad relativa a la insulina $s$ (multiplica a $p_3$), y los escenarios toman $p_3·s$ de su posterior | El paciente real puede ser mucho menos (o más) sensible que el ajuste; sin $s$, el MPC no aprendía que podía dosificar más. Lo hace el MPC de ETH Zúrich |
 | M23 | Solo se corrige con CGM sobre 150 mg/dL | Sin la regla, el desempate por riesgo de Kovatchev (mínimo en 112) producía microcorrecciones de 1 U que agotaban las inyecciones del día |
+| M24 | ε se evalúa en 5 % (Propuesta), 20 % y 40 %, en días distintos de los usados para elegirlo. El valor por defecto queda en 5 % | El 5 % resultó mucho más estricto que la meta clínica de TBR; el valor final es una decisión clínica y se discute con el médico con la frontera TIR–TBR (`docs/mpc_explicado.md`, secc. 9) |
 
 ---
 
