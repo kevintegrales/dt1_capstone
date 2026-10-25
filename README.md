@@ -11,7 +11,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 163 pruebas, ~50 s
+pytest                    # 170 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)

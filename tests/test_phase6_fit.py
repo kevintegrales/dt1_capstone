@@ -4,7 +4,8 @@ import numpy as np
 import pytest
 
 from t1dsim import datasets as ds, default_params, update
-from t1dsim.fit import PAPER_SETTINGS, RECOMMENDED_SETTINGS, FitSettings, fit_day, fit_days, meal_prior
+from t1dsim.fit import (PAPER_SETTINGS, PREDICTION_SETTINGS, PREDICTION_WINDOW_DAYS, RECOMMENDED_SETTINGS,
+                        FitSettings, fit_day, fit_days, meal_prior)
 from t1dsim.metrics import glycemic_metrics, kovatchev_risk, meets_project_goal
 from t1dsim.params import load_original
 from t1dsim.sensor import SensorModel
@@ -118,6 +119,65 @@ def test_horizon_forecast_is_exact_with_the_true_model():
     fc = horizon_forecast(day, truth["params"], truth["meal_f"], truth["meal_tau"])
     assert all(fc.rmsd[h] < 0.5 for h in fc.horizons)
     assert fc.n[240] > 20
+
+
+def _common_meals_day(seed, x0=None, sensor=None, f=0.8, tau=55.0):
+    """Día cuyas comidas absorben todas igual (f y tau_m comunes), como supone el ajuste para predecir."""
+    r = np.random.default_rng(seed)
+    meals = [(60 + int(r.integers(-20, 20)), float(r.uniform(30, 60)), f, tau),
+             (360 + int(r.integers(-30, 30)), float(r.uniform(50, 90)), f, tau),
+             (720 + int(r.integers(-30, 30)), float(r.uniform(40, 80)), f, tau)]
+    boluses = [(m[0] - 5, round(m[1] / 15 * 2) / 2) for m in meals]
+    return synthetic_day(TRUE, meals=meals, boluses=boluses, seed=seed, x0=x0, sensor=sensor, name=f"día {seed}")
+
+
+def test_D11_fit_days_with_shared_meals_and_Gb_recovers_common_values():
+    days, x0 = [], None
+    for k in range(3):
+        day, truth = _common_meals_day(700 + k, x0=x0, sensor=SensorModel(noise="none", rounding=False))
+        days.append(day)
+        x0 = truth["x_end"]
+    multi = fit_days(days, default_params(), FitSettings(n_starts=2), share_meals=True, share_Gb=True)
+    assert set(multi.shared_names) == {"p1", "p3", "Gb", "f", "tau"}
+    assert multi.shared("p3") == pytest.approx(2.2e-5, rel=0.05)
+    assert multi.shared("Gb") == pytest.approx(115.0, rel=0.05)
+    assert multi.shared("f") == pytest.approx(0.8, rel=0.05)
+    assert multi.shared("tau") == pytest.approx(55.0, rel=0.05)
+    assert multi.shared("no_existe", 1.0) == 1.0
+    for fit in multi.days:  # todas las comidas y todos los días con los mismos valores
+        np.testing.assert_allclose(fit.meal_f, multi.shared("f"))
+        assert fit.params["Gb"] == pytest.approx(multi.shared("Gb"))
+    i = list(multi.shared_names).index("p3")
+    assert multi.shared_ci_low[i] <= multi.shared_values[i] <= multi.shared_ci_high[i]
+
+
+def test_D11_rolling_validation_with_shared_unknowns():
+    days, x0 = [], None
+    for k in range(4):
+        day, truth = _common_meals_day(800 + k, x0=x0)
+        days.append(day)
+        x0 = truth["x_end"]
+    settings = FitSettings(n_starts=1)
+    serial = rolling_validation(days, default_params(), settings, window_days=3, share_unknowns=True)
+    parallel = rolling_validation(days, default_params(), settings, window_days=3, share_unknowns=True, n_jobs=2)
+    assert len(serial) == len(parallel) == 3
+    for a, b in zip(serial, parallel):
+        assert a.prediction.rmsd == pytest.approx(b.prediction.rmsd)
+        # el día predicho usa el f común de la ventana
+        np.testing.assert_allclose(a.prediction.meal_f, a.fit.meal_f[0])
+    # con el modelo correcto y comidas comunes, predecir el día siguiente es fácil
+    assert np.median([o.prediction.rmsd for o in serial]) < 15
+    with pytest.raises(ValueError):
+        rolling_validation(days, default_params(), settings, mode="paper", share_unknowns=True)
+    assert PREDICTION_SETTINGS.meal_prior_sd is None and PREDICTION_WINDOW_DAYS == 14
+
+
+def test_D11_trend_correction_helps_when_the_model_is_off():
+    day, truth = synthetic_day(TRUE, sessions=EXERCISE, sensor=SensorModel(noise="none", rounding=False))
+    wrong = update(truth["params"], Gb=80.0)  # el modelo cree que la glucosa basal es mucho menor
+    level = horizon_forecast(day, wrong, truth["meal_f"], truth["meal_tau"], trend_decay=None)
+    trend = horizon_forecast(day, wrong, truth["meal_f"], truth["meal_tau"])
+    assert trend.rmsd[30] < level.rmsd[30] and trend.rmsd[60] < level.rmsd[60]
 
 
 def test_sample_params_from_fit_uncertainty():

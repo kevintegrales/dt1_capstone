@@ -32,19 +32,20 @@ Avance.
 
 **Estado.**
 
-- **Las 10 fases del plan están implementadas**, con **129 pruebas automáticas** que pasan.
+- **Las 10 fases del plan están implementadas**, con **136 pruebas automáticas** que pasan.
 - **El modelo base reproduce al código original de los autores:**
   - diferencia máxima de 0.09 mg/dL con el integrador rápido (RK4);
   - de $10^{-5}$ mg/dL con el integrador de referencia.
 - **Es rápido.** Una decisión completa del MPC tarda ~0.5 s: 3.960 simulaciones de 6 h, más 1.000 para certificar. El Informe estimaba decenas de segundos.
 - **Para el MPC y el RL no hubo que cambiar las ecuaciones.** Solo se agregó un término de perturbación $d(t)$, que vale cero por defecto.
 
-**Tres hallazgos importantes** (detalle en la Fase 6):
+**Hallazgos importantes** (detalle en la Fase 6):
 
 1. Con **un solo día** de CGM, la sensibilidad a la insulina $p_3$ queda mal determinada (error típico ~30 %). Ajustar **3 días juntos**, con un «resorte» suave sobre las comidas, la baja a ~10 %.
 2. En los niños del artículo, el modo «como el artículo» cumple la meta en promedio (RMSD 22 mg/dL en el día 2). En ese modo, las comidas del día predicho se reajustan con sus propios datos.
-3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual da algo parecido a la persistencia a 30 min y algo mejor a 2–4 h. Estos datos de niños son muy volátiles; el filtro de Kalman del MPC debería mejorar este punto.
-4. **Con datos reales de la plataforma (HUPA-0027, 81 días)** el modelo se ajusta bien (RMSD 14 mg/dL) y en modo artículo cumple la meta en el 69 % de los días. Pero, sin corregirlo con el CGM, predice peor que la persistencia en todos los horizontes. El MPC no puede planificar con el modelo en lazo abierto: necesita el filtro de Kalman.
+3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual, corrigiendo nivel y tendencia con el CGM, gana a la persistencia a 30 min y es algo mejor a 2–4 h. Estos datos de niños son muy volátiles.
+4. **Con datos reales de la plataforma (HUPA-0027, 81 días)** el modelo se ajusta bien (RMSD 14 mg/dL) y en modo artículo cumple la meta en el 69 % de los días. Al predecir, en cambio, perdía contra una simple línea plana: ajustaba cada comida y cada día por separado, y eso no se puede hacer con un día que aún no ocurre.
+5. **Ajustar igual que se predice (D11)** lo corrige en buena parte: ventana de 14 días con las comidas y $G_b$ comunes. El error del día siguiente baja de 53 a 35 mg/dL (de 64 a 44 en una segunda ventana que no se usó para decidir), cerca de lo máximo que permiten los registros, y el pronóstico desde la lectura actual gana a la persistencia en todos los horizontes en ambas ventanas. **Pero** esos parámetros achican el efecto de la insulina: sirven para pronosticar, no para dosificar.
 
 ---
 
@@ -109,13 +110,14 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/data/platform.py` | Datos de la plataforma → un `DayData` por día local | 6 |
 | `t1dsim/fit.py` | Personalización (mínimos cuadrados) e incertidumbre | 6 |
 | `t1dsim/validation.py` | «Ajustar un día, predecir el siguiente», por tipo de sesión | 6 |
+| `t1dsim/baselines.py` | Predictores de referencia sin modelo (línea plana, regresión lineal, persistencia, tendencia) | 6 |
 | `t1dsim/metrics.py` | RMSD, MARD, TIR, TBR, TAR, LBGI, HBGI, CV | 6 |
 | `t1dsim/synthetic.py` | Días sintéticos con parámetros conocidos (para probar) | 6 |
 | `t1dsim/anaerobic.py` | Residuo anaeróbico | 7 |
 | `t1dsim/test_world.py` | Mundo de prueba | 9 |
 | `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
 | `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
-| `tests/` | Las 129 pruebas automáticas | todas |
+| `tests/` | Las 136 pruebas automáticas | todas |
 | `scripts/` | Figuras, tiempos y reporte de resultados | — |
 
 ### Cuatro ideas de diseño
@@ -378,15 +380,20 @@ en el Hallazgo 3. En tres modos:
 
 **Lo que importa para el MPC** no es predecir un día entero a ciegas, sino unas horas
 partiendo de la lectura actual. Se agregó un tercer modo, `horizon_forecast`: en cada momento
-se corrige la glucosa del modelo con el CGM y se predicen 30 min a 4 h.
+se corrige la glucosa del modelo con el CGM y se predicen 30 min a 4 h. La corrección tiene
+dos partes (la segunda se agregó con D11, Hallazgo 4):
+
+- **Nivel:** la glucosa del modelo se iguala a la lectura actual.
+- **Tendencia:** si en los últimos 15 min el CGM se fue alejando del modelo, esa pendiente
+  entra como perturbación $d(t)$ y se apaga en ~30 min. Es lo que el modelo no explica
+  (una comida mal anotada, un día con otra sensibilidad), estimado en línea.
 
 ![Horizonte](figuras/horizonte.png)
 
-*Con estos datos, el gemelo es parecido a la persistencia («la glucosa se queda igual») a
-30 min y algo mejor a 2–4 h. Los días de los niños son muy volátiles: la persistencia misma
-falla por 31 mg/dL a 30 min. La corrección usada aquí es muy simple; el filtro de Kalman del
-MPC, con la perturbación $d(t)$, debería mejorarla. Hay que repetir esta medición con los
-datos del Paciente 1.*
+*Con estos datos, el gemelo gana a la persistencia («la glucosa se queda igual») a 30 min
+(28.8 contra 30.7 mg/dL; solo con el nivel eran 31.8) y es algo mejor a 2–4 h. Los días de los
+niños son muy volátiles: la persistencia misma falla por 31 mg/dL a 30 min. El filtro de
+Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta corrección.*
 
 ### Hallazgo 3: datos reales de la plataforma (HUPA-0027)
 
@@ -395,7 +402,7 @@ datos del Paciente 1.*
 - `t1dsim/data/mcp_client.py` lee el servidor MCP de la plataforma, en modo solo lectura. Las credenciales se pasan por el entorno y nunca entran al repositorio.
 - `t1dsim/data/platform.py` arma un `DayData` por día.
 - `scripts/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](resultados_plataforma.md).
-- A la fecha, el único paciente autorizado para IA es **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos.
+- A la fecha, el único paciente autorizado para IA es **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos (y luego una segunda, para el Hallazgo 4).
 
 **Decisiones del adaptador.**
 
@@ -409,38 +416,100 @@ datos del Paciente 1.*
 | Peso | 70 kg | La plataforma no lo entrega |
 | Ejercicio | Sin sesiones | La plataforma no trae actividades de este paciente (la FC del Fitbit de HUPA no está importada) |
 
-**Resultados** (RMSD en mg/dL; detalle en [`resultados_plataforma.md`](resultados_plataforma.md)):
+**Primeros resultados** (antes de D11; RMSD en mg/dL):
 
 | Prueba | Niños del artículo (media) | HUPA-0027 (mediana) |
 |---|---|---|
 | Ajuste de un día | 9.8 | **13.8** (MARD 9.9 %) |
 | Día siguiente, modo artículo | 22.2 | **20.0** (69 % de los días bajo 25) |
-| Día siguiente, modo predicción | 67.1 | 51–53 |
+| Día siguiente, modo predicción (3 días + resorte) | 67.1 | 52.8 |
 | Pronóstico a 30 min: modelo / persistencia | 31.8 / 30.7 | 20.2 / **16.3** |
 | Pronóstico a 4 h: modelo / persistencia | 66.3 / 70.9 | 56.5 / **47.8** |
+
+El modelo describía bien los días ya vistos, pero al predecir perdía contra la persistencia
+en todos los horizontes. El Hallazgo 4 explica por qué y cómo se corrigió.
+
+### Hallazgo 4: ajustar igual que se predice (D11)
+
+**Diagnóstico.** Se probó una hipótesis a la vez, con los datos de HUPA-0027
+([`resultados_plataforma.md`](resultados_plataforma.md)):
+
+| Pregunta | Resultado | Conclusión |
+|---|---|---|
+| ¿Faltan los gramos de algunas comidas? | Las 329 comidas de la ventana traen gramos | No hay nada que imputar |
+| ¿Están corridos los tiempos de comidas y bolos? | Cuando la comida se anota 15–180 min después del bolo (79 casos), la glucosa **baja** 25 mg/dL en la hora siguiente al bolo | El prebolo es real; los tiempos son coherentes |
+| ¿El modelo gana a una línea plana en la media de los 7 días previos? | Línea plana: **36.0**; modelo: 52.8 | **No.** El modelo inventa subidas y bajadas: su error varía más (41 mg/dL\*) que la propia glucosa dentro del día (32\*) |
+| ¿Cuánto se puede predecir con estos registros? | Una regresión lineal flexible sobre comidas, insulina y hora del día: **34.3** | Un día a ciegas tiene un piso de ~34 mg/dL para este paciente |
+| ¿Es culpa del $G_b$ elegido? | Con el mejor $G_b$ posible para cada día (mirando el día predicho): 40.1\* | Ayuda, pero no basta: el problema es la forma, no solo el nivel |
+
+\* Experimentos de diagnóstico hechos una vez; no están en el reporte automático.
+
+**La causa.** El ajuste de cada día deja libres $G_b$ y el $f$ y $\tau_m$ de **cada comida**.
+Con esa libertad, cada comida se acomoda a su propio día (por eso el ajuste es tan bueno, 14
+mg/dL), y $p_1$ y $p_3$ quedan calibrados *para comidas perfectamente conocidas*. Pero al
+predecir no se conocen: se usan valores típicos. Los parámetros se entrenaron en
+condiciones distintas a las que se usan.
+
+**La solución (D11).** Ajustar igual que se predice: lo que no se conocerá del día
+siguiente no queda libre en el ajuste.
+
+- Todas las comidas de la ventana comparten un solo $f$ y un solo $\tau_m$, los mismos que se usarán para el día predicho.
+- Todos los días de la ventana comparten un solo $G_b$.
+- La ventana es de 14 días: con menos parámetros libres, hacen falta más días para determinarlos.
+
+Así $p_1$, $p_3$ y $G_b$ absorben el comportamiento **promedio** de las comidas. En código:
+`fit_days(..., share_meals=True, share_Gb=True)` y
+`rolling_validation(..., window_days=14, share_unknowns=True)`.
+
+**Resultados** (RMSD en mg/dL). La ventana 2 es otro tramo de 90 días que no se cruza con el
+primero y que **no se usó para decidir** nada: es la prueba independiente
+([`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md)).
+
+| Predecir el día siguiente | Ventana 1 | Ventana 2 |
+|---|---|---|
+| Referencia: línea plana | 36.0 | 42.0 |
+| Referencia: regresión lineal sobre los registros | 34.3 | 42.2 |
+| Modo predicción anterior (3 días + resorte) | 52.8 | 63.6 |
+| **Modo predicción D11 (14 días, comunes)** | **35.4** | **44.3** |
+
+| Pronóstico desde la lectura actual | 30 min | 60 min | 2 h | 4 h |
+|---|---|---|---|---|
+| Modelo anterior (solo nivel), ventana 1 | 20.2 | 33.2 | 46.7 | 56.5 |
+| **Modelo D11 (nivel + tendencia), ventana 1** | **15.4** | **25.2** | **33.9** | **37.3** |
+| Persistencia, ventana 1 | 16.3 | 26.8 | 39.3 | 47.8 |
+| Tendencia de las lecturas (sin modelo), ventana 1 | 14.4 | 25.7 | 39.3 | 48.6 |
+| **Modelo D11 (nivel + tendencia), ventana 2** | **17.8** | **29.4** | **39.9** | **45.5** |
+| Persistencia, ventana 2 | 19.3 | 31.2 | 44.8 | 57.4 |
 
 ![Plataforma](figuras/plataforma.png)
 
 **Qué significa.**
 
-- **El modelo describe bien los días de un adulto real.** Ajusta con RMSD 14 mg/dL y, en modo artículo, el día siguiente cumple la meta del Informe en el 69 % de los días.
-- **Sin mirar el CGM, el modelo no predice bien.**
-  - Un día completo a ciegas tiene RMSD de ~52 mg/dL.
-  - Desde la lectura actual, con la corrección simple de esta fase, es **peor que la persistencia en todos los horizontes**. Esa corrección fija el nivel de la glucosa, pero no su tendencia.
-- **Causas probables:**
-  - El 40 % de las comidas ajustadas queda con $f > 2$ o en la cota. Sugiere carbohidratos subregistrados, o un peso distinto de los 70 kg supuestos.
-  - $p_1$ queda en ~0 en el 41 % de los días.
-  - $p_3$ cambia ~116 % de un día al siguiente con un día de datos, y ~27 % con la ventana de 3 días.
-- **Consecuencia para el MPC.** No puede planificar con el modelo en lazo abierto. Necesita tres cosas:
-  1. el filtro de Kalman con la perturbación $d(t)$, que corrige nivel y tendencia con cada lectura;
-  2. escenarios con una incertidumbre amplia en las comidas;
-  3. la regla de respaldo, que con estos números queda activa para el estrato «sin ejercicio».
-- **Con el filtro de Kalman del MPC** (agregado después, ver [`mpc_explicado.md`](mpc_explicado.md)), el pronóstico mejora en todos los horizontes: 19.8 / 30.7 / 43.6 / 54.4 mg/dL a 30 / 60 / 120 / 240 min. **Pero todavía no supera a la persistencia** (16.3 / 26.8 / 39.3 / 47.8). Con este paciente, el cuello de botella es la personalización (comidas mal registradas, $p_3$ inestable), no el filtro.
-- **Ruido del sensor (D8).** Los residuos del ajuste tienen desviación de 16.7 mg/dL y autocorrelación de 0.87 entre lecturas seguidas. Ese residuo mezcla el error del modelo con el del sensor, así que todavía no se recalibra el ruido.
+- **Predecir el día siguiente.** El error baja un tercio en ambas ventanas (53 → 35 y 64 → 44 mg/dL) y queda cerca del piso de los registros: en la ventana 1 apenas gana a la línea plana (35.4 contra 36.0) y en la ventana 2 queda 2 mg/dL por encima (44.3 contra 42.0). Llegar a 25 mg/dL para un día entero a ciegas no parece posible con estos registros: ni la regresión flexible se acerca.
+- **Pronóstico desde la lectura actual** (lo que usará el MPC). Gana a la persistencia en todos los horizontes y en ambas ventanas, y por mucho a 2–4 h (ventana 1: 34 y 37 contra 39 y 48; ventana 2: 40 y 46 contra 45 y 57). A 30 min, la tendencia de las propias lecturas sigue siendo un poco mejor: ahí manda el sensor, no la fisiología.
+- **Parámetros más estables.** $p_1$ deja de quedar en 0 y $G_b$ queda en 121–132 mg/dL en la ventana 1 (antes 95–148). $p_3$ casi no cambia de un día al siguiente, pero por una mala razón (ver abajo).
+
+**Cuidado: son parámetros para pronosticar, no una medición fisiológica.**
+
+- Las comidas comunes quedan con $f$ entre 0.16 y 0.27 y $\tau_m$ casi siempre en la cota de 150 min: el modelo aprende que, en promedio, los gramos anotados explican poco y llegan lentos. Es lo esperable cuando los registros son imprecisos: el efecto promedio se achica (**atenuación**).
+- $p_3$ también se achica: mediana 1.7·10⁻⁶ en la ventana 1 y 10⁻⁶ en la ventana 2, contra 5–7·10⁻⁶ con las comidas libres. **Queda en la cota inferior (10⁻⁶) en el 39 % y el 62 % de las ventanas**. El modelo que mejor pronostica casi apaga la insulina y predice con el nivel ($G_b$) y el regreso a él ($p_1$).
+- Para el MPC esto importa: con una insulina casi sin efecto, el MPC creería que hacen falta dosis mayores.
+- Se revisó con los 19 bolos sin comida cerca de la ventana 1 (mediana 2 U)\*: ambos modelos predicen la bajada observada con errores parecidos (D11 se queda corto en ~6 mg/dL a las 2 h; el ajuste con comidas libres se pasa en ~8). Con tan pocos bolos aislados no se puede decidir cuál $p_3$ es el correcto.
+- **Alternativa en dos etapas**\* (ventana 1): tomar $p_3$ del ajuste con comidas libres (3 días + resorte) y ajustar con D11 solo $p_1$, $G_b$, $f$ y $\tau_m$ (`FitSettings(fit_p3=False)` con ese $p_3$ en los parámetros base). El día siguiente queda igual (36.0 mg/dL, con $f \approx 0.7$), pero el pronóstico desde la lectura actual empeora (19.1 / 29.2 / 36.1 / 38.5 mg/dL a 30 / 60 / 120 / 240 min) y pierde contra la persistencia a 30–60 min.
+
+**Recomendación.**
+
+- **Para pronosticar** (este reporte, y el filtro del MPC): D11.
+- **Para decidir dosis**, el MPC no debe usar el $p_3$ de D11 tal cual. Debe tomar la sensibilidad del ajuste con comidas libres, o muestrear escenarios que cubran ambos valores, y dejar la seguridad a la capa de respaldo.
+- Hay que revisarlo con el Paciente 1. Con registros de comidas más precisos, la atenuación debería ser menor.
+
+**Ruido del sensor (D8).** Los residuos del ajuste de cada día tienen desviación de 16.7 mg/dL
+y autocorrelación de 0.87 entre lecturas seguidas. Ese residuo mezcla el error del modelo con
+el del sensor, así que todavía no se recalibra el ruido.
 
 ### Re-ajuste cada 24 h y validación por tipo de sesión
 
-- **`rolling_validation`.** Avanza día a día: ajusta con los últimos días (1, o 3 en la configuración recomendada) y predice el siguiente. Solo usa días válidos.
+- **`rolling_validation`.** Avanza día a día: ajusta con los últimos días y predice el siguiente. Solo usa días válidos. Para predecir se recomienda D11: `window_days=14, share_unknowns=True` (los días se pueden repartir en procesos con `n_jobs`).
 - **`stratified_report`.** Mide el error en ventanas de 1 h antes a 6 h después de cada sesión, separado por tipo:
   - sin ejercicio;
   - aeróbico < 80 %;
@@ -566,7 +635,7 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
-pytest                                     # corre las 121 pruebas (~30 s)
+pytest                                     # corre las 136 pruebas (~30 s)
 python scripts/make_figures.py             # regenera las figuras de este documento
 python scripts/validation_report.py        # regenera docs/resultados_validacion.md
 python scripts/timing.py                   # mide tiempos
@@ -583,6 +652,17 @@ from t1dsim.params import load_original
 dias = [DayData(...), DayData(...), DayData(...)]  # CGM, bolos, comidas, basal, AC, peso
 ajuste = fit_days(dias, load_original("T1D-V1"), RECOMMENDED_SETTINGS)
 print(ajuste.days[-1].summary())                   # p1, p3, Gb con intervalos
+```
+
+Para predecir el día siguiente (D11), ajustar 14 días con las comidas y $G_b$ comunes:
+
+```python
+from t1dsim.fit import PREDICTION_SETTINGS, fit_days
+from t1dsim.validation import predict_day
+
+ajuste = fit_days(dias_14, load_original("T1D-V1"), PREDICTION_SETTINGS, share_meals=True, share_Gb=True)
+ultimo = ajuste.days[-1]
+manana = predict_day(dia_siguiente, ultimo.params, ajuste.shared("f"), ajuste.shared("tau"), x0=ultimo.x_end)
 ```
 
 ---
@@ -627,8 +707,9 @@ Lo que falta, y es de esas etapas (plan, secc. 7):
 | D8 | Ruido de Breton-Kovatchev con parámetros de simglucose y retardo de 10 min; calibrar para Libre 2 con datos. |
 | D9 | Dos configuraciones de ajuste con nombre: `PAPER_SETTINGS` (como el artículo) y `RECOMMENDED_SETTINGS` (resorte en comidas), con ventana de 3 días. Las comidas futuras usan la mediana de las comidas ajustadas del paciente. |
 | D10 | Merge a `main` al terminar con todas las pruebas en verde (instrucción del usuario). |
+| D11 | **Para predecir, ajustar igual que se predice:** ventana de 14 días con un solo $f$, un solo $\tau_m$ y un solo $G_b$ para toda la ventana (`PREDICTION_SETTINGS`, `share_unknowns=True`). `RECOMMENDED_SETTINGS` (D9) queda para describir días ya vistos. El pronóstico a horizonte corrige nivel y tendencia con el CGM. Validado con dos ventanas de HUPA-0027 (Hallazgo 4). Sirve para pronosticar; para dosificar, $p_3$ sale del ajuste con comidas libres (atenuación, Hallazgo 4). |
 | C16 | Se usa numba: la personalización lo necesita para ser rápida. Sin numba, el código sigue funcionando, más lento. |
-| — | Se agregaron dos piezas no previstas en el plan: el ajuste de varios días (`fit_days`) y el pronóstico a horizonte (`horizon_forecast`). Ambas responden a los hallazgos de la Fase 6. |
+| — | Se agregaron piezas no previstas en el plan: el ajuste de varios días (`fit_days`), el pronóstico a horizonte (`horizon_forecast`) y los predictores de referencia (`baselines.py`). Responden a los hallazgos de la Fase 6. |
 
 ---
 
@@ -643,8 +724,9 @@ Lo que falta, y es de esas etapas (plan, secc. 7):
      - el ruido del sensor;
      - la detección de sesiones.
 2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
-3. **Predicción a horizonte.** Medirla de nuevo con el filtro de Kalman del MPC.
-4. **Privacidad.** Los datos del Paciente 1 se procesan en el servidor del equipo y nunca entran al repositorio.
+3. **Predicción a horizonte.** Medirla de nuevo con el filtro de Kalman del MPC, que es la versión completa de la corrección de nivel y tendencia (D11).
+4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en la ventana 2 queda en la cota inferior (atenuación por registros imprecisos). Los bolos sin comida cerca no alcanzan para decidir cuál es el correcto. El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4), y conviene revisarlo con el Paciente 1.
+5. **Privacidad.** Los datos del Paciente 1 se procesan en el servidor del equipo y nunca entran al repositorio.
 
 ---
 
