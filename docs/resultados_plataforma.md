@@ -1,6 +1,6 @@
 # Resultados con datos de la plataforma
 
-> Generado por `scripts/platform_validation.py` el 2026-10-25 (6 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
+> Generado por `scripts/platform_validation.py` el 2026-10-25 (7 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
 
 **Paciente:** `HUPA-0027` (único autorizado para IA en la plataforma a la fecha). **Datos:** Hidalgo, J. I., Alvarado, J., Botella, M., Aramendi, A., Velasco, J. M., & Garnica, O. (2024). HUPA-UCM Diabetes Dataset (V1). Mendeley Data. https://doi.org/10.17632/3hbcscwz44.1 Licencia CC BY 4.0.
 
@@ -41,12 +41,21 @@ Fracción de días bajo la meta RMSD < 25 mg/dL: modo artículo 69 %; predicció
 
 RMSD [mg/dL] juntando todos los días predichos; orígenes cada 30 min.
 
-| Horizonte [min] | modelo (ventana 3 días) | modelo (1 día) | persistencia |
-|---|---|---|---|
-| 30 | 20.2 | 22.9 | 16.3 |
-| 60 | 33.2 | 35.4 | 26.8 |
-| 120 | 46.7 | 46.9 | 39.3 |
-| 240 | 56.5 | 55.1 | 47.8 |
+| Horizonte [min] | modelo (ventana 3 días) | modelo (1 día) | modelo + filtro de Kalman del MPC | persistencia |
+|---|---|---|---|---|
+| 30 | 20.2 | 22.9 | 19.8 | 16.3 |
+| 60 | 33.2 | 35.4 | 30.7 | 26.8 |
+| 120 | 46.7 | 46.9 | 43.6 | 39.3 |
+| 240 | 56.5 | 55.1 | 54.4 | 47.8 |
+
+La columna «modelo + filtro de Kalman del MPC» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`), con los mismos parámetros y entradas que «modelo (ventana 3 días)». Su ruido de proceso, el ruido del sensor y el decaimiento de la perturbación se eligieron con la **primera mitad** de los días; en la **segunda mitad** (no usada para elegirlos):
+
+| Horizonte [min] | modelo + filtro de Kalman del MPC | persistencia |
+|---|---|---|
+| 30 | 18.4 | 15.2 |
+| 60 | 28.3 | 25.2 |
+| 120 | 40.1 | 37.6 |
+| 240 | 49.0 | 47.8 |
 
 ## 5. Estabilidad de los parámetros
 
