@@ -25,6 +25,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from mpc.config import MPCConfig  # noqa: E402
+from mpc.forecast import ukf_forecast  # noqa: E402
 from t1dsim.baselines import damped_trend, flat_line, linear_reference, persistence  # noqa: E402
 from t1dsim.data.mcp_client import MCPClient  # noqa: E402
 from t1dsim.data.platform import PlatformSource, build_days  # noqa: E402
@@ -35,6 +37,7 @@ from t1dsim.params import load_original  # noqa: E402
 from t1dsim.validation import STRATUM_LABELS, horizon_forecast, rolling_validation, stratified_report  # noqa: E402
 
 HORIZONS = (30, 60, 120, 240)
+UKF_LABEL = "modelo D11 + filtro de Kalman del MPC"
 FLAT_DAYS = 7      # días previos para la línea plana
 LINEAR_DAYS = 14   # días previos para la regresión lineal (como la ventana de D11)
 
@@ -184,30 +187,39 @@ def main():
 
     # 3. Pronóstico desde la lectura actual
     by_name = {d.name: d for d in days}
-    labels = ("modelo D11 (nivel + tendencia)", "modelo D11 (solo nivel)", "modelo anterior (3 días, solo nivel)",
-              "persistencia", "tendencia de las lecturas")
+    labels = ("modelo D11 (nivel + tendencia)", UKF_LABEL, "modelo D11 (solo nivel)",
+              "modelo anterior (3 días, solo nivel)", "persistencia", "tendencia de las lecturas")
     horizon = {lab: {h: [] for h in HORIZONS} for lab in labels}
+    # El filtro del MPC se ajustó con la primera mitad de la ventana 1 (docs/plan_mpc.md, M19):
+    # en esa ventana se reporta aparte la segunda mitad. La ventana 2 es independiente entera.
+    second_half = {lab: {h: [] for h in HORIZONS} for lab in (labels[0], UKF_LABEL, "persistencia")}
+    half = len(pred14) // 2 if args.ventana == 1 else None
 
-    def add(label, fc_pairs):
+    def add(label, fc_pairs, k=None):
         for h in HORIZONS:
             horizon[label][h].append(fc_pairs[h])
+            if half is not None and k is not None and k >= half and label in second_half:
+                second_half[label][h].append(fc_pairs[h])
 
     def model_pairs(day, params, f, tau, x0, **kw):
         fc = horizon_forecast(day, params, f, tau, horizons=HORIZONS, x0=x0, **kw)
         return fc.pairs
 
-    for out in pred14:
+    for k, out in enumerate(pred14):
         day = by_name[out.prediction.day_name]
         f, tau = out.prediction.meal_f, out.prediction.meal_tau
-        add(labels[0], model_pairs(day, out.fit.params, f, tau, out.fit.x_end))
-        add(labels[1], model_pairs(day, out.fit.params, f, tau, out.fit.x_end, trend_decay=None))
-        add(labels[3], persistence(day, HORIZONS))
-        add(labels[4], damped_trend(day, HORIZONS))
+        add(labels[0], model_pairs(day, out.fit.params, f, tau, out.fit.x_end), k)
+        add(UKF_LABEL, ukf_forecast(day, out.fit.params, f, tau, horizons=HORIZONS, x0=out.fit.x_end,
+                                    tau_d=MPCConfig().tau_d).pairs, k)
+        add(labels[2], model_pairs(day, out.fit.params, f, tau, out.fit.x_end, trend_decay=None))
+        add(labels[4], persistence(day, HORIZONS), k)
+        add(labels[5], damped_trend(day, HORIZONS))
     for out in pred3:
         day = by_name[out.prediction.day_name]
-        add(labels[2], model_pairs(day, out.fit.params, out.prediction.meal_f, out.prediction.meal_tau, out.fit.x_end,
+        add(labels[3], model_pairs(day, out.fit.params, out.prediction.meal_f, out.prediction.meal_tau, out.fit.x_end,
                                    trend_decay=None))
     horizon_rmsd = {lab: pooled(v) for lab, v in horizon.items()}
+    horizon_test = {lab: pooled(v) for lab, v in second_half.items()} if half is not None else None
 
     # 4. Estabilidad de p3 y Gb
     p3_day = np.array([f.value("p3") for f in fits_sensor])
@@ -233,7 +245,7 @@ def main():
                window_valid=window_valid, interval=interval, meals_without_grams=meals_without_grams,
                n_meal_rows=len(meal_rows), timing=bolus_timing(valid_days), fits_paper=fits_paper,
                fits_sensor=fits_sensor, flat=flat, linear=linear, paper=paper, pred1=pred1, pred3=pred3,
-               pred14=pred14, horizon_rmsd=horizon_rmsd, p3_day=p3_day, p3_win=p3_win, p3_d11=p3_d11, gb_day=gb_day,
+               pred14=pred14, horizon_rmsd=horizon_rmsd, horizon_test=horizon_test, p3_day=p3_day, p3_win=p3_win, p3_d11=p3_d11, gb_day=gb_day,
                gb_d11=gb_d11, p1_day=p1_day, p1_d11=p1_d11, f_d11=f_d11, tau_d11=tau_d11, suspicious=suspicious,
                n_meals=n_meals, resid=resid, lag_by_day=lag_by_day, report=report, clinical=clinical,
                cgm_sd=float(np.std(cgm_all)), elapsed=time.time() - t_start, suffix=suffix)
@@ -327,6 +339,22 @@ def write_report(c):
     for h in HORIZONS:
         out.append(f"| {h} | " + " | ".join(f"{c['horizon_rmsd'][lab][h]:.1f}" for lab in c["horizon_rmsd"]) + " |")
     out += [
+        "",
+        f"«{UKF_LABEL}» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`: nivel, "
+        "tendencia por la perturbación d y sensibilidad), con los mismos parámetros y entradas que el modelo D11.",
+    ]
+    if c.get("horizon_test"):
+        t = c["horizon_test"]
+        out += [
+            "Su ruido de proceso, el ruido del sensor y el decaimiento de d se eligieron con la **primera mitad** de "
+            "esta ventana; en la **segunda mitad** (no usada para elegirlos):",
+            "",
+            "| Horizonte [min] | " + " | ".join(t) + " |",
+            "|---|" + "---|" * len(t),
+        ]
+        for h in HORIZONS:
+            out.append(f"| {h} | " + " | ".join(f"{t[lab][h]:.1f}" for lab in t) + " |")
+    out += [
         "\n## 5. Parámetros\n",
         f"- p3 con ajuste de 1 día: mediana {np.median(c['p3_day']):.2e}; cambio típico de un día al siguiente "
         f"{jump(c['p3_day']):.0f} %.",
@@ -378,10 +406,10 @@ def make_figure(c):
     ax1.text(0.6, 26, "meta 25 mg/dL", fontsize=7, color=INK2, va="bottom")
     ax1.set_ylabel("RMSD del día siguiente [mg/dL]")
     ax1.set_title("Predecir el día siguiente sin mirar su CGM")
-    colors = {"modelo D11 (nivel + tendencia)": BLUE, "modelo D11 (solo nivel)": AQUA,
+    colors = {"modelo D11 (nivel + tendencia)": BLUE, UKF_LABEL: "#184f95", "modelo D11 (solo nivel)": AQUA,
               "modelo anterior (3 días, solo nivel)": ORANGE, "persistencia": REF, "tendencia de las lecturas": REF_DARK}
     for lab, vals in c["horizon_rmsd"].items():
-        style = "--" if lab == "tendencia de las lecturas" else "-"
+        style = "--" if lab == "tendencia de las lecturas" else ("-." if lab == UKF_LABEL else "-")
         ax2.plot(list(vals), list(vals.values()), style, marker="o", color=colors[lab], lw=2, ms=5, label=lab)
     ax2.axhline(25, color=REF_DARK, lw=0.8)
     ax2.set_xticks(HORIZONS)

@@ -68,7 +68,7 @@ def ukf_forecast(day, params, meal_f, meal_tau, settings=None, horizons=(30, 60,
         out_r = {h: rmsd(*pk[h]) if pk[h][0] else float("nan") for h in horizons}
         out_m = {h: mard(*pk[h]) if pk[h][0] else float("nan") for h in horizons}
         out_n = {h: len(pk[h][0]) for h in horizons}
-        result = HorizonForecast(tuple(horizons), out_r, out_m, out_n, np.array(origins))
+        result = HorizonForecast(tuple(horizons), out_r, out_m, out_n, np.array(origins), pk)
         result.resets = list(est.resets)
         results.append(result)
     return results if many else results[0]

@@ -114,8 +114,12 @@ class MPCConfig:
     top_k: int = 5                      # candidatas de la primera ronda de la etapa 2
     max_rounds: int = 4                 # rondas de certificación si ninguna pasa (decisión M5)…
     round_growth: int = 2               # …cada una con el doble de candidatas (5, 10, 20, 40; decisión M21)
+    constraint: str = "event"           # "event": P(evento de hipoglicemia) < ε (Propuesta);
+                                        # "tbr": tiempo esperado bajo 70 y 54 bajo sus metas (decisión M26)
     epsilon: float = 0.05               # cota de P(G < 70) exigida
-    confidence: float = 0.95            # Clopper–Pearson unilateral
+    tbr70_max: float = 0.04             # modo "tbr": fracción esperada del horizonte bajo 70 (consenso: 4 %)
+    tbr54_max: float = 0.01             # modo "tbr": bajo 54 (consenso: 1 %)
+    confidence: float = 0.95            # cota unilateral (Clopper–Pearson; en modo "tbr", t de Student)
     hypo: float = 70.0
     hypo_min_duration: int = 15         # evento de hipoglicemia: ≥ 15 min seguidos bajo 70 (consenso CGM)
     severe: float = 54.0                # piso duro del escenario nominal

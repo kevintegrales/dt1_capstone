@@ -667,7 +667,7 @@ manana = predict_day(dia_siguiente, ultimo.params, ajuste.shared("f"), ajuste.sh
 
 ---
 
-## 13. Qué queda para el MPC y el RL
+## 13. Qué queda para el RL
 
 **Las ecuaciones no hubo que tocarlas.** Lo único nuevo en ellas es la perturbación $d(t)$,
 que vale 0 salvo que el filtro de Kalman del MPC la use.
@@ -684,13 +684,14 @@ Todo lo que el MPC y el RL necesitan del simulador ya existe:
 - marcas de respaldo;
 - mundo de prueba.
 
-Lo que falta, y es de esas etapas (plan, secc. 7):
+**El MPC ya está implementado** en el paquete `mpc/` (ver [`mpc_explicado.md`](mpc_explicado.md)):
+escenarios con eventos verdaderos e informados, pacientes virtuales, filtro de Kalman (UKF) con
+test NIS, escudo de seguridad y calculadora con reducciones de Riddell.
 
-- generador de escenarios con eventos verdaderos e informados;
-- muestreador de pacientes virtuales;
-- filtro de Kalman (UKF) y test NIS;
-- escudo de seguridad y reducciones de Riddell;
-- entorno Gymnasium.
+Lo que falta es del RL (Anexo B del Informe):
+
+- entorno Gymnasium;
+- muestreador de pacientes virtuales y currículo para entrenar.
 
 ---
 

@@ -117,3 +117,35 @@ def test_calibration_finds_a_feasible_calculator():
     noisy_plan = make_day_plan(np.random.default_rng(5), p, "none", seed=5)
     out = run_day(p, p.params, CalculatorStrategy(replace(p, calc=calc)), noisy_plan, sensor=SensorModel())
     assert out.metrics["tir_pct"] > 50
+
+
+def test_tbr_constraint_certifies_and_explains():
+    p = patient()
+    mpc = MPCStrategy(p, cfg=MPCConfig(n_scenarios=12, n_certify=80, constraint="tbr"))
+    mpc.start(360.0, G0=120.0)
+    follow(mpc, p, 30, G0=120.0)
+    mpc.announce_meal(30, 60.0)
+    dec = mpc.decide(Event("meal", 30, meal_grams=60.0))
+    assert dec.certified and 0 < dec.action.dose
+    assert dec.p_hypo_upper < 0.04 and "Tiempo esperado bajo 70" in dec.text
+
+
+def test_tbr_constraint_never_doses_when_low():
+    p = patient(p1=1e-4)
+    mpc = MPCStrategy(p, cfg=MPCConfig(n_scenarios=12, n_certify=80, constraint="tbr"))
+    mpc.start(360.0, G0=110.0)
+    follow(mpc, p, 120, G0=110.0, bolus=(0, 8.0))
+    dec = mpc.decide(Event("alarm", 120))
+    assert dec.action.dose == 0 and dec.action.carbs > 0
+
+
+def test_meal_announced_before_eating_allows_a_pre_bolus():
+    p = cohort()[5]
+    plan = make_day_plan(np.random.default_rng(3), p, "none", seed=3)
+    real = real_patient(p, np.random.default_rng(4))
+    out = run_day(p, real, CalculatorStrategy(p), plan, announce_lead=20)
+    meal_decisions = [d for d in out.decisions if d["evento"] == "meal"]
+    assert [d["t"] for d in meal_decisions] == [max(0, m.t - 20) for m in plan.meals]
+    assert all(d["dosis"] > 0 for d in meal_decisions)          # el bolo queda 20 min antes de comer
+    same = run_day(p, real, CalculatorStrategy(p), plan)          # sin anticipación, como antes
+    assert [d["t"] for d in same.decisions if d["evento"] == "meal"] == [m.t for m in plan.meals]

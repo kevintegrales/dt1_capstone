@@ -567,7 +567,7 @@ Si no alcanza el tiempo, basta con el glucagón y el desajuste de parámetros (P
 | Residuo anaeróbico muestreable $(A, T)$ | MPC, RL | No (se suma a la salida) | Fase 7 |
 | Efectos que el planificador no conoce | Evaluación de MPC y RL | Sí, pero solo en el mundo de prueba, apagados por defecto | Fase 9 |
 
-**Lo que no es del simulador y se construirá con el MPC o el RL:**
+**Lo que no es del simulador y se construirá con el MPC o el RL** (actualización: las piezas del MPC ya están en el paquete `mpc/`; ver `docs/plan_mpc.md` y `docs/mpc_explicado.md`. Queda el entorno Gymnasium y el currículo del RL):
 
 - escenarios con versión verdadera e informada de cada evento (error de carbohidratos por foto, hora de la dosis);
 - muestreador de pacientes virtuales y currículo (el RL puede partir de los 261 conjuntos de `params_T1D-V1_pred.csv` y de los ajustes personalizados);

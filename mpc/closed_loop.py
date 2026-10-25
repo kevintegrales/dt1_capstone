@@ -6,7 +6,8 @@ intensidad del ejercicio medida por el reloj. Si hay un evento, la estrategia de
 paciente cumple: se inyecta en t + δ y come los carbohidratos indicados.
 
 Eventos, por prioridad: comida anunciada, alarma, pre-ejercicio (45 min antes), hora de dormir
-y revisión cada 30 min. El día va de 6:00 a 6:00 (incluye la noche). La misma semilla genera
+y revisión cada 30 min. Por defecto la comida se anuncia al comerla (con la foto); con
+``announce_lead`` se anuncia antes y el bolo puede ser un pre-bolo (decisión M25). El día va de 6:00 a 6:00 (incluye la noche). La misma semilla genera
 el mismo día (comidas, error de la foto, ejercicio real, ruido del sensor) para todas las
 estrategias (Informe 5.4: «en los mismos escenarios»).
 """
@@ -116,8 +117,12 @@ class DayOutcome:
     injections: int = 0
 
 
-def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False):
-    """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``."""
+def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
+            announce_lead=0):
+    """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
+
+    ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
+    """
     config = config or ModelConfig.test_world()
     world = Simulator(real_params, config=config, horizon=plan.n_minutes + 60, tod0=plan.tod0, sensor=sensor,
                       seed=plan.seed)
@@ -128,7 +133,8 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         world.add_exercise(s.t_start, s.t_end, s.profile(), kind=s.kind)
         if A:
             world.add_anaerobic(s.t_start, s.t_end, A, T)
-    meals_at = {m.t: m for m in plan.meals}
+    lead = int(TICK * round(announce_lead / TICK))
+    meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
     pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in plan.planned}
 
     first = world.noise[0].read(world.Gcgm_hist[0], [0])[0]
@@ -151,8 +157,9 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             break
         event = None
         if t in meals_at:
-            strategy.announce_meal(t, meals_at[t].grams_announced)
-            event = Event("meal", t, meal_grams=meals_at[t].grams_announced)
+            meal = meals_at[t]
+            strategy.announce_meal(t, meal.grams_announced, t_meal=meal.t)
+            event = Event("meal", t, meal_grams=meal.grams_announced, info={"t_meal": meal.t})
         elif strategy.wants_alarm(t):
             event = Event("alarm", t)
         elif t in pre_at:

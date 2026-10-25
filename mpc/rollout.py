@@ -65,7 +65,7 @@ class RolloutResult:
         return self.G.shape[1]
 
     def stats(self, hypo=70.0, severe=54.0, hyper=180.0, min_duration=15):
-        """Resumen por acción: costo J [min > 180], violaciones, mínimo nominal y riesgo.
+        """Resumen por acción: costo J [min > 180], violaciones, tiempo bajo 70 y 54, mínimo nominal y riesgo.
 
         Un escenario viola la restricción si tiene un evento de hipoglicemia: al menos
         ``min_duration`` minutos seguidos bajo ``hypo`` (definición de evento del consenso
@@ -73,9 +73,15 @@ class RolloutResult:
         """
         G = self.G[:, :, 1:]
         risk, _ = kovatchev_risk(G)
+        below70 = (G < hypo).mean(axis=2)     # fracción del horizonte bajo 70, por escenario
+        below54 = (G < severe).mean(axis=2)
         return {
             "J": (G > hyper).sum(axis=2).mean(axis=1).astype(float),
             "violations": hypo_events(G, hypo, min_duration).sum(axis=1),
+            "tbr70_mean": below70.mean(axis=1),
+            "tbr70_sd": below70.std(axis=1, ddof=1) if G.shape[1] > 1 else np.zeros(len(self.actions)),
+            "tbr54_mean": below54.mean(axis=1),
+            "tbr54_sd": below54.std(axis=1, ddof=1) if G.shape[1] > 1 else np.zeros(len(self.actions)),
             "severe": (G < severe).any(axis=2).sum(axis=1),
             "nominal_min": self.G[:, 0].min(axis=1),
             "risk": risk.mean(axis=(1, 2)),

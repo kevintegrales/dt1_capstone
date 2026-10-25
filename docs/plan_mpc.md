@@ -177,7 +177,7 @@ Cada escenario $s$ fija, para **todas** las acciones (números aleatorios comune
 | Error de carbohidratos por foto | factor log-normal sobre los gramos anunciados | σ = 0,25 |
 | Absorción de cada comida | $f$ y $τ_m$ log-normales alrededor de la mediana del paciente | σ = 0,2 y 0,25 |
 | Ejercicio real | intensidad × e^{N(0, 0,15)}; duración × e^{N(0, 0,15)} | — |
-| Parámetros | $p_1$, $p_3$, $G_b$ de `FitResult.sample_params`; sin ajuste, desviaciones relativas por defecto | $p_3$: 25 %; $p_1$: 25 %; $G_b$: 10 mg/dL |
+| Parámetros | $p_1$ y $G_b$ de `FitResult.sample_params` o desviaciones relativas por defecto; $p_3 · s$ de la posterior del UKF (M22) | $p_1$: 25 %; $G_b$: 10 mg/dL; $s$: 25 % a priori |
 | Estado actual | estados filtrados muestreados de la covarianza del UKF | — |
 | Residuo anaeróbico | pares $(A, T)$ de la biblioteca del paciente, si hay sesión de fuerza o intervalos | — |
 
@@ -187,7 +187,7 @@ Cada escenario $s$ fija, para **todas** las acciones (números aleatorios comune
 ### 3.6 Estimación del estado (`estimation.py`)
 
 1. **Reconstrucción** (`Simulator.from_history`): simula las últimas 24–48 h con lo registrado. Da los 14 estados.
-2. **UKF** sobre $z = (X, Q_1, Q_2, G_{cgm}, d)$:
+2. **UKF** sobre $z = (X, Q_1, Q_2, G_{cgm}, d, s)$, con $s$ la sensibilidad relativa a la insulina (M22):
    - Los demás estados (insulina subcutánea y plasmática, ejercicio) se propagan en lazo abierto.
    - Los puntos sigma ($2n+1 = 11$) son **filas de un mismo lote** de `simulate`, cada una con su propio $d$ en el canal de entrada.
    - $d$ es una caminata aleatoria en el filtro.
@@ -244,6 +244,7 @@ efectos.
 - Calculadora calibrada con reducciones de Riddell (línea base).
 - MPC.
 - Ablación: MPC sin UKF, solo con reconstrucción.
+- Variantes evaluadas después de la primera corrida: ε = 5, 20 y 40 % (M24); restricción en el tiempo esperado bajo 70 (M26); y comidas anunciadas 20 min antes, con pre-bolo (M25).
 
 **Métricas.** TIR, TBR < 70 y < 54, TAR > 180 y > 250, LBGI, HBGI y CV, por paciente y por
 tipo de sesión. Se reportan también:
@@ -302,6 +303,7 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 | M10 | Tope de 10 U, ampliado en comidas si la calculadora pide más | El Informe fija 0–10 U; un adulto con una comida grande puede necesitar más |
 | M11 | Rescates de absorción rápida ($τ_m$ = 20 min) | Glucosa en tabletas o jugo, no una comida mixta |
 | M12 | Pacientes virtuales: 5 niños del artículo + HUPA-0027 (con parámetros agregados) | Son los gemelos personalizados que existen hoy; el Paciente 1 se suma cuando esté anonimizado |
+| M12b | El gemelo de HUPA-0027 usa el $p_3$ del ajuste con comidas libres (3 días + resorte), no el de D11 | D11 (ajustar igual que se predice) achica $p_3$ por atenuación: sirve para pronosticar, no para dosificar (`simulador_explicado.md`, Hallazgo 4). Muestrear escenarios que cubran ambos valores queda como próximo paso |
 | M13 | Marcas de respaldo: el mecanismo se implementa; en la evaluación virtual no se activan | El modelo del gemelo es el del paciente virtual salvo los efectos del mundo de prueba. Con datos reales, el criterio de la marca debe medirse con el pronóstico corregido por el UKF (se propone al equipo) |
 | M14 | El sensor del mundo de prueba pasa de σ ≈ 29 a σ ≈ 18 mg/dL (MARD del ruido ≈ 9 %) | El valor anterior era más ruidoso que cualquier sensor actual; el nuevo sigue siendo distinto y más ruidoso que el del planificador (σ ≈ 12) |
 | M15 | La política base del rollout es la calculadora con reglas de Riddell más la regla de rescate: bolos de comidas anunciadas, carbohidratos antes del ejercicio, colación al dormir y rescates. Las correcciones de la calculadora quedan como opción (`base_corrections`), apagada | Con solo rescates, el MPC no «sabía» que habría carbohidratos antes del ejercicio y se adelantaba. Con las correcciones de la calculadora, su propio riesgo de hipoglicemia se sumaba a todas las acciones; además, el MPC vuelve a decidir cada 30 min |
@@ -314,6 +316,8 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 | M22 | El UKF estima también la sensibilidad relativa a la insulina $s$ (multiplica a $p_3$), y los escenarios toman $p_3·s$ de su posterior | El paciente real puede ser mucho menos (o más) sensible que el ajuste; sin $s$, el MPC no aprendía que podía dosificar más. Lo hace el MPC de ETH Zúrich |
 | M23 | Solo se corrige con CGM sobre 150 mg/dL | Sin la regla, el desempate por riesgo de Kovatchev (mínimo en 112) producía microcorrecciones de 1 U que agotaban las inyecciones del día |
 | M24 | ε se evalúa en 5 % (Propuesta), 20 % y 40 %, en días distintos de los usados para elegirlo. El valor por defecto queda en 5 % | El 5 % resultó mucho más estricto que la meta clínica de TBR; el valor final es una decisión clínica y se discute con el médico con la frontera TIR–TBR (`docs/mpc_explicado.md`, secc. 9) |
+| M25 | Variante de evaluación: comidas anunciadas 20 min antes de comer (`run_day(announce_lead=20)`); la calculadora inyecta al anunciar (pre-bolo) y el MPC elige δ | Con el anuncio al comer, el «pico y caída» del modelo castiga las dosis grandes; el pre-bolo de 15–20 min es el consejo clínico habitual |
+| M26 | Opción `MPCConfig(constraint="tbr")`: restringir el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte, con una cota t de Student al 95 % sobre los 200 escenarios | ε = 5 % resultó mucho más estricto que la meta clínica; así la restricción usa las mismas metas que el consenso |
 
 ---
 
