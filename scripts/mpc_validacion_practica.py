@@ -27,6 +27,8 @@ Escribe docs/resultados_mpc_practica.md (o ..._uva.md) y docs/figuras/practica_*
 import os
 
 os.environ.setdefault("NUMBA_NUM_THREADS", "1")  # un proceso por día simulado; numba en un hilo
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")             # el álgebra lineal del ajuste, también en un hilo
 
 import argparse  # noqa: E402
 import multiprocessing  # noqa: E402
