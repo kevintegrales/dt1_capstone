@@ -105,6 +105,15 @@ class EstimatorSettings:
     kappa: float = 0.0
 
 
+# Para pronosticar con datos reales cada 15 min y los parámetros D11 (HUPA-0027; decisión M19):
+# confiar casi del todo en la lectura y dejar que d siga la tendencia, que se apaga en 15 min.
+# Elegidos en la primera mitad de la ventana 1; ver docs/resultados_plataforma.md. Con lecturas
+# cada 5 min y más ruido (mundo de prueba) el filtro perseguiría el ruido: el MPC usa los valores
+# por defecto de EstimatorSettings.
+PLATFORM_15MIN = EstimatorSettings(R=4.0 ** 2, q_d=0.8)
+PLATFORM_15MIN_TAU_D = 15.0
+
+
 @dataclass(frozen=True)
 class MPCConfig:
     """Parámetros del MPC (Propuesta secc. 7; Informe 5.3)."""

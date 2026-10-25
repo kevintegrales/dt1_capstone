@@ -25,7 +25,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from mpc.config import MPCConfig  # noqa: E402
+from mpc.config import PLATFORM_15MIN, PLATFORM_15MIN_TAU_D  # noqa: E402
 from mpc.forecast import ukf_forecast  # noqa: E402
 from t1dsim.baselines import damped_trend, flat_line, linear_reference, persistence  # noqa: E402
 from t1dsim.data.mcp_client import MCPClient  # noqa: E402
@@ -209,8 +209,8 @@ def main():
         day = by_name[out.prediction.day_name]
         f, tau = out.prediction.meal_f, out.prediction.meal_tau
         add(labels[0], model_pairs(day, out.fit.params, f, tau, out.fit.x_end), k)
-        add(UKF_LABEL, ukf_forecast(day, out.fit.params, f, tau, horizons=HORIZONS, x0=out.fit.x_end,
-                                    tau_d=MPCConfig().tau_d).pairs, k)
+        add(UKF_LABEL, ukf_forecast(day, out.fit.params, f, tau, settings=PLATFORM_15MIN, horizons=HORIZONS,
+                                    x0=out.fit.x_end, tau_d=PLATFORM_15MIN_TAU_D).pairs, k)
         add(labels[2], model_pairs(day, out.fit.params, f, tau, out.fit.x_end, trend_decay=None))
         add(labels[4], persistence(day, HORIZONS), k)
         add(labels[5], damped_trend(day, HORIZONS))
@@ -341,7 +341,9 @@ def write_report(c):
     out += [
         "",
         f"«{UKF_LABEL}» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`: nivel, "
-        "tendencia por la perturbación d y sensibilidad), con los mismos parámetros y entradas que el modelo D11.",
+        "tendencia por la perturbación d y sensibilidad), con los mismos parámetros y entradas que el modelo D11 y "
+        "la configuración para lecturas cada 15 min (`mpc.config.PLATFORM_15MIN`: R = 4², ruido de d de 0.8 "
+        "mg/kg/min por √min y d que se apaga en 15 min).",
     ]
     if c.get("horizon_test"):
         t = c["horizon_test"]
