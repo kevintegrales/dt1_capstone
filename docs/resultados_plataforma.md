@@ -1,6 +1,6 @@
 # Resultados con datos de la plataforma
 
-> Generado por `scripts/platform_validation.py` el 2026-10-25 (11 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
+> Generado por `scripts/platform_validation.py` el 2026-10-25 (26 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
 
 **Paciente:** `HUPA-0027` (único autorizado para IA en la plataforma a la fecha). **Datos:** Hidalgo, J. I., Alvarado, J., Botella, M., Aramendi, A., Velasco, J. M., & Garnica, O. (2024). HUPA-UCM Diabetes Dataset (V1). Mendeley Data. https://doi.org/10.17632/3hbcscwz44.1 Licencia CC BY 4.0.
 
@@ -48,12 +48,23 @@ Fracción de días bajo la meta RMSD < 25 mg/dL: modo artículo 69 %; predicció
 
 RMSD [mg/dL] juntando todos los días predichos; orígenes cada 30 min. Las dos últimas columnas no usan el modelo.
 
-| Horizonte [min] | modelo D11 (nivel + tendencia) | modelo D11 (solo nivel) | modelo anterior (3 días, solo nivel) | persistencia | tendencia de las lecturas |
-|---|---|---|---|---|---|
-| 30 | 15.4 | 17.2 | 20.2 | 16.3 | 14.4 |
-| 60 | 25.2 | 26.5 | 33.2 | 26.8 | 25.7 |
-| 120 | 33.9 | 34.3 | 46.7 | 39.3 | 39.3 |
-| 240 | 37.3 | 37.4 | 56.5 | 47.8 | 48.6 |
+| Horizonte [min] | modelo D11 (nivel + tendencia) | modelo D11 + filtro de Kalman del MPC | modelo D11 (solo nivel) | modelo anterior (3 días, solo nivel) | persistencia | tendencia de las lecturas |
+|---|---|---|---|---|---|---|
+| 30 | 15.4 | 14.3 | 17.2 | 20.2 | 16.3 | 14.4 |
+| 60 | 25.2 | 24.4 | 26.5 | 33.2 | 26.8 | 25.7 |
+| 120 | 33.9 | 33.7 | 34.3 | 46.7 | 39.3 | 39.3 |
+| 240 | 37.3 | 37.3 | 37.4 | 56.5 | 47.8 | 48.6 |
+
+«modelo D11 + filtro de Kalman del MPC» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`: nivel, tendencia por la perturbación d y sensibilidad), con los mismos parámetros y entradas que el modelo D11 y la configuración para lecturas cada 15 min (`mpc.config.PLATFORM_15MIN`: R = 4², ruido de d de 0.8 mg/kg/min por √min y d que se apaga en 15 min).
+
+Su ruido de proceso, el ruido del sensor y el decaimiento de d se eligieron con la **primera mitad** de esta ventana; en la **segunda mitad** (no usada para elegirlos):
+
+| Horizonte [min] | modelo D11 (nivel + tendencia) | modelo D11 + filtro de Kalman del MPC | persistencia |
+|---|---|---|---|
+| 30 | 14.7 | 13.4 | 15.2 |
+| 60 | 24.1 | 22.9 | 25.2 |
+| 120 | 32.9 | 32.6 | 37.6 |
+| 240 | 37.4 | 37.4 | 47.8 |
 
 ## 5. Parámetros
 

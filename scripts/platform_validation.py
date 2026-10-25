@@ -348,6 +348,7 @@ def write_report(c):
     if c.get("horizon_test"):
         t = c["horizon_test"]
         out += [
+            "",
             "Su ruido de proceso, el ruido del sensor y el decaimiento de d se eligieron con la **primera mitad** de "
             "esta ventana; en la **segunda mitad** (no usada para elegirlos):",
             "",
