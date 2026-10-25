@@ -8,7 +8,7 @@ Este repositorio contiene el **simulador glucosa-insulina con ejercicio** (`t1ds
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 121 pruebas, ~30 s
+pytest                    # 129 pruebas, ~30 s
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -29,6 +29,7 @@ Los datos descargados quedan en `datos_locales/`, una caché local que git ignor
 |---|---|
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
+| [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
 | [`reference/README.md`](reference/README.md) | Código y datos públicos del artículo, y sus salidas de referencia |

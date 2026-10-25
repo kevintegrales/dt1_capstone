@@ -4,6 +4,7 @@
 
 - [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). El PDF se regenera con `bash scripts/build_pdf.sh`.
 - [`resultados_validacion.md`](resultados_validacion.md): resultados numéricos (generado por `scripts/validation_report.py`).
+- [`resultados_plataforma.md`](resultados_plataforma.md): validación con datos reales de la plataforma, HUPA-0027 (generado por `scripts/platform_validation.py`; solo agregados).
 - [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA, lo que necesitarán el MPC y el RL, y las decisiones tomadas.
 
 ## `referencias/` — literatura base
