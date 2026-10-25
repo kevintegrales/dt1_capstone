@@ -112,7 +112,7 @@ class CalculatorPolicy:
                 why += f", reducido {100 * reduction:.0f} % por ejercicio a las {record.tod(session.t_start) / 60:.1f} h"
             return Action(dose, 0.0, 0), why
         if event.kind == "pre_exercise":
-            grams = pre_exercise_carbs(glucose)
+            grams = pre_exercise_carbs(glucose) if st.pre_exercise_snack else 0.0
             return Action(0.0, grams, 0), f"carbohidratos antes del ejercicio con CGM {glucose:.0f} mg/dL"
         if event.kind == "alarm":
             grams = st.rescue_grams if np.isfinite(glucose) and glucose < st.rescue_threshold else 0.0

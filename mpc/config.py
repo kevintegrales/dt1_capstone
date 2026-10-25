@@ -25,6 +25,7 @@ class CalculatorSettings:
     target: float = 120.0              # mg/dL
     step: float = 1.0                  # escala del lápiz [U]
     riddell: bool = True               # reducir el bolo si hay ejercicio después de la comida
+    pre_exercise_snack: bool = True    # carbohidratos antes del ejercicio según el CGM (Riddell)
     exercise_window: int = 180         # min: ejercicio que empieza dentro de esta ventana reduce el bolo
     correction_threshold: float = 200.0  # mg/dL: la línea base corrige sobre este valor…
     correction_min_gap: int = 180        # …si pasaron estos minutos desde el último bolo

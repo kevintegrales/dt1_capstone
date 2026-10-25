@@ -1,5 +1,7 @@
 # Documentación del proyecto
 
+**¿Por dónde empezar?** La [guía de lectura](guia_de_lectura.md) ([PDF](guia_de_lectura.pdf)) ordena los documentos, el código y las pruebas en un recorrido.
+
 ## Simulador
 
 - [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). Los PDF se regeneran con `bash scripts/build_pdf.sh`.
@@ -13,6 +15,8 @@
 
 - [`mpc_explicado.md`](mpc_explicado.md) ([PDF](mpc_explicado.pdf)): **cómo decide el MPC**, cómo se validó y qué resultó.
 - [`resultados_mpc.md`](resultados_mpc.md): MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`).
+- [`resultados_mpc_practica.md`](resultados_mpc_practica.md): validación «como en la práctica»: personas fijas con historial, gemelo ajustado solo con ese historial y calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`).
+- [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md): lo mismo con personas de otro modelo, UVA/Padova (`--uva`).
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 
 ## `referencias/` — literatura base
