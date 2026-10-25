@@ -20,6 +20,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from mpc.config import MPCConfig  # noqa: E402
+from mpc.forecast import ukf_forecast  # noqa: E402
 from t1dsim.data.mcp_client import MCPClient  # noqa: E402
 from t1dsim.data.platform import PlatformSource, build_days  # noqa: E402
 from t1dsim.fit import PAPER_SETTINGS, RECOMMENDED_SETTINGS, RECOMMENDED_WINDOW_DAYS, FitSettings, fit_day  # noqa: E402
@@ -28,6 +30,7 @@ from t1dsim.params import load_original  # noqa: E402
 from t1dsim.validation import STRATUM_LABELS, horizon_forecast, rolling_validation, stratified_report  # noqa: E402
 
 HORIZONS = (30, 60, 120, 240)
+UKF_LABEL = "modelo + filtro de Kalman del MPC"
 
 
 def best_window(days, length):
@@ -118,9 +121,12 @@ def main():
     by_name = {d.name: d for d in days}
     horizon = {"modelo (ventana 3 días)": {h: ([], []) for h in HORIZONS},
                "modelo (1 día)": {h: ([], []) for h in HORIZONS},
+               UKF_LABEL: {h: ([], []) for h in HORIZONS},
                "persistencia": {h: ([], []) for h in HORIZONS}}
+    second_half = {UKF_LABEL: {h: ([], []) for h in HORIZONS}, "persistencia": {h: ([], []) for h in HORIZONS}}
+    half = len(pred3) // 2   # el UKF se ajustó con la primera mitad (docs/plan_mpc.md, M3)
     for label, results in (("modelo (ventana 3 días)", pred3), ("modelo (1 día)", pred1)):
-        for out in results:
+        for k, out in enumerate(results):
             day = by_name[out.prediction.day_name]
             f = float(np.atleast_1d(out.prediction.meal_f)[0]) if len(day.meals) else 1.0
             tau = float(np.atleast_1d(out.prediction.meal_tau)[0]) if len(day.meals) else 40.0
@@ -130,12 +136,22 @@ def main():
                 horizon[label][h][0].append(fc.rmsd[h] ** 2 * fc.n[h] if fc.n[h] else 0.0)
                 horizon[label][h][1].append(fc.n[h])
             if label == "modelo (ventana 3 días)":
+                targets = [horizon] + ([second_half] if k >= half else [])
                 for h, (m, o) in persistence(day, fc.origins).items():
                     if m:
-                        horizon["persistencia"][h][0].append(float(np.sum((np.array(m) - np.array(o)) ** 2)))
-                        horizon["persistencia"][h][1].append(len(m))
+                        for tgt in targets:
+                            tgt["persistencia"][h][0].append(float(np.sum((np.array(m) - np.array(o)) ** 2)))
+                            tgt["persistencia"][h][1].append(len(m))
+                ukf = ukf_forecast(day, out.fit.params, f, tau, horizons=HORIZONS, x0=out.fit.x_end,
+                                   tau_d=MPCConfig().tau_d)
+                for h in HORIZONS:
+                    for tgt in targets:
+                        tgt[UKF_LABEL][h][0].append(ukf.rmsd[h] ** 2 * ukf.n[h] if ukf.n[h] else 0.0)
+                        tgt[UKF_LABEL][h][1].append(ukf.n[h])
     horizon_rmsd = {lab: {h: float(np.sqrt(np.sum(s) / max(1, np.sum(n)))) for h, (s, n) in v.items()}
                     for lab, v in horizon.items()}
+    horizon_test = {lab: {h: float(np.sqrt(np.sum(s) / max(1, np.sum(n)))) for h, (s, n) in v.items()}
+                    for lab, v in second_half.items()}
 
     # 4. Estabilidad de p3 y Gb
     p3_day = np.array([f.value("p3") for f in fits_sensor])
@@ -155,14 +171,14 @@ def main():
 
     write_report(args, patient, all_days, n_valid, reasons, days, window_valid, interval, fits_paper, fits_sensor,
                  paper, pred1, pred3, horizon_rmsd, p3_day, p3_win, gb_day, p1_day, jump, suspicious, n_meals, resid,
-                 lag_by_day, report, clinical, time.time() - t_start)
+                 lag_by_day, report, clinical, time.time() - t_start, horizon_test)
     make_figure(horizon_rmsd, p3_day, p3_win)
     print(f"Listo en {time.time() - t_start:.0f} s")
 
 
 def write_report(args, patient, all_days, n_valid, reasons, days, window_valid, interval, fits_paper, fits_sensor,
                  paper, pred1, pred3, horizon_rmsd, p3_day, p3_win, gb_day, p1_day, jump, suspicious, n_meals, resid,
-                 lag_by_day, report, clinical, elapsed):
+                 lag_by_day, report, clinical, elapsed, horizon_test=None):
     att = patient.get("atribucion") or {}
     out = [
         "# Resultados con datos de la plataforma\n",
@@ -215,6 +231,19 @@ def write_report(args, patient, all_days, n_valid, reasons, days, window_valid, 
     ]
     for h in HORIZONS:
         out.append(f"| {h} | " + " | ".join(f"{horizon_rmsd[lab][h]:.1f}" for lab in horizon_rmsd) + " |")
+    if horizon_test:
+        out += [
+            "",
+            f"La columna «{UKF_LABEL}» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`), "
+            "con los mismos parámetros y entradas que «modelo (ventana 3 días)». Su ruido de proceso, el ruido del "
+            "sensor y el decaimiento de la perturbación se eligieron con la **primera mitad** de los días; en la "
+            "**segunda mitad** (no usada para elegirlos):",
+            "",
+            "| Horizonte [min] | " + " | ".join(horizon_test) + " |",
+            "|---|" + "---|" * len(horizon_test),
+        ]
+        for h in HORIZONS:
+            out.append(f"| {h} | " + " | ".join(f"{horizon_test[lab][h]:.1f}" for lab in horizon_test) + " |")
     out += [
         "\n## 5. Estabilidad de los parámetros\n",
         f"- p3 con ajuste de 1 día: mediana {np.median(p3_day):.2e}; cambio típico de un día al siguiente "
@@ -237,13 +266,13 @@ def write_report(args, patient, all_days, n_valid, reasons, days, window_valid, 
 
 
 def make_figure(horizon_rmsd, p3_day, p3_win):
-    from _style import BLUE, ORANGE, REF, save, setup
+    from _style import AQUA, BLUE, ORANGE, REF, save, setup
 
     import matplotlib.pyplot as plt
 
     setup()
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 3.4))
-    colors = {"modelo (ventana 3 días)": BLUE, "modelo (1 día)": ORANGE, "persistencia": REF}
+    colors = {"modelo (ventana 3 días)": BLUE, "modelo (1 día)": ORANGE, UKF_LABEL: AQUA, "persistencia": REF}
     for lab, vals in horizon_rmsd.items():
         ax1.plot(list(vals), list(vals.values()), "-o", color=colors[lab], lw=2, ms=6, label=lab)
     ax1.axhline(25, color="#6f6e69", lw=0.8)

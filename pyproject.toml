@@ -19,10 +19,11 @@ dependencies = [
 dev = ["pytest>=8", "matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
-include = ["t1dsim*"]
+include = ["t1dsim*", "mpc*"]
 
 [tool.setuptools.package-data]
 t1dsim = ["data/original/*.csv", "data/original/meal_params/*.csv", "data/original/LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

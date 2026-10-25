@@ -545,7 +545,7 @@ nunca para planificar ni para entrenar.
 4. **Un paciente «real» distinto del estimado:**
    - para el MPC, parámetros muestreados de la incertidumbre del ajuste;
    - para el RL, parámetros ±30 % fuera de su rango;
-   - en ambos casos, un sensor más ruidoso.
+   - en ambos casos, un sensor más ruidoso: desviación del ruido ≈ 18 mg/dL contra 12 del planificador (MARD ≈ 9 %, del orden del FreeStyle Libre 2).
 
 ![Mundo de prueba](figuras/mundo_prueba.png)
 

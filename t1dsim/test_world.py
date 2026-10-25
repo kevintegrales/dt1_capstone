@@ -32,7 +32,10 @@ from .simulator import Simulator
 GLUCAGON_RANGES = {"glu_Gth": (70.0, 90.0), "glu_k": (0.0, 0.05), "glu_tau": (5.0, 20.0)}
 CIRCADIAN_RANGES = {"circ_A": (0.0, 0.3), "circ_phi": (960.0, 1200.0)}
 ABSORPTION_RANGES = {"abs_kappa": (0.2, 1.0)}
-TEST_SENSOR = SensorModel(noise_scale=1.5, pacf=0.8)
+# Otro sensor, más ruidoso que el del planificador (σ ≈ 18 contra 12 mg/dL; MARD del ruido ≈ 9 %, del orden
+# del FreeStyle Libre 2). Antes era noise_scale=1.5 y pacf=0.8 (σ ≈ 29 mg/dL, MARD ≈ 14 %), más ruidoso que
+# cualquier sensor actual; se corrigió al construir el MPC (docs/plan_mpc.md, decisión M14).
+TEST_SENSOR = SensorModel(noise_scale=1.25, pacf=0.75)
 
 
 def sample_module_params(params, rng):

@@ -1,0 +1,188 @@
+"""Un día en lazo cerrado: el paciente del mundo de prueba sigue las recomendaciones de una estrategia.
+
+Cada 5 minutos el paciente «real» (:class:`~t1dsim.simulator.Simulator` con los efectos del
+mundo de prueba y su sensor) avanza, se lee su CGM y la estrategia lo recibe junto con la
+intensidad del ejercicio medida por el reloj. Si hay un evento, la estrategia decide y el
+paciente cumple: se inyecta en t + δ y come los carbohidratos indicados.
+
+Eventos, por prioridad: comida anunciada, alarma, pre-ejercicio (45 min antes), hora de dormir
+y revisión cada 30 min. El día va de 6:00 a 6:00 (incluye la noche). La misma semilla genera
+el mismo día (comidas, error de la foto, ejercicio real, ruido del sensor) para todas las
+estrategias (Informe 5.4: «en los mismos escenarios»).
+"""
+
+from dataclasses import dataclass, field
+
+import numpy as np
+
+from t1dsim.config import ModelConfig
+from t1dsim.exercise_hr import vo2pct_to_ac
+from t1dsim.inputs import ub_from_daily_basal
+from t1dsim.layout import U
+from t1dsim.metrics import glycemic_metrics
+from t1dsim.simulator import Simulator
+from t1dsim.test_world import TEST_SENSOR
+
+from .events import Event, PlannedSession
+
+SESSION_TYPES = ("none", "aerobic_low", "aerobic_high", "intervals", "strength")
+SESSION_LABELS = {"none": "sin ejercicio", "aerobic_low": "aeróbico < 80 %", "aerobic_high": "aeróbico ≥ 80 %",
+                  "intervals": "intervalos", "strength": "fuerza"}
+DAY_START_TOD = 360.0      # 6:00
+BEDTIME_TOD = 22.5 * 60    # 22:30
+TICK = 5                   # min entre lecturas de CGM
+PRE_EXERCISE_LEAD = 45     # min antes de la sesión
+SNACK_TAU = 30.0           # min: absorción real de colaciones y carbohidratos pre-ejercicio
+# Comidas: (hora mínima, hora máxima, fracción de los carbohidratos del día)
+MEAL_SLOTS = ((7.0, 8.0, 0.25), (13.0, 14.0, 0.40), (19.5, 20.5, 0.35))
+
+
+@dataclass
+class MealPlan:
+    t: int
+    grams_true: float
+    grams_announced: float
+    f: float
+    tau: float
+
+
+@dataclass
+class DayPlan:
+    session_type: str
+    meals: list
+    planned: list                 # PlannedSession que conoce la estrategia
+    actual: list                  # PlannedSession que hace el paciente
+    anaerobic: list               # (A, T) por sesión real (0 si no aplica)
+    seed: int
+    n_minutes: int = 1440
+    tod0: float = DAY_START_TOD
+    bedtime: int = int(BEDTIME_TOD - DAY_START_TOD)
+
+
+def _t(hour):
+    return int(round((hour * 60 - DAY_START_TOD) / TICK) * TICK)
+
+
+def make_day_plan(rng, patient, session_type, seed=0, photo_sd=0.25, intensity_sd=0.15, duration_sd=0.15):
+    """Un día aleatorio: 3 comidas y, según ``session_type``, una sesión después de una comida."""
+    meals = []
+    for lo, hi, frac in MEAL_SLOTS:
+        grams = patient.daily_carbs * frac * float(np.exp(rng.normal(0.0, 0.2)))
+        announced = 5.0 * round(grams * float(np.exp(rng.normal(0.0, photo_sd))) / 5.0)
+        meals.append(MealPlan(t=_t(rng.uniform(lo, hi)), grams_true=round(grams, 1), grams_announced=max(announced, 5.0),
+                              f=float(rng.uniform(0.8, 1.0)), tau=float(np.clip(40 * np.exp(rng.normal(0, 0.25)), 20, 90))))
+    planned, actual, anaerobic = [], [], []
+    if session_type != "none":
+        after = meals[int(rng.integers(0, 3))]
+        start = int(after.t + TICK * round(rng.uniform(60, 120) / TICK))
+        if session_type == "aerobic_low":
+            pct, dur, kind = rng.uniform(45, 65), rng.uniform(40, 60), "aerobic"
+        elif session_type == "aerobic_high":
+            pct, dur, kind = rng.uniform(80, 90), rng.uniform(30, 45), "aerobic"
+        elif session_type == "intervals":
+            pct, dur, kind = None, rng.uniform(30, 40), "intervals"
+        else:
+            pct, dur, kind = 35.0, rng.uniform(45, 60), "strength"
+        dur = int(dur)
+        if pct is None:  # 2 min al 90 % y 2 min al 40 %
+            prof = np.where((np.arange(dur) // 2) % 2 == 0, vo2pct_to_ac(90.0), vo2pct_to_ac(40.0))
+        else:
+            prof = np.full(dur, float(vo2pct_to_ac(pct)))
+        planned.append(PlannedSession(start, start + dur, prof, kind))
+        real_dur = max(10, int(round(dur * np.exp(rng.normal(0, duration_sd)))))
+        real = np.interp(np.linspace(0, dur - 1, real_dur), np.arange(dur), prof) * float(np.exp(rng.normal(0, intensity_sd)))
+        actual.append(PlannedSession(start, start + real_dur, real, kind))
+        if kind == "intervals":
+            anaerobic.append((float(rng.uniform(20, 60)), float(rng.uniform(30, 120))))
+        elif kind == "strength":
+            anaerobic.append((float(rng.uniform(10, 40)), float(rng.uniform(30, 120))))
+        else:
+            anaerobic.append((0.0, 60.0))
+    return DayPlan(session_type=session_type, meals=meals, planned=planned, actual=actual, anaerobic=anaerobic,
+                   seed=seed)
+
+
+@dataclass
+class DayOutcome:
+    strategy: str
+    session_type: str
+    metrics: dict
+    G: np.ndarray                  # glucosa en sangre + residuo, por minuto
+    cgm_t: np.ndarray
+    cgm: np.ndarray
+    decisions: list = field(default_factory=list)   # dict por decisión
+    insulin_bolus: float = 0.0
+    carbs_extra: float = 0.0
+    injections: int = 0
+
+
+def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False):
+    """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``."""
+    config = config or ModelConfig.test_world()
+    world = Simulator(real_params, config=config, horizon=plan.n_minutes + 60, tod0=plan.tod0, sensor=sensor,
+                      seed=plan.seed)
+    world.reset(ub=ub_from_daily_basal(patient.basal_u_per_day))
+    for m in plan.meals:
+        world.add_meal(m.t, m.grams_true, f=m.f, tau_m=m.tau)
+    for s, (A, T) in zip(plan.actual, plan.anaerobic):
+        world.add_exercise(s.t_start, s.t_end, s.profile(), kind=s.kind)
+        if A:
+            world.add_anaerobic(s.t_start, s.t_end, A, T)
+    meals_at = {m.t: m for m in plan.meals}
+    pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in plan.planned}
+
+    first = world.noise[0].read(world.Gcgm_hist[0], [0])[0]
+    if hasattr(strategy, "estimator"):
+        strategy.start(plan.tod0, plan.planned, G0=first)
+    else:
+        strategy.start(plan.tod0, plan.planned)
+
+    decisions, cgm_t, cgm = [], [], []
+    insulin = carbs = 0.0
+    injections = 0
+    for t in range(0, plan.n_minutes + 1, TICK):
+        world.advance_to(t)
+        y = float(world.noise[0].read(world.Gcgm_hist[0], [t])[0])
+        cgm_t.append(t)
+        cgm.append(y)
+        ac = world.timeline[0, t - TICK:t, U["AC"]].copy() if t > 0 else None
+        strategy.observe(t, y, ac)
+        if t >= plan.n_minutes:
+            break
+        event = None
+        if t in meals_at:
+            strategy.announce_meal(t, meals_at[t].grams_announced)
+            event = Event("meal", t, meal_grams=meals_at[t].grams_announced)
+        elif strategy.wants_alarm(t):
+            event = Event("alarm", t)
+        elif t in pre_at:
+            event = Event("pre_exercise", t, session=pre_at[t])
+        elif t == plan.bedtime:
+            event = Event("bedtime", t)
+        elif t % 30 == 0 and t > 0:
+            event = Event("review", t)
+        if event is None:
+            continue
+        dec = strategy.decide(event)
+        a = dec.action
+        if a.dose > 0:
+            world.add_bolus(t + a.delay, a.dose)
+            insulin += a.dose
+            injections += 1
+        if a.carbs > 0:
+            tau = strategy.calc.rescue_tau if event.kind == "alarm" else SNACK_TAU
+            world.add_meal(t, a.carbs, f=1.0, tau_m=tau, kind="rescue" if event.kind == "alarm" else "snack")
+            carbs += a.carbs
+        strategy.applied(event, a)
+        decisions.append({"t": t, "evento": event.kind, "dosis": a.dose, "carbohidratos": a.carbs,
+                          "instante": a.delay, "certificada": dec.certified, "respaldo": dec.fallback,
+                          "cota_hipo": dec.p_hypo_upper, "segundos": dec.elapsed_s,
+                          **({"decision": dec} if keep_decisions else {})})
+    world.advance_to(plan.n_minutes)
+    G = world.G_hist[0, :plan.n_minutes + 1].copy()
+    ran = world.timeline[0, :plan.n_minutes, U["ran"]]
+    G[1:] += ran
+    G[0] += ran[0]
+    return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
+                      cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
+                      carbs_extra=carbs, injections=injections)

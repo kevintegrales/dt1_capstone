@@ -1,0 +1,194 @@
+"""El MPC: en cada evento, elegir la acción segura que deja menos tiempo sobre 180 mg/dL.
+
+Problema (Propuesta secc. 7; Informe ec. 5.1):
+
+    min J(a) = (1/S)·Σ_s ∫ 1{G_s(t) > 180} dt
+    s.a.  cota superior de Clopper–Pearson al 95 % de P(G < 70) < ε = 5 %
+          G_nominal(t) ≥ 54 mg/dL en todo el horizonte
+
+Se resuelve por enumeración, en dos etapas:
+
+1. **Etapa 1** (20 escenarios, todas las acciones permitidas por el escudo): se descartan las
+   que bajan de 54 en el escenario nominal; pasan primero las que tienen a lo más 1 de 20
+   escenarios bajo 70 (decisión M5) y se ordenan de forma lexicográfica: J, riesgo de
+   Kovatchev esperado, dosis, carbohidratos e instante.
+2. **Etapa 2** (200 escenarios nuevos): las 5 primeras. Se acepta una acción si su cota de
+   Clopper–Pearson queda bajo 5 %. Si ninguna pasa, se prueban las siguientes en rondas que
+   crecen (10, 20 y 40 candidatas; decisión M21) y, al final, las 5 más seguras. Si aun así
+   nada certifica, se recomienda la más segura y se avisa (decisión M6).
+
+Con cero violaciones en n escenarios, la cota es ≈ 3/n: con 200 queda en 1.5 %.
+"""
+
+import time
+from dataclasses import dataclass, field
+
+import numpy as np
+from scipy.stats import beta
+
+from .actions import enumerate_actions
+from .calculator import bolus_units, meal_reduction
+from .rollout import rollout
+from .scenarios import sample_scenarios
+from .shield import apply_shield
+
+
+def clopper_pearson_upper(k, n, confidence=0.95):
+    """Cota superior unilateral de una proporción con k éxitos en n ensayos."""
+    k = np.asarray(k)
+    upper = beta.ppf(confidence, k + 1, np.maximum(n - k, 1e-12))
+    return np.where(k >= n, 1.0, upper)
+
+
+@dataclass
+class Decision:
+    event: object
+    action: object
+    certified: bool
+    p_hypo_upper: float          # cota de P(G < 70) con los escenarios de certificación
+    J: float                     # minutos esperados sobre 180 en el horizonte
+    risk: float                  # riesgo de Kovatchev medio
+    horizon: int
+    t_rel: np.ndarray = None     # minutos desde ahora
+    G_nominal: np.ndarray = None
+    G_low: np.ndarray = None     # percentil 10 de los escenarios
+    G_high: np.ndarray = None    # percentil 90
+    candidates: list = field(default_factory=list)   # tabla de las candidatas de la etapa 2
+    blocked: dict = field(default_factory=dict)      # motivo -> cuántas acciones descartó
+    notes: list = field(default_factory=list)
+    fallback: bool = False       # se usó la calculadora (regla de respaldo)
+    n_simulations: int = 0
+    elapsed_s: float = 0.0
+    text: str = ""
+
+
+class MPCController:
+    """Decide sobre el gemelo; no guarda estado entre decisiones (eso lo hace la estrategia)."""
+
+    def __init__(self, cfg, safety, calc, config=None):
+        from t1dsim.config import VANILLA
+
+        self.cfg = cfg
+        self.safety = safety
+        self.calc = calc
+        self.config = config or VANILLA
+
+    def _rng(self, t, stage):
+        return np.random.default_rng([self.cfg.seed, int(t), stage])
+
+    def candidate_actions(self, event, record):
+        max_dose = self.cfg.max_dose
+        if event.kind == "meal":
+            reduction, _ = meal_reduction(record, event.t, self.calc)
+            calc_dose = float(bolus_units(event.meal_grams, record.cgm_now(event.t), record.iob(event.t), self.calc,
+                                          reduction))
+            max_dose = max(max_dose, calc_dose + self.cfg.meal_dose_margin)
+        return enumerate_actions(event.kind, self.cfg, max_dose)
+
+    def decide(self, event, problem, record):
+        t_start = time.perf_counter()
+        cfg = self.cfg
+        shield = apply_shield(self.candidate_actions(event, record), event, record, self.safety, self.calc)
+        actions = shield.allowed
+        carbs_tau = self.calc.rescue_tau if event.kind == "alarm" else None
+        n_sims = 0
+
+        # ---- etapa 1
+        scen1 = sample_scenarios(problem, cfg.n_scenarios, self._rng(event.t, 1), cfg.scenarios)
+        res1 = rollout(actions, scen1, problem, self.calc, cfg, self.config, carbs_tau, rescue_now=event.kind == "alarm")
+        n_sims += len(actions) * cfg.n_scenarios
+        st1 = res1.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
+        hard_ok = st1["nominal_min"] >= cfg.severe
+        screen_max = (cfg.screen_max_violations if cfg.screen_max_violations is not None
+                      else max(1, int(cfg.epsilon * cfg.n_scenarios)))
+        screen_ok = hard_ok & (st1["violations"] <= screen_max)
+        order = sorted(range(len(actions)), key=lambda i: (not screen_ok[i], not hard_ok[i], st1["J"][i],
+                                                          st1["risk"][i], actions[i].dose, actions[i].carbs,
+                                                          actions[i].delay))
+
+        # ---- etapa 2
+        scen2 = sample_scenarios(problem, cfg.n_certify, self._rng(event.t, 2), cfg.scenarios)
+        evaluated = {}   # índice -> estadísticas con 200 escenarios
+        chosen = None
+        queue = [i for i in order if hard_ok[i]]
+        rounds = 0
+        while queue and rounds < cfg.max_rounds and chosen is None:
+            size = cfg.top_k * cfg.round_growth ** rounds
+            batch, queue = queue[:size], queue[size:]
+            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event)
+            ok = [i for i in batch if evaluated[i]["certified"]]
+            if ok:
+                chosen = min(ok, key=lambda i: self._key(evaluated[i], actions[i]))
+            rounds += 1
+        if chosen is None:  # las más seguras de la etapa 1
+            safest = sorted(range(len(actions)), key=lambda i: (st1["violations"][i], -st1["nominal_min"][i],
+                                                               st1["J"][i], actions[i].dose))
+            batch = [i for i in safest if i not in evaluated][:cfg.top_k]
+            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event)
+            ok = [i for i in evaluated if evaluated[i]["certified"] and evaluated[i]["nominal_min"] >= cfg.severe]
+            if ok:
+                chosen = min(ok, key=lambda i: self._key(evaluated[i], actions[i]))
+            else:
+                chosen = min(evaluated, key=lambda i: (evaluated[i]["upper"], evaluated[i]["J"], actions[i].dose))
+
+        best = evaluated[chosen]
+        G = best["G"]
+        dec = Decision(
+            event=event, action=actions[chosen], certified=bool(best["certified"]), p_hypo_upper=float(best["upper"]),
+            J=float(best["J"]), risk=float(best["risk"]), horizon=problem.horizon,
+            t_rel=np.arange(G.shape[1]), G_nominal=G[0], G_low=np.percentile(G, 10, axis=0),
+            G_high=np.percentile(G, 90, axis=0),
+            candidates=[self._row(actions[i], evaluated[i]) for i in sorted(evaluated, key=lambda i: self._key(
+                evaluated[i], actions[i]))],
+            blocked=shield.reasons(), notes=list(shield.notes), n_simulations=n_sims,
+            elapsed_s=time.perf_counter() - t_start)
+        dec.text = explain(dec, cfg)
+        return dec
+
+    def _certify(self, batch, actions, scen2, problem, carbs_tau, evaluated, event):
+        if not batch:
+            return 0
+        cfg = self.cfg
+        res = rollout([actions[i] for i in batch], scen2, problem, self.calc, cfg, self.config, carbs_tau,
+                      rescue_now=event.kind == "alarm")
+        st = res.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
+        upper = clopper_pearson_upper(st["violations"], cfg.n_certify, cfg.confidence)
+        for j, i in enumerate(batch):
+            evaluated[i] = {"J": st["J"][j], "risk": st["risk"][j], "violations": int(st["violations"][j]),
+                            "severe": int(st["severe"][j]), "nominal_min": float(st["nominal_min"][j]),
+                            "upper": float(upper[j]),
+                            "certified": bool(upper[j] < cfg.epsilon and st["nominal_min"][j] >= cfg.severe),
+                            "insulin": float(res.insulin[j].mean()), "carbs": float(res.carbs[j].mean()),
+                            "G": res.G[j]}
+        return len(batch) * cfg.n_certify
+
+    @staticmethod
+    def _key(ev, action):
+        return (ev["J"], ev["risk"], action.dose, action.carbs, action.delay)
+
+    @staticmethod
+    def _row(action, ev):
+        return {"acción": action.describe(), "dosis": action.dose, "carbohidratos": action.carbs,
+                "instante": action.delay, "J_min": round(ev["J"], 1), "riesgo": round(ev["risk"], 2),
+                "violaciones": ev["violations"], "cota_hipo": round(ev["upper"], 4), "certificada": ev["certified"],
+                "min_nominal": round(ev["nominal_min"], 1)}
+
+
+def explain(dec, cfg):
+    """Texto en español para la aplicación."""
+    a = dec.action
+    hours = dec.horizon / 60
+    lo, hi = float(np.min(dec.G_low)), float(np.max(dec.G_high))
+    head = f"{dec.event.label.capitalize()}: {a.describe()}."
+    body = (f" Con esta acción, la glucosa prevista se mantiene entre {lo:.0f} y {hi:.0f} mg/dL en las próximas "
+            f"{hours:.1f} h (80 % de los escenarios); tiempo esperado sobre {cfg.hyper:.0f}: {dec.J:.0f} min.")
+    if dec.certified:
+        risk = (f" Probabilidad de bajar de {cfg.hypo:.0f} mg/dL: menor que {100 * dec.p_hypo_upper:.1f} % "
+                f"(cota al {100 * cfg.confidence:.0f} %).")
+    else:
+        risk = (f" Atención: ninguna opción cumple la meta de seguridad; esta es la más segura (cota de "
+                f"{100 * dec.p_hypo_upper:.0f} % de bajar de {cfg.hypo:.0f} mg/dL). Revise la glucosa pronto.")
+    extra = ""
+    if dec.notes:
+        extra = " Reglas activas: " + "; ".join(dec.notes) + "."
+    return head + body + risk + extra

@@ -158,7 +158,7 @@ def test_exercise_speeds_up_insulin_absorption():
 
 def test_make_test_world_from_fit_and_from_ranges():
     world = make_test_world(default_params(), n=5, seed=1)
-    assert len(world.params) == 5 and world.config.glucagon and world.sensor.noise_scale == 1.5
+    assert len(world.params) == 5 and world.config.glucagon and world.sensor.noise_scale == 1.25
     p3 = [p["p3"] for p in world.params]
     assert np.std(p3) > 0
     sim = world.simulator(horizon=300)
