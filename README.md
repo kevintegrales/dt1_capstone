@@ -2,6 +2,8 @@
 
 Asistente digital para la dosificación de insulina en personas con diabetes tipo 1 (IMT2116, PUC, 2° semestre 2026).
 
+> **¿Recién llegas?** Empieza por la [guía de lectura](docs/guia_de_lectura.md): qué leer, en qué orden y qué correr.
+
 Este repositorio contiene:
 
 - el **simulador glucosa-insulina con ejercicio** (`t1dsim`), basado en el modelo de Deichmann et al. (2023) con las modificaciones elegidas en el Informe de Avance. Es el gemelo digital del proyecto;
@@ -11,7 +13,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 174 pruebas, ~1 min
+pytest                    # 182 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -48,6 +50,8 @@ mpc_tbr = MPCStrategy(p, cfg=MPCConfig(constraint="tbr"))
 
 ```bash
 python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
+python scripts/mpc_validacion_practica.py # «como en la práctica»: gemelo ajustado con un historial → docs/resultados_mpc_practica.md
+python scripts/mpc_validacion_practica.py --uva   # lo mismo con personas del modelo UVA/Padova
 python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
 
@@ -55,10 +59,12 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 
 | Documento | Para qué |
 |---|---|
+| [`docs/guia_de_lectura.md`](docs/guia_de_lectura.md) | **Por dónde empezar**: orden de lectura, código y pruebas |
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
-| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M26) |
+| [`docs/resultados_mpc_practica.md`](docs/resultados_mpc_practica.md) | MPC «como en la práctica»: gemelo ajustado con un historial, contra calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`; con `--uva`, [`..._uva.md`](docs/resultados_mpc_practica_uva.md)) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M28) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
@@ -69,7 +75,8 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 
 ```
 t1dsim/       paquete del simulador (ecuaciones, integradores, Simulator, sensor, FC, personalización...)
-mpc/          el MPC (eventos, escudo, calculadora, UKF, escenarios, rollout, controlador, lazo cerrado)
+mpc/          el MPC (eventos, escudo, calculadora, UKF, escenarios, rollout, controlador, lazo cerrado,
+              validación «como en la práctica» y persona del modelo UVA/Padova)
 tests/        pruebas automáticas por fase
 scripts/      figuras, reporte de validación y tiempos
 reference/    código original de Deichmann et al., sus datos públicos y salidas de referencia

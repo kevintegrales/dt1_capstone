@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Genera el PDF de un documento de docs/ (por defecto, los dos explicativos).
+# Genera el PDF de un documento de docs/ (por defecto, los dos explicativos y la guía de lectura).
 # Requiere pandoc y Node con Playwright (Chromium).
 # Uso: bash scripts/build_pdf.sh [simulador_explicado | mpc_explicado ...]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DOCS=("$@")
-if [ ${#DOCS[@]} -eq 0 ]; then DOCS=(simulador_explicado mpc_explicado); fi
+if [ ${#DOCS[@]} -eq 0 ]; then DOCS=(simulador_explicado mpc_explicado guia_de_lectura); fi
 cd "$ROOT/docs"
 for NAME in "${DOCS[@]}"; do
   TMP="$(mktemp -d)"

@@ -25,6 +25,9 @@ haría con una persona:
    la calibrada en el gemelo ajustado.
 
 Todo lo que se compara usa los mismos días (misma semilla) para todas las estrategias.
+
+Con :func:`uva_persons` (decisión M28) las personas son adultos del simulador UVA/Padova
+(:mod:`mpc.uva_padova`): otro modelo, sin ejercicio; el gemelo se ajusta igual.
 """
 
 from dataclasses import dataclass, field, replace
