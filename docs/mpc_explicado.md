@@ -52,7 +52,10 @@ sin cambiar sus ecuaciones.
 | `mpc/strategies.py` | Estrategias intercambiables: MPC y calculadora |
 | `mpc/closed_loop.py` | Un día en lazo cerrado con el paciente del mundo de prueba |
 | `mpc/virtual_patients.py` | Cohorte de evaluación y su paciente «real» |
+| `mpc/practice.py` | Validación «como en la práctica»: personas fijas, titulación, historial y gemelo ajustado |
+| `mpc/uva_padova.py` | Persona de otro modelo (UVA/Padova de *simglucose*, MIT; datos en `mpc/data/uva_padova/`) |
 | `scripts/mpc_evaluation.py` | Evaluación completa → `docs/resultados_mpc.md` |
+| `scripts/mpc_validacion_practica.py` | Validación práctica → `docs/resultados_mpc_practica.md` (con `--uva`, `..._uva.md`) |
 | `scripts/mpc_decision_figure.py` | Figura de una decisión |
 | `tests/test_mpc_*.py` | Pruebas automáticas del MPC |
 
@@ -352,9 +355,85 @@ decisión clínica.
 
 ---
 
-## 10. Decisiones tomadas
+## 10. Validación «como en la práctica»
 
-Ver la tabla completa (M1–M26) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+**Por qué.** En la secc. 9 el paciente «real» se genera alrededor del gemelo (un paciente distinto
+cada día), el gemelo nunca se ajusta con datos y la calculadora es la mejor posible para ese
+gemelo. Eso hace justa la comparación entre estrategias, pero no dice cómo funcionarían con una
+persona. Aquí se hace como en la práctica (decisión M27; `mpc/practice.py`,
+`scripts/mpc_validacion_practica.py`):
+
+```
+persona «real» fija ──► terapia habitual titulada ──► historial de 28 días ──► gemelo ajustado
+ (Deichmann + efectos       (reglas 500/1800 y          (solo lo registrable:     (solo con el
+  del mundo de prueba)       ajuste semanal del          gramos de la foto,        historial)
+                             equipo clínico)             sin colaciones ocultas)
+                                                                  │
+                           15 días nuevos, iguales para todas las estrategias ◄┘
+```
+
+1. **12 personas fijas**, 2 por cada paciente base (5 niños y HUPA-0027). Sus $p_1$, $p_3$ y $G_b$ se sortean una vez y no cambian. Tienen los efectos del mundo de prueba, sensibilidad que cambia ±12 % de un día a otro y, en 30 % de los días, una colación de 10–25 g sin anunciar ni cubrir con insulina.
+2. **Terapia habitual titulada.** Parte de las reglas del 500 y del 1800 con TDD = 2 × basal. Cada semana el equipo clínico mira el CGM: baja la dosis si el tiempo bajo 70 pasa de 4 %, la sube si el tiempo sobre 180 pasa de 25 %.
+3. **Historial de 28 días** con esa terapia. Queda registrado solo lo que guardaría la plataforma.
+4. **Gemelo ajustado solo con el historial**, con el procedimiento del gemelo de HUPA-0027, partiendo de los valores de la población.
+5. **15 días nuevos por persona** (3 por tipo de sesión), los mismos para todas las estrategias.
+
+**Estrategias.**
+
+| Estrategia | Qué representa |
+|---|---|
+| Reglas 500/1800 y 500/1500 | La calculadora que mucha gente usa sin titular: ICR = 500/TDD y CF = 1800/TDD (o 1500/TDD) con la dosis diaria del historial, sin reglas de ejercicio |
+| Habitual (titulada) | La práctica bien llevada: la calculadora de la persona, ajustada semana a semana, con Riddell. Se escala ×0,7 a ×1,3 para trazar su frontera TIR–TBR |
+| Calibrada en el gemelo | La mejor calculadora que se puede elegir con el gemelo ajustado |
+| MPC (TBR ≤ x %) | El MPC con el gemelo ajustado y la restricción en el tiempo bajo 70 (secc. 8), con límites nominales de 2 a 16 % |
+| MPC con gemelo exacto | Referencia no realizable: cuánto cuesta equivocarse en el ajuste |
+
+**¿Se parecen las personas simuladas a las reales?** Bastante, con matices
+([`resultados_mpc_practica.md`](resultados_mpc_practica.md), secc. 1). La persona de HUPA-0027
+termina con 77 % de TIR, 2,0 % bajo 70, 40 U/día de bolo y 4,0 g de comida por unidad. Sus
+datos reales: 87 %, 3,7 %, 33 U/día y 3,9 g/U. Las de los niños comen más que en sus dos días
+reales (el registro incluye rescates y colaciones) y tienen menos hipoglicemia.
+
+**¿Cuánto se equivoca el gemelo?** Poco en la sensibilidad: el $p_3$ ajustado queda entre 0,68 y
+1,36 veces el verdadero (mediana 0,93). $G_b$ queda a −27 a +25 mg/dL (mediana +3).
+
+**Resultados** (promedio de las 12 personas, 15 días cada una):
+
+| Estrategia | TIR | Bajo 70 (máx. por persona) | Bajo 54 | Sobre 180 | Insulina rápida [U/día] | Carbohidratos extra [g/día] |
+|---|---|---|---|---|---|---|
+| Reglas 500/1800 | 65,8 % | 2,7 % (6,3 %) | 0,34 % | 31,5 % | 18,7 | 54 |
+| Habitual (titulada) | 70,4 % | 3,1 % (6,1 %) | 0,42 % | 26,5 % | 24,6 | 64 |
+| Calibrada en el gemelo | 69,0 % | 3,3 % (7,4 %) | 0,39 % | 27,7 % | 22,9 | 64 |
+| MPC, límite nominal 4 % | 67,2 % | 0,5 % (1,8 %) | 0,00 % | 32,3 % | 25,0 | 118 |
+| MPC, límite nominal 8 % | 73,5 % | 0,8 % (2,0 %) | 0,02 % | 25,7 % | 33,4 | 157 |
+| MPC, límite nominal 12 % | 76,6 % | 1,0 % (2,3 %) | 0,05 % | 22,4 % | 40,9 | 194 |
+| MPC 4 %, gemelo exacto | 69,2 % | 0,4 % (1,5 %) | 0,00 % | 30,4 % | 26,7 | 122 |
+
+![Frontera TIR–TBR](figuras/practica_frontera.png)
+
+![Por persona](figuras/practica_personas.png)
+
+**Qué muestran.**
+
+1. **Con el límite nominal de 4 %, el MPC no le gana en TIR a la calculadora titulada**: 3,2 puntos menos (IC 95 %: −6,6 a −0,3), con 2,6 puntos menos bajo 70. Contra las reglas 500/1800 queda parejo en TIR (+1,4; IC −2,3 a +5,2) y con 2,1 puntos menos bajo 70.
+2. **El límite nominal no es el tiempo bajo 70 real.** Con un límite de 4 %, la persona pasa solo 0,5 % bajo 70; con 16 %, 1,3 %. El gemelo no conoce lo que protege a la persona (glucagón y otros efectos del mundo de prueba), así que sobreestima la hipoglicemia. El límite hay que **titularlo**, como la dosis de la calculadora.
+3. **En la frontera TIR–TBR, el MPC queda arriba y a la izquierda de todas las calculadoras.** Con un límite nominal de 8 %, el MPC da más TIR y menos tiempo bajo 70 que la calculadora titulada en 10 de 12 personas (+3,1 puntos de TIR, IC +1,8 a +4,6; −2,3 bajo 70). Contra las reglas 500/1800 gana en 11 de 12 (+7,7 TIR). Con 12 %, gana a la titulada en las 12 personas (+6,3 TIR). Ninguna dosis de la calculadora titulada llega a ese punto: escalarla sube el TIR solo hasta 72 %, con 5 % bajo 70.
+4. **El precio: más insulina y muchos más carbohidratos extra.** Con 8 %, el MPC inyecta 33 U/día (25 la titulada) y recomienda 157 g/día de carbohidratos extra (64 la titulada): sube la insulina y previene las bajas con comida. Son colaciones en las revisiones (86 g/día) y rescates por alarma (68 g/día); los de la titulada son casi todos rescates (59 g/día). Eso tiene costos que el TIR no mide (calorías, peso, adherencia) y es lo primero que hay que discutir con el médico. El escudo limita las colaciones a 60 g por día calendario (un día evaluado, de 6:00 a 6:00, toca dos) y los rescates no tienen tope.
+5. **El error del ajuste cuesta poco.** Con el gemelo exacto, el MPC con 4 % da 69,2 % de TIR, contra 67,2 % con el gemelo ajustado.
+6. **El criterio completo del Informe** (metas clínicas, más TIR sin más hipoglicemia) lo cumple el MPC con 4 % en 2 de 12 personas contra las reglas y contra la titulada. Las metas clínicas solas las cumplen 4 de 12 con el MPC y con la titulada, y 2 de 12 con las reglas. En el niño 1, ninguna estrategia baja de 35 % sobre 180.
+
+**Cuidado al leer la frontera.** Los límites de 8 a 16 % se probaron después de ver que el de 4 %
+quedaba lejos de su meta. No se eligió uno por persona: el mismo límite vale para las 12, y los
+tres (8, 12 y 16 %) dan el mismo resultado. Aun así, el límite final debería elegirse con días
+distintos de los de evaluación, como se tituló la calculadora.
+
+<!-- UVA -->
+
+---
+
+## 11. Decisiones tomadas
+
+Ver la tabla completa (M1–M28) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -370,10 +449,12 @@ Ver la tabla completa (M1–M26) en el [plan del MPC](plan_mpc.md#7-decisiones).
 | M24 | Se evaluó ε = 5, 20 y 40 %; el valor por defecto sigue siendo 5 % y la elección queda para el médico |
 | M25 | Variante con las comidas anunciadas 20 min antes de comer (pre-bolo) |
 | M26 | Variante que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en vez de la probabilidad de un evento |
+| M27 | Validación «como en la práctica»: personas fijas, terapia titulada, historial, gemelo ajustado solo con el historial y calculadoras de uso común |
+| M28 | Personas de otro modelo (UVA/Padova) para no evaluar con el mismo modelo con que se planifica |
 
 ---
 
-## 11. Limitaciones y próximos pasos
+## 12. Limitaciones y próximos pasos
 
 1. **El criterio de éxito del Informe se cumple en 1 de 6 pacientes.** Las tres perillas que se proponían ya están probadas (ε, pre-bolo y restricción en TBR, secc. 9). Lo que queda es elegir con el médico:
    - la restricción y su nivel. La restricción en TBR (≤ 4 %) es la que da más TIR; el valor por defecto del código sigue siendo el de la Propuesta (evento, ε = 5 %);
