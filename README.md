@@ -8,7 +8,7 @@ Este repositorio contiene el **simulador glucosa-insulina con ejercicio** (`t1ds
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 129 pruebas, ~30 s
+pytest                    # 136 pruebas, ~30 s
 ```
 
 ## Datos de la plataforma (servidor MCP)

@@ -430,6 +430,10 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None, share_meals
 
     Así p1, p3 y Gb absorben el comportamiento promedio de las comidas en vez de que cada comida
     se ajuste a su día (lo que deja p1 ≈ 0 y una predicción peor que una línea plana).
+
+    Ojo: con registros de comidas imprecisos, f y p3 se achican (atenuación). Esos valores sirven
+    para pronosticar, no para dosificar: para decidir dosis, p3 debe salir del ajuste con
+    comidas libres (ver documento explicativo, Hallazgo 4).
     """
     if len(days) == 1 and not (share_meals or share_Gb):
         single = fit_day(days[0], base_params, settings, warmup=warmup)
@@ -528,8 +532,9 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None, share_meals
 PAPER_SETTINGS = FitSettings(use_sensor_delay=False)            # como el artículo: 1 día, comidas libres
 RECOMMENDED_SETTINGS = FitSettings(meal_prior_sd=(0.3, 0.4))    # con resorte sobre las comidas
 RECOMMENDED_WINDOW_DAYS = 3                                     # días que se ajustan juntos (p1, p3 comunes)
-# Para predecir (decisión D11): ventana de 14 días con comidas y Gb comunes, sin resorte
-# (fit_days(..., share_meals=True, share_Gb=True)). Ver docs/resultados_plataforma.md.
+# Para pronosticar (decisión D11): ventana de 14 días con comidas y Gb comunes, sin resorte
+# (fit_days(..., share_meals=True, share_Gb=True)). Ver docs/resultados_plataforma.md. Para dosificar,
+# p3 sale de RECOMMENDED_SETTINGS (con comidas libres), no de aquí.
 PREDICTION_SETTINGS = FitSettings()
 PREDICTION_WINDOW_DAYS = 14
 
