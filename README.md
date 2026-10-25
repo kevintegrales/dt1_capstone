@@ -8,8 +8,20 @@ Este repositorio contiene el **simulador glucosa-insulina con ejercicio** (`t1ds
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 121 pruebas, ~30 s
+pytest                    # 129 pruebas, ~30 s
 ```
+
+## Datos de la plataforma (servidor MCP)
+
+El adaptador `t1dsim/data/platform.py` lee los pacientes autorizados para IA desde el servidor MCP del equipo. Las credenciales **nunca** se guardan en el repositorio: se pasan por el entorno.
+
+```bash
+export DM1LAB_MCP_CONFIG=/ruta/al/archivo_del_equipo.txt   # el archivo con el comando «claude mcp add …»
+# o bien: DM1LAB_MCP_TOKEN, DM1LAB_CF_ID y DM1LAB_CF_SECRET
+python scripts/platform_validation.py --codigo HUPA-0027   # escribe docs/resultados_plataforma.md
+```
+
+Los datos descargados quedan en `datos_locales/`, una caché local que git ignora.
 
 ## Documentación
 
@@ -17,6 +29,7 @@ pytest                    # 121 pruebas, ~30 s
 |---|---|
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
+| [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
 | [`reference/README.md`](reference/README.md) | Código y datos públicos del artículo, y sus salidas de referencia |

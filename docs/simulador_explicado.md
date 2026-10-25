@@ -32,7 +32,7 @@ Avance.
 
 **Estado.**
 
-- **Las 10 fases del plan están implementadas**, con **121 pruebas automáticas** que pasan.
+- **Las 10 fases del plan están implementadas**, con **129 pruebas automáticas** que pasan.
 - **El modelo base reproduce al código original de los autores:**
   - diferencia máxima de 0.09 mg/dL con el integrador rápido (RK4);
   - de $10^{-5}$ mg/dL con el integrador de referencia.
@@ -44,6 +44,7 @@ Avance.
 1. Con **un solo día** de CGM, la sensibilidad a la insulina $p_3$ queda mal determinada (error típico ~30 %). Ajustar **3 días juntos**, con un «resorte» suave sobre las comidas, la baja a ~10 %.
 2. En los niños del artículo, el modo «como el artículo» cumple la meta en promedio (RMSD 22 mg/dL en el día 2). En ese modo, las comidas del día predicho se reajustan con sus propios datos.
 3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual da algo parecido a la persistencia a 30 min y algo mejor a 2–4 h. Estos datos de niños son muy volátiles; el filtro de Kalman del MPC debería mejorar este punto.
+4. **Con datos reales de la plataforma (HUPA-0027, 81 días)** el modelo se ajusta bien (RMSD 14 mg/dL) y en modo artículo cumple la meta en el 69 % de los días. Pero, sin corregirlo con el CGM, predice peor que la persistencia en todos los horizontes. El MPC no puede planificar con el modelo en lazo abierto: necesita el filtro de Kalman.
 
 ---
 
@@ -104,6 +105,8 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/sensor.py` | Sensor CGM: retardo, ruido y muestreo | 4 |
 | `t1dsim/exercise_hr.py` | Frecuencia cardíaca → %VO₂máx → AC | 5 |
 | `t1dsim/data/schema.py` | Formato común de un día de datos reales (`DayData`) | 6 |
+| `t1dsim/data/mcp_client.py` | Cliente del servidor MCP de la plataforma (solo lectura; credenciales por entorno) | 6 |
+| `t1dsim/data/platform.py` | Datos de la plataforma → un `DayData` por día local | 6 |
 | `t1dsim/fit.py` | Personalización (mínimos cuadrados) e incertidumbre | 6 |
 | `t1dsim/validation.py` | «Ajustar un día, predecir el siguiente», por tipo de sesión | 6 |
 | `t1dsim/metrics.py` | RMSD, MARD, TIR, TBR, TAR, LBGI, HBGI, CV | 6 |
@@ -112,7 +115,7 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/test_world.py` | Mundo de prueba | 9 |
 | `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
 | `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
-| `tests/` | Las 121 pruebas automáticas | todas |
+| `tests/` | Las 129 pruebas automáticas | todas |
 | `scripts/` | Figuras, tiempos y reporte de resultados | — |
 
 ### Cuatro ideas de diseño
@@ -359,8 +362,8 @@ En los datos reales de los niños, el resorte empeora el ajuste menos de 0.5 mg/
 
 ### Hallazgo 2: qué tan bien predice el gemelo
 
-Se usaron los 5 niños del artículo (2 días cada uno). Los datos de HUPA-UCM no se pudieron
-descargar desde este entorno. En tres modos:
+Se usaron los 5 niños del artículo (2 días cada uno); los datos reales de la plataforma están
+en el Hallazgo 3. En tres modos:
 
 | Modo | Qué significa | RMSD medio, día 2 |
 |---|---|---|
@@ -385,6 +388,55 @@ falla por 31 mg/dL a 30 min. La corrección usada aquí es muy simple; el filtro
 MPC, con la perturbación $d(t)$, debería mejorarla. Hay que repetir esta medición con los
 datos del Paciente 1.*
 
+### Hallazgo 3: datos reales de la plataforma (HUPA-0027)
+
+**Qué se hizo.**
+
+- `t1dsim/data/mcp_client.py` lee el servidor MCP de la plataforma, en modo solo lectura. Las credenciales se pasan por el entorno y nunca entran al repositorio.
+- `t1dsim/data/platform.py` arma un `DayData` por día.
+- `scripts/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](resultados_plataforma.md).
+- A la fecha, el único paciente autorizado para IA es **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos.
+
+**Decisiones del adaptador.**
+
+| Tema | Decisión | Por qué |
+|---|---|---|
+| Día | De medianoche a medianoche en la hora local del paciente. Los días con cambio de hora duran 1380 o 1500 min | Las comidas y la basal siguen la hora local |
+| CGM | Solo lecturas medidas, nunca las que interpola la plataforma | Ajustar a datos inventados sesga los parámetros |
+| Eventos | En la hora del evento, no en la de recepción | Es lo que realmente pasó |
+| Día válido | ≥ 70 % de las lecturas esperadas según el intervalo real del sensor, hueco ≤ 3 h, ≥ 2 comidas con gramos y ≥ 2 bolos | La plataforma mide la cobertura en celdas de 5 min. Con un sensor de 15 min, como el de HUPA, ningún día pasaría |
+| Basal | Tasa constante con la dosis diaria estimada de las inyecciones recientes (mediana de 14 días) | 11 de los 90 días no traen la basal anotada; la dosis es muy estable (18–20 U) |
+| Peso | 70 kg | La plataforma no lo entrega |
+| Ejercicio | Sin sesiones | La plataforma no trae actividades de este paciente (la FC del Fitbit de HUPA no está importada) |
+
+**Resultados** (RMSD en mg/dL; detalle en [`resultados_plataforma.md`](resultados_plataforma.md)):
+
+| Prueba | Niños del artículo (media) | HUPA-0027 (mediana) |
+|---|---|---|
+| Ajuste de un día | 9.8 | **13.8** (MARD 9.9 %) |
+| Día siguiente, modo artículo | 22.2 | **20.0** (69 % de los días bajo 25) |
+| Día siguiente, modo predicción | 67.1 | 51–53 |
+| Pronóstico a 30 min: modelo / persistencia | 31.8 / 30.7 | 20.2 / **16.3** |
+| Pronóstico a 4 h: modelo / persistencia | 66.3 / 70.9 | 56.5 / **47.8** |
+
+![Plataforma](figuras/plataforma.png)
+
+**Qué significa.**
+
+- **El modelo describe bien los días de un adulto real.** Ajusta con RMSD 14 mg/dL y, en modo artículo, el día siguiente cumple la meta del Informe en el 69 % de los días.
+- **Sin mirar el CGM, el modelo no predice bien.**
+  - Un día completo a ciegas tiene RMSD de ~52 mg/dL.
+  - Desde la lectura actual, con la corrección simple de esta fase, es **peor que la persistencia en todos los horizontes**. Esa corrección fija el nivel de la glucosa, pero no su tendencia.
+- **Causas probables:**
+  - El 40 % de las comidas ajustadas queda con $f > 2$ o en la cota. Sugiere carbohidratos subregistrados, o un peso distinto de los 70 kg supuestos.
+  - $p_1$ queda en ~0 en el 41 % de los días.
+  - $p_3$ cambia ~116 % de un día al siguiente con un día de datos, y ~27 % con la ventana de 3 días.
+- **Consecuencia para el MPC.** No puede planificar con el modelo en lazo abierto. Necesita tres cosas:
+  1. el filtro de Kalman con la perturbación $d(t)$, que corrige nivel y tendencia con cada lectura;
+  2. escenarios con una incertidumbre amplia en las comidas;
+  3. la regla de respaldo, que con estos números queda activa para el estrato «sin ejercicio».
+- **Ruido del sensor (D8).** Los residuos del ajuste tienen desviación de 16.7 mg/dL y autocorrelación de 0.87 entre lecturas seguidas. Ese residuo mezcla el error del modelo con el del sensor, así que todavía no se recalibra el ruido.
+
 ### Re-ajuste cada 24 h y validación por tipo de sesión
 
 - **`rolling_validation`.** Avanza día a día: ajusta con los últimos días (1, o 3 en la configuración recomendada) y predice el siguiente. Solo usa días válidos.
@@ -398,8 +450,8 @@ datos del Paciente 1.*
 
 **Limitaciones.**
 
-- Faltan datos reales del proyecto. Los resultados de este documento son con los niños del artículo y con días sintéticos.
-- Con datos del Paciente 1 (5 o 15 min, adultos, runner) los números pueden cambiar; por eso todo se calcula con un script.
+- Con datos reales solo está HUPA-0027, sin ejercicio. Los estratos con ejercicio siguen probados solo con los niños del artículo y con días sintéticos.
+- Con datos del Paciente 1 (adulto, runner) los números pueden cambiar; por eso todo se calcula con scripts.
 
 ---
 
@@ -566,7 +618,7 @@ Lo que falta, y es de esas etapas (plan, secc. 7):
 | ID | Decisión |
 |---|---|
 | D1, D2 | Se ejecutó el código original y se incluyeron sus datos públicos (autorizado). |
-| D3 | Formato común `DayData`. El adaptador de la plataforma queda pendiente: el acceso por MCP está bloqueado por la red de este entorno (se revisa al final). |
+| D3 | Formato común `DayData`. Adaptador de la plataforma por MCP (`t1dsim/data/platform.py`): días locales, solo lecturas medidas, eventos en su hora, basal estimada de las inyecciones recientes y criterio de día válido según el intervalo real del sensor. Validado con HUPA-0027 (Hallazgo 3). |
 | D4 | Perfil de FC: prueba de esfuerzo si existe. Si no, `estimate_hr_profile`: FC máx = percentil 99.5 en sesiones; FC reposo = percentil 5; VO₂máx = 45 si falta. |
 | D5 | Sesiones en FC continua: FC de reserva ≥ 30 % durante ≥ 10 min, uniendo cortes ≤ 5 min. |
 | D6 | El peso es obligatorio en `DayData`. Sin dato, se usa `DEFAULT_WEIGHT_KG = 70` (paciente estándar) y se anota `info["weight_assumed"] = True`. |
@@ -582,8 +634,8 @@ Lo que falta, y es de esas etapas (plan, secc. 7):
 ## 15. Limitaciones y próximos pasos
 
 1. **Datos reales del proyecto.**
-   - Todo se validó con los niños del artículo y con días sintéticos.
-   - Falta conectar la plataforma (MCP) y repetir el reporte con el Paciente 1 y HUPA-UCM.
+   - La plataforma ya está conectada y se validó con HUPA-0027 (Hallazgo 3).
+   - Falta repetir el reporte con el Paciente 1 (cuando esté anonimizado) y con más pacientes de HUPA-UCM, idealmente con su FC importada.
    - Si los números difieren, se ajustarán:
      - las cotas de los parámetros;
      - el resorte de las comidas;
