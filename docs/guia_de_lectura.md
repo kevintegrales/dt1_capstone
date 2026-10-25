@@ -152,6 +152,7 @@ Hay dos evaluaciones. Conviene leerlas en este orden: la segunda corrige lo opti
 | 4 | [`resultados_mpc_practica.md`](resultados_mpc_practica.md) | Sus números (generado) | — |
 | 5 | [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md) | Lo mismo con personas de **otro modelo** (UVA/Padova): el MPC planifica con un modelo distinto del que lo evalúa | `mpc/uva_padova.py` |
 | 6 | `mpc_explicado.md`, secc. 11 y 12 | Decisiones y limitaciones | — |
+| 7 | [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) | Qué falta para ganarle a las calculadoras con una carga parecida, y cómo probarlo | — |
 
 Pruebas: `test_mpc_practice.py` (personas fijas, registro, calculadora de reglas, ajuste del gemelo, modelo
 UVA/Padova contra simglucose).

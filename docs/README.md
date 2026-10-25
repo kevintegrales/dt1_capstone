@@ -18,6 +18,7 @@
 - [`resultados_mpc_practica.md`](resultados_mpc_practica.md): validación «como en la práctica»: personas fijas con historial, gemelo ajustado solo con ese historial y calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`).
 - [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md): lo mismo con personas de otro modelo, UVA/Padova (`--uva`).
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
+- [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) ([PDF](plan_mejoras_mpc.pdf)): mejoras propuestas para ganarle a las calculadoras con una carga parecida (inyecciones y carbohidratos), cada una con su experimento y una estimación del resultado.
 
 ## `referencias/` — literatura base
 
