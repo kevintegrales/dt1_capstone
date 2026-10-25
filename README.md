@@ -11,6 +11,18 @@ pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pyte
 pytest                    # 121 pruebas, ~30 s
 ```
 
+## Datos de la plataforma (servidor MCP)
+
+El adaptador `t1dsim/data/platform.py` lee los pacientes autorizados para IA desde el servidor MCP del equipo. Las credenciales **nunca** se guardan en el repositorio: se pasan por el entorno.
+
+```bash
+export DM1LAB_MCP_CONFIG=/ruta/al/archivo_del_equipo.txt   # el archivo con el comando «claude mcp add …»
+# o bien: DM1LAB_MCP_TOKEN, DM1LAB_CF_ID y DM1LAB_CF_SECRET
+python scripts/platform_validation.py --codigo HUPA-0027   # escribe docs/resultados_plataforma.md
+```
+
+Los datos descargados quedan en `datos_locales/`, una caché local que git ignora.
+
 ## Documentación
 
 | Documento | Para qué |
