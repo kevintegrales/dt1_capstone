@@ -45,7 +45,7 @@ Avance.
 2. En los niños del artículo, el modo «como el artículo» cumple la meta en promedio (RMSD 22 mg/dL en el día 2). En ese modo, las comidas del día predicho se reajustan con sus propios datos.
 3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual, corrigiendo nivel y tendencia con el CGM, gana a la persistencia a 30 min y es algo mejor a 2–4 h. Estos datos de niños son muy volátiles.
 4. **Con datos reales de la plataforma (HUPA-0027, 81 días)** el modelo se ajusta bien (RMSD 14 mg/dL) y en modo artículo cumple la meta en el 69 % de los días. Al predecir, en cambio, perdía contra una simple línea plana: ajustaba cada comida y cada día por separado, y eso no se puede hacer con un día que aún no ocurre.
-5. **Ajustar igual que se predice (D11)** lo corrige en buena parte: ventana de 14 días con las comidas y $G_b$ comunes. El error del día siguiente baja de 53 a 35 mg/dL (de 64 a 44 en una segunda ventana que no se usó para decidir), cerca de lo máximo que permiten los registros, y el pronóstico desde la lectura actual gana a la persistencia en todos los horizontes en ambas ventanas. **Pero** esos parámetros achican el efecto de la insulina: sirven para pronosticar, no para dosificar.
+5. **Ajustar igual que se predice (D11)** lo corrige en buena parte: ventana de 14 días con las comidas y $G_b$ comunes. El error del día siguiente baja de 53 a 35 mg/dL (de 64 a 44 en una segunda ventana que no se usó para decidir), cerca de lo máximo que permiten los registros, y el pronóstico desde la lectura actual gana a la persistencia en todos los horizontes en ambas ventanas (un poco más con el filtro de Kalman del MPC). **Pero** esos parámetros achican el efecto de la insulina: sirven para pronosticar, no para dosificar.
 
 ---
 
@@ -117,7 +117,7 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/test_world.py` | Mundo de prueba | 9 |
 | `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
 | `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
-| `tests/` | Las 136 pruebas automáticas | todas |
+| `tests/` | Las 136 pruebas del simulador (más las 38 del MPC, `tests/test_mpc_*.py`) | todas |
 | `scripts/` | Figuras, tiempos y reporte de resultados | — |
 
 ### Cuatro ideas de diseño
@@ -476,9 +476,11 @@ primero y que **no se usó para decidir** nada: es la prueba independiente
 |---|---|---|---|---|
 | Modelo anterior (solo nivel), ventana 1 | 20.2 | 33.2 | 46.7 | 56.5 |
 | **Modelo D11 (nivel + tendencia), ventana 1** | **15.4** | **25.2** | **33.9** | **37.3** |
+| Modelo D11 + filtro de Kalman del MPC, ventana 1 | 14.3 | 24.4 | 33.7 | 37.3 |
 | Persistencia, ventana 1 | 16.3 | 26.8 | 39.3 | 47.8 |
 | Tendencia de las lecturas (sin modelo), ventana 1 | 14.4 | 25.7 | 39.3 | 48.6 |
 | **Modelo D11 (nivel + tendencia), ventana 2** | **17.8** | **29.4** | **39.9** | **45.5** |
+| Modelo D11 + filtro de Kalman del MPC, ventana 2 | 16.7 | 28.5 | 39.5 | 45.5 |
 | Persistencia, ventana 2 | 19.3 | 31.2 | 44.8 | 57.4 |
 
 ![Plataforma](figuras/plataforma.png)
@@ -487,6 +489,7 @@ primero y que **no se usó para decidir** nada: es la prueba independiente
 
 - **Predecir el día siguiente.** El error baja un tercio en ambas ventanas (53 → 35 y 64 → 44 mg/dL) y queda cerca del piso de los registros: en la ventana 1 apenas gana a la línea plana (35.4 contra 36.0) y en la ventana 2 queda 2 mg/dL por encima (44.3 contra 42.0). Llegar a 25 mg/dL para un día entero a ciegas no parece posible con estos registros: ni la regresión flexible se acerca.
 - **Pronóstico desde la lectura actual** (lo que usará el MPC). Gana a la persistencia en todos los horizontes y en ambas ventanas, y por mucho a 2–4 h (ventana 1: 34 y 37 contra 39 y 48; ventana 2: 40 y 46 contra 45 y 57). A 30 min, la tendencia de las propias lecturas sigue siendo un poco mejor: ahí manda el sensor, no la fisiología.
+- **Con el filtro de Kalman del MPC** (mismos parámetros D11; `mpc.config.PLATFORM_15MIN`) el pronóstico mejora un poco más hasta 2 h y empata a 4 h, y a 30 min pasa a ser el mejor de todos (14.3 contra 14.4 de la tendencia de las lecturas en la ventana 1; 16.7 contra 17.4 en la ventana 2). Su configuración se eligió con la primera mitad de la ventana 1 ([`mpc_explicado.md`](mpc_explicado.md), secc. 5).
 - **Parámetros más estables.** $p_1$ deja de quedar en 0 y $G_b$ queda en 121–132 mg/dL en la ventana 1 (antes 95–148). $p_3$ casi no cambia de un día al siguiente, pero por una mala razón (ver abajo).
 
 **Cuidado: son parámetros para pronosticar, no una medición fisiológica.**
@@ -635,7 +638,7 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
-pytest                                     # corre las 136 pruebas (~30 s)
+pytest                                     # corre todas las pruebas (174, ~1 min; 136 del simulador)
 python scripts/make_figures.py             # regenera las figuras de este documento
 python scripts/validation_report.py        # regenera docs/resultados_validacion.md
 python scripts/timing.py                   # mide tiempos
@@ -725,7 +728,7 @@ Lo que falta es del RL (Anexo B del Informe):
      - el ruido del sensor;
      - la detección de sesiones.
 2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
-3. **Predicción a horizonte.** Medirla de nuevo con el filtro de Kalman del MPC, que es la versión completa de la corrección de nivel y tendencia (D11).
+3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en ambas ventanas (Hallazgo 4). Falta repetirlo con el Paciente 1 y con sensores que midan cada 5 min, donde la configuración del filtro puede cambiar.
 4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en la ventana 2 queda en la cota inferior (atenuación por registros imprecisos). Los bolos sin comida cerca no alcanzan para decidir cuál es el correcto. El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4), y conviene revisarlo con el Paciente 1.
 5. **Privacidad.** Los datos del Paciente 1 se procesan en el servidor del equipo y nunca entran al repositorio.
 

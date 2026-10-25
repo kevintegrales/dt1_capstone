@@ -210,6 +210,7 @@ Cada escenario $s$ fija, para **todas** las acciones (números aleatorios comune
 1. **Etapa 1** (20 escenarios): se descartan las acciones con el escenario nominal bajo 54 mg/dL. Se pasan primero las que tienen a lo más max(1, ⌊ε·20⌋) escenarios con un evento de hipoglicemia (M16, M20), y se ordenan por $J$, riesgo de Kovatchev, dosis, carbohidratos y δ.
 2. **Etapa 2** (200 escenarios nuevos): las 5 primeras. Se acepta una acción si la cota de Clopper–Pearson al 95 % de $P(G < 70)$ es < 5 %. Si ninguna pasa, se prueban las siguientes en rondas de 10, 20 y 40 (M21).
 3. **Sin ninguna certificada:** se elige la acción más segura (la de menor cota). Se marca `certified = False` y se avisa.
+   - **Variante `constraint="tbr"` (M26):** la etapa 1 filtra por la media de la fracción de minutos bajo 70 en los 20 escenarios, y la etapa 2 exige que la cota t de Student al 95 % de esa media sea ≤ 4 % (y ≤ 1 % la de bajo 54). Sin ninguna certificada, la más segura es la de menor tiempo medio bajo 70.
 4. **Salida (`Decision`):** acción, trayectoria nominal y banda p10–p90, $J$ y cota de hipoglicemia, tabla de candidatos, acciones bloqueadas por el escudo con su motivo, si se usó el respaldo, tiempo de cómputo y un texto en español para la aplicación.
 
 ---

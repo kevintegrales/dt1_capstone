@@ -11,7 +11,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 170 pruebas, ~1 min
+pytest                    # 174 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -29,7 +29,7 @@ Los datos descargados quedan en `datos_locales/`, una caché local que git ignor
 ## El MPC
 
 ```python
-from mpc import MPCStrategy, Event
+from mpc import MPCConfig, MPCStrategy, Event
 from mpc.virtual_patients import hupa_0027
 from mpc.calibration import calibrate_calculator
 
@@ -41,6 +41,9 @@ mpc.observe(0, 140.0)                         # cada lectura de CGM
 mpc.announce_meal(0, 45.0)
 decision = mpc.decide(Event("meal", 0, meal_grams=45.0))
 print(decision.text)                          # recomendación, trayectoria prevista y riesgo
+
+# variante que restringe el tiempo esperado bajo 70 (≤ 4 %) en vez de la probabilidad de un evento
+mpc_tbr = MPCStrategy(p, cfg=MPCConfig(constraint="tbr"))
 ```
 
 ```bash
@@ -55,7 +58,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
-| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M21) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M26) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |

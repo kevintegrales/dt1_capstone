@@ -17,18 +17,19 @@ sin cambiar sus ecuaciones.
 1. **Estima el estado oculto** del paciente con un filtro de Kalman (UKF) que corrige el gemelo con cada lectura de CGM.
 2. **Enumera las acciones** (dosis × carbohidratos, y en comidas el instante del bolo) y descarta las que prohíbe el escudo de seguridad.
 3. **Simula cada acción en escenarios inciertos**: error de la foto, absorción de la comida, ejercicio real, parámetros del paciente y estado actual.
-4. **Elige** la que deja menos tiempo sobre 180 mg/dL entre las que tienen una probabilidad de hipoglicemia certificada bajo ε.
+4. **Elige** la que deja menos tiempo sobre 180 mg/dL entre las que cumplen la restricción de hipoglicemia, certificada al 95 %. La restricción puede ser la de la Propuesta (probabilidad de un evento bajo ε) o el tiempo esperado bajo 70 (≤ 4 %).
 5. **Explica** la recomendación con la trayectoria prevista.
 
 **Resultados** (6 pacientes virtuales, 60 días en el mundo de prueba; [secc. 9](#9-evaluación-en-lazo-cerrado)):
 
-- **El MPC casi elimina la hipoglicemia.** Nunca bajó de 54 mg/dL, y el tiempo bajo 70 quedó en 0,2–0,6 % en promedio. La calculadora calibrada tuvo 4,4 % bajo 70 y 0,8 % bajo 54, y pasó la meta en 2 de 6 pacientes.
-- **A cambio, el MPC deja más tiempo sobre 180.** Con ε = 5 % (el valor de la Propuesta), el TIR es 55 % contra 73 % de la calculadora. Con ε = 40 %, el TIR sube a 69 % y el tiempo bajo 70 sigue en 0,6 %.
-- **El criterio del Informe no se cumple.** Ninguna versión del MPC logra más TIR que la calculadora sin más hipoglicemia. Con ε = 40 %, el MPC cumple las metas clínicas (TBR ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 %) en 3 de 6 pacientes; la calculadora, en 1 de 6.
-- **Es rápido.** Mediana de 0,1 s por decisión, p95 de 0,5 s y máximo de unos 6 s, en un solo núcleo.
-- **Con datos reales (HUPA-0027),** el filtro de Kalman mejora el pronóstico del gemelo, pero todavía no supera a la persistencia («la glucosa seguirá igual»). Antes de recomendar con datos reales hay que mejorar la personalización.
+- **El MPC casi elimina la hipoglicemia.** En todas sus versiones, el tiempo bajo 54 mg/dL quedó en 0,0 % en cada paciente, y el tiempo bajo 70, en 0,2–0,7 % en promedio. La calculadora calibrada tuvo 4,4 % bajo 70 y 0,8 % bajo 54, y pasó la meta de 4 % en 2 de 6 pacientes.
+- **A cambio, el MPC deja más tiempo sobre 180.** Con ε = 5 % (el valor de la Propuesta), el TIR es 55 % contra 73 % de la calculadora. Si se restringe el tiempo esperado bajo 70 en vez de la probabilidad de un evento, el TIR sube a 71 %, con 0,7 % bajo 70.
+- **Anunciar la comida 20 min antes (pre-bolo) mejora a todas las estrategias.** La calculadora sube a 76 % de TIR y el MPC con la restricción en TBR, a 74 %, con 0,7 % bajo 70 contra 3,9 %.
+- **El criterio del Informe se cumple en 1 de 6 pacientes** (el niño 3, con la restricción en TBR). Ese criterio pide metas clínicas, más TIR que la calculadora y no más hipoglicemia. Las metas clínicas solas (TBR ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 %) las cumple el MPC con la restricción en TBR en 3 de 6 pacientes; la calculadora, en 1 de 6 (2 de 6 con pre-bolo).
+- **Es rápido.** En un solo núcleo, la mediana es 0,15 s por decisión y el p95 está entre 0,6 y 0,8 s; la más lenta tomó entre 4 y 11 s, según la variante.
+- **Con datos reales (HUPA-0027),** el filtro de Kalman del MPC, con los parámetros del modelo D11 del simulador, da el mejor pronóstico a 30–240 min y gana a la persistencia («la glucosa seguirá igual»). En los días no usados para ajustarlo, el error es 13 contra 15 mg/dL a 30 min, y 37 contra 48 a 4 h ([secc. 5](#5-estimar-lo-que-el-cgm-no-mide-el-filtro-de-kalman)). Pero los parámetros de D11 sirven para pronosticar, no para dosificar: antes de recomendar con datos reales hay que mejorar la personalización.
 
-**Qué perilla mueve el resultado:** ε, la probabilidad de hipoglicemia que se acepta por decisión. Es una decisión clínica: se discute con el médico con la frontera TIR–TBR de la secc. 9.
+**Qué perillas mueven el resultado:** la restricción (evento con ε o tiempo bajo 70) y su nivel, y si la comida se anuncia antes de comer. La restricción es una decisión clínica: se discute con el médico con la frontera TIR–TBR de la secc. 9.
 
 ---
 
@@ -63,7 +64,7 @@ sin cambiar sus ecuaciones.
 
 | Evento | Cuándo | Acciones | Horizonte |
 |---|---|---|---|
-| Comida | Al anunciarla, con los gramos estimados por foto | dosis × carbohidratos × instante del bolo (ahora, en 15 o en 30 min) | 5 h |
+| Comida | Al anunciarla, con los gramos estimados por foto (al comer; 20 min antes en la variante con pre-bolo) | dosis × carbohidratos × instante del bolo (ahora, en 15 o en 30 min) | 5 h |
 | Antes del ejercicio | 45 min antes de una sesión planificada | dosis × carbohidratos | hasta el fin de la sesión + 4 h |
 | Revisión | Cada 30 min; «esperar» es una acción más | dosis × carbohidratos | 5 h |
 | Alarma | Si el pronóstico baja de 70 en 30 min o el CGM ya está bajo 70 | solo carbohidratos | 3 h |
@@ -155,9 +156,40 @@ esté el modelo comparado con el sensor.
 - **Al predecir, $d$ decae** con escala $τ_d$ = 60 min: una comida no registrada no dura para siempre.
 - **Observabilidad.** `observability()` calcula el rango de la matriz de observabilidad linealizada. Con insulina y una comida en curso es completo (6 de 6).
 
-**Ajuste con datos reales (HUPA-0027).** El ruido del sensor, el ruido de proceso y $τ_d$ se
-eligieron con el pronóstico a 30–240 min en la primera mitad de los días. Se reportan en la
-segunda mitad ([`resultados_plataforma.md`](resultados_plataforma.md), secc. 4).
+**Ajuste con datos reales (HUPA-0027).** Los valores por defecto (R = 10², $τ_d$ = 60 min) se
+eligieron con el pronóstico a 30–240 min y los parámetros de 3 días del simulador. Después, el
+simulador pasó a ajustar 14 días con la absorción de las comidas y $G_b$ comunes (decisión D11,
+[`simulador_explicado.md`](simulador_explicado.md), Hallazgo 4). Con esos parámetros se repitió
+la elección en la primera mitad de la ventana 1 (M19). Con lecturas cada 15 min conviene confiar
+casi del todo en cada lectura, y que $d$ siga la tendencia y se apague rápido. Eso es la
+configuración `PLATFORM_15MIN`: R = 4², ruido de $d$ de 0,8 y $τ_d$ = 15 min.
+
+RMSD [mg/dL] en días no usados para elegirla ([`resultados_plataforma.md`](resultados_plataforma.md)
+y [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md), secc. 4):
+
+| Pronóstico | 30 min | 60 min | 120 min | 240 min |
+|---|---|---|---|---|
+| *Ventana 1, segunda mitad* | | | | |
+| Filtro del MPC, parámetros D11 | **13,4** | **22,9** | **32,6** | 37,4 |
+| D11, corrección de nivel y tendencia | 14,7 | 24,1 | 32,9 | 37,4 |
+| Persistencia | 15,2 | 25,2 | 37,6 | 47,8 |
+| *Ventana 2 (otros 90 días)* | | | | |
+| Filtro del MPC, parámetros D11 | **16,7** | **28,5** | **39,5** | 45,5 |
+| D11, corrección de nivel y tendencia | 17,8 | 29,4 | 39,9 | 45,5 |
+| Persistencia | 19,3 | 31,2 | 44,8 | 57,4 |
+
+El filtro gana a la persistencia en todos los horizontes y mejora un poco la corrección simple de
+D11 hasta 2 h. A 4 h coinciden, porque la corrección ya se apagó y solo queda el modelo.
+
+En el lazo cerrado de la secc. 9 se mantienen los valores por defecto. Allí las lecturas llegan
+cada 5 min con un sensor más ruidoso (σ ≈ 18 mg/dL), y confiar tanto en cada lectura haría que el
+filtro siguiera el ruido.
+
+**Qué parámetros usa el gemelo para dosificar.** D11 achica $p_3$ por atenuación (queda en la cota
+inferior en 39 % de los ajustes de la ventana 1 y en 62 % de los de la ventana 2): sirve para pronosticar, pero con él el gemelo creería que la
+insulina casi no baja la glucosa y recomendaría dosis demasiado altas. Por eso el gemelo de
+HUPA-0027 del MPC usa el $p_3$ del ajuste con comidas libres (M12b), como recomienda el propio
+análisis de D11.
 
 ---
 
@@ -219,6 +251,20 @@ Las rondas crecen porque el orden por $J$ pone primero muchas variantes de las d
 (cada dosis × 3 instantes). Con rondas fijas de 5, la búsqueda no llegaba a la mejor dosis
 certificable.
 
+**Variante: restringir el tiempo bajo 70** (M26, `MPCConfig(constraint="tbr")`). En vez de la
+probabilidad de un evento, se acota el **tiempo esperado** bajo 70 y bajo 54 en el horizonte, con
+las metas del consenso:
+
+$$\overline{\mathbb{E}}\big[\text{TBR}_{<70}\big] \le 4\,\%,\qquad \overline{\mathbb{E}}\big[\text{TBR}_{<54}\big] \le 1\,\%.$$
+
+- $\overline{\mathbb{E}}$ es la cota superior unilateral al 95 % de la media sobre los 200 escenarios (t de Student): $\bar x + t_{0.95,\,n-1}\, s/\sqrt{n}$.
+- En la etapa 1 se filtra por la media en los 20 escenarios.
+- El piso nominal (≥ 54 mg/dL) y el resto del procedimiento no cambian.
+
+Con un evento se cuenta igual una hora bajo 70 que 15 min; con el tiempo esperado, una
+hipoglicemia breve y poco probable pesa poco. Así la restricción mide lo mismo que la meta
+clínica.
+
 **La explicación** que vería el paciente (ejemplo real de `scripts/mpc_decision_figure.py`):
 
 > Comida: inyectar 9 U ahora. Con esta acción, la glucosa prevista se mantiene entre 94 y 352 mg/dL en las próximas 5.0 h (80 % de los escenarios); tiempo esperado sobre 180: 181 min. Probabilidad de una hipoglicemia (15 min o más bajo 70 mg/dL): menor que 2.3 % (cota al 95 %).
@@ -237,7 +283,7 @@ certificable.
   - Tres comidas, anunciadas con el error de la foto.
   - El ejercicio real dura e intensa distinto de lo planificado.
   - Cada día es **idéntico para todas las estrategias** y usa semillas que no se usaron para elegir ε ni para calibrar la calculadora.
-- **Estrategias:** la calculadora calibrada; el MPC con ε = 5, 20 y 40 %; y el MPC con ε = 20 % sin UKF (ablación).
+- **Estrategias:** la calculadora calibrada; el MPC con ε = 5, 20 y 40 %; y el MPC con ε = 20 % sin UKF (ablación). Las variantes con pre-bolo y con la restricción en TBR están más abajo, con los mismos días.
 
 **Promedio de los 6 pacientes** (detalle por paciente y por tipo de sesión en [`resultados_mpc.md`](resultados_mpc.md)):
 
@@ -255,7 +301,7 @@ certificable.
 
 **Qué muestran.**
 
-1. **El MPC hace lo que su formulación le pide.** Minimiza el tiempo sobre 180 *sujeto a* que la hipoglicemia sea improbable, y la cumple: ningún paciente bajó de 54 mg/dL en 60 días. La calculadora, aun calibrada con su mejor ICR y CF, superó la meta de 4 % bajo 70 en los niños 2 y 3. Sobre todo pasó con ejercicio aeróbico intenso (7,1 % bajo 70 y 2,1 % bajo 54) y con fuerza (5,3 % y 0,9 %).
+1. **El MPC hace lo que su formulación le pide.** Minimiza el tiempo sobre 180 *sujeto a* que la hipoglicemia sea improbable, y la cumple: el tiempo bajo 54 mg/dL quedó en 0,0 % en todos los pacientes. La calculadora, aun calibrada con su mejor ICR y CF, superó la meta de 4 % bajo 70 en los niños 2 y 3. Sobre todo pasó con ejercicio aeróbico intenso (7,1 % bajo 70 y 2,1 % bajo 54) y con fuerza (5,3 % y 0,9 %).
 2. **El precio es hiperglicemia.** El MPC inyecta menos insulina (17–21 contra 24 U/día) y da más carbohidratos extra (100–120 contra 86 g/día). Cuando sus escenarios ven riesgo, prefiere una colación de 10 g a esperar.
 3. **ε = 5 % es muy estricto.** Exige que la probabilidad de un evento de hipoglicemia en las próximas 5 h quede bajo 5 %, certificado al 95 % con 200 escenarios. En la práctica, eso es a lo más 4 escenarios de 200 (≈ 2 %). El día tiene unas 5 ventanas de 5 h, así que se toleran ≈ 0,1 eventos al día. La meta clínica de 4 % bajo 70 (≈ 58 min al día) admite cerca de 2 eventos de 30 min al día. Con ε = 40 %, el MPC se acerca a la calculadora en TIR (69 % contra 73 %) y sigue muy por debajo en hipoglicemia.
 4. **Donde el MPC gana en todo: intervalos.** Con ε = 40 %, el TIR es 72,9 % contra 71,2 %, con 0 % bajo 70 contra 3,3 %.
@@ -270,33 +316,74 @@ certificable.
 - 81 alarmas: el 85 % termina en carbohidratos.
 - A la hora de dormir, solo el 47 % de las decisiones se puede certificar: el horizonte de ~8,5 h acumula incertidumbre.
 
+### Pre-bolo y restricción en TBR
+
+La versión anterior de este documento proponía dos cambios para acercar el MPC a la
+calculadora. Se probaron con los mismos 60 días:
+
+- **Restricción en TBR** (M26): tiempo esperado bajo 70 ≤ 4 % y bajo 54 ≤ 1 % ([secc. 8](#8-elegir-dos-etapas-y-clopperpearson)).
+- **Pre-bolo** (M25, `run_day(announce_lead=20)`): la comida se anuncia 20 min antes de comer. La calculadora inyecta al anunciar. El MPC elige entre inyectar al anunciar o 15 o 30 min después. Cada estrategia con pre-bolo se compara con la calculadora con pre-bolo.
+
+| Estrategia | TIR 70–180 | TBR < 70 (máx. por paciente) | TBR < 54 | TAR > 180 | TAR > 250 |
+|---|---|---|---|---|---|
+| Calculadora calibrada | 72,5 % | 4,4 % (7,9 %) | 0,8 % | 23,2 % | 10,9 % |
+| MPC, ε = 40 % | 69,4 % | 0,6 % (1,6 %) | **0 %** | 30,0 % | 16,3 % |
+| MPC, TBR ≤ 4 % | 71,2 % | 0,7 % (1,8 %) | **0 %** | 28,1 % | 15,0 % |
+| Calculadora, pre-bolo | **76,1 %** | 3,9 % (7,5 %) | 0,7 % | 19,9 % | 8,8 % |
+| MPC, ε = 20 %, pre-bolo | 68,5 % | 0,3 % (0,9 %) | **0 %** | 31,3 % | 16,4 % |
+| MPC, ε = 40 %, pre-bolo | 73,1 % | 0,5 % (0,9 %) | **0 %** | 26,5 % | 13,2 % |
+| MPC, TBR ≤ 4 %, pre-bolo | 74,2 % | 0,7 % (1,1 %) | **0 %** | 25,1 % | 12,6 % |
+
+![Con pre-bolo](figuras/mpc_prebolo.png)
+
+**Qué muestran.**
+
+1. **La restricción en TBR da la mejor versión del MPC.** Sin pre-bolo, el TIR es 71,2 % (69,4 % con ε = 40 %), con 0,7 % bajo 70 y 0,0 % bajo 54. Queda a 1,3 puntos de TIR de la calculadora, con una sexta parte de su hipoglicemia. Da más TIR que la calculadora en los niños 1, 3 y 4. Usa la holgura que le da la restricción: inyecta 22,5 U/día (17,4 con ε = 20 %) y da 122 g/día de carbohidratos extra.
+2. **Metas clínicas: 3 de 6 pacientes** (niños 2 y 3, HUPA-0027), contra 1 de 6 de la calculadora. El criterio completo del Informe (además, más TIR sin más hipoglicemia) lo cumple en el niño 3, con y sin pre-bolo. En los niños 1 y 5 nadie llega a TAR ≤ 25 %, tampoco la calculadora.
+3. **El pre-bolo sube el TIR de todas las estrategias en 3 a 4 puntos**, sin más hipoglicemia. Con pre-bolo, el MPC con la restricción en TBR queda a 1,9 puntos de la calculadora (74,2 % contra 76,1 %), con 0,7 % bajo 70 contra 3,9 %. En el niño 4 queda en 25,1 % sobre 180, justo encima de la meta.
+4. **Por tipo de sesión** ([`resultados_mpc.md`](resultados_mpc.md), secc. 4):
+   - en **intervalos**, el MPC con la restricción en TBR gana en TIR y en hipoglicemia, con y sin pre-bolo (sin pre-bolo, 75,3 % contra 71,2 % de TIR y 0,3 % contra 3,3 % bajo 70);
+   - con **aeróbico intenso** y **fuerza**, la calculadora deja 7,1 % y 5,3 % bajo 70 (2,1 % y 0,9 % bajo 54), y el MPC 0,6 % y 0,9 % (0 % bajo 54), con 1,6 y 0,5 puntos menos de TIR.
+
+**Qué queda por decidir.** Frente a una calculadora calibrada que acepta 4 % bajo 70, el MPC
+sacrifica 1 a 2 puntos de TIR para bajar la hipoglicemia a una sexta parte. Si esa es la
+compensación correcta, y si se puede pedir que las comidas se anuncien antes de comer, es una
+decisión clínica.
+
 ---
 
 ## 10. Decisiones tomadas
 
-Ver la tabla completa (M1–M24) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M26) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
-| M3, M19 | UKF sobre glucosa + perturbación $d$, ajustado con datos reales (HUPA-0027) |
+| M3, M19 | UKF sobre glucosa + perturbación $d$, ajustado con datos reales (HUPA-0027); con lecturas cada 15 min y los parámetros D11, la configuración `PLATFORM_15MIN` |
 | M7, M17, M23 | El escudo nunca bloquea el bolo de una comida; topes y umbrales limitan las correcciones |
 | M9 | La calculadora se calibra por paciente: la línea base es fuerte |
+| M12b | El gemelo de HUPA-0027 dosifica con el $p_3$ del ajuste con comidas libres, no con el de D11 |
 | M15 | Política base = calculadora con Riddell + rescates, como en la Propuesta |
 | M16 | La restricción cuenta eventos de hipoglicemia (≥ 15 min bajo 70) |
 | M18 | Lecturas en el tope del sensor censuradas |
 | M21 | Rondas de certificación crecientes |
 | M22 | El UKF estima también la sensibilidad a la insulina |
 | M24 | Se evaluó ε = 5, 20 y 40 %; el valor por defecto sigue siendo 5 % y la elección queda para el médico |
+| M25 | Variante con las comidas anunciadas 20 min antes de comer (pre-bolo) |
+| M26 | Variante que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en vez de la probabilidad de un evento |
 
 ---
 
 ## 11. Limitaciones y próximos pasos
 
-1. **El criterio de éxito del Informe todavía no se cumple.** Las perillas que pueden cambiarlo, en orden de impacto esperado:
-   - **ε**, a elegir con el médico usando la frontera TIR–TBR. Proponemos discutir ε ≈ 40 % como punto de partida. El valor por defecto del código sigue siendo el de la Propuesta (5 %).
-   - **Anunciar las comidas antes de comer.** Así el bolo puede ser un pre-bolo (δ = 0 antes de comer). Hoy el anuncio llega con la foto, al momento de comer, y el «pico y caída» del modelo castiga las dosis grandes.
-   - **Restringir el tiempo esperado bajo 70 en el horizonte** (≤ 4 %), en vez de la probabilidad de un evento. Eso alinea la restricción con la meta clínica.
-2. **Datos reales.** Con HUPA-0027, el gemelo con UKF no supera a la persistencia, y el estrato «sin ejercicio» queda con la marca de respaldo. Antes de recomendar con datos reales hay que mejorar la personalización: comidas mal registradas, $p_3$ inestable, peso supuesto.
+1. **El criterio de éxito del Informe se cumple en 1 de 6 pacientes.** Las tres perillas que se proponían ya están probadas (ε, pre-bolo y restricción en TBR, secc. 9). Lo que queda es elegir con el médico:
+   - la restricción y su nivel. La restricción en TBR (≤ 4 %) es la que da más TIR; el valor por defecto del código sigue siendo el de la Propuesta (evento, ε = 5 %);
+   - si se puede pedir al paciente que anuncie las comidas antes de comer.
+
+   Una perilla más, sin probar: el gemelo no tiene glucagón y sobrestima el riesgo de las dosis grandes (secc. 9). Darle una contrarregulación aproximada podría recuperar TIR, a costa de confiar en un efecto que habría que validar.
+2. **Datos reales.** Con los parámetros D11, el filtro del MPC gana a la persistencia (secc. 5). Pero para dosificar falta:
+   - una sensibilidad a la insulina confiable: la de D11 es demasiado baja (M12b). Los escenarios deberían cubrir el $p_3$ de D11 y el de comidas libres;
+   - personalizar con el Paciente 1 cuando sus datos estén anonimizados: comidas mejor registradas y peso real;
+   - el estrato «sin ejercicio» sigue con la marca de respaldo (RMSD de 39 mg/dL con D11).
 3. **Cohorte virtual.** Los pacientes son el mismo modelo con efectos agregados; la realidad será más difícil. A los niños se les acotó $G_b$ a 100–140 mg/dL (basal bien titulada), porque el artículo estimó valores de 30 a 177 mg/dL según el día.
 4. **Escudo, dispersión de los escenarios y presupuesto de carbohidratos.** Son valores por defecto razonables, a acordar con el médico. El MPC usa más carbohidratos extra que la calculadora.
 5. **Supuestos del lazo cerrado:**
