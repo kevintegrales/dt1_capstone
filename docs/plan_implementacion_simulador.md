@@ -443,7 +443,7 @@ Los demás parámetros, incluidos los de ejercicio, quedan poblacionales. Para s
 4. **Incertidumbre** (C19): covarianza aproximada desde el jacobiano, intervalos de confianza y correlación entre $p_1$ y $p_3$, con aviso si $|\rho| > 0.95$. El MPC la usará para muestrear escenarios y el mundo de prueba para crear el paciente «real».
 5. **Validación «ajustar un día, predecir el siguiente», en dos modos** (C6):
    - **Modo artículo (*replay*):** día $d+1$ con $p_1$ y $p_3$ del día $d$; se reajustan $G_b$ y las comidas de $d+1$. Comparable con la Tabla 1.
-   - **Modo predicción:** todo fijo desde el día $d$; las comidas de $d+1$ usan valores de referencia. Por defecto, la mediana de las comidas ajustadas del paciente (decisión en D9). Es lo que verá el MPC.
+   - **Modo predicción:** todo fijo desde el día $d$; las comidas de $d+1$ usan valores de referencia. Por defecto, la mediana de las comidas ajustadas del paciente (decisión en D9). Es lo que verá el MPC. Desde D11 se recomienda ajustar con las comidas y $G_b$ comunes y usar esos mismos valores.
 6. **Re-ajuste cada 24 h:** ventana deslizante sobre la historia de un paciente (ajustar $d$, predecir $d+1$, avanzar). Solo días válidos según la plataforma.
 7. **Validación por tipo de sesión** (`validation.py`):
    - Estratos:
@@ -567,7 +567,7 @@ Si no alcanza el tiempo, basta con el glucagón y el desajuste de parámetros (P
 | Residuo anaeróbico muestreable $(A, T)$ | MPC, RL | No (se suma a la salida) | Fase 7 |
 | Efectos que el planificador no conoce | Evaluación de MPC y RL | Sí, pero solo en el mundo de prueba, apagados por defecto | Fase 9 |
 
-**Lo que no es del simulador y se construirá con el MPC o el RL:**
+**Lo que no es del simulador y se construirá con el MPC o el RL** (actualización: las piezas del MPC ya están en el paquete `mpc/`; ver `docs/plan_mpc.md` y `docs/mpc_explicado.md`. Queda el entorno Gymnasium y el currículo del RL):
 
 - escenarios con versión verdadera e informada de cada evento (error de carbohidratos por foto, hora de la dosis);
 - muestreador de pacientes virtuales y currículo (el RL puede partir de los 261 conjuntos de `params_T1D-V1_pred.csv` y de los ajustes personalizados);
@@ -644,6 +644,7 @@ Estructura prevista:
 | D8 | Parámetros del ruido del sensor para Libre 2 | Afectan lo que ven el MPC y el RL | ✅ **Tomada:** Breton-Kovatchev con los parámetros de simglucose (verificados en su código) y retardo de 10 min; calibrar con datos reales |
 | D9 | Cotas de personalización y valores de comida para el modo predicción | Ver C5 y C6 | ✅ **Tomada:** cotas de la Fase 6 y comidas futuras con la mediana del paciente. Tras medir la identificabilidad se agregó una configuración recomendada: ventana de 3 días con $p_1$ y $p_3$ comunes, más un resorte suave sobre las comidas (`RECOMMENDED_SETTINGS`) |
 | D10 | ¿Merge inmediato de cada fase al pasar sus pruebas, o revisión del equipo antes? | Ritmo de trabajo | ✅ **Tomada:** merge a `main` al terminar la implementación, con todas las pruebas en verde (instrucción del usuario) |
+| D11 | ¿Con qué parámetros se predice el día siguiente? | Modo predicción y MPC | ✅ **Tomada:** ajustar igual que se predice: 14 días con $f$, $\tau_m$ y $G_b$ comunes (`PREDICTION_SETTINGS`, `share_unknowns=True`). Con comidas libres el modelo predecía peor que una línea plana con los datos de HUPA-0027 (ver documento explicativo, Hallazgo 4) |
 
 ---
 

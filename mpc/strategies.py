@@ -67,8 +67,9 @@ class BaseStrategy:
         recent = last and t - max(last) < self.calc.rescue_every
         return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent)
 
-    def announce_meal(self, t, grams):
-        self.record.add_carbs(t, grams, "meal")
+    def announce_meal(self, t, grams, t_meal=None):
+        """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla)."""
+        self.record.add_carbs(t if t_meal is None else t_meal, grams, "meal")
 
     def applied(self, event, action):
         """El paciente siguió la recomendación: se registra lo que se hizo."""
@@ -139,9 +140,9 @@ class MPCStrategy(BaseStrategy):
         G, _ = self.estimator.forecast(self.cfg.alarm_lookahead, self.cfg.tau_d)
         return bool(np.min(G) < self.cfg.hypo)
 
-    def announce_meal(self, t, grams):
-        super().announce_meal(t, grams)
-        self.estimator.add_meal(t, grams)
+    def announce_meal(self, t, grams, t_meal=None):
+        super().announce_meal(t, grams, t_meal)
+        self.estimator.add_meal(t if t_meal is None else t_meal, grams)
 
     def applied(self, event, action):
         super().applied(event, action)

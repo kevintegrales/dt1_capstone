@@ -244,3 +244,15 @@ def test_injection_cap_never_blocks_a_meal_bolus():
 def test_no_micro_corrections_near_target():
     rec = record_with([140, 140, 140], 300)
     assert all(a.dose == 0 for a in _shield(Event("review", 300), rec).allowed)
+
+
+def test_rollout_stats_time_below_70_and_54():
+    from mpc.rollout import RolloutResult
+
+    G = np.full((1, 2, 101), 120.0)
+    G[0, 0, 1:21] = 60.0          # escenario 0: 20 de 100 min bajo 70 (ninguno bajo 54)
+    G[0, 1, 1:11] = 50.0          # escenario 1: 10 min bajo 70 y bajo 54
+    st = RolloutResult([Action()], G, np.zeros((1, 2)), np.zeros((1, 2)), np.zeros((1, 2))).stats()
+    assert st["tbr70_mean"][0] == pytest.approx((0.20 + 0.10) / 2)
+    assert st["tbr54_mean"][0] == pytest.approx((0.0 + 0.10) / 2)
+    assert st["tbr70_sd"][0] == pytest.approx(np.std([0.2, 0.1], ddof=1))

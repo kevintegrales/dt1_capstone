@@ -5,6 +5,8 @@
 - [`simulador_explicado.md`](simulador_explicado.md) ([PDF](simulador_explicado.pdf)): **qué se implementó y cómo funciona**, fase por fase, con figuras (en `figuras/`). Los PDF se regeneran con `bash scripts/build_pdf.sh`.
 - [`resultados_validacion.md`](resultados_validacion.md): resultados numéricos (generado por `scripts/validation_report.py`).
 - [`resultados_plataforma.md`](resultados_plataforma.md): validación con datos reales de la plataforma, HUPA-0027 (generado por `scripts/platform_validation.py`; solo agregados).
+- [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md): lo mismo en una segunda ventana de 90 días que no se usó para decidir (prueba independiente; `scripts/platform_validation.py --ventana 2`).
+- [`next_steps_prediction.pdf`](next_steps_prediction.pdf): plan de trabajo (en inglés) que llevó a la decisión D11; los resultados están en el Hallazgo 4 del documento explicativo.
 - [`plan_implementacion_simulador.md`](plan_implementacion_simulador.md): plan de implementación del simulador de Deichmann (modelo *vanilla* y luego las modificaciones del Informe de Avance), con las correcciones a la guía hecha con IA, lo que necesitarán el MPC y el RL, y las decisiones tomadas.
 
 ## MPC

@@ -384,10 +384,10 @@ def _make_result(problem, theta, sol):
 
 @dataclass
 class MultiDayFit:
-    """Ajuste de varios días con p1 y p3 compartidos (cada día con su Gb y sus comidas)."""
+    """Ajuste de varios días: p1 y p3 compartidos; Gb y comidas, propios o compartidos (ver :func:`fit_days`)."""
 
-    days: list                # FitResult por día (con p1 y p3 compartidos)
-    shared_names: list
+    days: list                # FitResult por día
+    shared_names: list        # "p1", "p3" y, si se comparten, "Gb", "f" y "tau"
     shared_values: np.ndarray
     shared_ci_low: np.ndarray
     shared_ci_high: np.ndarray
@@ -399,15 +399,43 @@ class MultiDayFit:
         """Parámetros del último día (los vigentes para predecir el siguiente)."""
         return self.days[-1].params
 
+    def shared(self, name, default=None):
+        """Valor de un parámetro compartido (p. ej. ``"f"`` o ``"tau"`` con comidas comunes)."""
+        return float(self.shared_values[self.shared_names.index(name)]) if name in self.shared_names else default
 
-def fit_days(days, base_params, settings=FitSettings(), warmup=None):
+
+def _global_key(name, day_index, share_meals, share_Gb):
+    """Nombre del parámetro en el vector común a todos los días."""
+    if name in ("p1", "p3") or (share_Gb and name == "Gb"):
+        return name
+    if share_meals and name.startswith(("f_", "tau_")):
+        return name.split("_")[0]
+    return f"{name}@{day_index}"
+
+
+def fit_days(days, base_params, settings=FitSettings(), warmup=None, share_meals=False, share_Gb=False):
     """Personaliza con varios días a la vez: p1 y p3 compartidos; Gb y comidas, propios de cada día.
 
     Con un solo día de CGM, p3 y la absorción de cada comida se compensan entre sí (una subida
     mayor se explica con más carbohidratos absorbidos o con menos sensibilidad). Varios días
     con p1 y p3 comunes determinan mejor la sensibilidad (ver documento explicativo).
+
+    Para **predecir** conviene ajustar igual que se predice (decisión D11): lo que no se
+    conocerá del día siguiente no debe quedar libre en el ajuste.
+
+    * ``share_meals``: un solo f y un solo tau_m para todas las comidas de la ventana (los que
+      se usarán para las comidas del día predicho). Con esta opción conviene no usar el resorte
+      sobre las comidas (``meal_prior_sd = None``): f y tau_m ya quedan bien determinados.
+    * ``share_Gb``: un solo Gb para toda la ventana.
+
+    Así p1, p3 y Gb absorben el comportamiento promedio de las comidas en vez de que cada comida
+    se ajuste a su día (lo que deja p1 ≈ 0 y una predicción peor que una línea plana).
+
+    Ojo: con registros de comidas imprecisos, f y p3 se achican (atenuación). Esos valores sirven
+    para pronosticar, no para dosificar: para decidir dosis, p3 debe salir del ajuste con
+    comidas libres (ver documento explicativo, Hallazgo 4).
     """
-    if len(days) == 1:
+    if len(days) == 1 and not (share_meals or share_Gb):
         single = fit_day(days[0], base_params, settings, warmup=warmup)
         idx = [single.names.index(k) for k in ("p1", "p3") if k in single.names]
         return MultiDayFit(days=[single], shared_names=[single.names[i] for i in idx],
@@ -416,17 +444,20 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None):
 
     problems = [DayProblem(day, base_params, settings, warmup=warmup if i == 0 else None)
                 for i, day in enumerate(days)]
-    shared = [k for k in ("p1", "p3") if k in problems[0].names]
-    blocks, layout, start = [], [], len(shared)
-    for prob in problems:
-        own = [k for k in prob.names if k not in shared]
-        blocks.append((start, start + len(own)))
-        # posición de cada nombre del día dentro del vector global
-        layout.append([shared.index(k) if k in shared else start + own.index(k) for k in prob.names])
-        start += len(own)
-    lo = np.empty(start)
-    hi = np.empty(start)
-    theta0 = np.empty(start)
+    keys, local_name, bounds, layout = [], {}, {}, []
+    for i, prob in enumerate(problems):
+        cols = []
+        for name in prob.names:
+            key = _global_key(name, i, share_meals, share_Gb)
+            if key not in keys:
+                keys.append(key)
+                local_name[key] = name  # para convertir θ a unidades (f_0 → f, etc.)
+                bounds[key] = prob.bounds[name]
+            cols.append(keys.index(key))
+        layout.append(np.array(cols, dtype=int))
+    shared = [k for k in keys if "@" not in k]
+    n = len(keys)
+    lo, hi, theta0 = np.empty(n), np.empty(n), np.empty(n)
     for prob, cols in zip(problems, layout):
         lo[cols], hi[cols], theta0[cols] = prob.lo, prob.hi, prob.theta0()
     theta0 = np.clip(theta0, lo, hi)
@@ -435,13 +466,19 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None):
         return np.concatenate([prob.residuals(theta[cols]) for prob, cols in zip(problems, layout)])
 
     def jacobian(theta):
-        rows = [prob.jacobian(theta[cols]) for prob, cols in zip(problems, layout)]
-        J = np.zeros((sum(r.shape[0] for r in rows), start))
-        r0 = 0
-        for Jd, cols in zip(rows, layout):
-            J[r0:r0 + Jd.shape[0], cols] = Jd
-            r0 += Jd.shape[0]
-        return J
+        """Diferencias finitas por parámetro común: un parámetro compartido se perturba una vez por día."""
+        rows = []
+        for prob, cols in zip(problems, layout):
+            used = np.unique(cols)
+            steps = 1e-6 * np.maximum(1.0, np.abs(theta[used]))
+            sign = np.where(theta[used] + steps > hi[used], -1.0, 1.0)
+            thetas = np.repeat(theta[None], len(used) + 1, axis=0)
+            thetas[np.arange(1, len(used) + 1), used] += sign * steps
+            r = prob.residuals_batch(thetas[:, cols])
+            Jd = np.zeros((r.shape[1], n))
+            Jd[:, used] = ((r[1:] - r[0]) / (sign * steps)[:, None]).T
+            rows.append(Jd)
+        return np.vstack(rows)
 
     rng = np.random.default_rng(settings.seed)
     starts = [theta0]
@@ -457,29 +494,37 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None):
             best = sol
     theta = best.x
 
-    # Incertidumbre de los parámetros compartidos con todos los días juntos
+    # Incertidumbre con todos los días juntos
     J = jacobian(theta)
     resid_data = np.concatenate([_make_result(prob, theta[cols], best).residuals for prob, cols in zip(problems, layout)])
-    s2 = float(np.sum(resid_data ** 2) / max(1, resid_data.size - start))
+    s2 = float(np.sum(resid_data ** 2) / max(1, resid_data.size - n))
     rho = _lag1_autocorr(resid_data)
     cov = s2 * (1 + rho) / (1 - rho) * np.linalg.pinv(J.T @ J)
+    se_all = np.sqrt(np.clip(np.diag(cov), 0.0, None))
     results = []
     for prob, cols in zip(problems, layout):
         res = _make_result(prob, theta[cols], best)
         res.cov_theta = cov[np.ix_(cols, cols)]
-        se = np.sqrt(np.clip(np.diag(res.cov_theta), 0.0, None))
+        se = se_all[cols]
         res.stderr = np.array([s * abs(_dvalue_dtheta(nm, v)) for nm, s, v in zip(res.names, se, res.values)])
         res.ci_low = np.array([max(_from_theta(nm, t - 1.96 * s), prob.bounds[nm][0])
                                for nm, t, s in zip(res.names, theta[cols], se)])
         res.ci_high = np.array([min(_from_theta(nm, t + 1.96 * s), prob.bounds[nm][1])
                                 for nm, t, s in zip(res.names, theta[cols], se)])
         results.append(res)
-    first = results[0]
-    idx = [first.names.index(k) for k in shared]
+
+    def shared_stat(offset):
+        out = []
+        for k in shared:
+            j = keys.index(k)
+            value = _from_theta(local_name[k], theta[j] + offset * se_all[j])
+            out.append(min(max(value, bounds[k][0]), bounds[k][1]))
+        return np.array(out)
+
     all_model = np.concatenate([r.residuals + p.cgm for r, p in zip(results, problems)])
     all_obs = np.concatenate([p.cgm for p in problems])
-    return MultiDayFit(days=results, shared_names=shared, shared_values=first.values[idx],
-                       shared_ci_low=first.ci_low[idx], shared_ci_high=first.ci_high[idx],
+    return MultiDayFit(days=results, shared_names=shared, shared_values=shared_stat(0.0),
+                       shared_ci_low=shared_stat(-1.96), shared_ci_high=shared_stat(1.96),
                        rmsd=rmsd(all_model, all_obs), mard=mard(all_model, all_obs))
 
 
@@ -487,6 +532,11 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None):
 PAPER_SETTINGS = FitSettings(use_sensor_delay=False)            # como el artículo: 1 día, comidas libres
 RECOMMENDED_SETTINGS = FitSettings(meal_prior_sd=(0.3, 0.4))    # con resorte sobre las comidas
 RECOMMENDED_WINDOW_DAYS = 3                                     # días que se ajustan juntos (p1, p3 comunes)
+# Para pronosticar (decisión D11): ventana de 14 días con comidas y Gb comunes, sin resorte
+# (fit_days(..., share_meals=True, share_Gb=True)). Ver docs/resultados_plataforma.md. Para dosificar,
+# p3 sale de RECOMMENDED_SETTINGS (con comidas libres), no de aquí.
+PREDICTION_SETTINGS = FitSettings()
+PREDICTION_WINDOW_DAYS = 14
 
 
 def meal_prior(fits, exclude_suspicious=True):

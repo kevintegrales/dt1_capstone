@@ -6,10 +6,12 @@ de prueba. Cada día se genera con una semilla y es el mismo para todas las estr
 comidas, error de la foto, ejercicio real, paciente «real» y ruido del sensor.
 
 Estrategias: la calculadora calibrada (línea base); el MPC con ε = 5 % (el valor de la
-Propuesta); el MPC con el ε elegido (``--eps``); y, como ablación, ese MPC sin filtro de
-Kalman (solo reconstrucción, con el nivel ajustado a cada lectura).
+Propuesta) y con otros ε (``--eps``); como ablación, el MPC sin filtro de Kalman (solo
+reconstrucción, con el nivel ajustado a cada lectura); el MPC con la restricción en el tiempo
+esperado bajo 70 (decisión M26); y, con ``--prebolo``, las mismas con las comidas anunciadas
+20 min antes de comer (decisión M25).
 
-Uso:  python scripts/mpc_evaluation.py [--dias 2] [--eps 0.2] [--sin-ablacion] [--procesos N]
+Uso:  python scripts/mpc_evaluation.py [--dias 2] [--eps 0.2,0.4] [--sin-ablacion] [--sin-prebolo] [--procesos N]
 Escribe docs/resultados_mpc.md y docs/figuras/mpc_*.png.
 """
 
@@ -57,32 +59,46 @@ def anaerobic_library(seed):
     return lib
 
 
-def strategies(p, k, eps_list, ablation):
+PREBOLUS = ", pre-bolo"
+PREBOLUS_LEAD = 20   # min de anticipación del anuncio (decisión M25)
+
+
+def strategies(p, k, eps_list, ablation, prebolus):
+    """[(estrategia, anticipación del anuncio de comidas [min])]."""
     lib = anaerobic_library(1000 + k)
-    out = [CalculatorStrategy(p)]
-    for eps in (0.05,) + tuple(e for e in eps_list if e != 0.05):
-        strat = MPCStrategy(p, cfg=MPCConfig(epsilon=eps), anaerobic=lib)
-        strat.name = f"MPC (ε = {100 * eps:g} %)"
-        out.append(strat)
+
+    def mpc(name, cfg, **kw):
+        strat = MPCStrategy(p, cfg=cfg, anaerobic=lib, **kw)
+        strat.name = name
+        return strat
+
+    eps_all = (0.05,) + tuple(e for e in eps_list if e != 0.05)
+    out = [(CalculatorStrategy(p), 0)]
+    out += [(mpc(f"MPC (ε = {100 * e:g} %)", MPCConfig(epsilon=e)), 0) for e in eps_all]
     if ablation:
-        eps = eps_list[0]
-        abl = MPCStrategy(p, cfg=MPCConfig(epsilon=eps), estimator=replace(EstimatorSettings(), mode="level"),
-                          anaerobic=lib)
-        abl.name = f"MPC (ε = {100 * eps:g} %) sin UKF"
-        out.append(abl)
+        e = eps_list[0]
+        out.append((mpc(f"MPC (ε = {100 * e:g} %) sin UKF", MPCConfig(epsilon=e),
+                        estimator=replace(EstimatorSettings(), mode="level")), 0))
+    out.append((mpc("MPC (TBR ≤ 4 %)", MPCConfig(constraint="tbr")), 0))
+    if prebolus:
+        calc = CalculatorStrategy(p)
+        calc.name = "calculadora" + PREBOLUS
+        out.append((calc, PREBOLUS_LEAD))
+        out += [(mpc(f"MPC (ε = {100 * e:g} %){PREBOLUS}", MPCConfig(epsilon=e)), PREBOLUS_LEAD) for e in eps_list]
+        out.append((mpc("MPC (TBR ≤ 4 %)" + PREBOLUS, MPCConfig(constraint="tbr")), PREBOLUS_LEAD))
     return out
 
 
 def one_day(task):
     """Un día de un paciente con todas las estrategias (se ejecuta en un proceso aparte)."""
-    k, calc, j, stype, day, eps, ablation = task
+    k, calc, j, stype, day, eps, ablation, prebolus = task
     p = cohort()[k].with_calc(calc)
     # Semillas distintas de las usadas para elegir ε y de las de calibración: días nunca vistos.
     seed = 500_000 + 10_000 * (k + 1) + 100 * j + day
     real = real_patient(p, np.random.default_rng([seed, 1]))
     plan = make_day_plan(np.random.default_rng([seed, 2]), p, stype, seed=seed)
-    return [(p.name, stype, day, strat.name, run_day(p, real, strat, plan), plan)
-            for strat in strategies(p, k, eps, ablation)]
+    return [(p.name, stype, day, strat.name, run_day(p, real, strat, plan, announce_lead=lead), plan)
+            for strat, lead in strategies(p, k, eps, ablation, prebolus)]
 
 
 def main():
@@ -90,6 +106,7 @@ def main():
     ap.add_argument("--dias", type=int, default=2, help="días por paciente y tipo de sesión")
     ap.add_argument("--eps", default="0.2,0.4", help="valores de ε a evaluar además del 5 %% de la Propuesta")
     ap.add_argument("--sin-ablacion", action="store_true")
+    ap.add_argument("--sin-prebolo", action="store_true")
     ap.add_argument("--pacientes", type=int, default=None, help="solo los primeros N pacientes (pruebas rápidas)")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     args = ap.parse_args()
@@ -103,7 +120,7 @@ def main():
         calib[p.name] = (calc, [r for r in table if r["icr"] == calc.icr and r["cf"] == calc.cf][0])
         for j, stype in enumerate(SESSION_TYPES):
             for day in range(args.dias):
-                tasks.append((k, calc, j, stype, day, args.eps, not args.sin_ablacion))
+                tasks.append((k, calc, j, stype, day, args.eps, not args.sin_ablacion, not args.sin_prebolo))
     print(f"calibración lista ({time.time() - t_start:.0f} s); {len(tasks)} días a simular", flush=True)
     runs, examples = [], {}
     # «spawn»: el proceso principal ya usó numba (OpenMP) al calibrar, y fork() no es seguro después.
@@ -151,8 +168,12 @@ def write_report(args, patients, runs, calib, elapsed):
         "",
         "Estrategias: la calculadora calibrada (línea base); el MPC con ε = 5 %, el valor de la Propuesta; "
         "el MPC con " + ", ".join(f"ε = {100 * e:g} %" for e in args.eps)
-        + (f" y, como ablación, el MPC con ε = {100 * args.eps[0]:g} % sin filtro de Kalman (solo reconstrucción "
-           "con el nivel ajustado a cada lectura)." if not args.sin_ablacion else ".")
+        + (f"; como ablación, el MPC con ε = {100 * args.eps[0]:g} % sin filtro de Kalman (solo reconstrucción "
+           "con el nivel ajustado a cada lectura)" if not args.sin_ablacion else "")
+        + "; y el MPC que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte."
+        + ("" if args.sin_prebolo else f" Las estrategias marcadas «{PREBOLUS.strip(', ')}» reciben el anuncio de cada "
+           f"comida {PREBOLUS_LEAD} min antes de comer (las demás, al comer) y se comparan contra la calculadora "
+           "con pre-bolo.")
         + " Los días evaluados usan semillas distintas de las usadas para elegir ε y para calibrar la calculadora.",
         "",
         "## 1. Calculadora calibrada (línea base)",
@@ -186,11 +207,11 @@ def write_report(args, patients, runs, calib, elapsed):
               "| Paciente | Estrategia | Metas clínicas | Más TIR que la calculadora | Sin más hipoglicemia | Cumple |",
               "|---|---|---|---|---|---|"]
     n_ok = defaultdict(int)
-    base = "calculadora"
     for name in names:
         for s in strat_names:
             m = success[name][s]
             goals = m["tbr70_pct"] <= 4 and m["tbr54_pct"] <= 1 and m["tar180_pct"] <= 25
+            base = "calculadora" + (PREBOLUS if s.endswith(PREBOLUS) else "")
             if s == base:
                 lines.append(f"| {name} | {s} | {'sí' if goals else 'no'} | — | — | {'sí' if goals else 'no'} |")
                 n_ok[s] += goals
@@ -240,6 +261,8 @@ def write_report(args, patients, runs, calib, elapsed):
                      f"{100 * np.mean([d['carbohidratos'] > 0 for d in ds]):.0f} | "
                      f"{fmt(np.mean(doses) if doses else float('nan'))} |")
     lines += ["", "![Ejemplo](figuras/mpc_ejemplo.png)", "", "![Por paciente](figuras/mpc_pacientes.png)", ""]
+    if any(n.endswith(PREBOLUS) for n in strat_names):
+        lines += ["![Con pre-bolo](figuras/mpc_prebolo.png)", ""]
     DOC.write_text("\n".join(lines))
     print(f"  {DOC.relative_to(ROOT)}")
 
@@ -247,26 +270,38 @@ def write_report(args, patients, runs, calib, elapsed):
 def make_figures(runs, examples, patients):
     import matplotlib.pyplot as plt
     from matplotlib.ticker import FuncFormatter
-    from _style import AQUA, BLUE, RAMP3, REF, SHADE, save, setup
+    from _style import AQUA, BLUE, ORANGE, RAMP3, REF, SHADE, save, setup
 
     setup()
     strat_names = list(dict.fromkeys(r[3] for r in runs))
-    mpc_eps = [n for n in strat_names if n.startswith("MPC") and "sin UKF" not in n]
-    ramp = RAMP3 if len(mpc_eps) == 3 else [BLUE] * len(mpc_eps)   # ε es ordinal: un tono, de claro a oscuro
-    colors = {"calculadora": REF, **dict(zip(mpc_eps, ramp))}
-    colors.update({n: AQUA for n in strat_names if "sin UKF" in n})
+
+    def color(name):
+        base = name.replace(PREBOLUS, "")
+        if base == "calculadora":
+            return REF
+        if "sin UKF" in base:
+            return AQUA
+        if "TBR" in base:
+            return ORANGE
+        eps = [n for n in dict.fromkeys(x.replace(PREBOLUS, "") for x in strat_names)
+               if n.startswith("MPC (ε") and "sin UKF" not in n]
+        ramp = RAMP3 if len(eps) == 3 else [BLUE] * len(eps)   # ε es ordinal: un tono, de claro a oscuro
+        return dict(zip(eps, ramp)).get(base, BLUE)
+
     clock = FuncFormatter(lambda x, _: f"{x % 24:.0f}:00")
-    if examples:
+    shown = [n for n in examples if not n.endswith(PREBOLUS) and "sin UKF" not in n and "5 %" not in n]
+    if shown:
         fig, ax = plt.subplots(figsize=(10, 3.6))
         ax.axhspan(70, 180, color="#eef5ee", zorder=0, lw=0)
-        plan = next(iter(examples.values()))[1]
+        plan = examples[shown[0]][1]
         for s in plan.actual:
             ax.axvspan(6 + s.t_start / 60, 6 + s.t_end / 60, color=SHADE, zorder=0, lw=0)
         for m in plan.meals:
             ax.axvline(6 + m.t / 60, color=REF, lw=0.8, ls=":")
-        for name, (out, _) in examples.items():
+        for name in shown:
+            out = examples[name][0]
             hours = 6 + np.arange(len(out.G)) / 60
-            ax.plot(hours, out.G, label=name, color=colors.get(name, BLUE), lw=1.6)
+            ax.plot(hours, out.G, label=name, color=color(name), lw=1.6)
         ax.xaxis.set_major_formatter(clock)
         ax.set_xlabel("hora del día (líneas punteadas: comidas; banda gris: ejercicio)")
         ax.set_ylabel("glucosa en sangre [mg/dL]")
@@ -276,25 +311,32 @@ def make_figures(runs, examples, patients):
         save(fig, "mpc_ejemplo.png")
 
     names = [p.name for p in patients]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.4))
-    width = 0.8 / len(strat_names)
-    for i, s in enumerate(strat_names):
-        tir = [pooled(runs, patient=n, strategy=s)[0]["tir_pct"] for n in names]
-        tbr = [pooled(runs, patient=n, strategy=s)[0]["tbr70_pct"] for n in names]
-        x = np.arange(len(names)) + (i - (len(strat_names) - 1) / 2) * width
-        axes[0].bar(x, tir, width, label=s, color=colors.get(s, BLUE))
-        axes[1].bar(x, tbr, width, label=s, color=colors.get(s, BLUE))
-    axes[0].set_ylabel("TIR 70–180 [%]")
-    axes[0].set_title("Tiempo en rango (más es mejor)")
-    axes[1].set_ylabel("TBR < 70 [%]")
-    axes[1].set_title("Tiempo bajo 70 (meta ≤ 4 %, línea)")
-    axes[1].axhline(4, color=REF, lw=1, ls="--")
-    for ax in axes:
-        ax.set_xticks(np.arange(len(names)))
-        ax.set_xticklabels(names, rotation=20)
-    axes[1].legend(loc="upper right")
-    fig.tight_layout()
-    save(fig, "mpc_pacientes.png")
+    groups = [("mpc_pacientes.png", [n for n in strat_names if not n.endswith(PREBOLUS)], "comidas anunciadas al comer"),
+              ("mpc_prebolo.png", [n for n in strat_names if n.endswith(PREBOLUS)],
+               f"comidas anunciadas {PREBOLUS_LEAD} min antes (pre-bolo)")]
+    for fname, group, subtitle in groups:
+        if not group:
+            continue
+        fig, axes = plt.subplots(1, 2, figsize=(11, 3.4))
+        width = 0.8 / len(group)
+        for i, s in enumerate(group):
+            tir = [pooled(runs, patient=n, strategy=s)[0]["tir_pct"] for n in names]
+            tbr = [pooled(runs, patient=n, strategy=s)[0]["tbr70_pct"] for n in names]
+            x = np.arange(len(names)) + (i - (len(group) - 1) / 2) * width
+            label = s.replace(PREBOLUS, "")
+            axes[0].bar(x, tir, width, label=label, color=color(s))
+            axes[1].bar(x, tbr, width, label=label, color=color(s))
+        axes[0].set_ylabel("TIR 70–180 [%]")
+        axes[0].set_title(f"Tiempo en rango ({subtitle})")
+        axes[1].set_ylabel("TBR < 70 [%]")
+        axes[1].set_title("Tiempo bajo 70 (meta ≤ 4 %, línea)")
+        axes[1].axhline(4, color=REF, lw=1, ls="--")
+        for ax in axes:
+            ax.set_xticks(np.arange(len(names)))
+            ax.set_xticklabels(names, rotation=20)
+        axes[1].legend(loc="upper right", fontsize=7)
+        fig.tight_layout()
+        save(fig, fname)
 
 
 if __name__ == "__main__":

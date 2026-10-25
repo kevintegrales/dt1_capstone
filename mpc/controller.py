@@ -18,19 +18,28 @@ Se resuelve por enumeración, en dos etapas:
    nada certifica, se recomienda la más segura y se avisa (decisión M6).
 
 Con cero violaciones en n escenarios, la cota es ≈ 3/n: con 200 queda en 1.5 %.
+
+Variante (``MPCConfig.constraint = "tbr"``, decisión M26): en vez de la probabilidad de un
+evento, se restringe el **tiempo esperado** bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte,
+las metas del consenso, con una cota t de Student al 95 % sobre los 200 escenarios.
 """
 
 import time
 from dataclasses import dataclass, field
 
 import numpy as np
-from scipy.stats import beta
+from scipy.stats import beta, t as student_t
 
 from .actions import enumerate_actions
 from .calculator import bolus_units, meal_reduction
 from .rollout import rollout
 from .scenarios import sample_scenarios
 from .shield import apply_shield
+
+
+def mean_upper(mean, sd, n, confidence=0.95):
+    """Cota superior unilateral de una media con n escenarios (t de Student)."""
+    return np.asarray(mean) + student_t.ppf(confidence, max(n - 1, 1)) * np.asarray(sd) / np.sqrt(n)
 
 
 def clopper_pearson_upper(k, n, confidence=0.95):
@@ -45,7 +54,7 @@ class Decision:
     event: object
     action: object
     certified: bool
-    p_hypo_upper: float          # cota de P(G < 70) con los escenarios de certificación
+    p_hypo_upper: float          # cota de lo restringido: P(evento) o tiempo esperado bajo 70 (modo "tbr")
     J: float                     # minutos esperados sobre 180 en el horizonte
     risk: float                  # riesgo de Kovatchev medio
     horizon: int
@@ -99,9 +108,7 @@ class MPCController:
         n_sims += len(actions) * cfg.n_scenarios
         st1 = res1.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
         hard_ok = st1["nominal_min"] >= cfg.severe
-        screen_max = (cfg.screen_max_violations if cfg.screen_max_violations is not None
-                      else max(1, int(cfg.epsilon * cfg.n_scenarios)))
-        screen_ok = hard_ok & (st1["violations"] <= screen_max)
+        screen_ok = hard_ok & self._screen(st1)
         order = sorted(range(len(actions)), key=lambda i: (not screen_ok[i], not hard_ok[i], st1["J"][i],
                                                           st1["risk"][i], actions[i].dose, actions[i].carbs,
                                                           actions[i].delay))
@@ -121,7 +128,8 @@ class MPCController:
                 chosen = min(ok, key=lambda i: self._key(evaluated[i], actions[i]))
             rounds += 1
         if chosen is None:  # las más seguras de la etapa 1
-            safest = sorted(range(len(actions)), key=lambda i: (st1["violations"][i], -st1["nominal_min"][i],
+            danger = st1["tbr70_mean"] if cfg.constraint == "tbr" else st1["violations"]
+            safest = sorted(range(len(actions)), key=lambda i: (danger[i], -st1["nominal_min"][i],
                                                                st1["J"][i], actions[i].dose))
             batch = [i for i in safest if i not in evaluated][:cfg.top_k]
             n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event)
@@ -152,15 +160,39 @@ class MPCController:
         res = rollout([actions[i] for i in batch], scen2, problem, self.calc, cfg, self.config, carbs_tau,
                       rescue_now=event.kind == "alarm")
         st = res.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
-        upper = clopper_pearson_upper(st["violations"], cfg.n_certify, cfg.confidence)
+        upper, safe = self._certificate(st, cfg.n_certify)
         for j, i in enumerate(batch):
             evaluated[i] = {"J": st["J"][j], "risk": st["risk"][j], "violations": int(st["violations"][j]),
                             "severe": int(st["severe"][j]), "nominal_min": float(st["nominal_min"][j]),
-                            "upper": float(upper[j]),
-                            "certified": bool(upper[j] < cfg.epsilon and st["nominal_min"][j] >= cfg.severe),
+                            "upper": float(upper[j]), "tbr70": float(st["tbr70_mean"][j]),
+                            "certified": bool(safe[j] and st["nominal_min"][j] >= cfg.severe),
                             "insulin": float(res.insulin[j].mean()), "carbs": float(res.carbs[j].mean()),
                             "G": res.G[j]}
         return len(batch) * cfg.n_certify
+
+    def _screen(self, st):
+        """Etapa 1 (20 escenarios): ¿la acción parece cumplir la restricción?"""
+        cfg = self.cfg
+        if cfg.constraint == "tbr":
+            return (st["tbr70_mean"] <= cfg.tbr70_max) & (st["tbr54_mean"] <= cfg.tbr54_max)
+        screen_max = (cfg.screen_max_violations if cfg.screen_max_violations is not None
+                      else max(1, int(cfg.epsilon * cfg.n_scenarios)))
+        return st["violations"] <= screen_max
+
+    def _certificate(self, st, n):
+        """Etapa 2: cota superior al 95 % de lo que se restringe, y si cumple.
+
+        * ``"event"``: probabilidad de un evento de hipoglicemia (Clopper–Pearson) < ε.
+        * ``"tbr"``: fracción esperada del horizonte bajo 70 y bajo 54 (t de Student) bajo sus metas
+          (decisión M26). Se devuelve la cota del tiempo bajo 70.
+        """
+        cfg = self.cfg
+        if cfg.constraint == "tbr":
+            up70 = mean_upper(st["tbr70_mean"], st["tbr70_sd"], n, cfg.confidence)
+            up54 = mean_upper(st["tbr54_mean"], st["tbr54_sd"], n, cfg.confidence)
+            return up70, (up70 < cfg.tbr70_max) & (up54 < cfg.tbr54_max)
+        upper = clopper_pearson_upper(st["violations"], n, cfg.confidence)
+        return upper, upper < cfg.epsilon
 
     @staticmethod
     def _key(ev, action):
@@ -182,13 +214,21 @@ def explain(dec, cfg):
     head = f"{dec.event.label.capitalize()}: {a.describe()}."
     body = (f" Con esta acción, la glucosa prevista se mantiene entre {lo:.0f} y {hi:.0f} mg/dL en las próximas "
             f"{hours:.1f} h (80 % de los escenarios); tiempo esperado sobre {cfg.hyper:.0f}: {dec.J:.0f} min.")
-    event = f"una hipoglicemia ({cfg.hypo_min_duration} min o más bajo {cfg.hypo:.0f} mg/dL)"
-    if dec.certified:
-        risk = (f" Probabilidad de {event}: menor que {100 * dec.p_hypo_upper:.1f} % "
-                f"(cota al {100 * cfg.confidence:.0f} %).")
+    if cfg.constraint == "tbr":
+        what = f"tiempo esperado bajo {cfg.hypo:.0f} mg/dL en las próximas {hours:.1f} h"
+        if dec.certified:
+            risk = f" {what.capitalize()}: menor que {100 * dec.p_hypo_upper:.1f} % (cota al {100 * cfg.confidence:.0f} %)."
+        else:
+            risk = (f" Atención: ninguna opción cumple la meta de seguridad; esta es la más segura ({what}: hasta "
+                    f"{100 * dec.p_hypo_upper:.0f} %). Revise la glucosa pronto.")
     else:
-        risk = (f" Atención: ninguna opción cumple la meta de seguridad; esta es la más segura (cota de "
-                f"{100 * dec.p_hypo_upper:.0f} % de {event}). Revise la glucosa pronto.")
+        event = f"una hipoglicemia ({cfg.hypo_min_duration} min o más bajo {cfg.hypo:.0f} mg/dL)"
+        if dec.certified:
+            risk = (f" Probabilidad de {event}: menor que {100 * dec.p_hypo_upper:.1f} % "
+                    f"(cota al {100 * cfg.confidence:.0f} %).")
+        else:
+            risk = (f" Atención: ninguna opción cumple la meta de seguridad; esta es la más segura (cota de "
+                    f"{100 * dec.p_hypo_upper:.0f} % de {event}). Revise la glucosa pronto.")
     extra = ""
     if dec.notes:
         extra = " Reglas activas: " + "; ".join(dec.notes) + "."
