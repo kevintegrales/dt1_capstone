@@ -1,6 +1,6 @@
 # Resultados con datos de la plataforma (ventana 2)
 
-> Generado por `scripts/platform_validation.py --ventana 2` el 2026-10-25 (12 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
+> Generado por `scripts/platform_validation.py --ventana 2` el 2026-10-25 (26 min). No editar a mano. Solo resultados agregados: ningún dato crudo del paciente está en el repositorio.
 
 **Paciente:** `HUPA-0027` (único autorizado para IA en la plataforma a la fecha). **Datos:** Hidalgo, J. I., Alvarado, J., Botella, M., Aramendi, A., Velasco, J. M., & Garnica, O. (2024). HUPA-UCM Diabetes Dataset (V1). Mendeley Data. https://doi.org/10.17632/3hbcscwz44.1 Licencia CC BY 4.0.
 
@@ -48,12 +48,14 @@ Fracción de días bajo la meta RMSD < 25 mg/dL: modo artículo 55 %; predicció
 
 RMSD [mg/dL] juntando todos los días predichos; orígenes cada 30 min. Las dos últimas columnas no usan el modelo.
 
-| Horizonte [min] | modelo D11 (nivel + tendencia) | modelo D11 (solo nivel) | modelo anterior (3 días, solo nivel) | persistencia | tendencia de las lecturas |
-|---|---|---|---|---|---|
-| 30 | 17.8 | 19.8 | 24.8 | 19.3 | 17.4 |
-| 60 | 29.4 | 30.8 | 40.2 | 31.2 | 30.4 |
-| 120 | 39.9 | 40.6 | 56.5 | 44.8 | 44.8 |
-| 240 | 45.5 | 45.6 | 71.4 | 57.4 | 58.2 |
+| Horizonte [min] | modelo D11 (nivel + tendencia) | modelo D11 + filtro de Kalman del MPC | modelo D11 (solo nivel) | modelo anterior (3 días, solo nivel) | persistencia | tendencia de las lecturas |
+|---|---|---|---|---|---|---|
+| 30 | 17.8 | 16.7 | 19.8 | 24.8 | 19.3 | 17.4 |
+| 60 | 29.4 | 28.5 | 30.8 | 40.2 | 31.2 | 30.4 |
+| 120 | 39.9 | 39.5 | 40.6 | 56.5 | 44.8 | 44.8 |
+| 240 | 45.5 | 45.5 | 45.6 | 71.4 | 57.4 | 58.2 |
+
+«modelo D11 + filtro de Kalman del MPC» parte del estado que estima el filtro de Kalman del MPC (`mpc/estimation.py`: nivel, tendencia por la perturbación d y sensibilidad), con los mismos parámetros y entradas que el modelo D11 y la configuración para lecturas cada 15 min (`mpc.config.PLATFORM_15MIN`: R = 4², ruido de d de 0.8 mg/kg/min por √min y d que se apaga en 15 min).
 
 ## 5. Parámetros
 
