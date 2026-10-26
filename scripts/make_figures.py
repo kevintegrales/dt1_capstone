@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tests"))
 
 import matplotlib.pyplot as plt  # noqa: E402
-from _style import (AQUA, BLUE, INK2, ORANGE, RAMP3, REF, REF_DARK, SEQ, hline, hours_axis, save,  # noqa: E402
+from _style import (AQUA, BLUE, GRID, INK2, ORANGE, RAMP3, REF, REF_DARK, SEQ, hline, hours_axis, save,  # noqa: E402
                     setup, shade)
 from helpers import run_fig4  # noqa: E402
 
@@ -89,28 +89,75 @@ def fig_full_day():
     save(fig, "fig4_dia_completo.png")
 
 
+def _inputs_axis(ax, label, top, show):
+    """Eje derecho para las entradas (carbohidratos, insulina administrada), sin grilla propia."""
+    tw = ax.twinx()
+    tw.grid(False)
+    tw.set_ylim(0, top)
+    if show:
+        tw.spines["right"].set_visible(True)
+        tw.spines["right"].set_color(GRID)
+        tw.set_ylabel(label, color=INK2)
+    else:
+        tw.tick_params(right=False, labelright=False)
+    return tw
+
+
 def fig_children():
-    fig, axes = plt.subplots(2, 2, figsize=(11, 5.2), sharey=True)
-    for r, patient in enumerate((3, 5)):
-        for c, day in enumerate((1, 2)):
-            ax = axes[r, c]
-            case = ds.patient_day_case(patient, day)
-            dd = ds.patient_day_data(patient, day)
+    """Fig. 5: por día, glucosa y carbohidratos, insulina y sus entradas, acelerómetro e intensidad Y."""
+    cols = [(p, d) for p in (3, 5) for d in (1, 2)]
+    raws = {pd_: ds.patient_day_raw(*pd_)[1] for pd_ in cols}
+    cho_top = 1.15 * max(r["meal"].max() for r in raws.values()) / 1e3
+    bolus_top = 1.15 * max(r["u"].max() for r in raws.values()) / 1e6
+    fig, axes = plt.subplots(3, 4, figsize=(12, 7.2), sharex=True, sharey="row",
+                             gridspec_kw={"height_ratios": [1.5, 1, 1]})
+    twins = [[None] * 4, [None] * 4]  # ejes derechos (entradas) de las dos primeras filas
+    for c, (patient, day) in enumerate(cols):
+        case = ds.patient_day_case(patient, day)
+        dd = ds.patient_day_data(patient, day)
+        inp = raws[(patient, day)]
+        ref = ds.load_reference_output("patients", case.name)
+        res = simulate(case.x0, case.params, case.inputs)
+        t = np.arange(res.G.shape[1])
+        ax_g, ax_i, ax_y = axes[:, c]
+        for ax in axes[:, c]:
             for a, b, _ in dd.sessions:
                 shade(ax, a, b)
-            ref = ds.load_reference_output("patients", case.name)
-            ours = simulate(case.x0, case.params, case.inputs).G[0]
-            ax.plot(ref["G"], color=REF, lw=4.5, label="código original")
-            ax.plot(ours, color=BLUE, lw=1.6, label="nuestra implementación")
-            ax.plot(case.data["time"], case.data["Glc"], "o", ms=2.2, color=ORANGE, label="CGM", zorder=5)
-            hline(ax, 70)
-            hours_axis(ax, start_hour=0)
-            ax.set_title(f"niño #{patient} · día {day}")
-            if c == 0:
-                ax.set_ylabel("glucosa [mg/dL]")
-    axes[0, 0].legend(loc="upper left")
+
+        # Glucosa: CGM, código original, nuestra implementación; carbohidratos a la derecha
+        ax_g.plot(ref["G"], color=REF, lw=4.5, label="código original")
+        ax_g.plot(t, res.G[0], color=BLUE, lw=1.6, label="nuestra implementación")
+        ax_g.plot(case.data["time"], case.data["Glc"], "o", ms=2.2, color=ORANGE, label="CGM", zorder=5)
+        hline(ax_g, 70)
+        ax_g.set_title(f"niño #{patient} · día {day}")
+        tw = twins[0][c] = _inputs_axis(ax_g, "CHO [g]", cho_top, c == 3)
+        k = np.nonzero(inp["meal"].to_numpy())[0]
+        tw.vlines(k, 0, inp["meal"].to_numpy()[k] / 1e3, color=AQUA, lw=2.2, label="carbohidratos")
+
+        # Insulina plasmática modelada; bolos y basal a la derecha
+        ax_i.plot(ref["I"], color=REF, lw=4.5)
+        ax_i.plot(t, res.state("I")[0], color=BLUE, lw=1.6, label="insulina plasmática I")
+        tw = twins[1][c] = _inputs_axis(ax_i, "bolo [U] · basal [U/h]", bolus_top, c == 3)
+        u = inp["u"].to_numpy()
+        k = np.nonzero(u)[0]
+        tw.vlines(k, 0, u[k] / 1e6, color=AQUA, lw=2.2, label="bolos")
+        tw.plot(inp["time"], inp["ub"] * 60 / 1e6, color=AQUA, lw=1.4, ls="--", label="basal")
+
+        # Acelerómetro (por minuto) e intensidad filtrada Y que usa el modelo
+        ax_y.plot(ref["Y"], color=REF, lw=4.5)
+        ax_y.plot(t, res.state("Y")[0], color=BLUE, lw=1.6, label="intensidad modelada Y")
+        ax_y.plot(inp["time"], inp["AC"], color=INK2, lw=0.8, ls=":", label="acelerómetro AC", zorder=4)
+        hours_axis(ax_y, start_hour=0)
+
+    axes[0, 0].set_ylabel("glucosa [mg/dL]")
+    axes[1, 0].set_ylabel("insulina [μU/mL]")
+    axes[2, 0].set_ylabel("AC, Y [counts/min]")
+    for row in range(3):
+        handles, labels = axes[row, 0].get_legend_handles_labels()
+        h2, l2 = twins[row][0].get_legend_handles_labels() if row < 2 else ([], [])
+        axes[row, 0].legend(handles + h2, labels + l2, loc="upper left", fontsize=7)
     fig.suptitle("Fig. 5 reproducida: replay de 24 h con los parámetros personalizados del artículo "
-                 "(gris claro = actividad física)", fontsize=10, y=1.0)
+                 "(gris claro = actividad física; gris grueso = código original)", fontsize=10, y=1.0)
     fig.tight_layout()
     save(fig, "ninos_replay.png")
 

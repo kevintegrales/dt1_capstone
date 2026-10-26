@@ -178,7 +178,10 @@ algo falla más adelante, así sabemos que el error no está en la base.
 
 ![Niños](figuras/ninos_replay.png)
 
-*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. El RMSD y el
+*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. Como en el
+artículo, cada día tiene tres paneles: glucosa con los carbohidratos consumidos; insulina
+plasmática modelada con los bolos y la basal; y acelerómetro con la intensidad modelada $Y$.
+En los tres, nuestra implementación (azul) va encima del código original (gris grueso). El RMSD y el
 MARD de los 10 días coinciden con la Tabla 1 del artículo. La única excepción es el niño #5,
 día 2: 42.0 en vez de 43.1 mg/dL. El propio código original da 42.0, así que es una
 diferencia del artículo, no nuestra.*
