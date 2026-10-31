@@ -56,10 +56,12 @@ def test_stock_reserves_injections_for_pending_meals():
     # el bolo de la cena sí se permite (usa la inyección reservada)
     res = apply_shield([Action(4.0, 0.0)], Event("meal", 600, meal_grams=40.0), rec, STOCK, CALC)
     assert res.allowed
-    # con 8 bolos, ni el de una comida
+    # con 8 bolos, una corrección ya no; el bolo de una comida nunca se bloquea (M8)
     rec.add_bolus(500, 1.0)
-    res = apply_shield([Action(4.0, 0.0)], Event("meal", 600, meal_grams=40.0), rec, STOCK, CALC)
+    res = apply_shield([Action(2.0, 0.0)], ev, rec, replace(STOCK, min_gap_correction=0), CALC)
     assert not res.allowed and "agotado" in list(res.blocked.values())[0]
+    res = apply_shield([Action(4.0, 0.0)], Event("meal", 600, meal_grams=40.0), rec, STOCK, CALC)
+    assert res.allowed
 
 
 def test_stock_day_starts_at_six_not_midnight():
@@ -141,3 +143,14 @@ def test_oracle_day_announces_true_grams_and_runs_with_test_world_twin():
                       model_config=ModelConfig.test_world())
     mpc.start(plan.tod0, G0=120.0)
     assert mpc.estimator.config.glucagon and mpc.controller.config.circadian
+
+
+def test_base_policy_does_not_count_on_snacks_the_stock_would_block():
+    p = cohort()[5]
+    s = MPCStrategy(p, cfg=replace(MPCConfig(), constraint="tbr"), safety=STOCK)
+    s.start(360.0, G0=120.0)
+    ev = Event("review", 900)                 # 21:00: la colación de las 22:30 cae en el horizonte
+    assert s.base_plan(ev, 300).bedtime is not None
+    for k in range(3):                         # 3 ingestas extra: con la reserva de 1, no queda stock
+        s.record.add_carbs(600 + 10 * k, 10.0, "snack")
+    assert s.base_plan(ev, 300).bedtime is None

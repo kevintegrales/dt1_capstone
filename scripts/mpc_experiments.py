@@ -55,7 +55,6 @@ DOC = ROOT / "docs" / "resultados_experimentos_mpc.md"
 
 TUNE_BASE = 300_000      # semillas de ajuste (búsqueda)
 EVAL_BASE = 500_000      # semillas de evaluación (las de scripts/mpc_evaluation.py)
-ORACLE_CALIB_BASE = 700_000  # pacientes reales para calibrar la calculadora oráculo
 TEST_SENSOR_SD = 18.0    # mg/dL: ruido del sensor del mundo de prueba (σ ≈ 18; t1dsim/test_world.py)
 
 # El stock del día (decisión M27): ≤ 8 bolos contando los de comida; ≤ 4 ingestas extra (una guardada
@@ -71,7 +70,8 @@ FIELDS = ["etapa", "variante", "paciente", "k", "sesion", "dia", "seed", "tir", 
 # ---------------------------------------------------------------------------- variantes
 def spec(name, kind="mpc", cfg=None, safety=None, scen_scale=1.0, oracle=0, model=None, calc="nominal"):
     """Una estrategia a simular. ``oracle``: nivel 0–3 (solo MPC); ``calc``: qué calculadora usa
-    («nominal» = calibrada en el gemelo; «oracle» = calibrada en el paciente real); ``model``: módulos del gemelo."""
+    («nominal» = calibrada en el gemelo; «oracle_day» = calibrada en el paciente real de ese mismo día,
+    la que usan la calculadora oráculo y el MPC oráculo); ``model``: módulos del gemelo."""
     return {"name": name, "kind": kind, "cfg": dict(cfg or {}), "safety": dict(safety or {}),
             "scen_scale": scen_scale, "oracle": oracle, "model": model, "calc": calc}
 
@@ -79,12 +79,12 @@ def spec(name, kind="mpc", cfg=None, safety=None, scen_scale=1.0, oracle=0, mode
 def oracle_specs():
     return [
         spec("calc-O0", "calc"),
-        spec("calc-O1", "calc", calc="oracle"),
-        spec("calc-O2", "calc", calc="oracle", oracle=2),
+        spec("calc-O1", "calc", calc="oracle_day"),
+        spec("calc-O2", "calc", calc="oracle_day", oracle=2),
         spec("MPC-O0", cfg=REF),
-        spec("MPC-O1", cfg=REF, oracle=1),
-        spec("MPC-O2", cfg=REF, oracle=2),
-        spec("MPC-O3", cfg=REF, oracle=3),
+        spec("MPC-O1", cfg=REF, oracle=1, calc="oracle_day"),
+        spec("MPC-O2", cfg=REF, oracle=2, calc="oracle_day"),
+        spec("MPC-O3", cfg=REF, oracle=3, calc="oracle_day"),
     ]
 
 
@@ -129,8 +129,8 @@ def combo_specs(screen, max_combos=4):
     good = []
     for name, group, cfg, safety, scale, model in SINGLES:
         s = screen.get(name)
-        if s and s["feasible"] and s["tir"] > ref["tir"]:
-            good.append((s["tir"] - ref["tir"], name, group, cfg, safety, scale, model))
+        if s and s["feasible"] and s.get("d_tir", -np.inf) > ref.get("d_tir", np.inf):  # ΔTIR pareado vs calc + stock
+            good.append((s["d_tir"] - ref["d_tir"], name, group, cfg, safety, scale, model))
     good.sort(reverse=True)
     picked, groups = [], set()
     for item in good:
@@ -245,16 +245,18 @@ def one_task(task):
 
 
 def calibrate_task(task):
-    """Calibra la calculadora de un paciente: en el gemelo («nominal») o en el paciente real («oracle»)."""
-    which, k, safety = task
+    """Calibra la calculadora de un paciente: en el gemelo («nominal») o en el paciente real del día con
+    semilla ``seed`` («oracle_day»: los mismos parámetros y módulos que ve el MPC oráculo ese día, en los
+    días de calibración de siempre)."""
+    which, k, safety, seed = task
     p = cohort()[k]
     sp = replace(SafetyConfig(), **safety)
     if which == "nominal":
         calc, _ = calibrate_calculator(p, safety=sp)
     else:
-        worlds = [real_patient(p, np.random.default_rng([ORACLE_CALIB_BASE + 100 * k + i, 1]))
-                  for i in range(len(CALIBRATION_SESSIONS))]
-        calc, _ = calibrate_calculator(p, worlds=worlds, config=ModelConfig.test_world(), sensor=TEST_SENSOR, safety=sp)
+        real = real_patient(p, np.random.default_rng([seed, 1]))
+        calc, _ = calibrate_calculator(p, worlds=[real] * len(CALIBRATION_SESSIONS), config=ModelConfig.test_world(),
+                                       sensor=TEST_SENSOR, safety=sp)
     return which, k, {"icr": calc.icr, "cf": calc.cf}
 
 
@@ -286,7 +288,15 @@ def key_of(etapa, name, seed):
 
 # ---------------------------------------------------------------------------- resúmenes
 def summarize(rows, ref_rows=None):
-    """Promedios por día (cada día pesa igual), máximos por paciente y diferencia pareada con ``ref_rows``."""
+    """Promedios por día (cada día pesa igual), máximos por paciente y diferencia pareada con ``ref_rows``.
+
+    Con ``ref_rows`` todo se calcula solo en los días que tienen las dos estrategias (si una corrida se
+    cortó, no se comparan días distintos), y el IC de la diferencia es un bootstrap por paciente
+    (se remuestrean pacientes con todos sus días: los días de un paciente no son independientes).
+    """
+    if ref_rows:
+        shared = {r["seed"] for r in ref_rows}
+        rows = [r for r in rows if r["seed"] in shared]
     if not rows:
         return None
     a = {k: np.array([r[k] for r in rows]) for k in ("tir", "tbr70", "tbr54", "tar180", "tar250", "insulina", "carbs",
@@ -313,8 +323,13 @@ def summarize(rows, ref_rows=None):
         d = np.array([r["tir"] - ref[r["seed"]]["tir"] for r in rows if r["seed"] in ref])
         dh = np.array([r["tbr70"] - ref[r["seed"]]["tbr70"] for r in rows if r["seed"] in ref])
         if len(d):
+            groups = {}
+            for r in rows:
+                if r["seed"] in ref:
+                    groups.setdefault(r["paciente"], []).append(r["tir"] - ref[r["seed"]]["tir"])
+            G = [np.array(v) for v in groups.values()]
             rng = np.random.default_rng(0)
-            boot = [rng.choice(d, len(d)).mean() for _ in range(2000)]
+            boot = [np.concatenate([G[i] for i in rng.integers(len(G), size=len(G))]).mean() for _ in range(2000)]
             s["d_tir"], s["d_lo"], s["d_hi"] = d.mean(), *np.percentile(boot, [2.5, 97.5])
             s["d_tbr"] = dh.mean()
             s["wins"] = float(np.mean(d > 0)) * 100
@@ -324,6 +339,9 @@ def summarize(rows, ref_rows=None):
 def success_count(rows, calc_rows):
     """Pacientes que cumplen el criterio del Informe 5.4 frente a ``calc_rows``."""
     ok = 0
+    shared = {r["seed"] for r in calc_rows}
+    rows = [r for r in rows if r["seed"] in shared]
+    calc_rows = [r for r in calc_rows if r["seed"] in {x["seed"] for x in rows}]
     for pn in sorted({r["paciente"] for r in rows}):
         mine = [r for r in rows if r["paciente"] == pn]
         base = [r for r in calc_rows if r["paciente"] == pn]
@@ -352,29 +370,35 @@ class Runner:
         print(f"[{(time.time() - self.t0) / 60:5.1f} min] {msg}", flush=True)
 
     def calibrations(self, needs):
-        """needs: [(qué, k, safety, clave)]; calcula las que faltan, en paralelo."""
-        todo = [n for n in needs if n[3] not in self.calib]
+        """needs: [(qué, k, safety, semilla, clave)]; calcula las que faltan, en paralelo."""
+        todo = [n for n in needs if n[4] not in self.calib]
         if todo:
             self.log(f"calibrando {len(todo)} calculadoras")
-            futs = {self.pool.submit(calibrate_task, n[:3]): n[3] for n in todo}
+            futs = {self.pool.submit(calibrate_task, n[:4]): n[4] for n in todo}
             for f in as_completed(futs):
                 self.calib[futs[f]] = f.result()[2]
             OUT.mkdir(parents=True, exist_ok=True)
             CALIB.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False))
 
-    def calc_for(self, sp, k):
-        stock = "stock" if sp["safety"].get("stock") else "libre"
-        return self.calib[f"{sp['calc']}|{stock}|{k}"]
+    def calc_for(self, sp, k, seed):
+        """Calculadora de la estrategia. El MPC usa siempre la calibrada en el gemelo sin stock (la de
+        scripts/mpc_evaluation.py), así entre variantes solo cambia lo que se prueba; la calculadora con
+        stock se calibra con su stock (es la regla que debe cumplir)."""
+        if sp["calc"] == "oracle_day":
+            return self.calib[f"oracle_day|{int(seed)}"]
+        stock = "stock" if sp["kind"] == "calc" and sp["safety"].get("stock") else "libre"
+        return self.calib[f"nominal|{stock}|{k}"]
 
     def run(self, etapa, specs, base, days, patients, label):
+        # Por día primero y luego por estrategia: si se acaba el tiempo, todas quedan con los mismos días.
         tasks = []
-        for sp in specs:
+        for day in range(days):
             for k in patients:
                 for j in range(len(SESSION_TYPES)):
-                    for day in range(days):
-                        seed = day_seed(base, k, j, day)
+                    seed = day_seed(base, k, j, day)
+                    for sp in specs:
                         if key_of(etapa, sp["name"], seed) not in self.done:
-                            tasks.append((etapa, sp, k, j, day, base, self.calc_for(sp, k)))
+                            tasks.append((etapa, sp, k, j, day, base, self.calc_for(sp, k, seed)))
         if not tasks:
             return
         left = self.deadline - time.time()
@@ -429,9 +453,12 @@ def main():
     if not args.solo_reporte:
         needs = []
         for k in patients:
-            needs += [("nominal", k, {}, f"nominal|libre|{k}"), ("nominal", k, STOCK, f"nominal|stock|{k}")]
+            needs += [("nominal", k, {}, 0, f"nominal|libre|{k}"), ("nominal", k, STOCK, 0, f"nominal|stock|{k}")]
             if "oraculo" in etapas:
-                needs.append(("oracle", k, {}, f"oracle|libre|{k}"))
+                for j in range(len(SESSION_TYPES)):
+                    for day in range(args.dias_oraculo):
+                        seed = day_seed(EVAL_BASE, k, j, day)
+                        needs.append(("oracle_day", k, {}, seed, f"oracle_day|{seed}"))
         R.calibrations(needs)
         if "oraculo" in etapas:
             R.run("oraculo", oracle_specs(), EVAL_BASE, args.dias_oraculo, patients, "oráculo")
@@ -458,7 +485,7 @@ def all_search_specs(R):
 
 
 def ranked(R):
-    """Variantes del MPC con stock ordenadas por TIR en la búsqueda (primero las factibles)."""
+    """Variantes del MPC con stock ordenadas por ΔTIR pareado contra la calculadora con stock (primero las factibles)."""
     calc = R.select("busqueda", "calc + stock")
     out = []
     for sp in all_search_specs(R):
@@ -467,7 +494,7 @@ def ranked(R):
         s = summarize(R.select("busqueda", sp["name"]), calc)
         if s:
             out.append((sp, s))
-    out.sort(key=lambda x: (not x[1]["feasible"], -x[1]["tir"]))
+    out.sort(key=lambda x: (not x[1]["feasible"], -x[1].get("d_tir", -np.inf)))
     return out
 
 
@@ -542,7 +569,10 @@ def write_report(R, args):
     lines += ["## 1. Búsqueda (semillas de ajuste)", "",
               f"{n_days} días distintos (semillas de ajuste, nunca usadas para evaluar). Todas las variantes del MPC "
               "parten de la restricción en TBR (≤ 4 % por horizonte, M26) con stock, y cambian una cosa; después se "
-              "combinan las que mejoran el TIR sin pasar las metas de hipoglicemia (a lo más una por grupo).", "",
+              "combinan las que mejoran el TIR sin pasar las metas de hipoglicemia (a lo más una por grupo). Las "
+              "variantes «horizonte 60/…» acortan el horizonte entero: la restricción de hipoglicemia solo mira 1 h de "
+              "día, así que una caída posterior no se ve (se incluyen porque las pidió el equipo; las «objetivo a …» "
+              "miden el objetivo en la ventana corta y la seguridad en todo el horizonte).", "",
               "### De a una", ""] + table(R, "busqueda", names, "calc + stock")
     if combos:
         lines += ["", "### Combinaciones", ""] + table(R, "busqueda", ["MPC ref + stock"] + combos, "calc + stock")
@@ -550,7 +580,8 @@ def write_report(R, args):
     rk = ranked(R)
     if rk:
         lines += ["", "**Orden en la búsqueda** (primero las que cumplen TBR < 70 ≤ 4 % en promedio y en cada paciente, "
-                  "TBR < 54 ≤ 1 %, ≤ 4 ingestas extra al día en promedio y en al menos 3 de cada 4 días; luego por TIR): " + "; ".join(
+                  "TBR < 54 ≤ 1 %, ≤ 4 ingestas extra al día en promedio y en al menos 3 de cada 4 días; luego por ΔTIR pareado "
+                  "contra la calculadora con stock): " + "; ".join(
                       f"{i + 1}. {sp['name']} ({s['tir']:.1f} % TIR, {s['tbr70']:.2f} % bajo 70"
                       f"{'' if s['feasible'] else ', no cumple'})" for i, (sp, s) in enumerate(rk[:8])) + "."]
 
@@ -572,18 +603,26 @@ def write_report(R, args):
         lines += ["", "## 3. Gemelo oráculo (semillas de evaluación, sin stock)", "",
                   f"{n_days} días distintos. MPC con la restricción en TBR (≤ 4 %). O1: el gemelo es el paciente real "
                   "(sus p1, p3, Gb, glucagón, sensibilidad intradiaria y absorción con ejercicio; R del filtro igual al "
-                  "ruido del sensor). O2: además conoce los gramos y la absorción reales de cada comida y la sesión real. "
-                  "O3: además, escenarios sin dispersión. calc-O1: calculadora calibrada en pacientes reales del mundo "
-                  "de prueba; calc-O2: la misma, con los gramos reales.", ""]
+                  "ruido del sensor) y usa la calculadora calibrada en ese paciente real (para el tope de dosis y la política "
+                  "base). O2: además conoce los gramos y la absorción reales de cada comida y la sesión real. "
+                  "O3: además, escenarios sin dispersión. calc-O1: calculadora calibrada en el paciente real de cada día "
+                  "(la misma que usa el MPC oráculo); calc-O2: la misma, con los gramos reales.", ""]
         for ref in ("calc-O0", "calc-O1", "calc-O2"):
             lines += [f"Frente a {ref}:", ""] + table(R, "oraculo", orc, ref) + [""]
         lines += ["Por paciente (TIR / TBR < 70, %):", ""] + per_patient(R, "oraculo", orc)
 
-    lines += ["", "## Calculadoras calibradas", "", "| Paciente | Gemelo (ICR / CF) | Gemelo con stock | Paciente real (oráculo) |",
-              "|---|---|---|---|"]
+    lines += ["", "## Calculadoras calibradas", "",
+              "ICR [g/U] / CF [mg/dL/U]. El MPC usa siempre la del gemelo sin stock (salvo en el oráculo); la "
+              "calculadora con stock usa la calibrada con su stock. La calculadora oráculo se calibra en el paciente "
+              "real de cada día (mediana de esos días abajo).", "",
+              "| Paciente | Gemelo | Gemelo con stock | Paciente real (oráculo, mediana) |", "|---|---|---|---|"]
     for k, p in enumerate(cohort()):
-        c = [R.calib.get(f"{w}|{k}") for w in ("nominal|libre", "nominal|stock", "oracle|libre")]
-        lines.append(f"| {p.name} | " + " | ".join("—" if x is None else f"{x['icr']:g} / {x['cf']:g}" for x in c) + " |")
+        c = [R.calib.get(f"{w}|{k}") for w in ("nominal|libre", "nominal|stock")]
+        orc = [v for key, v in R.calib.items() if key.startswith("oracle_day|")
+               and (int(key.split("|")[1]) - EVAL_BASE) // 10_000 == k + 1]
+        cells = ["—" if x is None else f"{x['icr']:g} / {x['cf']:g}" for x in c]
+        cells.append("—" if not orc else f"{np.median([x['icr'] for x in orc]):g} / {np.median([x['cf'] for x in orc]):g}")
+        lines.append(f"| {p.name} | " + " | ".join(cells) + " |")
     DOC.write_text("\n".join(lines) + "\n")
 
 

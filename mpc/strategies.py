@@ -204,6 +204,14 @@ class MPCStrategy(BaseStrategy):
                 afternoon = any(rec.tod(s.t_start) >= self.calc.afternoon_tod and s.t_start <= t + rel
                                 and rec.day_of(s.t_start) == rec.day_of(t + rel) for s in rec.sessions)
                 grams = self.calc.bedtime_grams_after_exercise if afternoon else self.calc.bedtime_grams
+        snacks = self.safety.max_snacks_per_day
+        if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M27)
+            left = snacks - self.safety.snack_rescue_reserve - rec.intakes_today(t, self.safety.stock_day_start_tod)
+            planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None else []))
+            kept = planned[:max(int(left), 0)]
+            pre = [p for p, kind in kept if kind == "pre"]
+            if not any(kind == "bed" for _, kind in kept):
+                bedtime, grams = None, 0.0
         last = max((tb for tb, _ in rec.boluses), default=None)
         return BasePlan(reviews=reviews, pre_exercise=pre, bedtime=bedtime, bedtime_grams=grams,
                         last_bolus=-np.inf if last is None else float(last - t),

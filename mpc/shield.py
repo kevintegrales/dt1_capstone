@@ -20,6 +20,7 @@ Reglas:
 8. Stock (decisión M27, ``SafetyConfig.stock``): a lo más ``max_injections_stock`` bolos al día,
    contando los de comida. Una corrección solo se permite si, después de ella, quedan inyecciones
    para las comidas típicas que faltan hoy (nivel de protección, como en la gestión de ingresos).
+   El bolo de una comida nunca se bloquea (M8): la reserva es lo que evita pasarse del stock.
    Con ``max_snacks_per_day``, las ingestas extra (no rescates) se limitan guardando
    ``snack_rescue_reserve`` para un rescate.
 """
@@ -98,10 +99,10 @@ def apply_shield(actions, event, record, safety, calc_settings):
                     why = "tras sesión anaeróbica: corrección conservadora"
             if why is None and event.kind != "meal" and iob + a.dose > cap:
                 why = f"insulina activa sobre el tope ({cap:.1f} U)"
-            if why is None and safety.stock:
+            if why is None and safety.stock and event.kind != "meal":  # M8: el bolo de una comida nunca se bloquea
                 if stock_used + 1 > safety.max_injections_stock:
                     why = f"stock de {safety.max_injections_stock} inyecciones del día agotado"
-                elif event.kind != "meal" and stock_used + 1 + pending > safety.max_injections_stock:
+                elif stock_used + 1 + pending > safety.max_injections_stock:
                     why = f"se reservan {pending} inyecciones para las comidas que faltan"
             elif why is None and event.kind != "meal" and injections + 1 > safety.max_injections_per_day:
                 why = f"máximo de {safety.max_injections_per_day} inyecciones al día"
