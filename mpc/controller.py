@@ -212,11 +212,12 @@ class MPCController:
     def _screen(self, st):
         """Etapa 1 (20 escenarios): ¿la acción parece cumplir la restricción?"""
         cfg = self.cfg
+        ok = st["rescues_mean"] <= cfg.rescue_limit if cfg.rescue_limit is not None else True
         if cfg.constraint == "tbr":
-            return (st["tbr70_mean"] <= cfg.tbr70_max) & (st["tbr54_mean"] <= cfg.tbr54_max)
+            return (st["tbr70_mean"] <= cfg.tbr70_max) & (st["tbr54_mean"] <= cfg.tbr54_max) & ok
         screen_max = (cfg.screen_max_violations if cfg.screen_max_violations is not None
                       else max(1, int(cfg.epsilon * cfg.n_scenarios)))
-        return st["violations"] <= screen_max
+        return (st["violations"] <= screen_max) & ok
 
     def _certificate(self, st, n):
         """Etapa 2: cota superior al 95 % de lo que se restringe, y si cumple.
@@ -226,12 +227,15 @@ class MPCController:
           (decisión M26). Se devuelve la cota del tiempo bajo 70.
         """
         cfg = self.cfg
+        ok = True
+        if cfg.rescue_limit is not None:  # rescates esperados en el horizonte bajo su tope (M28)
+            ok = mean_upper(st["rescues_mean"], st["rescues_sd"], n, cfg.confidence) <= cfg.rescue_limit
         if cfg.constraint == "tbr":
             up70 = mean_upper(st["tbr70_mean"], st["tbr70_sd"], n, cfg.confidence)
             up54 = mean_upper(st["tbr54_mean"], st["tbr54_sd"], n, cfg.confidence)
-            return up70, (up70 < cfg.tbr70_max) & (up54 < cfg.tbr54_max)
+            return up70, (up70 < cfg.tbr70_max) & (up54 < cfg.tbr54_max) & ok
         upper = clopper_pearson_upper(st["violations"], n, cfg.confidence)
-        return upper, upper < cfg.epsilon
+        return upper, (upper < cfg.epsilon) & ok
 
     @staticmethod
     def _key(ev, action):

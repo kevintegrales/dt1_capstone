@@ -68,12 +68,12 @@ FIELDS = ["etapa", "variante", "paciente", "k", "sesion", "dia", "seed", "tir", 
 
 
 # ---------------------------------------------------------------------------- variantes
-def spec(name, kind="mpc", cfg=None, safety=None, scen_scale=1.0, oracle=0, model=None, calc="nominal"):
+def spec(name, kind="mpc", cfg=None, safety=None, scen_scale=1.0, oracle=0, model=None, calc="nominal", calc_over=None):
     """Una estrategia a simular. ``oracle``: nivel 0–3 (solo MPC); ``calc``: qué calculadora usa
     («nominal» = calibrada en el gemelo; «oracle_day» = calibrada en el paciente real de ese mismo día,
     la que usan la calculadora oráculo y el MPC oráculo); ``model``: módulos del gemelo."""
     return {"name": name, "kind": kind, "cfg": dict(cfg or {}), "safety": dict(safety or {}),
-            "scen_scale": scen_scale, "oracle": oracle, "model": model, "calc": calc}
+            "scen_scale": scen_scale, "oracle": oracle, "model": model, "calc": calc, "calc_over": dict(calc_over or {})}
 
 
 def oracle_specs():
@@ -118,6 +118,52 @@ SINGLES = [
 # sombra, para ver si el precio baja las ingestas extra sin perder el TIR ganado.
 EXTRA_COMBOS = [("presupuesto diario", "precio sombra"), ("presupuesto diario", "precio sombra alto"),
                 ("presupuesto diario", "hipo < 65", "precio sombra")]
+
+
+# Etapa de rescates (decisión M28): regla de los 15 inteligente, alarma predictiva menos sensible y presupuesto
+# diario de rescates, sobre las mejores variantes de la búsqueda.
+SMART = {"rescue_smart": True}
+ALARM = {"alarm_cgm_max": 80.0, "alarm_confirm": 2}
+BUDGET = {"tbr_daily_budget": True}
+BEST = {**BUDGET, "hypo": 65.0, "horizon_meal": 60, "horizon_review": 60, "horizon_night": 180}
+
+
+def rescue_specs():
+    def mpc(name, cfg, model=None):
+        return spec(name, cfg={**REF, **ALARM, **cfg}, safety=STOCK, calc_over=SMART, model=model)
+    return [
+        spec("calc + stock + regla", "calc", safety=STOCK, calc_over=SMART),
+        mpc("R0: MPC ref", {}),
+        mpc("R1: presupuesto", BUDGET),
+        mpc("R2: presupuesto + hipo 65", {**BUDGET, "hypo": 65.0}),
+        mpc("R3: R2 + horizonte 60/180 + glucagón", BEST, model="glucagon"),
+        mpc("R0 + rescates ≤ 2", {"rescue_budget": 2.0}),
+        mpc("R1 + rescates ≤ 3", {**BUDGET, "rescue_budget": 3.0}),
+        mpc("R2 + rescates ≤ 3", {**BUDGET, "hypo": 65.0, "rescue_budget": 3.0}),
+        mpc("R2 + rescates ≤ 2", {**BUDGET, "hypo": 65.0, "rescue_budget": 2.0}),
+        mpc("R3 + rescates ≤ 3", {**BEST, "rescue_budget": 3.0}, model="glucagon"),
+        mpc("R3 + rescates ≤ 2", {**BEST, "rescue_budget": 2.0}, model="glucagon"),
+    ]
+
+
+def rescue_ranked(R):
+    """Variantes de la etapa de rescates: primero las que cumplen hipoglicemia y ≤ 4 rescates al día en promedio
+    (y en al menos 3 de cada 4 días); luego por ΔTIR pareado contra la calculadora con stock y la regla inteligente."""
+    calc = R.select("rescates", "calc + stock + regla")
+    out = []
+    for sp in rescue_specs()[1:]:
+        st = summarize(R.select("rescates", sp["name"]), calc)
+        if st:
+            ok = st["hypo_ok"] and st["resc"] <= 4.0 and st["dias_resc_4"] <= 25.0
+            out.append((sp, st, ok))
+    out.sort(key=lambda x: (not x[2], -x[1].get("d_tir", -np.inf)))
+    return out
+
+
+def rescue_confirm_specs(R, top):
+    specs = rescue_specs()
+    return [specs[0], spec("calc + stock", "calc", safety=STOCK), specs[1]] + [
+        sp for sp, _, _ in rescue_ranked(R) if sp["name"] != specs[1]["name"]][:top]
 
 
 def single_specs():
@@ -229,7 +275,7 @@ def build(sp, p, real, plan, k):
 def one_task(task):
     """Un día de un paciente con una estrategia (se ejecuta en un proceso aparte)."""
     etapa, sp, k, j, day, base, calc = task
-    p = cohort()[k].with_calc(CalculatorSettings(**calc))
+    p = cohort()[k].with_calc(CalculatorSettings(**calc, **sp.get("calc_over", {})))
     seed = day_seed(base, k, j, day)
     real = real_patient(p, np.random.default_rng([seed, 1]))
     stype = SESSION_TYPES[j]
@@ -321,7 +367,7 @@ def summarize(rows, ref_rows=None):
          "tar180": a["tar180"].mean(), "tar250": a["tar250"].mean(), "insulina": a["insulina"].mean(),
          "carbs": a["carbs"].mean(), "iny": a["inyecciones"].mean(), "ing": a["ingestas"].mean(), "resc": a["rescates"].mean(),
          "iny_max": a["inyecciones_max_dia"].max(), "dias_iny_8": float(np.mean(a["inyecciones_max_dia"] > 8)) * 100,
-         "dias_ing_4": float(np.mean(a["ingestas"] > 4)) * 100, "tbr70_max_pac": max(tbr_pat.values()),
+         "dias_ing_4": float(np.mean(a["ingestas"] > 4)) * 100, "dias_resc_4": float(np.mean(a["rescates"] > 4)) * 100, "tbr70_max_pac": max(tbr_pat.values()),
          "tbr_pat": tbr_pat, "tar_pat": tar_pat, "seg_med": float(np.median(a["seg_mediana"])),
          "seg_max": float(np.max(a["seg_max"])),
          "cert": float(np.nanmean(a["certificadas"])) * 100 if np.isfinite(a["certificadas"]).any() else float("nan")}
@@ -452,7 +498,8 @@ def main():
     ap.add_argument("--dias-oraculo", type=int, default=1, help="días por paciente y tipo de sesión en el oráculo")
     ap.add_argument("--pacientes", type=int, default=None)
     ap.add_argument("--top", type=int, default=3, help="variantes que pasan a la confirmación")
-    ap.add_argument("--etapas", default="oraculo,busqueda,confirmacion")
+    ap.add_argument("--top-rescates", type=int, default=3, help="variantes de rescates que pasan a la confirmación")
+    ap.add_argument("--etapas", default="oraculo,busqueda,confirmacion,rescates")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--solo-reporte", action="store_true")
     args = ap.parse_args()
@@ -479,6 +526,10 @@ def main():
             R.run("busqueda", combo_specs(screen), TUNE_BASE, args.dias_busqueda, patients, "búsqueda, combinaciones")
         if "confirmacion" in etapas:
             R.run("confirmacion", confirm_specs(R, args.top), EVAL_BASE, args.dias, patients, "confirmación")
+        if "rescates" in etapas:
+            R.run("rescates", rescue_specs(), TUNE_BASE, args.dias_busqueda, patients, "rescates, búsqueda")
+            R.run("rescates_conf", rescue_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
+                  "rescates, confirmación")
     R.pool.shutdown(cancel_futures=True)
     write_report(R, args)
     R.log(f"listo: {DOC.relative_to(ROOT)}")
@@ -525,7 +576,7 @@ def table(R, etapa, names, ref_name):
     ref = R.select(etapa, ref_name)
     lines = ["| Estrategia | Días | TIR [%] | TBR < 70 [%] (máx. paciente) | TBR < 54 [%] | TAR > 180 [%] | TAR > 250 [%] | "
              f"ΔTIR vs {ref_name} [IC 95 %] | Días que gana [%] | Insulina [U/día] | Carbs extra [g/día] | "
-             "Inyecciones/día (máx.) | Ingestas extra/día (rescates) | Días > 4 ingestas [%] | Cumplen (de 6) |",
+             "Inyecciones/día (máx.) | Ingestas extra/día (rescates) | Días > 4 rescates [%] | Cumplen (de 6) |",
              "|---|" + "---|" * 14]
     calc_rows = R.select(etapa, ref_name)
     for name in names:
@@ -537,7 +588,7 @@ def table(R, etapa, names, ref_name):
         wins = fmt(s.get("wins")) if name != ref_name else "—"
         lines.append(f"| {name} | {s['n']} | {s['tir']:.1f} | {s['tbr70']:.2f} ({s['tbr70_max_pac']:.1f}) | "
                      f"{s['tbr54']:.2f} | {s['tar180']:.1f} | {s['tar250']:.1f} | {d} | {wins} | {s['insulina']:.1f} | "
-                     f"{s['carbs']:.0f} | {s['iny']:.1f} ({s['iny_max']:.0f}) | {s['ing']:.1f} ({s['resc']:.1f}) | {s['dias_ing_4']:.0f} | "
+                     f"{s['carbs']:.0f} | {s['iny']:.1f} ({s['iny_max']:.0f}) | {s['ing']:.1f} ({s['resc']:.1f}) | {s['dias_resc_4']:.0f} | "
                      f"{success_count(rows, calc_rows)} |")
     return lines
 
@@ -607,11 +658,30 @@ def write_report(R, args):
         lines += ["", "Frente a la calculadora sin stock:", ""] + table(R, "confirmacion", conf, "calc")
         lines += ["", "Por paciente (TIR / TBR < 70, %):", ""] + per_patient(R, "confirmacion", conf)
 
+    # ---- rescates
+    resc = [sp["name"] for sp in rescue_specs()]
+    if any(R.select("rescates", n) for n in resc):
+        n_days = len({r["seed"] for r in R.rows if r["etapa"] == "rescates"})
+        lines += ["", "## 3. Rescates (decisión M28)", "",
+                  f"Búsqueda: {n_days} días (semillas de ajuste). «Regla» = regla de los 15 inteligente (no repetir el "
+                  "rescate mientras el CGM ya suba, dentro de 30 min); todas las variantes del MPC usan además la alarma "
+                  "predictiva menos sensible (CGM < 80 y bajando, 2 lecturas seguidas con pronóstico < 70) y el stock. "
+                  "R0 = MPC de referencia; R1 = presupuesto diario de TBR; R2 = R1 + umbral 65; R3 = R2 + horizonte "
+                  "60/180 + gemelo con glucagón. «Rescates ≤ n» = presupuesto diario de rescates en la restricción.", ""]
+        lines += table(R, "rescates", resc, "calc + stock + regla")
+        conf = list(dict.fromkeys(r["variante"] for r in R.rows if r["etapa"] == "rescates_conf"))
+        if conf:
+            n_days = len({r["seed"] for r in R.rows if r["etapa"] == "rescates_conf"})
+            lines += ["", f"Confirmación: {n_days} días (semillas de evaluación); pasan las que cumplen hipoglicemia y "
+                      "≤ 4 rescates al día (en promedio y en 3 de cada 4 días), ordenadas por ΔTIR.", ""]
+            lines += table(R, "rescates_conf", conf, "calc + stock + regla")
+            lines += ["", "Por paciente (TIR / TBR < 70, %):", ""] + per_patient(R, "rescates_conf", conf)
+
     # ---- oráculo
     orc = [sp["name"] for sp in oracle_specs()]
     if any(R.select("oraculo", n) for n in orc):
         n_days = len({r["seed"] for r in R.rows if r["etapa"] == "oraculo"})
-        lines += ["", "## 3. Gemelo oráculo (semillas de evaluación, sin stock)", "",
+        lines += ["", "## 4. Gemelo oráculo (semillas de evaluación, sin stock)", "",
                   f"{n_days} días distintos. MPC con la restricción en TBR (≤ 4 %). O1: el gemelo es el paciente real "
                   "(sus p1, p3, Gb, glucagón, sensibilidad intradiaria y absorción con ejercicio; R del filtro igual al "
                   "ruido del sensor) y usa la calculadora calibrada en ese paciente real (para el tope de dosis y la política "

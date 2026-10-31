@@ -67,7 +67,16 @@ class BaseStrategy:
         g = self.record.cgm_now(t)
         last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
         recent = last and t - max(last) < self.calc.rescue_every
-        return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent)
+        return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent and not self.rescue_working(t))
+
+    def rescue_working(self, t):
+        """Regla de los 15 inteligente (M28): tras un rescate, no repetir mientras el CGM ya esté subiendo."""
+        c = self.calc
+        if not c.rescue_smart:
+            return False
+        last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
+        return bool(last and t - max(last) < c.rescue_episode_wait
+                    and self.record.cgm_slope(t, c.rescue_every) > c.rescue_rising_slope)
 
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla).
@@ -126,6 +135,7 @@ class MPCStrategy(BaseStrategy):
         self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
         self.base_cfg = self.cfg
         self.estimator = None
+        self.alarm_streak = 0
 
     def start(self, tod0, sessions=(), G0=None):
         super().start(tod0, sessions)
@@ -148,8 +158,17 @@ class MPCStrategy(BaseStrategy):
         last = [tc for tc, _, kind in self.record.carbs if tc <= t]
         if last and t - max(last) < self.calc.rescue_every:
             return False
-        G, _ = self.estimator.forecast(self.cfg.alarm_lookahead, self.cfg.tau_d)
-        return bool(np.min(G) < self.calc.rescue_threshold)
+        if self.rescue_working(t):
+            return False
+        cfg = self.cfg
+        if cfg.alarm_cgm_max is not None:  # alarma predictiva menos sensible (M28): CGM bajo el tope y bajando
+            g = self.record.cgm_now(t)
+            if not (np.isfinite(g) and g < cfg.alarm_cgm_max and self.record.cgm_slope(t, 15) < 0):
+                self.alarm_streak = 0
+                return False
+        G, _ = self.estimator.forecast(cfg.alarm_lookahead, cfg.tau_d)
+        self.alarm_streak = self.alarm_streak + 1 if np.min(G) < self.calc.rescue_threshold else 0
+        return self.alarm_streak >= cfg.alarm_confirm
 
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         super().announce_meal(t, grams, t_meal)
@@ -227,9 +246,25 @@ class MPCStrategy(BaseStrategy):
         frac = cfg.tbr_budget_gain * remaining_budget / max(day - elapsed, 60)
         return float(np.clip(frac, *cfg.tbr_budget_bounds))
 
+    def rescue_limit(self, t, H):
+        """Rescates esperados que se aceptan en el horizonte, desde el presupuesto diario restante (M28)."""
+        cfg = self.base_cfg
+        start = self.safety.stock_day_start_tod
+        day = self.record.day_of(t, start)
+        used = sum(1 for tm, _, kind in self.record.carbs if kind == "rescue" and self.record.day_of(tm, start) == day)
+        left_min = 1440 - (self.record.tod(t) - start) % 1440
+        frac = cfg.rescue_budget_gain * max(cfg.rescue_budget - used, 0.0) * H / max(left_min, 60)
+        return float(np.clip(frac, *cfg.rescue_budget_bounds))
+
     def decide(self, event):
         if self._flagged(event):
             return self.calculator_decision(event, fallback=True)
-        if self.base_cfg.constraint == "tbr" and self.base_cfg.tbr_daily_budget:
-            self.controller.cfg = replace(self.base_cfg, tbr70_max=self.tbr_limit(event.t))
-        return self.controller.decide(event, self.problem(event), self.record)
+        cfg = self.base_cfg
+        problem = self.problem(event)
+        changes = {}
+        if cfg.constraint == "tbr" and cfg.tbr_daily_budget:
+            changes["tbr70_max"] = self.tbr_limit(event.t)
+        if cfg.rescue_budget is not None:
+            changes["rescue_limit"] = self.rescue_limit(event.t, problem.horizon)
+        self.controller.cfg = replace(cfg, **changes) if changes else cfg
+        return self.controller.decide(event, problem, self.record)

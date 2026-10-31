@@ -96,6 +96,8 @@ class RolloutResult:
             J = (GJ > hyper).sum(axis=2).mean(axis=1).astype(float)
         return {
             "J": J.astype(float),
+            "rescues_mean": self.rescues.mean(axis=1),
+            "rescues_sd": self.rescues.std(axis=1, ddof=1) if self.rescues.shape[1] > 1 else np.zeros(len(self.actions)),
             "violations": hypo_events(G, hypo, min_duration).sum(axis=1),
             "tbr70_mean": below70.mean(axis=1),
             "tbr70_sd": below70.std(axis=1, ddof=1) if G.shape[1] > 1 else np.zeros(len(self.actions)),
@@ -195,6 +197,7 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
 
     G = np.empty((R, H + 1))
     t = 0
+    prev_sensor, prev_t = np.full(R, np.inf), 0
     for cp in sorted(checkpoints) + [H]:
         if cp <= t:
             continue
@@ -206,6 +209,10 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         if t >= H:
             break
         need = (sensor < calc.rescue_threshold) & (t - last_rescue >= calc.rescue_every)
+        if calc.rescue_smart:  # regla de los 15 inteligente (M28): no repetir si ya sube
+            rising = (sensor - prev_sensor) / max(t - prev_t, 1) > calc.rescue_rising_slope
+            need &= ~(rising & (t - last_rescue < calc.rescue_episode_wait))
+        prev_sensor, prev_t = sensor, t
         if need.any():
             inputs[need, t:, U["Ra"]] += rescue_shape[None, :H - t]
             carb_log.append((t, np.where(need, calc.rescue_grams, 0.0), 1.0, calc.rescue_tau))

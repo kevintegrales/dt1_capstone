@@ -154,3 +154,38 @@ def test_base_policy_does_not_count_on_snacks_the_stock_would_block():
     for k in range(3):                         # 3 ingestas extra: con la reserva de 1, no queda stock
         s.record.add_carbs(600 + 10 * k, 10.0, "snack")
     assert s.base_plan(ev, 300).bedtime is None
+
+
+# ---------------------------------------------------------------------- M28: rescates
+def test_smart_rule_of_15_waits_while_glucose_rises():
+    p = cohort()[5]
+    smart = replace(p.calc, rescue_smart=True)
+    s = CalculatorStrategy(p.with_calc(smart))
+    s.start(360.0)
+    s.record.add_carbs(100, 15.0, "rescue")
+    for k, g in enumerate((55, 58, 61, 64)):      # 15 min después sigue bajo 70, pero sube 0,6 mg/dL/min
+        s.record.add_cgm(100 + 5 * k, g)
+    assert not s.wants_alarm(115)
+    plain = CalculatorStrategy(p)
+    plain.start(360.0)
+    plain.record.carbs, plain.record.cgm = list(s.record.carbs), list(s.record.cgm)
+    assert plain.wants_alarm(115)                 # la regla de siempre repite el rescate
+
+
+def test_rescue_limit_enters_screen_and_certificate():
+    cfg = replace(MPCConfig(), constraint="tbr", rescue_limit=0.5)
+    ctrl = MPCController(cfg, SafetyConfig(), CALC)
+    st = {"tbr70_mean": np.zeros(2), "tbr54_mean": np.zeros(2), "tbr70_sd": np.zeros(2), "tbr54_sd": np.zeros(2),
+          "rescues_mean": np.array([0.1, 1.2]), "rescues_sd": np.zeros(2)}
+    assert list(ctrl._screen(st)) == [True, False]
+    assert list(ctrl._certificate(st, 200)[1]) == [True, False]
+
+
+def test_rescue_budget_tightens_after_rescues():
+    p = cohort()[5]
+    s = MPCStrategy(p, cfg=replace(MPCConfig(), constraint="tbr", rescue_budget=3.0))
+    s.start(360.0, G0=120.0)
+    fresh = s.rescue_limit(300, 300)
+    for k in range(3):
+        s.record.add_carbs(100 + 15 * k, 15.0, "rescue")
+    assert s.rescue_limit(300, 300) < fresh

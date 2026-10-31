@@ -32,6 +32,9 @@ class CalculatorSettings:
     rescue_grams: float = 15.0
     rescue_every: int = 15
     rescue_tau: float = 20.0           # min: absorción rápida (tabletas o jugo; decisión M11)
+    rescue_smart: bool = False         # regla de los 15 «inteligente» (M28): no repetir el rescate si el CGM
+    rescue_rising_slope: float = 0.5   # ya sube más que esto [mg/dL/min] dentro de la ventana del episodio
+    rescue_episode_wait: int = 30      # min tras un rescate en que se espera mientras el CGM suba
     bedtime_threshold: float = 120.0   # colación si el CGM está bajo este valor al dormir
     bedtime_grams: float = 15.0
     bedtime_grams_after_exercise: float = 20.0
@@ -178,5 +181,12 @@ class MPCConfig:
     tbr_budget_bounds: tuple = (0.01, 0.15)  # límites del tope por horizonte con presupuesto diario
     injection_price: float = 0.0        # min de J por inyección de corrección cuando sobra stock (precio sombra)
     snack_price: float = 0.0            # min de J por ingesta extra (también en la alarma) cuando sobra stock
+    # --- rescates (decisión M28; por defecto, como antes)
+    rescue_budget: float | None = None  # rescates al día: los esperados en el horizonte se restringen con lo que queda
+    rescue_budget_gain: float = 2.0     # tope del horizonte = ganancia × rescates restantes × H / minutos restantes
+    rescue_budget_bounds: tuple = (0.2, 2.0)  # límites del tope de rescates esperados por horizonte
+    rescue_limit: float | None = None   # tope de rescates esperados en el horizonte (lo fija la estrategia)
+    alarm_cgm_max: float | None = None  # alarma predictiva solo si el CGM está bajo esto y bajando (None = siempre)
+    alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
     seed: int = 0
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
