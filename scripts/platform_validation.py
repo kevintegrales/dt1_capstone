@@ -152,7 +152,8 @@ def main():
     a, b = best_windows(all_days, args.dias, args.ventana)
     days = all_days[a:b]
     window_valid = sum(d.valid for d in days)
-    interval = all_days[0].info["intervalo_sensor_min"]
+    intervals = [d.info["intervalo_sensor_min"] for d in all_days]
+    interval = {v: intervals.count(v) for v in sorted(set(intervals))}
     treatments = source.treatments(args.codigo, first - timedelta(days=14), last)
     in_window = treatments[(treatments["hora_local"].str[:10] >= days[0].info["dia"])
                            & (treatments["hora_local"].str[:10] <= days[-1].info["dia"])]
@@ -278,7 +279,8 @@ def write_report(c):
         "## 1. Datos y días válidos\n",
         f"- Días con datos: {len(c['all_days'])}; **válidos con el criterio adaptado al sensor: {c['n_valid']}** "
         f"(la plataforma marca 0 porque mide cobertura sobre celdas de 5 min).",
-        f"- Intervalo del sensor inferido: **{c['interval']:.0f} min**.",
+        "- Intervalo del sensor inferido (por día): "
+        + ", ".join(f"**{k:.0f} min** en {v} días" for k, v in c["interval"].items()) + ".",
         "- Motivos de días no válidos (un día puede tener varios): "
         + "; ".join(f"{k}: {v}" for k, v in sorted(c["reasons"].items(), key=lambda kv: -kv[1])) + ".",
         f"- Ventana analizada ({'la de más días válidos' if args.ventana == 1 else f'la número {args.ventana} sin cruzarse con las anteriores'}; "

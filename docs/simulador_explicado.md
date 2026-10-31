@@ -411,7 +411,8 @@ Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta cor
 | Día | De medianoche a medianoche en la hora local del paciente. Los días con cambio de hora duran 1380 o 1500 min | Las comidas y la basal siguen la hora local |
 | CGM | Solo lecturas medidas, nunca las que interpola la plataforma | Ajustar a datos inventados sesga los parámetros |
 | Eventos | En la hora del evento, no en la de recepción | Es lo que realmente pasó |
-| Día válido | ≥ 70 % de las lecturas esperadas según el intervalo real del sensor, hueco ≤ 3 h, ≥ 2 comidas con gramos y ≥ 2 bolos | La plataforma mide la cobertura en celdas de 5 min. Con un sensor de 15 min, como el de HUPA, ningún día pasaría |
+| Día válido | ≥ 70 % de las casillas del intervalo real del sensor con al menos una lectura, hueco ≤ 3 h, ≥ 2 comidas con gramos y ≥ 2 bolos | La plataforma mide la cobertura en celdas de 5 min. Con un sensor de 15 min, como el de HUPA, ningún día pasaría |
+| Intervalo del sensor | Se infiere **día por día**: el mayor intervalo estándar (1, 5 o 15 min) presente en al menos un 25 % de las separaciones entre lecturas | Un paciente puede cambiar de sensor (P001 pasó de 15 a 5 min en 2026). El FreeStyle Libre guarda una lectura cada 15 min y agrega tramos cada 5 min: esos días se miden contra la serie de 15 min y no quedan con coberturas sobre 100 % |
 | Basal | Tasa constante con la dosis diaria estimada de las inyecciones recientes (mediana de 14 días) | 11 de los 90 días no traen la basal anotada; la dosis es muy estable (18–20 U) |
 | Peso | 70 kg | La plataforma no lo entrega |
 | Ejercicio | Sin sesiones | La plataforma no trae actividades de este paciente (la FC del Fitbit de HUPA no está importada) |
@@ -703,7 +704,7 @@ Lo que falta es del RL (Anexo B del Informe):
 | ID | Decisión |
 |---|---|
 | D1, D2 | Se ejecutó el código original y se incluyeron sus datos públicos (autorizado). |
-| D3 | Formato común `DayData`. Adaptador de la plataforma por MCP (`t1dsim/data/platform.py`): días locales, solo lecturas medidas, eventos en su hora, basal estimada de las inyecciones recientes y criterio de día válido según el intervalo real del sensor. Validado con HUPA-0027 (Hallazgo 3). |
+| D3 | Formato común `DayData`. Adaptador de la plataforma por MCP (`t1dsim/data/platform.py`): días locales, solo lecturas medidas, eventos en su hora, basal estimada de las inyecciones recientes y criterio de día válido según el intervalo real del sensor, inferido día por día. Validado con HUPA-0027 (Hallazgo 3). |
 | D4 | Perfil de FC: prueba de esfuerzo si existe. Si no, `estimate_hr_profile`: FC máx = percentil 99.5 en sesiones; FC reposo = percentil 5; VO₂máx = 45 si falta. |
 | D5 | Sesiones en FC continua: FC de reserva ≥ 30 % durante ≥ 10 min, uniendo cortes ≤ 5 min. |
 | D6 | El peso es obligatorio en `DayData`. Sin dato, se usa `DEFAULT_WEIGHT_KG = 70` (paciente estándar) y se anota `info["weight_assumed"] = True`. |
