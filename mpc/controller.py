@@ -23,7 +23,7 @@ Variante (``MPCConfig.constraint = "tbr"``, decisión M26): en vez de la probabi
 evento, se restringe el **tiempo esperado** bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte,
 las metas del consenso, con una cota t de Student al 95 % sobre los 200 escenarios.
 
-Precio sombra del stock (decisión M27; ``MPCConfig.injection_price`` y ``snack_price``): una
+Precio sombra del stock (decisión M29; ``MPCConfig.injection_price`` y ``snack_price``): una
 corrección o una ingesta extra suma a J un precio que crece a medida que se gasta el stock del
 día, como el control por precio sombra (*bid-price*) de la gestión de ingresos. Así la acción solo
 se elige si baja el tiempo sobre 180 más que lo que «cuesta» gastar una inyección o una ingesta.
@@ -101,7 +101,7 @@ class MPCController:
         return enumerate_actions(event.kind, self.cfg, max_dose)
 
     def prices(self, actions, event, record):
-        """Precio sombra [min de J] de cada acción por gastar stock (decisión M27)."""
+        """Precio sombra [min de J] de cada acción por gastar stock (decisión M29)."""
         cfg, safety, t = self.cfg, self.safety, event.t
         start = safety.stock_day_start_tod
         out = np.zeros(len(actions))
@@ -185,7 +185,7 @@ class MPCController:
         return dec
 
     def objective_window(self, event, record):
-        """Minutos del horizonte en que se mide J (decisión M27); None = todo el horizonte."""
+        """Minutos del horizonte en que se mide J (decisión M29); None = todo el horizonte."""
         night = event.kind == "bedtime" or (event.kind == "review" and is_night(record.tod(event.t), self.cfg))
         return self.cfg.objective_minutes_night if night else self.cfg.objective_minutes
 
@@ -228,7 +228,7 @@ class MPCController:
         """
         cfg = self.cfg
         ok = True
-        if cfg.rescue_limit is not None:  # rescates esperados en el horizonte bajo su tope (M28)
+        if cfg.rescue_limit is not None:  # rescates esperados en el horizonte bajo su tope (M30)
             ok = mean_upper(st["rescues_mean"], st["rescues_sd"], n, cfg.confidence) <= cfg.rescue_limit
         if cfg.constraint == "tbr":
             up70 = mean_upper(st["tbr70_mean"], st["tbr70_sd"], n, cfg.confidence)

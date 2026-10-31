@@ -1,4 +1,4 @@
-"""Experimentos del MPC (decisión M27): gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes.
+"""Experimentos del MPC (decisión M29): gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes.
 
 Tres etapas, todas en el mundo de prueba de ``scripts/mpc_evaluation.py`` (mismos pacientes y días):
 
@@ -57,7 +57,7 @@ TUNE_BASE = 300_000      # semillas de ajuste (búsqueda)
 EVAL_BASE = 500_000      # semillas de evaluación (las de scripts/mpc_evaluation.py)
 TEST_SENSOR_SD = 18.0    # mg/dL: ruido del sensor del mundo de prueba (σ ≈ 18; t1dsim/test_world.py)
 
-# El stock del día (decisión M27): ≤ 8 bolos contando los de comida; ≤ 4 ingestas extra (una guardada
+# El stock del día (decisión M29): ≤ 8 bolos contando los de comida; ≤ 4 ingestas extra (una guardada
 # para un rescate), es decir, ≤ 7 ingestas con las 3 comidas. Los rescates nunca se bloquean.
 STOCK = {"stock": True, "max_injections_stock": 8, "max_snacks_per_day": 4}
 REF = {"constraint": "tbr"}  # la mejor versión del MPC antes de este trabajo (M26)
@@ -120,7 +120,7 @@ EXTRA_COMBOS = [("presupuesto diario", "precio sombra"), ("presupuesto diario", 
                 ("presupuesto diario", "hipo < 65", "precio sombra")]
 
 
-# Etapa de rescates (decisión M28): regla de los 15 inteligente, alarma predictiva menos sensible y presupuesto
+# Etapa de rescates (decisión M30): regla de los 15 inteligente, alarma predictiva menos sensible y presupuesto
 # diario de rescates, sobre las mejores variantes de la búsqueda.
 SMART = {"rescue_smart": True}
 ALARM = {"alarm_cgm_max": 80.0, "alarm_confirm": 2}
@@ -667,7 +667,7 @@ def write_report(R, args):
     resc = [sp["name"] for sp in rescue_specs()]
     if any(R.select("rescates", n) for n in resc):
         n_days = len({r["seed"] for r in R.rows if r["etapa"] == "rescates"})
-        lines += ["", "## 3. Rescates (decisión M28)", "",
+        lines += ["", "## 3. Rescates (decisión M30)", "",
                   f"Búsqueda: {n_days} días (semillas de ajuste). «Regla» = regla de los 15 inteligente (no repetir el "
                   "rescate mientras el CGM ya suba, dentro de 30 min); todas las variantes del MPC usan además la alarma "
                   "predictiva menos sensible (CGM < 80 y bajando, 2 lecturas seguidas con pronóstico < 70) y el stock. "

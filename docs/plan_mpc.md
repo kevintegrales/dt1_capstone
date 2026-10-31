@@ -260,6 +260,20 @@ tipo de sesión. Se reportan también:
 **Datos reales.** El pronóstico del UKF a 30–240 min sobre HUPA-0027 (contra la persistencia)
 se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 
+**Validación «como en la práctica»** (M27; `mpc/practice.py`, `scripts/mpc_validacion_practica.py`).
+La evaluación anterior genera al paciente «real» desde el gemelo y no ajusta el gemelo con datos.
+Esta la complementa:
+
+1. Personas fijas (2 por paciente base): $p_1$, $p_3$ y $G_b$ sorteados una vez, con los efectos del mundo de prueba, sensibilidad que cambia de un día a otro y colaciones sin anunciar.
+2. Terapia habitual titulada: reglas del 500 y del 1800 con TDD = 2 × basal, ajustadas cada semana mirando el CGM (baja si TBR > 4 % o < 54 > 1 %; sube si TAR > 25 %).
+3. Historial de 28 días con esa terapia; queda solo lo registrable (comidas con el error de la foto y hora aproximada, sin las colaciones no anunciadas).
+4. Gemelo ajustado solo con el historial (ventanas de 3 días con resorte; mediana), partiendo de la población.
+5. Días nuevos, idénticos para todas las estrategias: calculadora de las reglas 500/1800 y 500/1500 sin reglas de ejercicio; la habitual (y escalada ×0,7–×1,3 para su frontera); la calibrada en el gemelo; el MPC con restricción en TBR (límite nominal 2–16 %); con pre-bolo; y el MPC con gemelo exacto como referencia.
+
+**Otro modelo como persona** (M28; `mpc/uva_padova.py`, `--uva`). Los 10 adultos del simulador
+UVA/Padova (versión abierta *simglucose*) viven el historial y los días evaluados; el gemelo sigue
+siendo Deichmann. Sin ejercicio (ese modelo no lo tiene).
+
 ---
 
 ## 5. Pruebas (`tests/test_mpc_*.py`)
@@ -273,6 +287,7 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 | UKF | con una comida no registrada, $\hat d > 0$ y el pronóstico mejora frente al lazo abierto; el NIS reinicia ante un desajuste grande; observabilidad de rango completo |
 | Controlador | glucosa alta y sin IOB → corrige; glucosa baja → no inyecta y la alarma da carbohidratos; desempate hacia menos dosis; respeta el piso de 54; tiempo de decisión acotado |
 | Lazo cerrado | un día corre de punta a punta con ambas estrategias; mismas comidas y sesiones para ambas; métricas finitas |
+| Práctica (M27, M28) | personas fijas y días reproducibles; lo registrado tiene los gramos anunciados y no las colaciones ocultas; reglas 500/1800 y 1500; escala de dosis; titulación, historial y ajuste del gemelo; la copia del modelo UVA/Padova da los mismos valores que simglucose; `run_day` con otro «mundo» |
 
 ---
 
@@ -319,8 +334,10 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 | M24 | ε se evalúa en 5 % (Propuesta), 20 % y 40 %, en días distintos de los usados para elegirlo. El valor por defecto queda en 5 % | El 5 % resultó mucho más estricto que la meta clínica de TBR; el valor final es una decisión clínica y se discute con el médico con la frontera TIR–TBR (`docs/mpc_explicado.md`, secc. 9) |
 | M25 | Variante de evaluación: comidas anunciadas 20 min antes de comer (`run_day(announce_lead=20)`); la calculadora inyecta al anunciar (pre-bolo) y el MPC elige δ | Con el anuncio al comer, el «pico y caída» del modelo castiga las dosis grandes; el pre-bolo de 15–20 min es el consejo clínico habitual |
 | M26 | Opción `MPCConfig(constraint="tbr")`: restringir el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte, con una cota t de Student al 95 % sobre los 200 escenarios | ε = 5 % resultó mucho más estricto que la meta clínica; así la restricción usa las mismas metas que el consenso |
-| M27 | Opciones nuevas, todas apagadas por defecto (`scripts/mpc_experiments.py` las compara; resultados en `docs/resultados_experimentos_mpc.md`): **stock** del día (`SafetyConfig(stock=True)`: ≤ 8 bolos contando los de comida, con inyecciones reservadas para las comidas típicas que faltan; `max_snacks_per_day`: ≤ 4 ingestas extra, una guardada para un rescate; el día del stock empieza a las 6:00; los rescates nunca se bloquean); **precio sombra** de inyecciones y colaciones (`injection_price`, `snack_price`); **horizonte de noche** (`horizon_night`) y **ventana del objetivo** (`objective_minutes`, `objective_minutes_night`: J en la ventana corta, la restricción en todo el horizonte); **cola proyectada** G(H) + CF·(COB/ICR − IOB) (`terminal_minutes`); **objetivo por exceso** (`objective="excess"`); **presupuesto diario** de tiempo bajo 70 (`tbr_daily_budget`); gemelo con otros módulos (`MPCStrategy(model_config=…)`) y `run_day(oracle_info=True)` para el **experimento del gemelo oráculo** | El equipo pidió horizontes cortos (1 h de día, 3–5 h de noche), un umbral de 65 mg/dL y un tope de inyecciones y de ingestas; el stock es un problema de capacidad limitada (niveles de protección y precio sombra de la gestión de ingresos, Talluri y van Ryzin 2004). El oráculo separa el costo del modelo del costo del controlador |
-| M28 | Rescates: **regla de los 15 inteligente** (`CalculatorSettings(rescue_smart=True)`: no repetir el rescate mientras el CGM ya suba, dentro de 30 min; también en el rollout), **alarma predictiva menos sensible** (`alarm_cgm_max=80`, `alarm_confirm=2`: CGM < 80 y bajando, y 2 lecturas seguidas con pronóstico < 70) y **presupuesto diario de rescates** en la restricción (`rescue_budget`: los rescates esperados en el horizonte, con cota al 95 %, bajo una parte del presupuesto restante) | Las variantes que más subían el TIR lo hacían con 6–10 rescates al día; el equipo pide ≤ 4 (idealmente 2) |
+| M27 | Validación «como en la práctica»: personas fijas, terapia habitual titulada, historial de 28 días con registro imperfecto, gemelo ajustado solo con el historial y calculadoras de uso común (reglas 500/1800 y 1500) | En la evaluación anterior el paciente sale del gemelo y la calculadora está calibrada en él: la comparación es justa entre estrategias pero optimista. Supuestos (titulación semanal, error de registro, ±12 % de sensibilidad diaria, colaciones ocultas) en `PracticeSettings` |
+| M28 | Personas de otro modelo (UVA/Padova de *simglucose*, MIT) para la validación práctica; copia de sus ecuaciones en `mpc/uva_padova.py`, sin importar el paquete | Evita evaluar con el mismo modelo con que se planifica. El paquete depende de `gym`, que no funciona con Python 3.13; la copia se verificó contra el original (diferencia 0) |
+| M29 | Opciones nuevas, todas apagadas por defecto (`scripts/mpc_experiments.py` las compara; resultados en `docs/resultados_experimentos_mpc.md`): **stock** del día (`SafetyConfig(stock=True)`: ≤ 8 bolos contando los de comida, con inyecciones reservadas para las comidas típicas que faltan; `max_snacks_per_day`: ≤ 4 ingestas extra, una guardada para un rescate; el día del stock empieza a las 6:00; los rescates nunca se bloquean); **precio sombra** de inyecciones y colaciones (`injection_price`, `snack_price`); **horizonte de noche** (`horizon_night`) y **ventana del objetivo** (`objective_minutes`, `objective_minutes_night`: J en la ventana corta, la restricción en todo el horizonte); **cola proyectada** G(H) + CF·(COB/ICR − IOB) (`terminal_minutes`); **objetivo por exceso** (`objective="excess"`); **presupuesto diario** de tiempo bajo 70 (`tbr_daily_budget`); gemelo con otros módulos (`MPCStrategy(model_config=…)`) y `run_day(oracle_info=True)` para el **experimento del gemelo oráculo** | El equipo pidió horizontes cortos (1 h de día, 3–5 h de noche), un umbral de 65 mg/dL y un tope de inyecciones y de ingestas; el stock es un problema de capacidad limitada (niveles de protección y precio sombra de la gestión de ingresos, Talluri y van Ryzin 2004). El oráculo separa el costo del modelo del costo del controlador |
+| M30 | Rescates: **regla de los 15 inteligente** (`CalculatorSettings(rescue_smart=True)`: no repetir el rescate mientras el CGM ya suba, dentro de 30 min; también en el rollout), **alarma predictiva menos sensible** (`alarm_cgm_max=80`, `alarm_confirm=2`: CGM < 80 y bajando, y 2 lecturas seguidas con pronóstico < 70) y **presupuesto diario de rescates** en la restricción (`rescue_budget`: los rescates esperados en el horizonte, con cota al 95 %, bajo una parte del presupuesto restante) | Las variantes que más subían el TIR lo hacían con 6–10 rescates al día; el equipo pide ≤ 4 (idealmente 2) |
 
 ---
 
@@ -329,7 +346,7 @@ se agrega a `resultados_plataforma.md`. Solo se publican agregados.
 - **Fuera de alcance:**
   - la interfaz de la aplicación (el MPC entrega el `Decision` y su texto);
   - el RL;
-  - la «práctica actual del paciente» como línea base (no hay reglas suyas registradas).
+  - la «práctica actual del paciente» real como línea base (no hay reglas suyas registradas; en simulación se aproxima con la terapia habitual titulada, M27).
 - **Riesgos:**
   - Los valores del escudo y la dispersión de los escenarios cambian el resultado y deben acordarse con el médico. Se reportan análisis de sensibilidad básicos.
   - El mundo de prueba usa un sensor más ruidoso que el del planificador (σ ≈ 27 contra 11 mg/dL). Es una prueba dura a propósito.

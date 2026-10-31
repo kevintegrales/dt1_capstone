@@ -70,7 +70,7 @@ class BaseStrategy:
         return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent and not self.rescue_working(t))
 
     def rescue_working(self, t):
-        """Regla de los 15 inteligente (M28): tras un rescate, no repetir mientras el CGM ya esté subiendo."""
+        """Regla de los 15 inteligente (M30): tras un rescate, no repetir mientras el CGM ya esté subiendo."""
         c = self.calc
         if not c.rescue_smart:
             return False
@@ -161,7 +161,7 @@ class MPCStrategy(BaseStrategy):
         if self.rescue_working(t):
             return False
         cfg = self.cfg
-        if cfg.alarm_cgm_max is not None:  # alarma predictiva menos sensible (M28): CGM bajo el tope y bajando
+        if cfg.alarm_cgm_max is not None:  # alarma predictiva menos sensible (M30): CGM bajo el tope y bajando
             g = self.record.cgm_now(t)
             if not (np.isfinite(g) and g < cfg.alarm_cgm_max and self.record.cgm_slope(t, 15) < 0):
                 self.alarm_streak = 0
@@ -224,7 +224,7 @@ class MPCStrategy(BaseStrategy):
                                 and rec.day_of(s.t_start) == rec.day_of(t + rel) for s in rec.sessions)
                 grams = self.calc.bedtime_grams_after_exercise if afternoon else self.calc.bedtime_grams
         snacks = self.safety.max_snacks_per_day
-        if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M27)
+        if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M29)
             left = snacks - self.safety.snack_rescue_reserve - rec.intakes_today(t, self.safety.stock_day_start_tod)
             planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None else []))
             kept = planned[:max(int(left), 0)]
@@ -237,7 +237,7 @@ class MPCStrategy(BaseStrategy):
                         iob_cap=iob_cap(rec, self.safety))
 
     def tbr_limit(self, t):
-        """Tope del tiempo bajo 70 para este horizonte, desde el presupuesto diario restante (M27)."""
+        """Tope del tiempo bajo 70 para este horizonte, desde el presupuesto diario restante (M29)."""
         cfg = self.base_cfg
         day = 1440
         elapsed = t % day                  # el día empieza al inicio del episodio
@@ -247,7 +247,7 @@ class MPCStrategy(BaseStrategy):
         return float(np.clip(frac, *cfg.tbr_budget_bounds))
 
     def rescue_limit(self, t, H):
-        """Rescates esperados que se aceptan en el horizonte, desde el presupuesto diario restante (M28)."""
+        """Rescates esperados que se aceptan en el horizonte, desde el presupuesto diario restante (M30)."""
         cfg = self.base_cfg
         start = self.safety.stock_day_start_tod
         day = self.record.day_of(t, start)

@@ -1,4 +1,4 @@
-"""Figura del informe de experimentos (M27–M28): TIR contra tiempo bajo 70 de las estrategias confirmadas.
+"""Figura del informe de experimentos (M29–M30): TIR contra tiempo bajo 70 de las estrategias confirmadas.
 
 Lee docs/experimentos_mpc/runs.csv (semillas de evaluación) y escribe docs/figuras/mpc_experimentos.png.
 Uso:  python scripts/mpc_experiments_figure.py

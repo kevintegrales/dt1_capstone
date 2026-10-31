@@ -58,6 +58,7 @@ class DayPlan:
     actual: list                  # PlannedSession que hace el paciente
     anaerobic: list               # (A, T) por sesión real (0 si no aplica)
     seed: int
+    hidden_snacks: list = field(default_factory=list)   # (minuto, g): colaciones sin anunciar ni bolo
     n_minutes: int = 1440
     tod0: float = DAY_START_TOD
     bedtime: int = int(BEDTIME_TOD - DAY_START_TOD)
@@ -119,31 +120,73 @@ class DayOutcome:
     carbs_extra: float = 0.0
     injections: int = 0
     intakes: int = 0               # ingestas extra (colaciones, pre-ejercicio y rescates)
+    events: object = None          # EventLog del paciente: lo que de verdad comió e inyectó
+    ac: np.ndarray | None = None   # counts/min por minuto (lo que mide el reloj)
+
+
+class SimWorld:
+    """El paciente «real» del mundo de prueba: el modelo de Deichmann con los efectos que el gemelo no conoce.
+
+    :func:`run_day` solo usa esta interfaz (leer el CGM, la actividad del reloj, inyectar, dar
+    carbohidratos y cerrar el día), así que el paciente puede ser otro modelo
+    (:class:`mpc.uva_padova.UVAPadovaWorld`).
+    """
+
+    def __init__(self, patient, real_params, plan, config=None, sensor=TEST_SENSOR):
+        config = config or ModelConfig.test_world()
+        self.sim = Simulator(real_params, config=config, horizon=plan.n_minutes + 60, tod0=plan.tod0, sensor=sensor,
+                             seed=plan.seed)
+        self.sim.reset(ub=ub_from_daily_basal(patient.basal_u_per_day))
+        for m in plan.meals:
+            self.sim.add_meal(m.t, m.grams_true, f=m.f, tau_m=m.tau)
+        for t_snack, grams in plan.hidden_snacks:
+            self.sim.add_meal(t_snack, grams, f=1.0, tau_m=SNACK_TAU, kind="hidden_snack")
+        for s, (A, T) in zip(plan.actual, plan.anaerobic):
+            self.sim.add_exercise(s.t_start, s.t_end, s.profile(), kind=s.kind)
+            if A:
+                self.sim.add_anaerobic(s.t_start, s.t_end, A, T)
+
+    def read(self, t):
+        """Avanza hasta ``t`` y devuelve la lectura del CGM."""
+        self.sim.advance_to(t)
+        return float(self.sim.noise[0].read(self.sim.Gcgm_hist[0], [t])[0])
+
+    def ac(self, t0, t1):
+        """Intensidad medida por el reloj entre ``t0`` y ``t1`` [counts/min]."""
+        return self.sim.timeline[0, t0:t1, U["AC"]].copy()
+
+    def add_bolus(self, t, units):
+        self.sim.add_bolus(t, units)
+
+    def add_carbs(self, t, grams, tau, kind):
+        self.sim.add_meal(t, grams, f=1.0, tau_m=tau, kind=kind)
+
+    def finish(self, n):
+        """(glucosa en sangre por minuto, registro de eventos, actividad por minuto) del día."""
+        self.sim.advance_to(n)
+        G = self.sim.G_hist[0, :n + 1].copy()
+        ran = self.sim.timeline[0, :n, U["ran"]]
+        G[1:] += ran
+        G[0] += ran[0]
+        return G, self.sim.logs[0], self.sim.timeline[0, :n, U["AC"]].copy()
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, oracle_info=False):
+            announce_lead=0, world=None, oracle_info=False):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
+    ``world``: otro paciente «real» con la interfaz de :class:`SimWorld` (si se da, ``real_params``,
+    ``config`` y ``sensor`` no se usan).
     ``oracle_info``: la estrategia conoce las comidas reales (gramos, f, τm) y la sesión real.
     """
-    config = config or ModelConfig.test_world()
-    world = Simulator(real_params, config=config, horizon=plan.n_minutes + 60, tod0=plan.tod0, sensor=sensor,
-                      seed=plan.seed)
-    world.reset(ub=ub_from_daily_basal(patient.basal_u_per_day))
-    for m in plan.meals:
-        world.add_meal(m.t, m.grams_true, f=m.f, tau_m=m.tau)
-    for s, (A, T) in zip(plan.actual, plan.anaerobic):
-        world.add_exercise(s.t_start, s.t_end, s.profile(), kind=s.kind)
-        if A:
-            world.add_anaerobic(s.t_start, s.t_end, A, T)
+    world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
     meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
     known = plan.actual if oracle_info else plan.planned
     pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in known}
 
-    first = world.noise[0].read(world.Gcgm_hist[0], [0])[0]
+    first = world.read(0)
     if hasattr(strategy, "estimator"):
         strategy.start(plan.tod0, known, G0=first)
     else:
@@ -153,11 +196,10 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     insulin = carbs = 0.0
     injections = intakes = 0
     for t in range(0, plan.n_minutes + 1, TICK):
-        world.advance_to(t)
-        y = float(world.noise[0].read(world.Gcgm_hist[0], [t])[0])
+        y = world.read(t)
         cgm_t.append(t)
         cgm.append(y)
-        ac = world.timeline[0, t - TICK:t, U["AC"]].copy() if t > 0 else None
+        ac = world.ac(t - TICK, t) if t > 0 else None
         strategy.observe(t, y, ac)
         if t >= plan.n_minutes:
             break
@@ -188,7 +230,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             injections += 1
         if a.carbs > 0:
             tau = strategy.calc.rescue_tau if event.kind == "alarm" else SNACK_TAU
-            world.add_meal(t, a.carbs, f=1.0, tau_m=tau, kind="rescue" if event.kind == "alarm" else "snack")
+            world.add_carbs(t, a.carbs, tau, "rescue" if event.kind == "alarm" else "snack")
             carbs += a.carbs
             intakes += 1
         strategy.applied(event, a)
@@ -196,11 +238,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
                           "instante": a.delay, "certificada": dec.certified, "respaldo": dec.fallback,
                           "cota_hipo": dec.p_hypo_upper, "segundos": dec.elapsed_s,
                           **({"decision": dec} if keep_decisions else {})})
-    world.advance_to(plan.n_minutes)
-    G = world.G_hist[0, :plan.n_minutes + 1].copy()
-    ran = world.timeline[0, :plan.n_minutes, U["ran"]]
-    G[1:] += ran
-    G[0] += ran[0]
+    G, events, ac_day = world.finish(plan.n_minutes)
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
-                      carbs_extra=carbs, injections=injections, intakes=intakes)
+                      carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day)

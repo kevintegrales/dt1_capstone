@@ -11,7 +11,7 @@
 Si una sesión de ejercicio empieza dentro del horizonte, el horizonte se alarga hasta el fin
 de la sesión + 240 min (para ver la caída posterior), con un máximo de ``horizon_max``.
 
-Con ``MPCConfig.horizon_night`` (decisión M27), la decisión de la hora de dormir y las revisiones
+Con ``MPCConfig.horizon_night`` (decisión M29), la decisión de la hora de dormir y las revisiones
 entre la hora de dormir y la de despertar usan ese horizonte en vez del de arriba.
 """
 

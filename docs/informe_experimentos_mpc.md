@@ -1,8 +1,10 @@
-# Experimentos del MPC: oráculo, stock y rescates
+# Ajuste actual del MPC: oráculo, stock y rescates
 
 <style>body { font-size: 9.6pt; line-height: 1.38; } table { font-size: 8.4pt; } h2 { margin-top: 12pt; } img { max-width: 88%; }</style>
 
-Resumen de las decisiones M27 y M28 (rama `claude/mpc-stock-oraculo`). Los números salen de
+Resumen de las decisiones M29 y M30 del [plan del MPC](plan_mpc.md) (M27 y M28 son la validación «como en la
+práctica»). **Deja fijado el ajuste de hiperparámetros con que nos quedamos por ahora para el MPC** (sección 6).
+Los números salen de
 `scripts/mpc_experiments.py` y de su informe completo, [`resultados_experimentos_mpc.md`](resultados_experimentos_mpc.md).
 Todos los resultados son **en simulación**, en el mundo de prueba del proyecto. Son 6 pacientes virtuales (5 niños
 y HUPA-0027) y 5 tipos de día (sin ejercicio, aeróbico suave, aeróbico intenso, intervalos y fuerza).
@@ -71,9 +73,9 @@ arreglaría esto, aunque sigue sirviendo para validar contra un paciente de otro
 | **Umbral de 65** | La restricción usa 65 en vez de 70 | Relajar la prudencia (validar con el médico) |
 | **Nivel del TBR (8 y 12 %) y presupuesto diario** | Tope más laxo; o un tope que sale de lo que queda del 3 % diario | El MPC usaba 0,7 % bajo 70 de un 4 % permitido |
 | Objetivo por exceso, cola proyectada, escenarios × 0,6, dosis de 0,5 U, gemelo con glucagón, política base que corrige, 3 h entre bolos | Ajustes finos | Otras fuentes posibles de prudencia |
-| **Regla de los 15 inteligente** (M28) | No repetir el rescate si la glucosa ya sube | Un episodio contaba como 3–4 rescates |
-| **Alarma menos sensible** (M28) | La alarma predictiva exige CGM < 80, bajando, y 2 lecturas seguidas | Rescates por ruido del sensor |
-| **Presupuesto de rescates** (M28) | Los rescates esperados en el horizonte, con cota al 95 %, bajo lo que queda de un presupuesto diario | Que el MPC no "compre" TIR con rescates |
+| **Regla de los 15 inteligente** (M30) | No repetir el rescate si la glucosa ya sube | Un episodio contaba como 3–4 rescates |
+| **Alarma menos sensible** (M30) | La alarma predictiva exige CGM < 80, bajando, y 2 lecturas seguidas | Rescates por ruido del sensor |
+| **Presupuesto de rescates** (M30) | Los rescates esperados en el horizonte, con cota al 95 %, bajo lo que queda de un presupuesto diario | Que el MPC no "compre" TIR con rescates |
 
 ## 5. Resultados
 
@@ -153,8 +155,26 @@ calculadora sin más hipoglicemia. El stock de inyecciones se cumplió siempre (
   - sin límite de rescates: hasta +12 puntos, pero no es aceptable.
 - **En carga para el paciente:** ≤ 8 inyecciones siempre (~4,5 al día contra 3,4 de la calculadora). Hay menos
   rescates que con la calculadora, pero no menos ingestas totales.
-- **Recomendación hoy:** **R1 + rescates ≤ 3** como versión principal y **R0** (MPC de referencia con la regla y
-  la alarma nuevas) como versión conservadora para conversar con el médico.
+- **Ajuste con que nos quedamos por ahora: R1 + rescates ≤ 3.** Queda en el código como `CURRENT_MPC`,
+  `CURRENT_SAFETY` y `CURRENT_CALC` (`mpc/config.py`). Los valores por defecto no cambian, así que las evaluaciones
+  anteriores se pueden repetir igual. Como versión conservadora, para conversar con el médico, queda **R0**: el MPC
+  de referencia con la regla y la alarma nuevas.
+
+| Hiperparámetro | Valor | Qué hace |
+|---|---|---|
+| `constraint` | `"tbr"` | Restringe el tiempo esperado bajo 70 (y bajo 54 ≤ 1 %), con una cota al 95 % (M26) |
+| `tbr_daily_budget`, `tbr_daily_target`, `tbr_budget_gain`, `tbr_budget_bounds` | sí, 3 %, 3, 1–15 % | Tope por horizonte = 3 × lo que queda del 3 % diario bajo 70 / lo que queda del día |
+| `rescue_budget`, `rescue_budget_gain`, `rescue_budget_bounds` | 3 al día, 2, 0,2–2 | Rescates esperados en el horizonte ≤ 2 × los que quedan × H / lo que queda del día |
+| `alarm_cgm_max`, `alarm_confirm` | 80 mg/dL, 2 | Alarma predictiva solo con CGM < 80, bajando, y 2 lecturas seguidas con pronóstico < 70 |
+| `rescue_smart` (calculadora) | sí | No repetir el rescate si la glucosa ya sube (en los 30 min siguientes) |
+| `stock`, `max_injections_stock`, `max_snacks_per_day` | sí, 8, 4 | ≤ 8 bolos al día con reserva para las comidas que faltan; ≤ 4 ingestas extra (una para un rescate) |
+| Resto (`hypo` = 70, horizontes de 5 h, 20/200 escenarios, ε, escudo) | por defecto | Sin cambios: el umbral de 65 y el horizonte de 1 h no entraron |
+
+```python
+from dataclasses import replace
+from mpc import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY, MPCStrategy
+mpc = MPCStrategy(p.with_calc(replace(p.calc, **CURRENT_CALC)), cfg=CURRENT_MPC, safety=CURRENT_SAFETY)
+```
 
 ## 7. ¿Estamos poniendo parches?
 
@@ -183,8 +203,9 @@ es unificarlos y calibrar los multiplicadores en vez de agregar reglas.
    para resolverlo con una sola ingesta.
 4. **Frontera TIR–rescates**: R1 ya se confirmó en 300 días. Falta recorrer presupuestos de rescates de 2 a 4
    (y de TBR) en días largos para elegir el punto con el médico.
-5. **Validar con otro modelo** (simglucose, días sin ejercicio) y con el médico: el umbral de 65, los
-   presupuestos y el escudo son decisiones clínicas.
+5. **Validar el ajuste actual «como en la práctica»** (M27–M28: gemelo ajustado con un historial, personas
+   UVA/Padova, `scripts/mpc_validacion_practica.py`). Esos resultados son del MPC por defecto, no de este ajuste.
+   Después, validar con el médico: el umbral de 65, los presupuestos y el escudo son decisiones clínicas.
 
 **Fuentes de los límites** (verificadas con búsquedas bibliográficas, sin acceso al texto completo):
 

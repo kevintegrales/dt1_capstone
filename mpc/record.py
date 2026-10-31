@@ -78,7 +78,7 @@ class PatientRecord:
     def pending_meals(self, t, typical_tods, window=90, start_tod=0.0):
         """Comidas típicas (historial) que aún no ocurren en el día que empieza a las ``start_tod``: su
         hora + ``window`` no pasó y no hay una comida registrada a menos de ``window`` minutos de esa
-        hora (decisión M27)."""
+        hora (decisión M29)."""
         rel = (self.tod(t) - start_tod) % 1440     # minutos desde el inicio del día
         day = self.day_of(t, start_tod)
         meals_today = [(self.tod(tm) - start_tod) % 1440 for tm, _, kind in self.carbs

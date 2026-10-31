@@ -1,6 +1,6 @@
 # Experimentos del MPC: oráculo, stock y variantes
 
-> Generado por `scripts/mpc_experiments.py` (11 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
+> Generado por `scripts/mpc_experiments.py` (0 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
 
 Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-0027; glucagón, sensibilidad intradiaria, absorción acelerada por el ejercicio, residuo anaeróbico y sensor más ruidoso). Cada día es el mismo para todas las estrategias, así que las diferencias se calculan **pareadas por día** (IC 95 % bootstrap). «Cumplen» = pacientes con el criterio del Informe 5.4 (TBR < 70 ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 % y más TIR que la calculadora de referencia sin más TBR < 70). «Stock» = ≤ 8 bolos al día contando los de comida y ≤ 4 ingestas extra (una guardada para un rescate; los rescates nunca se bloquean): ≤ 7 ingestas con las 3 comidas.
 
@@ -132,7 +132,7 @@ Por paciente (TIR / TBR < 70, %):
 | presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 70 / 2.4 | 90 / 1.5 | 88 / 1.3 | 84 / 1.3 | 82 / 2.3 | 91 / 0.3 |
 | presupuesto diario + hipo < 65 | 66 / 2.7 | 87 / 1.5 | 83 / 2.3 | 82 / 1.2 | 79 / 1.5 | 91 / 0.6 |
 
-## 3. Rescates (decisión M28)
+## 3. Rescates (decisión M30)
 
 Búsqueda: 30 días (semillas de ajuste). «Regla» = regla de los 15 inteligente (no repetir el rescate mientras el CGM ya suba, dentro de 30 min); todas las variantes del MPC usan además la alarma predictiva menos sensible (CGM < 80 y bajando, 2 lecturas seguidas con pronóstico < 70) y el stock. R0 = MPC de referencia; R1 = presupuesto diario de TBR; R2 = R1 + umbral 65; R3 = R2 + horizonte 60/180 + gemelo con glucagón. «Rescates ≤ n» = presupuesto diario de rescates en la restricción.
 

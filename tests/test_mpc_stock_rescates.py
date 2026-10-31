@@ -1,4 +1,4 @@
-"""Decisión M27: stock de inyecciones e ingestas, horizontes de día y de noche, ventana del objetivo,
+"""Decisión M29: stock de inyecciones e ingestas, horizontes de día y de noche, ventana del objetivo,
 precio sombra, presupuesto diario de hipoglicemia y experimento del gemelo oráculo."""
 
 from dataclasses import replace
@@ -156,7 +156,7 @@ def test_base_policy_does_not_count_on_snacks_the_stock_would_block():
     assert s.base_plan(ev, 300).bedtime is None
 
 
-# ---------------------------------------------------------------------- M28: rescates
+# ---------------------------------------------------------------------- M30: rescates
 def test_smart_rule_of_15_waits_while_glucose_rises():
     p = cohort()[5]
     smart = replace(p.calc, rescue_smart=True)
@@ -189,3 +189,16 @@ def test_rescue_budget_tightens_after_rescues():
     for k in range(3):
         s.record.add_carbs(100 + 15 * k, 15.0, "rescue")
     assert s.rescue_limit(300, 300) < fresh
+
+
+def test_current_tuning_is_the_confirmed_variant():
+    """El ajuste actual (CURRENT_*) es la variante «R1 + rescates ≤ 3» confirmada en 300 días."""
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    from mpc_experiments import rescue_specs
+    from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY
+    sp = next(s for s in rescue_specs() if s["name"] == "R1 + rescates ≤ 3")
+    assert replace(MPCConfig(), **sp["cfg"]) == CURRENT_MPC
+    assert replace(SafetyConfig(), **sp["safety"]) == CURRENT_SAFETY
+    assert sp["calc_over"] == CURRENT_CALC

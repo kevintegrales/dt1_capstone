@@ -117,7 +117,7 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/test_world.py` | Mundo de prueba | 9 |
 | `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
 | `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
-| `tests/` | Las 136 pruebas del simulador (más las 38 del MPC, `tests/test_mpc_*.py`) | todas |
+| `tests/` | Las 136 pruebas del simulador (más las 46 del MPC, `tests/test_mpc_*.py`) | todas |
 | `scripts/` | Figuras, tiempos y reporte de resultados | — |
 
 ### Cuatro ideas de diseño
@@ -178,7 +178,10 @@ algo falla más adelante, así sabemos que el error no está en la base.
 
 ![Niños](figuras/ninos_replay.png)
 
-*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. El RMSD y el
+*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. Como en el
+artículo, cada día tiene tres paneles: glucosa con los carbohidratos consumidos; insulina
+plasmática modelada con los bolos y la basal; y acelerómetro con la intensidad modelada $Y$.
+En los tres, nuestra implementación (azul) va encima del código original (gris grueso). El RMSD y el
 MARD de los 10 días coinciden con la Tabla 1 del artículo. La única excepción es el niño #5,
 día 2: 42.0 en vez de 43.1 mg/dL. El propio código original da 42.0, así que es una
 diferencia del artículo, no nuestra.*
@@ -638,7 +641,7 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
-pytest                                     # corre todas las pruebas (174, ~1 min; 136 del simulador)
+pytest                                     # corre todas las pruebas (182, ~1 min; 136 del simulador)
 python scripts/make_figures.py             # regenera las figuras de este documento
 python scripts/validation_report.py        # regenera docs/resultados_validacion.md
 python scripts/timing.py                   # mide tiempos

@@ -17,7 +17,7 @@ Reglas:
    cubre carbohidratos nuevos y no se limita por la IOB; decisión M8).
 6. Máximo de inyecciones al día: limita las correcciones; nunca bloquea el bolo de una comida.
 7. Presupuesto diario de carbohidratos extra (los rescates de la alarma nunca se bloquean).
-8. Stock (decisión M27, ``SafetyConfig.stock``): a lo más ``max_injections_stock`` bolos al día,
+8. Stock (decisión M29, ``SafetyConfig.stock``): a lo más ``max_injections_stock`` bolos al día,
    contando los de comida. Una corrección solo se permite si, después de ella, quedan inyecciones
    para las comidas típicas que faltan hoy (nivel de protección, como en la gestión de ingresos).
    El bolo de una comida nunca se bloquea (M8): la reserva es lo que evita pasarse del stock.

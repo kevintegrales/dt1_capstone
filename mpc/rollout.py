@@ -22,7 +22,7 @@ sobreconservador; y el rollout hereda su propiedad de mejora: en el modelo, nunc
 la política base. La glucosa que se evalúa es la de la sangre más el residuo anaeróbico
 (decisión M4).
 
-Al final del horizonte se calcula además la **glucosa proyectada** de cada fila (decisión M27):
+Al final del horizonte se calcula además la **glucosa proyectada** de cada fila (decisión M29):
 G(H) + CF·(COB(H)/ICR − IOB(H)), con el ICR y el CF de la calculadora. Es lo que aún haría la
 insulina y la comida que quedan; con horizontes cortos, la cola proyectada
 (``MPCConfig.terminal_minutes``) deja ver una hipoglicemia que llegaría después del horizonte.
@@ -79,7 +79,7 @@ class RolloutResult:
 
         ``objective``: ``"time"`` (minutos sobre ``hyper``) o ``"excess"`` (∫ max(0, G − hyper) dt / 50:
         mg/dL·min, en la escala de minutos a 230 mg/dL). ``tail``: minutos de cola proyectada que se
-        agregan a la trayectoria con la glucosa ``G_proj`` (decisión M27). ``window``: J solo en los
+        agregan a la trayectoria con la glucosa ``G_proj`` (decisión M29). ``window``: J solo en los
         primeros ``window`` minutos (la restricción, en todo el horizonte).
         """
         G = self.G[:, :, 1:]
@@ -209,7 +209,7 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         if t >= H:
             break
         need = (sensor < calc.rescue_threshold) & (t - last_rescue >= calc.rescue_every)
-        if calc.rescue_smart:  # regla de los 15 inteligente (M28): no repetir si ya sube
+        if calc.rescue_smart:  # regla de los 15 inteligente (M30): no repetir si ya sube
             rising = (sensor - prev_sensor) / max(t - prev_t, 1) > calc.rescue_rising_slope
             need &= ~(rising & (t - last_rescue < calc.rescue_episode_wait))
         prev_sensor, prev_t = sensor, t
