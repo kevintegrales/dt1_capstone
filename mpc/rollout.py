@@ -21,6 +21,11 @@ Así el planificador sabe que podrá rescatar o corregir después y no se vuelve
 sobreconservador; y el rollout hereda su propiedad de mejora: en el modelo, nunca es peor que
 la política base. La glucosa que se evalúa es la de la sangre más el residuo anaeróbico
 (decisión M4).
+
+Al final del horizonte se calcula además la **glucosa proyectada** de cada fila (decisión M27):
+G(H) + CF·(COB(H)/ICR − IOB(H)), con el ICR y el CF de la calculadora. Es lo que aún haría la
+insulina y la comida que quedan; con horizontes cortos, la cola proyectada
+(``MPCConfig.terminal_minutes``) deja ver una hipoglicemia que llegaría después del horizonte.
 """
 
 from dataclasses import dataclass, field
@@ -29,7 +34,7 @@ import numpy as np
 
 from t1dsim.config import VANILLA
 from t1dsim.inputs import MICRO
-from t1dsim.insulin_carbs import insulin_remaining_fraction
+from t1dsim.insulin_carbs import carbs_remaining_fraction, insulin_remaining_fraction
 from t1dsim.integrate import simulate
 from t1dsim.layout import U
 from t1dsim.metrics import kovatchev_risk
@@ -59,24 +64,38 @@ class RolloutResult:
     insulin: np.ndarray      # (A, S) insulina total en el horizonte [U] (acción + política base)
     carbs: np.ndarray        # (A, S) carbohidratos extra totales [g] (acción + política base)
     rescues: np.ndarray      # (A, S) rescates de la política base
+    G_proj: np.ndarray | None = None   # (A, S) glucosa proyectada al final: G(H) + CF·(COB/ICR − IOB)
 
     @property
     def n_scenarios(self):
         return self.G.shape[1]
 
-    def stats(self, hypo=70.0, severe=54.0, hyper=180.0, min_duration=15):
+    def stats(self, hypo=70.0, severe=54.0, hyper=180.0, min_duration=15, objective="time", tail=0, window=None):
         """Resumen por acción: costo J [min > 180], violaciones, tiempo bajo 70 y 54, mínimo nominal y riesgo.
 
         Un escenario viola la restricción si tiene un evento de hipoglicemia: al menos
         ``min_duration`` minutos seguidos bajo ``hypo`` (definición de evento del consenso
         internacional de CGM; con 1 minuto se cuenta cualquier cruce).
+
+        ``objective``: ``"time"`` (minutos sobre ``hyper``) o ``"excess"`` (∫ max(0, G − hyper) dt / 50:
+        mg/dL·min, en la escala de minutos a 230 mg/dL). ``tail``: minutos de cola proyectada que se
+        agregan a la trayectoria con la glucosa ``G_proj`` (decisión M27). ``window``: J solo en los
+        primeros ``window`` minutos (la restricción, en todo el horizonte).
         """
         G = self.G[:, :, 1:]
+        if tail > 0 and self.G_proj is not None:
+            proj = np.clip(self.G_proj, 20.0, 600.0)[:, :, None]
+            G = np.concatenate([G, np.broadcast_to(proj, G.shape[:2] + (int(tail),))], axis=2)
         risk, _ = kovatchev_risk(G)
         below70 = (G < hypo).mean(axis=2)     # fracción del horizonte bajo 70, por escenario
         below54 = (G < severe).mean(axis=2)
+        GJ = G if window is None else G[:, :, :int(window)]
+        if objective == "excess":
+            J = (np.maximum(GJ - hyper, 0.0).sum(axis=2) / 50.0).mean(axis=1)
+        else:
+            J = (GJ > hyper).sum(axis=2).mean(axis=1).astype(float)
         return {
-            "J": (G > hyper).sum(axis=2).mean(axis=1).astype(float),
+            "J": J.astype(float),
             "violations": hypo_events(G, hypo, min_duration).sum(axis=1),
             "tbr70_mean": below70.mean(axis=1),
             "tbr70_sd": below70.std(axis=1, ddof=1) if G.shape[1] > 1 else np.zeros(len(self.actions)),
@@ -136,6 +155,9 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
     last_rescue = np.where(rescue_now & (carbs > 0), 0.0, -np.inf)
     bolus_log = [(tb - problem.t0, np.full(R, u)) for tb, u in problem.boluses]
     bolus_log.append((delay, dose))
+    # carbohidratos que aún se absorben (para la glucosa proyectada): (minuto relativo, g por fila, f, τ)
+    carb_log = [(tm - problem.t0, np.full(R, g), f, tau) for tm, g, f, tau in problem.meals]
+    carb_log.append((0, carbs.copy(), 1.0, cfg.extra_carbs_tau if carbs_tau is None else carbs_tau))
 
     def iob(t_rel):
         total = np.zeros(R)
@@ -160,6 +182,7 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
             return
         inputs[:, t:, U["Ra"]] += grams[:, None] * shape[None, :H - t]
         extra[:] += grams
+        carb_log.append((t, grams.copy(), 1.0, cfg.extra_carbs_tau))
 
     meals = {int(t): (g, red) for t, g, red in plan.meals if 0 < t < H}
     reviews = {int(t) for t in plan.reviews if 0 < t < H} if (base_policy and cfg.base_corrections) else set()
@@ -185,6 +208,7 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         need = (sensor < calc.rescue_threshold) & (t - last_rescue >= calc.rescue_every)
         if need.any():
             inputs[need, t:, U["Ra"]] += rescue_shape[None, :H - t]
+            carb_log.append((t, np.where(need, calc.rescue_grams, 0.0), 1.0, calc.rescue_tau))
             last_rescue[need] = t
             rescues[need] += 1
             extra[need] += calc.rescue_grams
@@ -206,5 +230,9 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
     ran = inputs[:, :, U["ran"]]
     G[:, 1:] += ran
     G[:, 0] += ran[:, 0]
+    cob = np.zeros(R)
+    for tm, grams, f, tau in carb_log:
+        cob += f * grams * carbs_remaining_fraction(H - tm, tau)
+    G_proj = G[:, H] + calc.cf * (cob / calc.icr - iob(H))
     return RolloutResult(actions=list(actions), G=G.reshape(A, Sn, H + 1), insulin=insulin.reshape(A, Sn),
-                         carbs=extra.reshape(A, Sn), rescues=rescues.reshape(A, Sn))
+                         carbs=extra.reshape(A, Sn), rescues=rescues.reshape(A, Sn), G_proj=G_proj.reshape(A, Sn))

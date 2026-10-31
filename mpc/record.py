@@ -40,9 +40,9 @@ class PatientRecord:
             self.cgm.append((int(t), float(value)))
 
     # ------------------------------------------------------------- calcular
-    def day_of(self, t):
-        """Día calendario (desde medianoche) del minuto ``t``."""
-        return int(np.floor((self.tod0 + t) / 1440.0))
+    def day_of(self, t, start_tod=0.0):
+        """Día del minuto ``t``: calendario (desde medianoche) o desde la hora ``start_tod``."""
+        return int(np.floor((self.tod0 + t - start_tod) / 1440.0))
 
     def tod(self, t):
         return (self.tod0 + t) % 1440.0
@@ -61,14 +61,41 @@ class PatientRecord:
         last = self.last_bolus_time(t)
         return np.inf if last is None else t - last
 
-    def injections_today(self, t):
-        day = self.day_of(t)
-        return sum(1 for tb, _ in self.boluses if self.day_of(tb) == day)
+    def injections_today(self, t, start_tod=0.0):
+        day = self.day_of(t, start_tod)
+        return sum(1 for tb, _ in self.boluses if self.day_of(tb, start_tod) == day)
 
     def extra_carbs_today(self, t):
         """Carbohidratos extra del día (colaciones y pre-ejercicio; sin comidas ni rescates)."""
         day = self.day_of(t)
         return sum(g for tm, g, kind in self.carbs if kind in ("snack", "pre_exercise") and self.day_of(tm) == day)
+
+    def intakes_today(self, t, start_tod=0.0):
+        """Ingestas extra del día: colaciones, pre-ejercicio y rescates (sin las comidas)."""
+        day = self.day_of(t, start_tod)
+        return sum(1 for tm, _, kind in self.carbs if kind != "meal" and self.day_of(tm, start_tod) == day)
+
+    def pending_meals(self, t, typical_tods, window=90, start_tod=0.0):
+        """Comidas típicas (historial) que aún no ocurren en el día que empieza a las ``start_tod``: su
+        hora + ``window`` no pasó y no hay una comida registrada a menos de ``window`` minutos de esa
+        hora (decisión M27)."""
+        rel = (self.tod(t) - start_tod) % 1440     # minutos desde el inicio del día
+        day = self.day_of(t, start_tod)
+        meals_today = [(self.tod(tm) - start_tod) % 1440 for tm, _, kind in self.carbs
+                       if kind == "meal" and self.day_of(tm, start_tod) == day]
+        n = 0
+        for m in typical_tods:
+            m = (m - start_tod) % 1440
+            if rel >= m + window:
+                continue
+            if any(abs(mt - m) <= window for mt in meals_today):
+                continue
+            n += 1
+        return n
+
+    def below_minutes(self, t, threshold=70.0, window=1440, step=5):
+        """Minutos de CGM bajo ``threshold`` en los últimos ``window`` minutos (lecturas cada ``step``)."""
+        return step * sum(1 for tc, v in self.cgm if t - window < tc <= t and v < threshold)
 
     def cgm_now(self, t, max_age=20):
         """Última lectura de CGM (si tiene a lo más ``max_age`` minutos)."""

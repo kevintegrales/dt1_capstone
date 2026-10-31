@@ -10,6 +10,9 @@ y revisión cada 30 min. Por defecto la comida se anuncia al comerla (con la fot
 ``announce_lead`` se anuncia antes y el bolo puede ser un pre-bolo (decisión M25). El día va de 6:00 a 6:00 (incluye la noche). La misma semilla genera
 el mismo día (comidas, error de la foto, ejercicio real, ruido del sensor) para todas las
 estrategias (Informe 5.4: «en los mismos escenarios»).
+
+Con ``oracle_info=True`` (experimento del gemelo oráculo) la estrategia recibe lo que de verdad
+pasa: los gramos reales y la absorción de cada comida, y la sesión de ejercicio real.
 """
 
 from dataclasses import dataclass, field
@@ -115,13 +118,15 @@ class DayOutcome:
     insulin_bolus: float = 0.0
     carbs_extra: float = 0.0
     injections: int = 0
+    intakes: int = 0               # ingestas extra (colaciones, pre-ejercicio y rescates)
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0):
+            announce_lead=0, oracle_info=False):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
+    ``oracle_info``: la estrategia conoce las comidas reales (gramos, f, τm) y la sesión real.
     """
     config = config or ModelConfig.test_world()
     world = Simulator(real_params, config=config, horizon=plan.n_minutes + 60, tod0=plan.tod0, sensor=sensor,
@@ -135,17 +140,18 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             world.add_anaerobic(s.t_start, s.t_end, A, T)
     lead = int(TICK * round(announce_lead / TICK))
     meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
-    pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in plan.planned}
+    known = plan.actual if oracle_info else plan.planned
+    pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in known}
 
     first = world.noise[0].read(world.Gcgm_hist[0], [0])[0]
     if hasattr(strategy, "estimator"):
-        strategy.start(plan.tod0, plan.planned, G0=first)
+        strategy.start(plan.tod0, known, G0=first)
     else:
-        strategy.start(plan.tod0, plan.planned)
+        strategy.start(plan.tod0, known)
 
     decisions, cgm_t, cgm = [], [], []
     insulin = carbs = 0.0
-    injections = 0
+    injections = intakes = 0
     for t in range(0, plan.n_minutes + 1, TICK):
         world.advance_to(t)
         y = float(world.noise[0].read(world.Gcgm_hist[0], [t])[0])
@@ -158,8 +164,12 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         event = None
         if t in meals_at:
             meal = meals_at[t]
-            strategy.announce_meal(t, meal.grams_announced, t_meal=meal.t)
-            event = Event("meal", t, meal_grams=meal.grams_announced, info={"t_meal": meal.t})
+            if oracle_info:
+                strategy.announce_meal(t, meal.grams_true, t_meal=meal.t, f=meal.f, tau=meal.tau)
+            else:
+                strategy.announce_meal(t, meal.grams_announced, t_meal=meal.t)
+            grams = meal.grams_true if oracle_info else meal.grams_announced
+            event = Event("meal", t, meal_grams=grams, info={"t_meal": meal.t})
         elif strategy.wants_alarm(t):
             event = Event("alarm", t)
         elif t in pre_at:
@@ -180,6 +190,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             tau = strategy.calc.rescue_tau if event.kind == "alarm" else SNACK_TAU
             world.add_meal(t, a.carbs, f=1.0, tau_m=tau, kind="rescue" if event.kind == "alarm" else "snack")
             carbs += a.carbs
+            intakes += 1
         strategy.applied(event, a)
         decisions.append({"t": t, "evento": event.kind, "dosis": a.dose, "carbohidratos": a.carbs,
                           "instante": a.delay, "certificada": dec.certified, "respaldo": dec.fallback,
@@ -192,4 +203,4 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     G[0] += ran[0]
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
-                      carbs_extra=carbs, injections=injections)
+                      carbs_extra=carbs, injections=injections, intakes=intakes)

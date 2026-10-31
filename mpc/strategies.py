@@ -10,9 +10,11 @@ sesiones planificadas y comidas anunciadas) y responden a los mismos eventos con
 """
 
 import time
+from dataclasses import replace
 
 import numpy as np
 
+from t1dsim.config import VANILLA
 from t1dsim.inputs import ub_from_daily_basal
 from t1dsim.layout import U
 from t1dsim.validation import AC_80
@@ -67,8 +69,11 @@ class BaseStrategy:
         recent = last and t - max(last) < self.calc.rescue_every
         return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent)
 
-    def announce_meal(self, t, grams, t_meal=None):
-        """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla)."""
+    def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
+        """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla).
+
+        ``f`` y ``tau``: absorción de la comida, solo si se conoce (experimento del oráculo).
+        """
         self.record.add_carbs(t if t_meal is None else t_meal, grams, "meal")
 
     def applied(self, event, action):
@@ -107,21 +112,27 @@ class CalculatorStrategy(BaseStrategy):
 class MPCStrategy(BaseStrategy):
     name = "MPC"
 
-    def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None):
+    def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None,
+                 model_config=None):
+        """``model_config``: módulos del modelo con que planifica el gemelo (por defecto, el del
+        artículo, ``VANILLA``); el oráculo usa los del mundo de prueba."""
         super().__init__(patient, safety)
         self.cfg = cfg or MPCConfig()
         self.est_settings = estimator or EstimatorSettings()
         self.fallback = dict(fallback or {})
         self.anaerobic = anaerobic
         self.fit = fit
-        self.controller = MPCController(self.cfg, self.safety, self.calc)
+        self.model_config = model_config or VANILLA
+        self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
+        self.base_cfg = self.cfg
         self.estimator = None
 
     def start(self, tod0, sessions=(), G0=None):
         super().start(tod0, sessions)
         ub = ub_from_daily_basal(self.patient.basal_u_per_day)
         self.estimator = StateEstimator(self.patient.params, ub, self.est_settings, tod0=tod0, G0=G0,
-                                        meal_f=self.patient.meal_f, meal_tau=self.patient.meal_tau)
+                                        meal_f=self.patient.meal_f, meal_tau=self.patient.meal_tau,
+                                        config=self.model_config)
         for s in sessions:
             self.estimator.add_session(s)
 
@@ -138,11 +149,11 @@ class MPCStrategy(BaseStrategy):
         if last and t - max(last) < self.calc.rescue_every:
             return False
         G, _ = self.estimator.forecast(self.cfg.alarm_lookahead, self.cfg.tau_d)
-        return bool(np.min(G) < self.cfg.hypo)
+        return bool(np.min(G) < self.calc.rescue_threshold)
 
-    def announce_meal(self, t, grams, t_meal=None):
+    def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         super().announce_meal(t, grams, t_meal)
-        self.estimator.add_meal(t if t_meal is None else t_meal, grams)
+        self.estimator.add_meal(t if t_meal is None else t_meal, grams, tau=tau, f=f)
 
     def applied(self, event, action):
         super().applied(event, action)
@@ -198,7 +209,19 @@ class MPCStrategy(BaseStrategy):
                         last_bolus=-np.inf if last is None else float(last - t),
                         iob_cap=iob_cap(rec, self.safety))
 
+    def tbr_limit(self, t):
+        """Tope del tiempo bajo 70 para este horizonte, desde el presupuesto diario restante (M27)."""
+        cfg = self.base_cfg
+        day = 1440
+        elapsed = t % day                  # el día empieza al inicio del episodio
+        below = self.record.below_minutes(t, cfg.hypo, window=elapsed + 1)
+        remaining_budget = max(cfg.tbr_daily_target * day - below, 0.0)
+        frac = cfg.tbr_budget_gain * remaining_budget / max(day - elapsed, 60)
+        return float(np.clip(frac, *cfg.tbr_budget_bounds))
+
     def decide(self, event):
         if self._flagged(event):
             return self.calculator_decision(event, fallback=True)
+        if self.base_cfg.constraint == "tbr" and self.base_cfg.tbr_daily_budget:
+            self.controller.cfg = replace(self.base_cfg, tbr70_max=self.tbr_limit(event.t))
         return self.controller.decide(event, self.problem(event), self.record)

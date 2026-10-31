@@ -11,7 +11,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 174 pruebas, ~1 min
+pytest                    # 183 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -48,6 +48,7 @@ mpc_tbr = MPCStrategy(p, cfg=MPCConfig(constraint="tbr"))
 
 ```bash
 python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
+python scripts/mpc_experiments.py         # oráculo, stock y búsqueda de variantes (≤ 55 min) → docs/resultados_experimentos_mpc.md
 python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
 
@@ -58,6 +59,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/simulador_explicado.md`](docs/simulador_explicado.md) | **Qué se hizo y cómo funciona**, fase por fase, con figuras |
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
+| [`docs/resultados_experimentos_mpc.md`](docs/resultados_experimentos_mpc.md) | Gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`) |
 | [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M26) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |

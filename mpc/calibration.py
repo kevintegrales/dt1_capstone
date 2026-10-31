@@ -34,13 +34,22 @@ def _score(outcomes, tbr_max=4.0):
     return (feasible, m["tir_pct"] if feasible else -m["tbr70_pct"]), m
 
 
-def _days(patient, calc, plans):
-    strat = CalculatorStrategy(patient.with_calc(calc))
-    return [run_day(patient, patient.params, strat, plan, config=VANILLA, sensor=SensorModel()) for plan in plans]
+def _days(patient, calc, plans, worlds=None, config=VANILLA, sensor=None, safety=None):
+    strat = CalculatorStrategy(patient.with_calc(calc), safety=safety)
+    worlds = worlds or [patient.params] * len(plans)
+    return [run_day(patient, w, strat, plan, config=config, sensor=sensor or SensorModel())
+            for w, plan in zip(worlds, plans)]
 
 
-def calibrate_calculator(patient, sessions=CALIBRATION_SESSIONS, seed=CALIBRATION_SEED, tbr_max=4.0):
-    """Devuelve (CalculatorSettings calibrado, tabla de lo probado)."""
+def calibrate_calculator(patient, sessions=CALIBRATION_SESSIONS, seed=CALIBRATION_SEED, tbr_max=4.0, worlds=None,
+                         config=VANILLA, sensor=None, safety=None):
+    """Devuelve (CalculatorSettings calibrado, tabla de lo probado).
+
+    Por defecto se calibra en el gemelo nominal. Con ``worlds`` (parámetros de pacientes, uno por
+    día de calibración), ``config`` y ``sensor`` se calibra en otro mundo: p. ej. en el paciente
+    real del mundo de prueba (calculadora oráculo del experimento del gemelo oráculo).
+    ``safety``: escudo de la calculadora (p. ej. con stock de inyecciones).
+    """
     tdd = 2.0 * patient.basal_u_per_day
     icr0, cf0 = 500.0 / tdd, 1800.0 / tdd
     plans = [make_day_plan(np.random.default_rng([seed, i]), patient, s, seed=seed + i) for i, s in enumerate(sessions)]
@@ -48,7 +57,7 @@ def calibrate_calculator(patient, sessions=CALIBRATION_SESSIONS, seed=CALIBRATIO
 
     def evaluate(icr, cf):
         calc = replace(patient.calc, icr=round(icr, 1), cf=round(cf, 1))
-        key, m = _score(_days(patient, calc, plans), tbr_max)
+        key, m = _score(_days(patient, calc, plans, worlds, config, sensor, safety), tbr_max)
         table.append({"icr": calc.icr, "cf": calc.cf, **{k: m[k] for k in ("tir_pct", "tbr70_pct", "tar180_pct")}})
         return key, calc
 

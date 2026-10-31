@@ -13,6 +13,7 @@
 
 - [`mpc_explicado.md`](mpc_explicado.md) ([PDF](mpc_explicado.pdf)): **cómo decide el MPC**, cómo se validó y qué resultó.
 - [`resultados_mpc.md`](resultados_mpc.md): MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`).
+- [`resultados_experimentos_mpc.md`](resultados_experimentos_mpc.md): gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`).
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 
 ## `referencias/` — literatura base

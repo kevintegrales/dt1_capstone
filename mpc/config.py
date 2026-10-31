@@ -55,6 +55,15 @@ class SafetyConfig:
     anaerobic_window: int = 180         # min después de la sesión con corrección conservadora
     anaerobic_threshold: float = 250.0  # mg/dL: solo corregir sobre este valor…
     anaerobic_fraction: float = 0.5     # …y como máximo esta fracción de la corrección de la calculadora
+    # Stock de inyecciones e ingestas (decisión M27). Por defecto, apagado (comportamiento anterior).
+    stock: bool = False                 # True: el tope de inyecciones cuenta también los bolos de comida
+    max_injections_stock: int = 8       # bolos al día (comidas + correcciones; la basal no cuenta)
+    max_snacks_per_day: int | None = None  # ingestas extra al día (colaciones, pre-ejercicio, rescates);
+                                           # los rescates de la alarma nunca se bloquean, pero cuentan
+    snack_rescue_reserve: int = 1       # ingestas del stock que se guardan para un rescate
+    typical_meal_tods: tuple = (450.0, 810.0, 1200.0)  # horas típicas de las comidas (historial): 7:30, 13:30, 20:00
+    meal_reserve_window: int = 90       # min: una comida típica «pendiente» si su hora + esto aún no pasa
+    stock_day_start_tod: float = 360.0  # el día del stock empieza a esta hora (6:00), no a medianoche
 
 
 @dataclass(frozen=True)
@@ -154,5 +163,20 @@ class MPCConfig:
     alarm_lookahead: int = 30           # alarma si el pronóstico baja de 70 en estos minutos
     tau_d: float = 60.0                 # min: decaimiento de la perturbación estimada al predecir
     extra_carbs_tau: float = 30.0       # min: absorción de los carbohidratos extra (no rescate)
+    # --- variantes (decisión M27; por defecto, el MPC anterior)
+    horizon_night: int | None = None    # min: horizonte de noche (revisiones entre la hora de dormir y
+                                        # la de despertar, y la decisión de la hora de dormir); None = como antes
+    objective: str = "time"             # "time": minutos sobre 180; "excess": ∫ max(0, G − 180) dt / 50
+                                        # (mg/dL·min en «minutos a 230»: misma escala que "time" con G ≈ 230)
+    terminal_minutes: int = 0           # cola proyectada: se agregan estos minutos con la glucosa proyectada
+                                        # G(H) + CF·(COB/ICR − IOB) a la trayectoria (ve la insulina que queda)
+    objective_minutes: int | None = None        # J solo en los primeros minutos del horizonte (de día); la
+    objective_minutes_night: int | None = None  # restricción de hipoglicemia sigue en todo el horizonte
+    tbr_daily_budget: bool = False      # modo "tbr": el límite por horizonte sale del presupuesto diario restante
+    tbr_daily_target: float = 0.03      # presupuesto diario: fracción del día bajo 70 que se acepta
+    tbr_budget_gain: float = 3.0        # tope del horizonte = ganancia × presupuesto restante / minutos restantes
+    tbr_budget_bounds: tuple = (0.01, 0.15)  # límites del tope por horizonte con presupuesto diario
+    injection_price: float = 0.0        # min de J por inyección de corrección cuando sobra stock (precio sombra)
+    snack_price: float = 0.0            # min de J por ingesta extra (también en la alarma) cuando sobra stock
     seed: int = 0
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
