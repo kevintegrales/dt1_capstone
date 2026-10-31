@@ -1,0 +1,74 @@
+{
+ "nominal|libre|0": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "oracle|libre|0": {
+  "icr": 4.7,
+  "cf": 17.1
+ },
+ "nominal|libre|1": {
+  "icr": 8.7,
+  "cf": 31.5
+ },
+ "nominal|stock|0": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "nominal|libre|2": {
+  "icr": 8.6,
+  "cf": 124.3
+ },
+ "oracle|libre|1": {
+  "icr": 8.7,
+  "cf": 88.2
+ },
+ "nominal|stock|1": {
+  "icr": 8.7,
+  "cf": 31.5
+ },
+ "nominal|stock|2": {
+  "icr": 12.3,
+  "cf": 44.4
+ },
+ "nominal|libre|3": {
+  "icr": 9.5,
+  "cf": 68.5
+ },
+ "oracle|libre|2": {
+  "icr": 8.6,
+  "cf": 88.8
+ },
+ "oracle|libre|3": {
+  "icr": 9.5,
+  "cf": 136.9
+ },
+ "nominal|stock|3": {
+  "icr": 9.5,
+  "cf": 68.5
+ },
+ "nominal|libre|4": {
+  "icr": 22.4,
+  "cf": 112.8
+ },
+ "nominal|stock|4": {
+  "icr": 22.4,
+  "cf": 112.8
+ },
+ "oracle|libre|4": {
+  "icr": 31.3,
+  "cf": 112.8
+ },
+ "nominal|libre|5": {
+  "icr": 2.6,
+  "cf": 23.7
+ },
+ "oracle|libre|5": {
+  "icr": 2.0,
+  "cf": 16.6
+ },
+ "nominal|stock|5": {
+  "icr": 2.6,
+  "cf": 23.7
+ }
+}
