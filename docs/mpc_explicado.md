@@ -50,6 +50,7 @@ sin cambiar sus ecuaciones.
 | `mpc/shield.py` | Escudo de seguridad: qué acciones se descartan y por qué |
 | `mpc/estimation.py` | Estimación del estado: reconstrucción + UKF + test NIS + observabilidad |
 | `mpc/forecast.py` | Pronóstico con el UKF sobre días de datos reales |
+| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M29; `scripts/tune_estimator.py`) |
 | `mpc/scenarios.py` | Escenarios con números aleatorios comunes |
 | `mpc/rollout.py` | Simula acciones × escenarios con la política base, por lotes |
 | `mpc/controller.py` | Selección en dos etapas con Clopper–Pearson, desempate y explicación |
@@ -187,6 +188,15 @@ y [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md), secc
 
 El filtro gana a la persistencia en todos los horizontes y mejora un poco la corrección simple de
 D11 hasta 2 h. A 4 h coinciden, porque la corrección ya se apagó y solo queda el modelo.
+
+**Ajuste por paciente (M29).** `PLATFORM_15MIN` se eligió con un solo paciente. Otro paciente
+puede tener otro sensor (5 o 15 min), otra calidad de registro y otra variabilidad. Para eso está
+`mpc/tuning.py`: `tune_for_patient(días, parámetros base)` personaliza con D11 y la ventana
+deslizante, elige por grilla $R$, el ruido de $d$, el ruido de proceso de la glucosa y $τ_d$ con
+el mismo criterio (pronóstico a 30–240 min) en los primeros días predichos, y compara en los
+últimos contra los valores por defecto, `PLATFORM_15MIN` y la persistencia. El script
+`scripts/tune_estimator.py --codigo <paciente> --desde … --hasta …` lo corre con los datos de la
+plataforma y escribe un reporte con resultados agregados.
 
 En el lazo cerrado de la secc. 9 se mantienen los valores por defecto. Allí las lecturas llegan
 cada 5 min con un sensor más ruidoso (σ ≈ 18 mg/dL), y confiar tanto en cada lectura haría que el
