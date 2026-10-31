@@ -1,6 +1,6 @@
 # Experimentos del MPC: oráculo, stock y variantes
 
-> Generado por `scripts/mpc_experiments.py` (24 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
+> Generado por `scripts/mpc_experiments.py` (8 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
 
 Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-0027; glucagón, sensibilidad intradiaria, absorción acelerada por el ejercicio, residuo anaeróbico y sensor más ruidoso). Cada día es el mismo para todas las estrategias, así que las diferencias se calculan **pareadas por día** (IC 95 % bootstrap). «Cumplen» = pacientes con el criterio del Informe 5.4 (TBR < 70 ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 % y más TIR que la calculadora de referencia sin más TBR < 70). «Stock» = ≤ 8 bolos al día contando los de comida y ≤ 4 ingestas extra (una guardada para un rescate; los rescates nunca se bloquean): ≤ 7 ingestas con las 3 comidas.
 
@@ -34,6 +34,19 @@ Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-00
 | precio sombra alto | 30 | 70.0 | 0.69 (1.9) | 0.00 | 29.3 | 16.5 | -2.6 [-5.4, -0.4] | 30.0 | 18.4 | 91 | 3.2 (5) | 5.3 (2.9) | 70 | 0 |
 | 3 h entre bolos | 30 | 70.9 | 0.38 (1.4) | 0.00 | 28.7 | 16.0 | -1.7 [-3.9, -0.1] | 46.7 | 19.5 | 97 | 4.0 (6) | 5.7 (3.0) | 80 | 0 |
 
+### Combinaciones
+
+| Estrategia | Días | TIR [%] | TBR < 70 [%] (máx. paciente) | TBR < 54 [%] | TAR > 180 [%] | TAR > 250 [%] | ΔTIR vs calc + stock [IC 95 %] | Días que gana [%] | Insulina [U/día] | Carbs extra [g/día] | Inyecciones/día (máx.) | Ingestas extra/día (rescates) | Días > 4 ingestas [%] | Cumplen (de 6) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| MPC ref + stock | 30 | 71.5 | 0.41 (1.4) | 0.00 | 28.1 | 16.1 | -1.1 [-3.0, +0.7] | 43.3 | 20.2 | 98 | 4.4 (7) | 5.9 (3.1) | 83 | 1 |
+| presupuesto diario + hipo < 65 | 30 | 81.9 | 0.84 (1.5) | 0.00 | 17.3 | 8.0 | +9.3 [+8.2, +10.3] | 96.7 | 36.7 | 175 | 4.5 (7) | 10.7 (8.0) | 100 | 5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 | 30 | 84.3 | 0.66 (1.5) | 0.00 | 15.0 | 6.5 | +11.7 [+9.5, +13.9] | 100.0 | 43.4 | 265 | 4.7 (7) | 12.5 (9.9) | 100 | 6 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón | 30 | 84.2 | 1.21 (2.2) | 0.00 | 14.6 | 6.7 | +11.6 [+9.3, +14.0] | 100.0 | 42.5 | 228 | 4.5 (7) | 12.1 (9.6) | 100 | 6 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 30 | 83.8 | 1.21 (2.2) | 0.00 | 15.0 | 6.9 | +11.2 [+9.2, +13.5] | 100.0 | 42.7 | 228 | 4.5 (7) | 12.1 (9.6) | 100 | 5 |
+| presupuesto diario + precio sombra | 30 | 76.3 | 1.83 (5.4) | 0.08 | 21.9 | 10.5 | +3.7 [+2.5, +5.0] | 76.7 | 29.6 | 140 | 3.6 (5) | 7.5 (5.8) | 93 | 4 |
+| presupuesto diario + precio sombra alto | 30 | 76.6 | 1.73 (5.4) | 0.08 | 21.7 | 10.5 | +3.9 [+2.4, +5.4] | 80.0 | 29.0 | 136 | 3.3 (5) | 7.3 (5.7) | 93 | 4 |
+| presupuesto diario + hipo < 65 + precio sombra | 30 | 79.2 | 2.88 (6.8) | 0.29 | 17.9 | 8.8 | +6.6 [+5.2, +8.2] | 90.0 | 31.9 | 138 | 3.5 (5) | 8.1 (6.9) | 97 | 3 |
+
 Por paciente (TIR / TBR < 70, %):
 
 | Estrategia | niño 1 | niño 2 | niño 3 | niño 4 | niño 5 | HUPA-0027 |
@@ -59,8 +72,15 @@ Por paciente (TIR / TBR < 70, %):
 | precio sombra | 60 / 0.0 | 78 / 0.4 | 75 / 0.2 | 70 / 0.5 | 64 / 0.3 | 80 / 0.0 |
 | precio sombra alto | 60 / 0.2 | 78 / 0.4 | 74 / 0.1 | 69 / 1.9 | 62 / 0.3 | 78 / 1.2 |
 | 3 h entre bolos | 60 / 0.0 | 77 / 0.4 | 74 / 0.3 | 69 / 1.4 | 64 / 0.2 | 81 / 0.0 |
+| presupuesto diario + hipo < 65 | 71 / 1.5 | 87 / 1.0 | 82 / 0.2 | 80 / 1.2 | 82 / 0.1 | 89 / 1.2 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 | 77 / 0.7 | 88 / 0.9 | 83 / 0.4 | 83 / 0.2 | 85 / 0.2 | 90 / 1.5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón | 75 / 2.2 | 88 / 1.7 | 83 / 0.4 | 82 / 1.3 | 87 / 0.2 | 89 / 1.4 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 73 / 2.2 | 88 / 1.7 | 83 / 0.5 | 83 / 0.8 | 87 / 0.6 | 89 / 1.4 |
+| presupuesto diario + precio sombra | 66 / 1.6 | 81 / 1.0 | 80 / 0.1 | 71 / 5.4 | 75 / 0.6 | 85 / 2.2 |
+| presupuesto diario + precio sombra alto | 68 / 0.6 | 81 / 1.0 | 80 / 0.1 | 71 / 5.4 | 75 / 1.1 | 85 / 2.2 |
+| presupuesto diario + hipo < 65 + precio sombra | 71 / 1.5 | 85 / 3.6 | 81 / 2.1 | 74 / 6.8 | 79 / 0.6 | 86 / 2.6 |
 
-**Orden en la búsqueda** (primero las que cumplen TBR < 70 ≤ 4 % en promedio y en cada paciente, TBR < 54 ≤ 1 %, ≤ 4 ingestas extra al día en promedio y en al menos 3 de cada 4 días; luego por ΔTIR pareado contra la calculadora con stock): 1. presupuesto diario (78.2 % TIR, 1.33 % bajo 70, no cumple); 2. hipo < 65 (77.2 % TIR, 1.09 % bajo 70, no cumple); 3. TBR ≤ 12 % (77.0 % TIR, 1.42 % bajo 70, no cumple); 4. horizonte 60/180 (76.7 % TIR, 0.69 % bajo 70, no cumple); 5. horizonte 60/300 (76.7 % TIR, 0.83 % bajo 70, no cumple); 6. TBR ≤ 8 % (75.5 % TIR, 0.89 % bajo 70, no cumple); 7. gemelo con glucagón (72.9 % TIR, 0.47 % bajo 70, no cumple); 8. política base corrige (72.3 % TIR, 0.42 % bajo 70, no cumple).
+**Orden en la búsqueda** (primero las que cumplen TBR < 70 ≤ 4 % en promedio y en cada paciente, TBR < 54 ≤ 1 %, ≤ 4 ingestas extra al día en promedio y en al menos 3 de cada 4 días; luego por ΔTIR pareado contra la calculadora con stock): 1. presupuesto diario + hipo < 65 + horizonte 60/180 (84.3 % TIR, 0.66 % bajo 70, no cumple); 2. presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón (84.2 % TIR, 1.21 % bajo 70, no cumple); 3. presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige (83.8 % TIR, 1.21 % bajo 70, no cumple); 4. presupuesto diario + hipo < 65 (81.9 % TIR, 0.84 % bajo 70, no cumple); 5. presupuesto diario (78.2 % TIR, 1.33 % bajo 70, no cumple); 6. hipo < 65 (77.2 % TIR, 1.09 % bajo 70, no cumple); 7. TBR ≤ 12 % (77.0 % TIR, 1.42 % bajo 70, no cumple); 8. horizonte 60/180 (76.7 % TIR, 0.69 % bajo 70, no cumple).
 
 ## 2. Confirmación (semillas de evaluación)
 
@@ -75,6 +95,10 @@ Por paciente (TIR / TBR < 70, %):
 | presupuesto diario | 60 | 78.5 | 1.76 (2.6) | 0.11 | 19.8 | 9.2 | +6.8 [+4.0, +9.1] | 85.0 | 33.6 | 165 | 4.8 (8) | 9.1 (6.4) | 98 | 5 |
 | MPC ref | 60 | 71.2 | 0.69 (1.8) | 0.00 | 28.1 | 15.0 | -0.4 [-2.8, +1.6] | 50.0 | 22.5 | 122 | 5.0 (10) | 8.1 (1.9) | 97 | 1 |
 | TBR ≤ 12 % | 60 | 77.9 | 1.40 (2.1) | 0.10 | 20.7 | 8.7 | +6.2 [+4.3, +8.2] | 81.7 | 33.5 | 176 | 5.0 (8) | 8.6 (5.8) | 97 | 4 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón | 60 | 84.0 | 1.58 (2.3) | 0.09 | 14.4 | 6.0 | +12.4 [+10.1, +14.6] | 98.3 | 44.0 | 253 | 4.5 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 | 60 | 83.6 | 1.36 (2.0) | 0.13 | 15.1 | 6.0 | +11.9 [+9.6, +14.2] | 95.0 | 43.7 | 268 | 4.6 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 60 | 84.2 | 1.53 (2.4) | 0.09 | 14.2 | 5.9 | +12.6 [+10.2, +14.8] | 98.3 | 44.3 | 249 | 4.5 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 | 60 | 81.3 | 1.62 (2.7) | 0.02 | 17.1 | 7.6 | +9.7 [+7.9, +11.4] | 96.7 | 35.7 | 165 | 4.7 (8) | 9.6 (6.8) | 98 | 5 |
 
 Frente a la calculadora sin stock:
 
@@ -87,6 +111,10 @@ Frente a la calculadora sin stock:
 | presupuesto diario | 60 | 78.5 | 1.76 (2.6) | 0.11 | 19.8 | 9.2 | +6.0 [+3.0, +8.7] | 80.0 | 33.6 | 165 | 4.8 (8) | 9.1 (6.4) | 98 | 4 |
 | MPC ref | 60 | 71.2 | 0.69 (1.8) | 0.00 | 28.1 | 15.0 | -1.3 [-3.6, +0.9] | 43.3 | 22.5 | 122 | 5.0 (10) | 8.1 (1.9) | 97 | 1 |
 | TBR ≤ 12 % | 60 | 77.9 | 1.40 (2.1) | 0.10 | 20.7 | 8.7 | +5.4 [+3.1, +7.8] | 75.0 | 33.5 | 176 | 5.0 (8) | 8.6 (5.8) | 97 | 4 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón | 60 | 84.0 | 1.58 (2.3) | 0.09 | 14.4 | 6.0 | +11.6 [+9.2, +13.8] | 98.3 | 44.0 | 253 | 4.5 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 | 60 | 83.6 | 1.36 (2.0) | 0.13 | 15.1 | 6.0 | +11.1 [+8.6, +13.4] | 95.0 | 43.7 | 268 | 4.6 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 60 | 84.2 | 1.53 (2.4) | 0.09 | 14.2 | 5.9 | +11.8 [+9.5, +14.0] | 98.3 | 44.3 | 249 | 4.5 (7) | 12.2 (9.8) | 100 | 5 |
+| presupuesto diario + hipo < 65 | 60 | 81.3 | 1.62 (2.7) | 0.02 | 17.1 | 7.6 | +8.8 [+6.9, +10.7] | 96.7 | 35.7 | 165 | 4.7 (8) | 9.6 (6.8) | 98 | 5 |
 
 Por paciente (TIR / TBR < 70, %):
 
@@ -99,6 +127,10 @@ Por paciente (TIR / TBR < 70, %):
 | presupuesto diario | 66 / 2.6 | 82 / 2.2 | 81 / 1.8 | 78 / 0.8 | 76 / 2.2 | 89 / 1.1 |
 | MPC ref | 57 / 0.3 | 76 / 1.8 | 76 / 0.8 | 72 / 0.7 | 66 / 0.0 | 81 / 0.5 |
 | TBR ≤ 12 % | 65 / 2.1 | 83 / 2.0 | 81 / 1.8 | 77 / 0.5 | 73 / 1.6 | 89 / 0.4 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón | 70 / 2.3 | 90 / 1.8 | 87 / 1.7 | 84 / 1.5 | 82 / 1.8 | 91 / 0.3 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 | 69 / 1.7 | 88 / 1.8 | 87 / 1.7 | 84 / 0.6 | 82 / 2.0 | 91 / 0.3 |
+| presupuesto diario + hipo < 65 + horizonte 60/180 + gemelo con glucagón + política base corrige | 70 / 2.4 | 90 / 1.5 | 88 / 1.3 | 84 / 1.3 | 82 / 2.3 | 91 / 0.3 |
+| presupuesto diario + hipo < 65 | 66 / 2.7 | 87 / 1.5 | 83 / 2.3 | 82 / 1.2 | 79 / 1.5 | 91 / 0.6 |
 
 ## 3. Gemelo oráculo (semillas de evaluación, sin stock)
 
