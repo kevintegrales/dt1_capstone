@@ -111,6 +111,19 @@ arreglaría esto, aunque sigue sirviendo para validar contra un paciente de otro
 | R2: presupuesto + 65 + rescates ≤ 2 | 73,4 % | +1,6 [−1,4; +5,1] | 1,6 % (1,9) | 0,19 % | 3,0 (8 %) | 24 | 2/6 |
 | **R1: presupuesto + rescates ≤ 3** | **75,0 %** | **+3,2 [+0,2; +6,2]** | 2,3 % (3,5) | 0,26 % | 3,5 (15 %) | 28 | 2/6 |
 
+**Prueba larga de R1 + rescates ≤ 3** (300 días: 10 por paciente y tipo de sesión, contra la calculadora con stock y la regla):
+
+| | TIR | ΔTIR [IC 95 %] | Bajo 70 (máx.) | Bajo 54 | Rescates al día (días > 4) | Cumplen* |
+|---|---|---|---|---|---|---|
+| Calculadora + stock + regla | 71,2 % | — | 4,6 % (7,6) | 0,58 % | 5,0 (47 %) | 0/6 |
+| **R1 + rescates ≤ 3** | **73,7 %** | **+2,5 [+0,5; +4,7]** | **2,7 % (3,5)** | 0,18 % | **3,6** (18 %) | **3/6** |
+| R0: MPC de referencia | 70,7 % | −0,4 [−1,6; +0,9] | 1,1 % (1,8) | 0,02 % | 2,4 (6 %) | 1/6 |
+
+La ventaja se sostiene: +3,2 puntos en los 60 días de antes y +2,3 en los 240 nuevos. R1 gana en el 64 % de los
+días y tiene más TIR en 5 de 6 pacientes. En el niño 2 pierde 1,6 puntos de TIR, pero baja su hipoglicemia de
+7,6 % a 3,5 %. Gana en todos los tipos de sesión, aunque con aeróbico intenso apenas (+0,4 puntos de TIR); ahí
+la hipoglicemia baja de 7,1 % a 2,8 %.
+
 \*Criterio del Informe 5.4 por paciente: bajo 70 ≤ 4 %, bajo 54 ≤ 1 %, sobre 180 ≤ 25 % y más TIR que la
 calculadora sin más hipoglicemia. El stock de inyecciones se cumplió siempre (máximo 8 en un día).
 
@@ -136,7 +149,7 @@ calculadora sin más hipoglicemia. El stock de inyecciones se cumplió siempre (
   54, contra 4,6 % y 0,75 % de la calculadora. Ningún paciente pasa el 4 % (la calculadora lo pasa en 4 de 6).
 - **En TIR, depende de cuánto se acepte en rescates:**
   - con ≤ 2–3 rescates al día: igual a la calculadora (R0) o +1,6 puntos (R2, sin significancia);
-  - con ~3,5 rescates (menos que la calculadora): **+3,2 puntos** (R1, significativo);
+  - con ~3,5 rescates (menos que la calculadora): **+2,5 puntos** (R1, significativo en 300 días; +3,2 en los primeros 60);
   - sin límite de rescates: hasta +12 puntos, pero no es aceptable.
 - **En carga para el paciente:** ≤ 8 inyecciones siempre (~4,5 al día contra 3,4 de la calculadora). Hay menos
   rescates que con la calculadora, pero no menos ingestas totales.
@@ -168,8 +181,8 @@ es unificarlos y calibrar los multiplicadores en vez de agregar reglas.
    sugerir adelantar la comida en vez de una colación.
 3. **Contar el episodio de hipoglicemia, no cada repetición**, y usar un rescate según el peso (ISPAD: ~0,3 g/kg)
    para resolverlo con una sola ingesta.
-4. **Corrida larga** (4 días por paciente y tipo de sesión, ~2–3 h) de R0, R1 y R2, con la frontera completa
-   TIR–rescates (presupuestos de 2 a 4). Con 30 y 60 días, los resultados por paciente todavía son ruidosos.
+4. **Frontera TIR–rescates**: R1 ya se confirmó en 300 días. Falta recorrer presupuestos de rescates de 2 a 4
+   (y de TBR) en días largos para elegir el punto con el médico.
 5. **Validar con otro modelo** (simglucose, días sin ejercicio) y con el médico: el umbral de 65, los
    presupuestos y el escudo son decisiones clínicas.
 
