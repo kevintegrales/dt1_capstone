@@ -114,6 +114,12 @@ SINGLES = [
 ]
 
 
+# Combinaciones que se prueban siempre: el presupuesto diario (la mejor de la primera corrida) con el precio
+# sombra, para ver si el precio baja las ingestas extra sin perder el TIR ganado.
+EXTRA_COMBOS = [("presupuesto diario", "precio sombra"), ("presupuesto diario", "precio sombra alto"),
+                ("presupuesto diario", "hipo < 65", "precio sombra")]
+
+
 def single_specs():
     out = [spec("calc", "calc"), spec("calc + stock", "calc", safety=STOCK), spec("MPC ref + stock", cfg=REF, safety=STOCK)]
     for name, _, cfg, safety, scale, model in SINGLES:
@@ -122,14 +128,16 @@ def single_specs():
 
 
 def combo_specs(screen, max_combos=4):
-    """Combinaciones de las variantes que mejoran a «MPC ref + stock» en la búsqueda, sin repetir grupo."""
+    """Combinaciones de las variantes que mejoran a «MPC ref + stock» en la búsqueda, sin repetir grupo, y las
+    de ``EXTRA_COMBOS``. Basta con cumplir las metas de hipoglicemia: en la primera corrida ninguna variante,
+    ni la calculadora, cumplió el stock de ingestas (los rescates se repiten cada 15 min bajo 70)."""
     ref = screen.get("MPC ref + stock")
     if ref is None:
         return []
     good = []
     for name, group, cfg, safety, scale, model in SINGLES:
         s = screen.get(name)
-        if s and s["feasible"] and s.get("d_tir", -np.inf) > ref.get("d_tir", np.inf):  # ΔTIR pareado vs calc + stock
+        if s and s["hypo_ok"] and s.get("d_tir", -np.inf) > ref.get("d_tir", np.inf):  # ΔTIR pareado vs calc + stock
             good.append((s["d_tir"] - ref["d_tir"], name, group, cfg, safety, scale, model))
     good.sort(reverse=True)
     picked, groups = [], set()
@@ -144,8 +152,11 @@ def combo_specs(screen, max_combos=4):
         for j in range(i + 1, min(3, len(picked))):
             if [picked[i], picked[j]] not in combos:
                 combos.append([picked[i], picked[j]])
+    by_name = {it[0]: it for it in SINGLES}
+    extra = [[(0.0, *by_name[n]) for n in names] for names in EXTRA_COMBOS]
+    combos = combos[:max_combos] + [c for c in extra if [it[1] for it in c] not in [[x[1] for x in cc] for cc in combos]]
     out = []
-    for items in combos[:max_combos]:
+    for items in combos:
         cfg, safety, scale, model = dict(REF), dict(STOCK), 1.0, None
         for _, _, _, c, s, sc, m in items:
             cfg.update(c)
@@ -316,8 +327,8 @@ def summarize(rows, ref_rows=None):
          "cert": float(np.nanmean(a["certificadas"])) * 100 if np.isfinite(a["certificadas"]).any() else float("nan")}
     # Cumple: metas de hipoglicemia (en promedio y en cada paciente) y el stock de ingestas (≤ 7 al día con
     # las 3 comidas) en promedio y en al menos 3 de cada 4 días; el de inyecciones lo garantiza el escudo.
-    s["feasible"] = bool(s["tbr70"] <= 4.0 and s["tbr54"] <= 1.0 and s["tbr70_max_pac"] <= 4.0
-                         and s["ing"] <= 4.0 and s["dias_ing_4"] <= 25.0)
+    s["hypo_ok"] = bool(s["tbr70"] <= 4.0 and s["tbr54"] <= 1.0 and s["tbr70_max_pac"] <= 4.0)
+    s["feasible"] = bool(s["hypo_ok"] and s["ing"] <= 4.0 and s["dias_ing_4"] <= 25.0)
     if ref_rows:
         ref = {r["seed"]: r for r in ref_rows}
         d = np.array([r["tir"] - ref[r["seed"]]["tir"] for r in rows if r["seed"] in ref])
@@ -494,7 +505,7 @@ def ranked(R):
         s = summarize(R.select("busqueda", sp["name"]), calc)
         if s:
             out.append((sp, s))
-    out.sort(key=lambda x: (not x[1]["feasible"], -x[1].get("d_tir", -np.inf)))
+    out.sort(key=lambda x: (not x[1]["hypo_ok"], -x[1].get("d_tir", -np.inf)))
     return out
 
 
