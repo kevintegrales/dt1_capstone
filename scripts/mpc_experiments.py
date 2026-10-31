@@ -447,6 +447,9 @@ class Runner:
         return self.calib[f"nominal|{stock}|{k}"]
 
     def run(self, etapa, specs, base, days, patients, label):
+        if self.args.solo:  # solo estas variantes (p. ej. para alargar la confirmación de la mejor)
+            keep = set(self.args.solo.split(";"))
+            specs = [sp for sp in specs if sp["name"] in keep]
         # Por día primero y luego por estrategia: si se acaba el tiempo, todas quedan con los mismos días.
         tasks = []
         for day in range(days):
@@ -502,6 +505,7 @@ def main():
     ap.add_argument("--etapas", default="oraculo,busqueda,confirmacion,rescates")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--solo-reporte", action="store_true")
+    ap.add_argument("--solo", default="", help="nombres de variantes separados por «;»: simular solo esas")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     R = Runner(args)
@@ -528,6 +532,7 @@ def main():
             R.run("confirmacion", confirm_specs(R, args.top), EVAL_BASE, args.dias, patients, "confirmación")
         if "rescates" in etapas:
             R.run("rescates", rescue_specs(), TUNE_BASE, args.dias_busqueda, patients, "rescates, búsqueda")
+        if "rescates" in etapas or "rescates_conf" in etapas:
             R.run("rescates_conf", rescue_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
                   "rescates, confirmación")
     R.pool.shutdown(cancel_futures=True)
