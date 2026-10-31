@@ -111,17 +111,14 @@ def _score(rmsd_by_h, weights):
     return float(sum(w * rmsd_by_h[h] for h, w in weights.items()) / sum(weights.values()))
 
 
-def _grid_job(job):
-    cases, settings, taus, horizons, every = job
-    return evaluate(cases, settings, taus, horizons, every)
-
-
-def tune_estimator(cases, grid=None, base=None, horizons=HORIZONS, weights=None, every=30, n_jobs=1):
+def tune_estimator(cases, grid=None, base=None, horizons=HORIZONS, weights=None, every=30):
     """Elige R, q_d, q_G y tau_d que minimizan el RMSD medio del pronóstico en ``cases``.
 
     ``weights`` = {H: peso} (por omisión, todos los horizontes pesan igual). Las demás opciones
     del filtro se toman de ``base`` (por omisión, ``EstimatorSettings()``). Cada combinación de
     R, q_d y q_G pasa el filtro una sola vez por día; los tau_d se evalúan en la misma pasada.
+    Corre en un solo proceso: cada pasada es rápida (~0.05 s por día) y repartirla en procesos
+    nuevos cuesta más (compilar numba y copiar los días) de lo que ahorra.
     """
     if not cases:
         raise ValueError("Se necesita al menos un día para ajustar el filtro")
@@ -131,15 +128,7 @@ def tune_estimator(cases, grid=None, base=None, horizons=HORIZONS, weights=None,
     taus = tuple(float(t) for t in grid["tau_d"])
     combos = list(itertools.product(grid["R"], grid["q_d"], grid["q_G"]))
     settings = [with_glucose_noise(replace(base, R=float(R), q_d=float(q_d)), q_G) for R, q_d, q_G in combos]
-    jobs = [(cases, s, taus, horizons, every) for s in settings]
-    if n_jobs > 1 and len(jobs) > 1:
-        import multiprocessing
-        from concurrent.futures import ProcessPoolExecutor
-        # «spawn» y no «fork»: numba usa hilos y copiar el proceso con fork no es seguro.
-        with ProcessPoolExecutor(max_workers=n_jobs, mp_context=multiprocessing.get_context("spawn")) as pool:
-            outputs = list(pool.map(_grid_job, jobs))
-    else:
-        outputs = [_grid_job(job) for job in jobs]
+    outputs = [evaluate(cases, st, taus, horizons, every) for st in settings]
 
     table, best = [], None
     for (R, q_d, q_G), s, by_tau in zip(combos, settings, outputs):
@@ -170,7 +159,8 @@ def tune_for_patient(days, base_params, fit_settings=None, window_days=None, tes
     """Todo el proceso para un paciente: D11 con ventana deslizante, ajuste del filtro y prueba.
 
     ``days`` son los :class:`~t1dsim.data.schema.DayData` del paciente en orden (con los no
-    válidos marcados; la ventana deslizante los salta). Devuelve un :class:`PatientTuning`; la
+    válidos marcados; la ventana deslizante los salta). ``n_jobs`` reparte los ajustes D11 en
+    procesos. Devuelve un :class:`PatientTuning`; la
     configuración elegida es ``.result.settings`` con ``.result.tau_d``.
     """
     from t1dsim.baselines import persistence
@@ -183,7 +173,7 @@ def tune_for_patient(days, base_params, fit_settings=None, window_days=None, tes
                                  share_unknowns=True, n_jobs=n_jobs)
     cases = cases_from_validation(days, results)
     calibration, test = split_cases(cases, test_fraction)
-    result = tune_estimator(calibration, grid=grid, horizons=horizons, weights=weights, n_jobs=n_jobs)
+    result = tune_estimator(calibration, grid=grid, horizons=horizons, weights=weights)
 
     def compare(subset):
         if not subset:
