@@ -58,6 +58,7 @@ mpc_actual = MPCStrategy(pa, cfg=CURRENT_MPC, safety=CURRENT_SAFETY)
 python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
 python scripts/mpc_validacion_practica.py # «como en la práctica»: gemelo ajustado con un historial → docs/resultados_mpc_practica.md
 python scripts/mpc_validacion_practica.py --uva   # lo mismo con personas del modelo UVA/Padova
+python scripts/uva_gemelo.py --personas 5   # gemelo y MPC frente a personas UVA/Padova → docs/resultados_uva_gemelo.md
 python scripts/mpc_experiments.py         # oráculo, stock, rescates y búsqueda de variantes → docs/resultados_experimentos_mpc.md
 python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
@@ -71,8 +72,9 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
 | [`docs/resultados_mpc_practica.md`](docs/resultados_mpc_practica.md) | MPC «como en la práctica»: gemelo ajustado con un historial, contra calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`; con `--uva`, [`..._uva.md`](docs/resultados_mpc_practica_uva.md)) |
-| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M30) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M31) |
 | [`docs/informe_experimentos_mpc.pdf`](docs/informe_experimentos_mpc.pdf) | **Ajuste actual del MPC** (experimentos M29–M30): oráculo, stock, rescates, la configuración elegida y cómo anda frente a la calculadora |
+| [`docs/informe_uva_gemelo.pdf`](docs/informe_uva_gemelo.pdf) | **El gemelo y el MPC frente a personas UVA/Padova** (M31): qué tan bien imita el gemelo a otro modelo y cómo le va al ajuste actual contra las reglas 500/1800 y 500/1500 |
 | [`docs/resultados_experimentos_mpc.md`](docs/resultados_experimentos_mpc.md) | Gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |

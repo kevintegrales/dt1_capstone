@@ -6,8 +6,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from uva_gemelo import (DOC, FIG, FORECAST_DAYS, GROUP_LABEL, HABITUAL, HORIZONS, MPC_CURRENT, MPC_PRACTICE, RULES,
-                        RULES_1500,  # noqa: E402
+from uva_gemelo import (DOC, FIG, FORECAST_DAYS, GROUP_LABEL, HABITUAL, HORIZONS, MPC_CURRENT, MPC_PRACTICE,
+                        MPC_PRACTICE_RESCUE, MPC_PRACTICE_STOCK, RULES, RULES_1500,  # noqa: E402
                         STRATEGIES, TWIN_CALC, TWIN_STOCK, VERSIONS, group_of)
 
 # Paleta de referencia validada (dataviz): una tonalidad por versión, en orden fijo.
@@ -152,26 +152,27 @@ def loop_section(runs):
                      f"{mean_of(rows, 'insulina'):.1f} | {mean_of(rows, 'rescates'):.1f} "
                      f"({np.percentile([r['rescates'] for r in rows], 90):.0f}) | {mean_of(rows, 'ingestas'):.1f} | "
                      f"{mean_of(rows, 'inyecciones'):.1f} ({max(r['inyecciones'] for r in rows):.0f}) |")
-    lines += ["", "**El MPC con el ajuste actual contra cada estrategia** (diferencia por persona, mismos días; media "
-              "e IC 95 % por bootstrap sobre las personas):", "",
-              "| Contra | Δ TIR [puntos] | Δ bajo 70 [puntos] | Δ rescates/día | Personas con más TIR |",
-              "|---|---|---|---|---|"]
-    for other in [s for s in STRATEGIES if s != MPC_CURRENT]:
-        d = {k: [] for k in ("tir", "tbr70", "rescates")}
-        for pn in persons:
-            a, b = table[MPC_CURRENT].get(pn), table.get(other, {}).get(pn)
-            if a and b:
-                for k in d:
-                    d[k].append(mean_of(a, k) - mean_of(b, k))
-        rng = np.random.default_rng(0)
-        cells = []
-        for k in ("tir", "tbr70", "rescates"):
-            x = np.array(d[k])
-            boot = [rng.choice(x, len(x)).mean() for _ in range(5000)]
-            lo, hi = np.percentile(boot, [2.5, 97.5])
-            cells.append(f"{x.mean():+.1f} ({lo:+.1f} a {hi:+.1f})")
-        wins = sum(v > 0 for v in d["tir"])
-        lines.append(f"| {other} | " + " | ".join(cells) + f" | {wins} de {len(d['tir'])} |")
+    for mine in (MPC_CURRENT, MPC_PRACTICE_RESCUE):
+        lines += ["", f"**{mine} contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por "
+                  "bootstrap sobre las personas):", "",
+                  "| Contra | Δ TIR [puntos] | Δ bajo 70 [puntos] | Δ rescates/día | Personas con más TIR |",
+                  "|---|---|---|---|---|"]
+        for other in [x for x in STRATEGIES if x != mine]:
+            d = {k: [] for k in ("tir", "tbr70", "rescates")}
+            for pn in persons:
+                a, b = table[mine].get(pn), table.get(other, {}).get(pn)
+                if a and b:
+                    for k in d:
+                        d[k].append(mean_of(a, k) - mean_of(b, k))
+            rng = np.random.default_rng(0)
+            cells = []
+            for k in ("tir", "tbr70", "rescates"):
+                x = np.array(d[k])
+                boot = [rng.choice(x, len(x)).mean() for _ in range(5000)]
+                lo, hi = np.percentile(boot, [2.5, 97.5])
+                cells.append(f"{x.mean():+.1f} ({lo:+.1f} a {hi:+.1f})")
+            wins = sum(v > 0 for v in d["tir"])
+            lines.append(f"| {other} | " + " | ".join(cells) + f" | {wins} de {len(d['tir'])} |")
     lines += ["", "**TIR por grupo** [%] (bajo 70 entre paréntesis):", "",
               "| Estrategia | " + " | ".join(GROUP_LABEL[g] for g in GROUP_LABEL if any(r["grupo"] == g for r in runs)) + " |",
               "|---|" + "---|" * sum(any(r["grupo"] == g for r in runs) for g in GROUP_LABEL)]
@@ -185,7 +186,7 @@ def loop_section(runs):
     lines += ["", "**Criterio del Informe 5.4 por persona** (bajo 70 ≤ 4 %, bajo 54 ≤ 1 %, sobre 180 ≤ 25 %, y más TIR "
               "que la calculadora sin más tiempo bajo 70):", ""]
     for ref in (RULES, RULES_1500, HABITUAL, TWIN_STOCK):
-        for s in (MPC_CURRENT, MPC_PRACTICE):
+        for s in (MPC_PRACTICE, MPC_CURRENT, MPC_PRACTICE_STOCK, MPC_PRACTICE_RESCUE):
             ok = 0
             for pn in persons:
                 a, b = table[s].get(pn), table[ref].get(pn)
@@ -218,8 +219,8 @@ def make_figures(prepared, resp):
             ax.spines[side].set_visible(False)
     axes[0].set_ylabel("Error del pronóstico, RMSD [mg/dL]", fontsize=8, color=MUTED)
     axes[-1].legend(fontsize=6.5, frameon=False, loc="upper left")
-    fig.suptitle("Pronóstico con el filtro del MPC: cuánto se equivoca cada versión del gemelo", fontsize=9, x=0.01,
-                 ha="left")
+    fig.suptitle("Pronóstico con el filtro del MPC: cuánto se equivoca cada versión del gemelo (la azul queda bajo la "
+                 "morada: coinciden)", fontsize=8.5, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(FIG / "uva_pronostico.png")
     plt.close(fig)
@@ -229,7 +230,7 @@ def make_figures(prepared, resp):
     chosen = []
     for g, items in groups.items():
         chosen.append(items[0][0].person.name)
-    fig, axes = plt.subplots(2, len(chosen), figsize=(3.2 * len(chosen), 4.6), dpi=200, sharex=True)
+    fig, axes = plt.subplots(2, len(chosen), figsize=(3.2 * len(chosen), 5.0), dpi=200, sharex=True)
     axes = np.atleast_2d(axes).reshape(2, len(chosen))
     for j, name in enumerate(chosen):
         for i, (exp, curves) in enumerate(sorted(resp[name].items(), key=lambda kv: not kv[0].startswith("comida"))):
@@ -247,7 +248,8 @@ def make_figures(prepared, resp):
                 ax.set_ylabel("Cambio de glucosa [mg/dL]", fontsize=7.5, color=MUTED)
             if i == 1:
                 ax.set_xlabel("Minutos desde la comida o el bolo", fontsize=7.5, color=MUTED)
-    axes[0, -1].legend(fontsize=6, frameon=False, loc="upper right")
-    fig.tight_layout()
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, fontsize=7, frameon=False, loc="lower center", ncol=3)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
     fig.savefig(FIG / "uva_respuestas.png")
     plt.close(fig)

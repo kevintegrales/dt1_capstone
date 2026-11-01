@@ -470,7 +470,7 @@ contra 50 U/día y 10 g/U).
 
 ## 11. Decisiones tomadas
 
-Ver la tabla completa (M1–M30) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M31) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -490,6 +490,7 @@ Ver la tabla completa (M1–M30) en el [plan del MPC](plan_mpc.md#7-decisiones).
 | M28 | Personas de otro modelo (UVA/Padova) para no evaluar con el mismo modelo con que se planifica |
 | M29 | Gemelo oráculo (el límite está en el controlador, no en el modelo); stock de inyecciones e ingestas, presupuesto diario de TBR y otras variantes ([`informe_experimentos_mpc.pdf`](informe_experimentos_mpc.pdf)) |
 | M30 | Presupuesto de rescates, regla de los 15 inteligente y alarma menos sensible. **Ajuste actual**: `CURRENT_MPC`, `CURRENT_SAFETY` y `CURRENT_CALC` en `mpc/config.py` |
+| M31 | El gemelo y el MPC frente a personas UVA/Padova: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora con stock y rescates gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 ([`informe_uva_gemelo.pdf`](informe_uva_gemelo.pdf)) |
 
 ---
 

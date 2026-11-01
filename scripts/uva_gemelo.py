@@ -86,7 +86,13 @@ HABITUAL, TWIN_CALC = "habitual (titulada)", "calibrada en el gemelo"
 TWIN_STOCK = "calibrada + stock + regla"
 MPC_PRACTICE = "MPC (TBR ≤ 4 %)"
 MPC_CURRENT = "MPC ajuste actual"
-STRATEGIES = (RULES, RULES_1500, HABITUAL, TWIN_CALC, TWIN_STOCK, MPC_PRACTICE, MPC_CURRENT)
+# Variantes que salen de los resultados con UVA/Padova: el MPC conservador de la validación práctica con el stock,
+# y además con el presupuesto de rescates y la regla de los 15 inteligente (sin presupuesto diario de TBR ni la
+# alarma menos sensible, que con estas personas dejaron más hipoglicemia).
+MPC_PRACTICE_STOCK = "MPC (TBR ≤ 4 %) + stock"
+MPC_PRACTICE_RESCUE = "MPC (TBR ≤ 4 %) + stock + rescates ≤ 3"
+STRATEGIES = (RULES, RULES_1500, HABITUAL, TWIN_CALC, TWIN_STOCK, MPC_PRACTICE, MPC_CURRENT, MPC_PRACTICE_STOCK,
+              MPC_PRACTICE_RESCUE)
 FIELDS = ["persona", "grupo", "dia", "seed", "estrategia", "tir", "tbr70", "tbr54", "tar180", "tar250", "cv",
           "insulina", "carbs", "inyecciones", "ingestas", "rescates"]
 
@@ -209,6 +215,11 @@ def strategies(prep, extra):
         MPC_PRACTICE: MPCStrategy(twin, cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01)),
         MPC_CURRENT: MPCStrategy(twin.with_calc(replace(twin.calc, **CURRENT_CALC)), cfg=CURRENT_MPC,
                                  safety=CURRENT_SAFETY),
+        MPC_PRACTICE_STOCK: MPCStrategy(twin, cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01),
+                                        safety=CURRENT_SAFETY),
+        MPC_PRACTICE_RESCUE: MPCStrategy(twin.with_calc(replace(twin.calc, **CURRENT_CALC)),
+                                         cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01,
+                                                       rescue_budget=3.0), safety=CURRENT_SAFETY),
     }
 
 
