@@ -229,37 +229,42 @@ def fig_dos_mundos():
     """
     worlds = [
         ("Mundo de Deichmann · 6 pacientes, 300 días", [
-            ("reglas 500/1800", 3.05, 66.4, "calc"), ("calculadora calibrada", 4.6, 71.2, "calc"),
-            ("MPC R1", 2.7, 73.7, "r1"), ("MPC conservador (R0)", 1.1, 70.7, "cons")]),
+            ("reglas 500/1800", 3.05, 66.4, "calc"), ("calc. inteligente", 3.48, 69.5, "calc"),
+            ("R1 realista", 2.53, 68.7, "r1"), ("R1 realista, alarma normal", 0.73, 72.7, "r1n"),
+            ("conservadora realista", 1.21, 66.3, "cons")]),
         ("Mundo UVA/Padova · 15 personas, 150 días", [
             ("reglas 500/1800", 1.5, 79.6, "calc"), ("titulada", 1.9, 80.8, "calc"),
-            ("calculadora calibrada", 4.5, 81.3, "calc"), ("MPC R1", 3.9, 84.9, "r1"),
-            ("MPC conservador", 1.7, 86.6, "cons")]),
+            ("calc. inteligente", 1.39, 75.9, "calc"), ("R1 realista", 3.65, 81.0, "r1"),
+            ("conservadora realista", 2.37, 84.1, "cons")]),
     ]
     style = {"calc": dict(marker="s", color=GRAY, s=150), "r1": dict(marker="o", color=PURPLE, s=190),
+             "r1n": dict(marker="*", color=PURPLE, s=420),
              "cons": dict(marker="o", color="white", edgecolor=PURPLE, linewidth=3, s=190)}
+    offs = {0: {"reglas 500/1800": (0.12, 0.6), "calc. inteligente": (0.12, 0.6), "R1 realista": (-0.12, 0.7),
+                "R1 realista, alarma normal": (0.2, 0.25), "conservadora realista": (0.15, -0.9)},
+            1: {"reglas 500/1800": (-0.1, -0.7), "titulada": (0.12, 0.5), "calc. inteligente": (0.12, -0.6),
+                "R1 realista": (0.15, 0.4), "conservadora realista": (0.15, 0.5)}}
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
-    for ax, (title, pts) in zip(axes, worlds):
+    for w, (ax, (title, pts)) in enumerate(zip(axes, worlds)):
         ax.axvspan(4, 5.5, color=HYPO, lw=0, zorder=0)
         for lab, x, y, k in pts:
             kw = dict(style[k])
             if k != "cons":
                 kw.update(edgecolor="white", linewidth=2)
             ax.scatter(x, y, zorder=3, **kw)
-            off = {"reglas 500/1800": (0.12, -0.9), "titulada": (0.12, 0.35), "calculadora calibrada": (-0.15, 0.75),
-                   "MPC R1": (0.15, 0.2), "MPC conservador": (0.15, 0.2), "MPC conservador (R0)": (0.15, -0.9)}[lab]
+            off = offs[w][lab]
             ha = "right" if off[0] < 0 else "left"
             ax.text(x + off[0], y + off[1], lab, fontsize=13, color=INK, ha=ha, va="center",
                     fontweight="bold" if k != "calc" else "normal")
         ax.set_title(title, loc="left")
         ax.set_xlim(0, 5.5)
         ax.set_xlabel("tiempo bajo 70 mg/dL [%]  (franja: sobre la meta de 4 %)")
-    axes[0].set_ylim(64, 77)
-    axes[1].set_ylim(77, 89)
+    axes[0].set_ylim(64, 75)
+    axes[1].set_ylim(74, 87)
     axes[0].set_ylabel("tiempo en rango 70–180 [%]")
     fig.tight_layout()
-    note(fig, "Arriba a la izquierda es mejor. En simulación. MPC conservador: restricción TBR ≤ 4 % + stock + rescates ≤ 3 "
-              "(en Deichmann, la versión parecida R0).")
+    note(fig, "Arriba a la izquierda es mejor. En simulación. Versión realista: topes de la literatura y rescate confirmado con "
+              "3 lecturas.\nR1 realista usa además la alarma de 3 lecturas; la estrella (alarma normal) solo se probó en el mundo de Deichmann.")
     save(fig, "dos_mundos.png")
 
 

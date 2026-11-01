@@ -347,7 +347,7 @@
 <!-- 8b · Resultado principal: MPC realista -->
 <section class="slide" style="padding-top:44px">
   <h2 style="margin-bottom:4px">Resultado principal: MPC realista</h2>
-  <div class="sub" style="margin:0 0 14px">R1 con la alarma normal y rescate confirmado con 3 lecturas · 300 días · 6 pacientes · mismos días · en simulación</div>
+  <div class="sub" style="margin:0 0 14px">R1 con la alarma normal y rescate confirmado con 3 lecturas · mundo de Deichmann · 300 días · 6 pacientes · mismos días · en simulación</div>
   <div class="frame" style="width:1360px; margin:0 auto; padding:12px"><img src="figuras/realista_pacientes.png" alt="MPC realista contra las calculadoras, por paciente"></div>
   <div class="row" style="gap:22px; margin-top:18px">
     <div class="tile" style="padding:16px 20px">
@@ -369,9 +369,9 @@
   <h2 style="margin-bottom:18px">¿Funciona fuera de su propio modelo?</h2>
   <div class="frame" style="width:1400px; margin:0 auto; padding:14px"><img src="figuras/dos_mundos.png" alt="TIR contra tiempo bajo 70 en los dos mundos"></div>
   <div class="row" style="gap:22px; margin-top:22px">
-    <div class="card w" style="flex:1; font-size:23px"><b>Mundo de Deichmann:</b> R1 gana <b>+2,5</b> puntos a la calibrada [IC +0,5; +4,7] y <b>+7,3</b> a las reglas 500/1800, con menos hipoglicemia.</div>
-    <div class="card w" style="flex:1; font-size:23px"><b>Mundo UVA/Padova:</b> R1 deja <b>3,9 %</b> bajo 70. El MPC conservador gana <b>+5,8</b> a la titulada [+2,4; +9,5] y <b>+7,0</b> a las reglas, <b>sin más hipoglicemia</b>.</div>
-    <div class="card p" style="flex:1; font-size:23px"><b>Lo que aprendimos:</b> el mejor ajuste <b>depende del mundo</b>, y el gemelo subestima ~1,7× el efecto de la insulina.<br><span class="tag" style="font-size:17px; margin-top:8px">EN CURSO: versión realista en UVA/Padova</span></div>
+    <div class="card w" style="flex:1; font-size:22px"><b>Mundo de Deichmann:</b> el mejor es R1 con la alarma normal (★, <b>+3,2</b> a la calc. inteligente). La conservadora realista tiene poca hipoglicemia, pero menos TIR.</div>
+    <div class="card w" style="flex:1; font-size:22px"><b>Mundo UVA/Padova:</b> R1 realista deja <b>3,7 %</b> bajo 70. La conservadora realista gana <b>+4,6</b> a las reglas [+2,0; +7,6] y <b>+8,2</b> a la calc. inteligente, con algo más de bajo 70 (2,4 vs. 1,5 %).</div>
+    <div class="card p" style="flex:1; font-size:22px"><b>Lo que aprendimos:</b> el mejor ajuste <b>depende del mundo</b>. Candidata por defecto: la <b>conservadora realista</b>, la única que cumple los topes en ambos. Falta probar la ★ en UVA/Padova.</div>
   </div>
 </section>
 
@@ -381,7 +381,7 @@
   <div style="text-align:center; font-size:24px; color:var(--ink2); margin-bottom:22px"><span class="tag">EN CURSO</span> &nbsp;en rojo: lo que estamos haciendo en este momento</div>
   <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
     <div class="card w"><h3 style="font-size:33px; color:var(--purple2)">MPC</h3>
-      <ul class="clean"><li class="red">Probar la versión realista con UVA/Padova <span class="tag" style="font-size:18px">EN CURSO</span></li><li>Con eso, elegir el ajuste por defecto y un presupuesto por persona</li><li>Unificar los presupuestos en un MDP con restricciones</li></ul></div>
+      <ul class="clean"><li>Probar R1 con la alarma normal en UVA/Padova</li><li>Elegir el ajuste por defecto (candidata: conservadora realista) y un presupuesto por persona</li><li>Unificar los presupuestos en un MDP con restricciones</li></ul></div>
     <div class="card w"><h3 style="font-size:33px; color:var(--blue)">Gemelo de Deichmann</h3>
       <ul class="clean"><li>Corregir el efecto de la insulina (subestimado ~1,7×)</li><li>Afinar el filtro de Kalman a cada paciente</li><li>Repetir con las 30 personas de UVA/Padova</li></ul></div>
     <div class="card w"><h3 style="font-size:33px">¿Cuándo avisar? (experimentos)</h3>

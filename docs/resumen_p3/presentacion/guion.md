@@ -4,7 +4,7 @@ title: "Guion — Modelamiento y Resultados preliminares (P3)"
 
 # Guion: Modelamiento y Resultados preliminares
 
-**Duración objetivo: 5 min como máximo** (el 40 % de 12 min son 4:48). Unas 710 palabras: a ~150 palabras por minuto, un ritmo de exposición fluido, son ~4:43, más ~10 s de pausas. Si te pasas, acorta primero la diapo 2 y luego la 9.
+**Duración objetivo: 5 min como máximo** (el 40 % de 12 min son 4:48). Unas 720 palabras: a ~150 palabras por minuto, un ritmo de exposición fluido, son ~4:46, más ~10 s de pausas. Si te pasas, acorta primero la diapo 2 y luego la 9.
 El tiempo de cada diapositiva está entre corchetes. **En negrita** van las frases que no pueden faltar. Si vas atrasado,
 puedes saltarte lo que está entre *[opcional]*.
 
@@ -106,23 +106,23 @@ puedes saltarte lo que está entre *[opcional]*.
 ### Diapo 12 · Resultado principal: MPC realista [0:28 · acumulado 4:19]
 
 > Nuestro resultado principal es el **MPC realista**, con topes de la literatura y rescates confirmados con tres
-> lecturas. En trescientos días, le gana a la calculadora con esas mismas reglas por **3,2 puntos de tiempo en rango**,
-> con intervalo de 1,4 a 5, y a las reglas 500/1800 por **6,3**. Y lo hace con **0,7 % bajo 70, contra 3,5 y 3,1 %**,
-> en casi todos los pacientes. El costo: **más ingestas extra al día**.
+> lecturas. En el mundo de Deichmann, en trescientos días, le gana a la calculadora con esas mismas reglas por **3,2 puntos de tiempo en rango**,
+> con intervalo de 1,4 a 5, y a las reglas 500/1800 por **6,3**, con **0,7 % bajo 70, contra 3,5 y 3,1 %**. El costo:
+> **más ingestas extra al día**.
 
 ---
 
 ### Diapo 13 · ¿Funciona fuera de su propio modelo? [0:22 · acumulado 4:41]
 
-> Con personas de **otro simulador, UVA/Padova**, R1 deja **demasiada hipoglicemia**, y una versión más
-> **conservadora** gana casi 6 puntos **sin más hipoglicemia**: **el mejor ajuste depende del mundo**. Estamos probando
-> ahí la versión realista.
+> Con personas de **otro simulador, UVA/Padova**, R1 realista deja **demasiada hipoglicemia**, y la **conservadora
+> realista** gana **4,6 puntos** a las reglas. **El mejor ajuste depende del mundo**: la candidata por defecto es la
+> conservadora, que cumple los topes en ambos.
 
 ---
 
 ### Diapo 14 · Próximos pasos [0:18 · acumulado 4:59]
 
-> Lo que viene: **elegir el ajuste por defecto** y unificar los presupuestos; **corregir el efecto de la insulina** en
+> En rojo, el replay. Lo que viene: **elegir el ajuste por defecto** y unificar los presupuestos; **corregir el efecto de la insulina** en
 > el gemelo; experimentos sobre **cuándo avisar**; y un **detector de registros faltantes**.
 
 *(La diapo 15, «Referencias», es de apoyo: no se presenta.)*
@@ -136,8 +136,8 @@ puedes saltarte lo que está entre *[opcional]*.
 - **Puntos de control:** a la diapo 5 deberías llegar en ~1:45; a la 8, en ~2:35; a la 12, en ~3:50.
 - **No leas los números del gráfico de la diapo 10**: señala las filas 1 y 5. En la diapo 12, los números van en las tarjetas de abajo; en el gráfico, basta con mostrar que el punto morado queda a la derecha (TIR) y a la izquierda (bajo 70) en casi todos los pacientes.
 - **Diapo 13:** señala primero el panel de Deichmann y luego el de UVA/Padova.
-- **Lo rojo de las diapositivas** es lo que están haciendo en este momento (la versión realista en UVA/Padova y el
-  replay con los datos del doctor): dilo como trabajo en curso, no como resultado.
+- **Lo rojo de las diapositivas** es lo que están haciendo en este momento (el replay con los datos del doctor): dilo
+  como trabajo en curso, no como resultado.
 - **Diapo 8:** cuando tengan el replay, reemplaza la figura y los «__» y di el RMSD en una frase. Si el replay no está
   listo, di solo que está en curso y lo que ya observan (unos 15 s).
 - Si preguntan, el **resumen de estudio** (`docs/resumen_p3/resumen_p3.pdf`) tiene respuestas cortas en la secc. 11 y la
@@ -147,7 +147,7 @@ puedes saltarte lo que está entre *[opcional]*.
 
 | Pregunta | Respuesta |
 |---|---|
-| ¿Por qué no UVA/Padova? | Es cerrado y su versión abierta no tiene ejercicio; la usamos para validar con otro modelo, y ahí el MPC conservador gana +5,8 puntos a la titulada sin más hipoglicemia. |
+| ¿Por qué no UVA/Padova? | Es cerrado y su versión abierta no tiene ejercicio; la usamos para validar con otro modelo, y ahí la conservadora realista gana +4,6 puntos a las reglas 500/1800 [+2,0; +7,6] y +3,4 a la titulada [+0,1; +6,7]. |
 | ¿No están evaluando con el mismo modelo con que deciden? | No: el paciente de prueba tiene efectos que el MPC no conoce, el gemelo se ajusta solo con historial y probamos con pacientes de otro modelo. |
 | ¿Basta un día para calibrar? | No: 30 % de error en la sensibilidad; con 3 días, 10 %. |
 | ¿Probabilidad de hipoglicemia o tiempo bajo 70? | No son lo mismo; por eso cambiamos a restringir el tiempo bajo 70, que es la meta clínica. |
@@ -160,6 +160,7 @@ puedes saltarte lo que está entre *[opcional]*.
 | ¿Cómo detectarían registros faltantes? | Si *d* (o la distancia entre el CGM y el gemelo) es grande por un rato, la app pregunta si hubo una comida o un bolo sin anotar; el umbral lo elegiríamos con los datos del paciente. |
 | ¿Por qué R1 falla en UVA/Padova? | Su presupuesto diario de hipoglicemia se eligió en un mundo con glucagón, que protege de las bajas; UVA/Padova 2008 no lo tiene. Además, el gemelo subestima ~1,7 veces el efecto de la insulina. |
 | ¿Por qué la calculadora rescataba tanto? | El 60 % de sus rescates ocurría con la glucosa real sobre 70 (ruido del sensor) y un tercio eran repeticiones; confirmando con 3 lecturas bajan a 2,3 al día (300 días). |
+| ¿Entonces cuál es el ajuste final? | Aún no está decidido: la candidata por defecto es la conservadora realista (cumple los topes en los dos mundos); el R1 con la alarma normal es el mejor en Deichmann, pero falta probarlo en UVA/Padova. |
 | ¿Qué es exactamente el «MPC realista»? | R1 con la alarma normal (no la menos sensible), topes de la literatura (≤ 6 bolos, ≤ 3 colaciones, ≤ 2 rescates esperados al día) y rescate confirmado con 3 lecturas, igual que la calculadora inteligente con que se compara. |
 | ¿El MPC realista rescata más que la calculadora? | Sí, algo más: 3,2 contra 2,3 al día, pero con 0,7 % bajo 70 contra 3,5 % y +3,2 puntos de TIR [+1,4; +5,0]. |
 | ¿Y el aprendizaje reforzado? | Queda condicionado a validar el MPC, como nos sugirieron. |
