@@ -63,9 +63,9 @@ puedes saltarte lo que está entre *[opcional]*.
 
 ---
 
-### Diapo 7 · Gemelo con datos de nuestro paciente — EN CURSO [0:25 · acumulado 3:00]
+### Diapo 7 · Replay con los datos del doctor — EN CURSO [0:25 · acumulado 3:00]
 
-> Estamos haciendo el **replay con los datos de nuestro paciente**: simular sus días con lo que registró y compararlo con
+> Estamos haciendo el **replay con los datos del doctor**: simular sus días con lo que registró y compararlo con
 > su CGM. *[Cuando esté: «El error es de __ mg/dL, contra la meta de 25».]* Ya vemos **tramos donde la curva real se
 > aleja sin un registro que lo explique**, como ingestas o bolos no anotados. Eso lo **revisaremos con el doctor**.
 
@@ -96,9 +96,9 @@ puedes saltarte lo que está entre *[opcional]*.
 
 ### Diapo 11 · Próximos pasos [0:30 · acumulado 4:50]
 
-> Lo que viene, en rojo: en el MPC, **unificar los presupuestos** en una sola formulación; en el gemelo, una
+> En rojo está lo que estamos haciendo ahora: el replay y el ajuste actual con UVA/Padova. Lo que viene: en el MPC, **unificar los presupuestos** en una sola formulación; en el gemelo, una
 > **sensibilidad confiable para dosificar**. Vamos a probar con experimentos **cuándo conviene avisar**: el prebolo
-> antes de comer y si el ejercicio hay que anunciarlo al inicio del día o poco antes. Y con nuestro paciente, terminar el
+> antes de comer y si el ejercicio hay que anunciarlo al inicio del día o poco antes. Y con los datos del doctor, terminar el
 > replay y evaluar un **detector de «falta de registro»**: si el CGM se aleja del gemelo, preguntar «¿comiste o te
 > inyectaste?».
 
@@ -110,7 +110,8 @@ puedes saltarte lo que está entre *[opcional]*.
   de insulina, comida y *d*.
 - **Puntos de control:** a la diapo 4 deberías llegar en ~1:30; a la 7, en ~2:35; a la 10, en ~3:50.
 - **No leas los números del gráfico de la diapo 8**: señala las filas 1 y 4. Los números exactos los dice la diapo 10.
-- **Lo rojo de las diapositivas** es lo que está en curso o falta por hacer: dilo como plan, no como resultado.
+- **Lo rojo de las diapositivas** es lo que están haciendo en este momento (replay con los datos del doctor y R1 con
+  UVA/Padova): dilo como trabajo en curso, no como resultado.
 - **Diapo 7:** cuando tengan el replay, reemplaza la figura y los «__» y di el RMSD en una frase. Si el replay no está
   listo, di solo que está en curso y lo que ya observan (unos 15 s).
 - Si preguntan, el **resumen de estudio** (`docs/resumen_p3/resumen_p3.pdf`) tiene respuestas cortas en la secc. 11 y la
