@@ -316,7 +316,8 @@ ajustado solo con el historial de cada persona (secc. 8.4).
 | **3. Lápiz y basal** | El artículo usa bomba | Bolo = pulso de 1 min; basal = tasa constante. IOB (insulina activa) con la misma cinética | El bolo integra la dosis exacta; la basal es un equilibrio de 48 h |
 | **4. RK4 por lotes** | El MPC necesita miles de simulaciones por decisión | Paso fijo de 1 min, vectorizado, compilado con numba | 0,09 mg/dL del original; 198 acciones × 20 escenarios × 6 h en 0,45 s |
 
-Además se construyó un **mundo de prueba**: el paciente «real» con que se evalúa tiene efectos que el MPC **no conoce**
+Se agregó también un **residuo anaeróbico** para intervalos y fuerza, que el modelo no cubre (explicado en el **Anexo
+A.2**). Además se construyó un **mundo de prueba**: el paciente «real» con que se evalúa tiene efectos que el MPC **no conoce**
 (contrarregulación por **glucagón**, sensibilidad que cambia en el día, absorción más rápida con ejercicio, sensor más
 ruidoso). Sirve para medir robustez y responde a la crítica de «evaluar con el mismo modelo».
 
@@ -422,7 +423,7 @@ unscented (UKF)**: se toman 13 «puntos sigma» alrededor del estado estimado, s
 combina la predicción con la medición, confiando más en la que tenga menos incertidumbre. Además estima:
 
 - una **perturbación** $d$ que suma o resta glucosa en $dQ_1/dt$: absorbe lo que el modelo no explica (comidas no
-  anotadas, gramos mal contados);
+  anotadas, gramos mal contados). Explicación detallada con un ejemplo en el **Anexo A.1**;
 - una **sensibilidad relativa** $s$ que multiplica a $p_3$: aprende en línea si el paciente responde más o menos a la
   insulina.
 
@@ -756,7 +757,221 @@ Leutholtz (1997), FC y VO₂; Bertsekas, *rollout*; Altman (1999), MDP con restr
 | **Escenario** | Un futuro posible (gramos, absorción, ejercicio, parámetros) |
 | **Rollout** | Simular la acción y después dejar decidir a una política base |
 | **Clopper–Pearson** | Cota superior de una probabilidad estimada con pocos casos |
+| **Perturbación $d$ / residuo** | Ver Anexo A.1 y A.2 |
 | **Persistencia** | Pronóstico de referencia «la glucosa seguirá igual que ahora»; un modelo útil debe ganarle |
 | **Ablación** | Quitar o cambiar una pieza para medir cuánto aporta |
 | **Oráculo** | Darle al controlador información perfecta para aislar la causa de un límite |
 | **D11, M12b, M26…** | Identificadores de decisiones en los planes del repositorio |
+
+---
+
+# Anexo A. Preguntas frecuentes
+
+Este anexo no cuenta para los 40 minutos. Responde dudas puntuales con más calma.
+
+## A.1 ¿Qué es la perturbación $d$?
+
+**La idea.** Ningún modelo es perfecto: a veces la glucosa real sube o baja por cosas que el gemelo **no sabe** (una
+galleta no anotada, una comida con más carbohidratos de los que se contaron, estrés, una enfermedad). Si el gemelo no
+hace nada, sus pronósticos quedan corridos y el MPC decide mal.
+
+**Qué es matemáticamente.** Un término extra en la ecuación de la glucosa en sangre:
+
+$$\frac{dQ_1}{dt} = (\text{todo lo del modelo de Deichmann}) \;+\; d(t).$$
+
+$d$ se mide en mg/kg/min: si $d > 0$ «entra» glucosa que el modelo no explica; si $d < 0$ «sale». Por defecto vale 0, así
+que **el modelo de Deichmann queda intacto**; solo el filtro de Kalman la usa. Fue el único cambio que el MPC necesitó en
+las ecuaciones.
+
+**Cómo se estima.** $d$ no se mide: es un **estado más** del filtro de Kalman. El filtro compara lo que el gemelo
+predijo con lo que marca el CGM. Si el CGM sube sistemáticamente más rápido de lo previsto, el filtro concluye «hay una
+entrada de glucosa que no conozco» y aumenta $d$ hasta que la predicción calce.
+
+**Ejemplo.** A las 16:00 el paciente come una fruta y no la anota. El gemelo predice glucosa estable en 120, pero el CGM
+marca 125, 132, 140… En pocas lecturas el filtro sube $d$; desde ese momento el gemelo «sabe» que la glucosa está subiendo
+y el MPC lo considera al decidir.
+
+**Al pronosticar, $d$ se apaga** con una escala $\tau_d$ (60 min en la configuración por defecto, 15 min en la de datos
+reales cada 15 min): $d(t+s) = d(t)\,e^{-s/\tau_d}$. La razón: una comida no anotada no dura para siempre; si $d$ se
+mantuviera constante, el gemelo predeciría una subida infinita.
+
+**Su prima, la sensibilidad relativa $s$.** Es otro estado del filtro que **multiplica** a $p_3$. Mientras $d$ explica
+glucosa que entra o sale «de la nada», $s$ explica que **la insulina está funcionando más o menos** de lo esperado (por
+ejemplo, el paciente está enfermo y responde menos).
+
+## A.2 ¿Qué es el residuo anaeróbico?
+
+**El problema.** El modelo de Deichmann solo describe ejercicio **aeróbico** (trotar, pedalear: esfuerzo continuo
+sostenido con oxígeno). En el ejercicio **anaeróbico** (intervalos de alta intensidad, pesas) el cuerpo libera adrenalina
+y la glucosa suele **subir** durante la sesión. No existe un modelo fisiológico validado de eso en DT1.
+
+**La solución (caja gris).** En vez de inventar ecuaciones, se agrega una **forma simple** que se ajusta con las sesiones
+del propio paciente: un escalón de altura $A$ durante la sesión que se apaga exponencialmente después:
+
+$$r_{an}(t) = A \quad\text{durante la sesión},\qquad r_{an}(t) = A\,e^{-(t - t_{fin})/T}\quad\text{después de terminar } (t > t_{fin}).$$
+
+- $A$ [mg/dL]: cuánto se desvía la glucosa durante la sesión de lo que predice el modelo aeróbico (típicamente positivo).
+- $T$ [min]: cuánto tarda en desaparecer ese efecto.
+
+Se llama **residuo** porque es lo que **sobra**: la diferencia entre el CGM real y lo que el modelo predice con la parte
+aeróbica de la sesión (que sí entra por la frecuencia cardíaca). Por eso es «caja gris»: mecanismo conocido (ecuaciones)
+más un término empírico.
+
+**Cómo se usa.**
+
+- Se ajusta un par $(A, T)$ por sesión y se guardan en una **biblioteca por tipo de sesión** (intervalos, fuerza).
+- En los **escenarios del MPC** se sortean pares de esa biblioteca (completos, para conservar la relación entre $A$ y $T$).
+- El **mundo de prueba** lo aplica al paciente «real» en los días de intervalos y fuerza.
+- **Solo cambia lo que ve el sensor**, no la dinámica del modelo (no cambia la insulina ni la captación de glucosa).
+
+**Limitación.** Todavía no hay sesiones reales de intervalos o fuerza para calibrarlo; hoy los valores son supuestos.
+
+## A.3 ¿Qué es $G_b$?
+
+La **glucosa basal** del paciente [mg/dL]: el nivel donde se queda la glucosa **en reposo, en ayunas y con su insulina
+basal**, sin comidas ni ejercicio. En el modelo aparece en el término $(p_1 + X_b)\,Q_{1b}$ con $Q_{1b} = G_b V_g$: la
+producción del hígado se calibra para que, en ese reposo, la glucosa se quede exactamente en $G_b$.
+
+Ojo: en el modelo, $G_b$ **es un parámetro** (un rasgo del paciente que se ajusta con el CGM), no una consecuencia de la
+dosis basal. Con HUPA-0027 y D11 quedó en 121–132 mg/dL. En los niños del artículo varía mucho de un día a otro (el propio
+artículo estimó 168 un día y 30 el otro para el niño 1), por eso en la evaluación se acotó a 100–140.
+
+## A.4 ¿Qué es la persistencia?
+
+El pronóstico de referencia **«la glucosa seguirá igual que ahora»**: $\hat G(t+h) = G_{\text{CGM}}(t)$. No usa modelo.
+Un modelo útil tiene que ganarle; el nuestro le gana en todos los horizontes con datos reales (37 contra 48 mg/dL a 4 h).
+Ver la secc. 2.
+
+## A.5 ¿Qué son $f$ y $\tau_m$?
+
+Los dos parámetros de **absorción de cada comida**. La glucosa de la comida entra a la sangre como
+
+$$Ra(t) = f \cdot D \cdot \frac{t}{\tau_m^2}\, e^{-t/\tau_m}\quad(\text{con } D \text{ en mg; se divide por el peso en la ecuación}).$$
+
+- **$f$ (fracción absorbida, sin unidad):** qué parte de los carbohidratos anotados llega efectivamente a la sangre. $f = 1$:
+  todo lo anotado; $f = 0{,}5$: la mitad; $f > 1$: llegó más de lo anotado (señal de una comida mal registrada; las comidas
+  con $f > 2$ se marcan como sospechosas). El área bajo $Ra$ es exactamente $f \cdot D$.
+- **$\tau_m$ (minutos):** **cuándo** llega: la curva tiene su máximo en $t = \tau_m$. Un pan blanco tiene $\tau_m$ chico
+  (rápido); una comida con grasa o fibra, $\tau_m$ grande (lenta). El valor típico es 45 min.
+
+Se ajustan porque los gramos anotados son imprecisos y cada comida se absorbe distinto. Con D11 (para predecir) se usa un
+solo $f$ y un solo $\tau_m$ para todas las comidas.
+
+## A.6 ¿Qué parámetros se ajustan?
+
+| Parámetro | Qué es | Cómo se ajusta |
+|---|---|---|
+| $p_1$ | Efectividad de la glucosa (cuánto se autocorrige sin insulina extra) | Común a la ventana de días |
+| $p_3$ | Sensibilidad a la insulina (junto con $p_2$, que queda fijo) | Común a la ventana de días |
+| $G_b$ | Glucosa basal | Por día (D9) o común a la ventana (D11) |
+| $f$, $\tau_m$ | Absorción de cada comida | Por comida, con «resorte» hacia 1 y 45 min (D9), o uno común (D11) |
+
+**Todo lo demás queda poblacional** (los valores del artículo): la cinética de la insulina ($k_1$…$k_4$), el intercambio de
+glucosa ($p_4$, $p_5$) y **todos los parámetros del ejercicio**. La razón: con solo el CGM no se pueden identificar (no
+hay información suficiente en los datos para separarlos), y hay muy pocas sesiones de ejercicio registradas. El peso se
+toma del paciente (70 kg si falta). Además, cada ajuste entrega un **intervalo de confianza**, que el MPC usa para sortear
+escenarios.
+
+## A.7 ¿Qué es la decisión M12b?
+
+Todas las decisiones de diseño tienen un código: **D1–D11** en el simulador y **M1–M30** en el MPC (con su motivo en
+`plan_implementacion_simulador.md` y `plan_mpc.md`). La **M12** fijó la cohorte de evaluación (5 niños + HUPA-0027), y la
+**M12b** es un agregado a ella:
+
+> El gemelo de HUPA-0027 que usa el MPC para **dosificar** toma el $p_3$ del ajuste con **comidas libres** (3 días +
+> resorte), **no** el de D11.
+
+**Por qué.** D11 (ajustar igual que se predice) da el mejor pronóstico, pero achica $p_3$ entre 3 y 6 veces (queda en la
+cota inferior en el 39–62 % de las ventanas). Es un efecto de **atenuación**: como los gramos anotados son imprecisos, el
+ajuste aprende que la comida y la insulina «explican poco», y se apoya en el nivel $G_b$. Para pronosticar no importa;
+pero si el MPC usara ese $p_3$, creería que la insulina casi no baja la glucosa y **recomendaría dosis demasiado altas**.
+En resumen: **D11 para pronosticar, $p_3$ de comidas libres para dosificar**. Lo pendiente es que los escenarios cubran
+ambos valores.
+
+## A.8 ¿Qué son las «ventanas»?
+
+La palabra aparece con tres sentidos:
+
+1. **Ventanas de datos (ventana 1 y ventana 2).** Tramos de **90 días seguidos** de HUPA-0027 que no se cruzan. La
+   ventana 1 (81 días válidos) se usó para diagnosticar y decidir (D11, configuración del filtro). La **ventana 2 nunca se
+   usó para decidir**: es la prueba independiente. Si algo funciona en la 1 pero no en la 2, era sobreajuste. D11 mejoró en
+   ambas (53 → 35 y 64 → 44 mg/dL).
+2. **Ventana de ajuste.** Cuántos días previos se usan para personalizar el gemelo antes de predecir el siguiente: 1 día
+   (como el artículo), 3 días (D9) o **14 días** (D11). Es una ventana **móvil**: cada día se corre un día y se vuelve a
+   ajustar (*rolling validation*).
+3. **Ventana del objetivo / horizonte.** En el MPC, el tramo de futuro que se simula para evaluar una acción (5 h en
+   comidas, hasta las 7:00 al dormir). Una de las variantes probadas medía la hiperglicemia en una ventana de 1 h y la
+   hipoglicemia en 5 h.
+
+## A.9 ¿Cómo funciona la calculadora?
+
+Es la **línea base**: lo que hace hoy un paciente bien educado (o su app). En cada comida:
+
+$$\text{bolo} = \underbrace{\frac{CH}{ICR}}_{\text{cubrir la comida}} + \underbrace{\frac{G - 120}{CF}}_{\text{corregir}} - \underbrace{IOB}_{\text{insulina aún activa}},$$
+
+redondeado a la escala del lápiz y nunca negativo.
+
+- **ICR** (*insulin-to-carb ratio*): gramos de carbohidratos que cubre 1 U. Si ICR = 10 g/U, una comida de 60 g pide 6 U.
+- **CF** (factor de corrección): cuántos mg/dL baja 1 U. Si CF = 40 y la glucosa es 200, la corrección es $(200-120)/40 = 2$ U.
+- **IOB**: insulina de bolos anteriores que todavía está actuando; se resta para no «apilar» dosis. Se calcula con la misma
+  cinética del modelo.
+
+**Ejemplo:** 60 g, glucosa 200, ICR 10, CF 40, IOB 1 U → $6 + 2 - 1 = 7$ U.
+
+**Reglas adicionales** (Riddell et al., 2017): reducir el bolo si viene ejercicio en las próximas 3 h (25–75 % según
+intensidad y duración); 10–15 g antes del ejercicio si la glucosa está baja; **rescate de 15 g** si el CGM baja de 70
+(«regla de los 15»; la versión inteligente no repite si la glucosa ya sube); corrección si pasa de 200 y pasaron 3 h desde
+el último bolo; colación al dormir si está bajo 120.
+
+**Versiones que comparamos:**
+
+- **Calibrada:** el mejor par (ICR, CF) para cada paciente, buscado en una grilla amplia en su gemelo, en días distintos de
+  los de evaluación (el de más TIR con TBR ≤ 4 %). Es una línea base **fuerte** a propósito.
+- **Reglas 500/1800:** ICR = 500/TDD y CF = 1800/TDD (TDD: dosis diaria total de insulina). Lo que mucha gente usa sin
+  ajustar.
+- **Titulada:** parte de 500/1800 y el equipo clínico la ajusta cada semana mirando el CGM (baja la dosis si hay > 4 % bajo
+  70, la sube si hay > 25 % sobre 180).
+
+La calculadora también es la **política base** del rollout del MPC (lo que pasa después de la acción elegida).
+
+## A.10 ¿Qué es $\varepsilon$ (épsilon)?
+
+El **riesgo máximo de hipoglicemia** que el MPC acepta en la versión de la Propuesta. Una acción es admisible solo si
+
+$$\overline P(\text{evento de hipoglicemia en el horizonte}) < \varepsilon,$$
+
+donde un evento son ≥ 15 min seguidos bajo 70 y $\overline P$ es la cota superior al 95 % (Clopper–Pearson) estimada con
+200 escenarios.
+
+- **ε = 5 %** (Propuesta): «acepto una acción solo si estoy 95 % seguro de que la probabilidad de hipoglicemia en las
+  próximas 5 h es menor que 5 %». Resultó **demasiado estricto**: en la práctica se permitían ≈ 0,1 eventos al día, mucho
+  menos que la meta clínica, y el TIR cayó a 55 %.
+- **ε = 20 % y 40 %**: más permisivo; el TIR subió a 65 % y 69 %, sin hipoglicemia bajo 54.
+- Por eso se pasó a restringir el **tiempo esperado bajo 70** (≤ 4 %), que mide lo mismo que la meta clínica (secc. 6.3).
+
+ε es una perilla que **se titula como una dosis**, y su valor final es una decisión clínica.
+
+## A.11 ¿Qué son las pruebas que se hicieron?
+
+Hay dos tipos de «pruebas», y conviene no confundirlas:
+
+**1. Pruebas automáticas del código** (`pytest`, carpeta `tests/`): **196 pruebas** (contando las parametrizadas) que
+corren en ~1 min y verifican que el código hace lo que debe. Si alguien cambia algo y rompe una pieza, una prueba falla.
+Ejemplos por fase:
+
+| Archivo | Qué comprueba (ejemplos) |
+|---|---|
+| `test_phase1_vanilla.py` | Que el modelo reproduce el código original de los autores (13 estudios, Fig. 4, 5 niños) |
+| `test_phase2_rk4.py` | Que RK4 difiere < 0,5 mg/dL del original; que simular por lotes = fila por fila; que copiar el estado reproduce la trayectoria |
+| `test_phase3_mdi.py` | Que un bolo integra exactamente su dosis; que la basal es un equilibrio; que la IOB coincide con el modelo |
+| `test_phase4_sensor.py` | Que el retardo llega al 63 % en $\tau_s$; que la media y desviación del ruido son las teóricas |
+| `test_phase5_hr.py` | La conversión FC → AC (ejemplo numérico exacto, ida y vuelta) |
+| `test_phase6_fit.py` | Que el ajuste recupera parámetros conocidos en días sintéticos |
+| `test_phase7_9.py` | Residuo anaeróbico, `Simulator` y mundo de prueba (glucagón sube el mínimo, etc.) |
+| `test_mpc_*.py` | Escudo, calculadora, filtro de Kalman, escenarios, selección, stock y rescates, validación práctica |
+
+**2. Experimentos de evaluación** (scripts en `scripts/`, resultados en `docs/resultados_*.md`): simulan días completos
+para **medir** qué tan bien funcionan el gemelo y el MPC. Son las tablas de las secc. 5 y 8: validación del simulador con
+datos reales, MPC en el mundo de prueba (60 días), «como en la práctica» (12 personas), UVA/Padova (10 adultos), oráculo,
+búsqueda de variantes, confirmación en 60 días nuevos y prueba larga de 300 días. Siempre con **los mismos días para todas
+las estrategias** e IC 95 % por *bootstrap* (remuestreando pacientes completos).
