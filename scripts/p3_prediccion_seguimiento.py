@@ -234,6 +234,7 @@ def main():
     ap.add_argument("--codigo", default="HUPA-0027")
     ap.add_argument("--dia", default=None, help="YYYY-MM-DD; por defecto, el más reciente con una comida adecuada")
     ap.add_argument("--comida", type=int, default=0, help="cuál de las comidas candidatas del día (0 = la primera)")
+    ap.add_argument("--hora", default=None, help="HH:MM: la comida candidata más cercana a esa hora (en vez de --comida)")
     ap.add_argument("--horizonte", type=int, default=MPCConfig().horizon_meal)
     ap.add_argument("--escenarios", type=int, default=MPCConfig().n_certify)
     ap.add_argument("--n-starts", type=int, default=3)
@@ -246,7 +247,11 @@ def main():
     k = pick_day(days, args.dia, args.horizonte)
     day = days[k]
     meals = candidate_meals(day, args.horizonte)
-    t_meal, grams = meals[min(args.comida, len(meals) - 1)]
+    if args.hora:
+        hh, mm = map(int, args.hora.split(":"))
+        t_meal, grams = min(meals, key=lambda m: abs((day.tod0 + m[0]) % 1440 - (60 * hh + mm)))
+    else:
+        t_meal, grams = meals[min(args.comida, len(meals) - 1)]
     bolus = sum(u for t, u in day.boluses if DECLARED_WINDOW[0] <= t - t_meal <= DECLARED_WINDOW[1])
     print(f"{args.codigo} {day.info.get('dia', day.name)}: comida de {grams:.0f} g a las {hhmm(day, t_meal)}, "
           f"bolo {bolus:.1f} U; ajustando el gemelo con los días previos…")
