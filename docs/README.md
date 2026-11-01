@@ -17,6 +17,7 @@
 - [`resultados_mpc.md`](resultados_mpc.md): MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`).
 - [`resultados_mpc_practica.md`](resultados_mpc_practica.md): validación «como en la práctica»: personas fijas con historial, gemelo ajustado solo con ese historial y calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`).
 - [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md): lo mismo con personas de otro modelo, UVA/Padova (`--uva`).
+- [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md): pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente (`mpc/tuning.py`), para las configuraciones A, C3, P7 y D11. Incluye figuras con las lecturas del CGM de P001.
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 - [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) ([PDF](plan_mejoras_mpc.pdf)): mejoras propuestas para ganarle a las calculadoras con una carga parecida (inyecciones y carbohidratos), cada una con su experimento y una estimación del resultado.
 
