@@ -1,6 +1,6 @@
 # Experimentos del MPC: oráculo, stock y variantes
 
-> Generado por `scripts/mpc_experiments.py` (0 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
+> Generado por `scripts/mpc_experiments.py` (1 min en esta corrida, 1 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
 
 Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-0027; glucagón, sensibilidad intradiaria, absorción acelerada por el ejercicio, residuo anaeróbico y sensor más ruidoso). Cada día es el mismo para todas las estrategias, así que las diferencias se calculan **pareadas por día** (IC 95 % bootstrap). «Cumplen» = pacientes con el criterio del Informe 5.4 (TBR < 70 ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 % y más TIR que la calculadora de referencia sin más TBR < 70). «Stock» = ≤ 8 bolos al día contando los de comida y ≤ 4 ingestas extra (una guardada para un rescate; los rescates nunca se bloquean): ≤ 7 ingestas con las 3 comidas.
 
@@ -160,6 +160,8 @@ Confirmación: 300 días (semillas de evaluación); pasan las que cumplen hipogl
 | R2 + rescates ≤ 2 | 60 | 73.4 | 1.57 (1.9) | 0.19 | 25.1 | 12.5 | +1.6 [-1.4, +5.1] | 51.7 | 24.3 | 102 | 4.6 (8) | 5.8 (3.0) | 8 | 2 |
 | R1 + rescates ≤ 3 | 300 | 73.7 | 2.66 (3.5) | 0.18 | 23.7 | 11.6 | +2.5 [+0.5, +4.7] | 64.0 | 27.9 | 117 | 4.7 (8) | 6.3 (3.6) | 18 | 3 |
 | R0 + rescates ≤ 2 | 60 | 71.2 | 0.96 (1.9) | 0.02 | 27.9 | 15.0 | -0.6 [-2.9, +1.5] | 48.3 | 19.5 | 83 | 4.6 (8) | 5.0 (2.2) | 2 | 0 |
+| reglas 500/1800 | 300 | 66.4 | 3.05 (7.4) | 0.48 | 30.6 | 14.9 | -4.8 [-12.5, -0.1] | 28.0 | 16.4 | 62 | 3.8 (7) | 4.1 (3.8) | 36 | 0 |
+| reglas 500/1500 | 300 | 66.5 | 3.16 (7.4) | 0.50 | 30.3 | 14.8 | -4.6 [-12.0, -0.0] | 31.7 | 16.6 | 62 | 3.8 (7) | 4.1 (3.8) | 34 | 0 |
 
 Por paciente (TIR / TBR < 70, %):
 
@@ -171,6 +173,8 @@ Por paciente (TIR / TBR < 70, %):
 | R2 + rescates ≤ 2 | 63 / 1.9 | 78 / 1.3 | 74 / 1.5 | 74 / 1.6 | 70 / 1.4 | 82 / 1.7 |
 | R1 + rescates ≤ 3 | 62 / 3.1 | 78 / 3.5 | 76 / 2.6 | 73 / 2.5 | 71 / 2.3 | 83 / 2.0 |
 | R0 + rescates ≤ 2 | 58 / 1.3 | 75 / 1.9 | 74 / 1.0 | 72 / 0.5 | 66 / 0.8 | 83 / 0.4 |
+| reglas 500/1800 | 52 / 2.1 | 80 / 7.4 | 73 / 3.6 | 66 / 1.1 | 69 / 4.1 | 58 / 0.0 |
+| reglas 500/1500 | 52 / 2.5 | 80 / 7.4 | 73 / 3.6 | 66 / 1.1 | 69 / 4.3 | 59 / 0.0 |
 
 ## 4. Gemelo oráculo (semillas de evaluación, sin stock)
 

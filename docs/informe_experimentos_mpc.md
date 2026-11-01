@@ -120,6 +120,13 @@ arreglaría esto, aunque sigue sirviendo para validar contra un paciente de otro
 | Calculadora + stock + regla | 71,2 % | — | 4,6 % (7,6) | 0,58 % | 5,0 (47 %) | 0/6 |
 | **R1 + rescates ≤ 3** | **73,7 %** | **+2,5 [+0,5; +4,7]** | **2,7 % (3,5)** | 0,18 % | **3,6** (18 %) | **3/6** |
 | R0: MPC de referencia | 70,7 % | −0,4 [−1,6; +0,9] | 1,1 % (1,8) | 0,02 % | 2,4 (6 %) | 1/6 |
+| Reglas 500/1800 (las de uso común; sin stock ni reglas de ejercicio) | 66,4 % | R1: +7,3 [+1,4; +14,8] | 3,1 % (7,4) | 0,48 % | 3,8 | — |
+| Reglas 500/1500 | 66,5 % | R1: +7,1 [+1,4; +14,3] | 3,2 % (7,4) | 0,50 % | 3,8 | — |
+
+Las reglas 500/1800 y 500/1500 son las calculadoras que usa mucha gente hoy: ICR = 500/TDD y CF = 1800/TDD (o
+1500/TDD), con la dosis diaria típica (TDD = 2 × basal) y sin titular. Frente a ellas, R1 gana **+7 puntos de TIR**
+con menos hipoglicemia (gana en el 71 % de los días). Las reglas dejan más tiempo sobre 180 (30 %) porque dan poca
+insulina.
 
 La ventaja se sostiene: +3,2 puntos en los 60 días de antes y +2,3 en los 240 nuevos. R1 gana en el 64 % de los
 días y tiene más TIR en 5 de 6 pacientes. En el niño 2 pierde 1,6 puntos de TIR, pero baja su hipoglicemia de
