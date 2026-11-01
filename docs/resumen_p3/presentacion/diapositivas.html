@@ -106,33 +106,45 @@
   <div class="ref" style="bottom:22px">[4]: Deichmann J, et al. New model of glucose-insulin regulation. PLoS Comput Biol (2023).</div>
 </section>
 
-<!-- 3 · Ajustes y personalización con evidencia -->
+<!-- 3a · Ajustes al modelo -->
 <section class="slide">
-  <h2>Ajustes y personalización, con datos</h2>
-  <div class="row" style="align-items:center; margin-top:30px">
-    <div class="col" style="width:780px; gap:26px">
-      <div class="row" style="gap:18px">
-        <div class="card b" style="flex:1; font-size:25px"><b>Frecuencia cardíaca</b><sup>5</sup><br>→ intensidad del ejercicio</div>
-        <div class="card b" style="flex:1; font-size:25px"><b>Sensor CGM</b><sup>6, 7</sup><br>retardo + ruido</div>
+  <h2>Cuatro ajustes al modelo</h2>
+  <div class="row" style="align-items:stretch; margin-top:10px">
+    <div class="col" style="width:930px; gap:22px">
+      <div class="card w" style="padding:24px 34px">
+        <h3 style="color:var(--blue)">1 · Ejercicio desde la frecuencia cardíaca<sup>5</sup></h3>
+        <div style="font-size:24px; color:var(--ink2); margin-bottom:10px">El modelo usa un acelerómetro (AC); el paciente registra frecuencia cardíaca (FC) en Strava.</div>
+        <div style="font-family:'Times New Roman', serif; font-size:32px; line-height:1.35; display:grid; grid-template-columns:auto 1fr; gap:8px 18px; align-items:center; margin-left:20px"><span style="font-family:Inter,sans-serif; font-size:21px; color:var(--ink2)">reserva de FC</span><span><i>HRR</i> = <span style="display:inline-block; vertical-align:middle; text-align:center"><span style="display:block; border-bottom:2px solid #222; padding:0 6px"><i>FC</i> − <i>FC</i><sub>rep</sub></span><span style="display:block; padding:0 6px"><i>FC</i><sub>máx</sub> − <i>FC</i><sub>rep</sub></span></span></span><span style="font-family:Inter,sans-serif; font-size:21px; color:var(--ink2)">intensidad</span><span>%<i>VO</i><sub>2máx</sub> = 100 · [ <i>HRR</i> + (1 − <i>HRR</i>) · <span style="display:inline-block; vertical-align:middle; text-align:center"><span style="display:block; border-bottom:2px solid #222; padding:0 4px">3,5</span><span style="display:block; padding:0 4px"><i>VO</i><sub>2máx</sub></span></span> ]</span><span style="font-family:Inter,sans-serif; font-size:21px; color:var(--ink2)">acelerómetro</span><span><i>AC</i> = <span style="display:inline-block; vertical-align:middle; text-align:center"><span style="display:block; border-bottom:2px solid #222; padding:0 6px">%<i>VO</i><sub>2máx</sub> − 1,7228</span><span style="display:block; padding:0 6px">0,0135</span></span> <span style="font-family:Inter,sans-serif; font-size:20px; color:var(--ink2)">&nbsp;(recta del artículo, invertida)</span></span></div>
       </div>
-      <div class="row" style="gap:18px">
-        <div class="card b" style="flex:1; font-size:25px"><b>Lápiz</b><br>bolos y basal fija (decisión del informe)</div>
-        <div class="card b" style="flex:1; font-size:25px"><b>Simulación por lotes</b><br>Runge-Kutta 4<sup>14</sup> · ~0,1 s por decisión</div>
-      </div>
-      <div class="card w" style="font-size:29px">
-        <ul class="clean">
-          <li>Reproduce el código original con error <b>&lt; 0,1 mg/dL</b>: <b>~100 veces menor que el del sensor</b><sup>12, 13</sup>.</li>
-          <li><b>Un día no basta</b> para personalizar: la sensibilidad a la insulina queda con 30 % de error; con 3 días, <b>10 %</b>.</li>
-          <li>Un día entero a ciegas: 44 mg/dL; <b>por eso el MPC pronostica a horas</b> con el CGM.</li>
-        </ul>
+      <div class="card w" style="padding:24px 34px">
+        <h3 style="color:var(--blue)">2 · Sensor CGM<sup>6, 7</sup></h3>
+        <div style="font-size:25px">Mide la glucosa del tejido, <b>~10 min atrasada</b> y con ruido:</div>
+        <div style="font-family:'Times New Roman', serif; font-size:32px; text-align:center; margin-top:6px">d<i>G</i><sub>CGM</sub>/d<i>t</i> = (<i>G</i> − <i>G</i><sub>CGM</sub>) / 10 min &nbsp;+&nbsp; ruido</div>
       </div>
     </div>
-    <div style="flex:1">
-      <div class="frame"><img src="figuras/pronostico.png" alt="Error del pronóstico frente a la persistencia"></div>
-      <div class="cap">El gemelo le gana a «la glucosa seguirá igual» en todos los horizontes</div>
+    <div class="col" style="flex:1; gap:22px">
+      <div class="card b"><h3 style="color:#fff">3 · Lápiz de insulina</h3>Cada bolo es un pinchazo; la basal lenta, una tasa fija <span style="font-size:23px">(decisión del informe)</span>.</div>
+      <div class="card b"><h3 style="color:#fff">4 · Simulación por lotes</h3>Runge-Kutta 4<sup>14</sup>, paso de 1 min: miles de simulaciones en <b>~0,1 s</b>.</div>
+      <div class="card p"><h3 style="color:#fff">¿Sigue siendo Deichmann?</h3>Sí: reproduce el código original con error <b>&lt; 0,1 mg/dL</b>, <b>~100 veces menor que el error del sensor</b><sup>12, 13</sup>.</div>
     </div>
   </div>
   <div class="ref" style="font-size:19px; line-height:1.4">[5]: Swain DP, Leutholtz BC. Med Sci Sports Exerc (1997). · [6]: Breton M, Kovatchev B. J Diabetes Sci Technol (2008). · [7]: Xie J. simglucose (2018).<br>[12]: ISO 15197:2013. · [13]: Alva S, et al. J Diabetes Sci Technol (2022). · [14]: Butcher JC. Numerical Methods for ODEs (2016).</div>
+</section>
+
+<!-- 3b · Personalización y pronóstico -->
+<section class="slide">
+  <h2>¿El gemelo personalizado predice?</h2>
+  <div class="row" style="align-items:center; margin-top:20px">
+    <div class="col" style="width:760px; gap:22px">
+      <div class="card w" style="font-size:26px"><h3>Personalizar</h3>Ajustamos solo lo que el CGM permite conocer: sensibilidad a la insulina, glucosa basal y absorción de las comidas. <b>Un día no basta</b>: 30 % de error en la sensibilidad; con 3 días, <b>10 %</b>.</div>
+      <div class="card b" style="font-size:26px"><h3 style="color:#fff">Filtro de Kalman</h3>Con cada lectura del CGM, <b>combina lo que predice el gemelo con lo que mide el sensor</b>, confiando más en el que tenga menos incertidumbre. Así corrige lo que no se mide (insulina en acción, glucosa en tejidos) y lo no registrado (<i>d</i>).</div>
+      <div class="card lp" style="font-size:24px">Un día entero a ciegas no llega a la meta (44 mg/dL): por eso el MPC <b>pronostica a horas, corrigiendo con el CGM</b>.</div>
+    </div>
+    <div style="flex:1">
+      <div class="frame"><img src="figuras/pronostico.png" alt="Error del pronóstico frente a la persistencia"></div>
+      <div class="cap">Gemelo personalizado + filtro de Kalman vs. «la glucosa seguirá igual»</div>
+    </div>
+  </div>
 </section>
 
 <!-- 4 · MPC -->
