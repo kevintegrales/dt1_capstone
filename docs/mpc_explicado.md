@@ -50,7 +50,7 @@ sin cambiar sus ecuaciones.
 | `mpc/shield.py` | Escudo de seguridad: qué acciones se descartan y por qué |
 | `mpc/estimation.py` | Estimación del estado: reconstrucción + UKF + test NIS + observabilidad |
 | `mpc/forecast.py` | Pronóstico con el UKF sobre días de datos reales |
-| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M29; `scripts/tune_estimator.py`) |
+| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M34; `scripts/tune_estimator.py`) |
 | `mpc/scenarios.py` | Escenarios con números aleatorios comunes |
 | `mpc/rollout.py` | Simula acciones × escenarios con la política base, por lotes |
 | `mpc/controller.py` | Selección en dos etapas con Clopper–Pearson, desempate y explicación |
@@ -189,7 +189,7 @@ y [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md), secc
 El filtro gana a la persistencia en todos los horizontes y mejora un poco la corrección simple de
 D11 hasta 2 h. A 4 h coinciden, porque la corrección ya se apagó y solo queda el modelo.
 
-**Ajuste por paciente (M29).** `PLATFORM_15MIN` se eligió con un solo paciente. Otro paciente
+**Ajuste por paciente (M34).** `PLATFORM_15MIN` se eligió con un solo paciente. Otro paciente
 puede tener otro sensor (5 o 15 min), otra calidad de registro y otra variabilidad. Para eso está
 `mpc/tuning.py`: `tune_for_patient(días, parámetros base)` personaliza con D11 y la ventana
 deslizante, elige por grilla $R$, el ruido de $d$, el ruido de proceso de la glucosa y $τ_d$ con
@@ -500,7 +500,7 @@ contra 50 U/día y 10 g/U).
 
 ## 11. Decisiones tomadas
 
-Ver la tabla completa (M1–M29) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M31 y M34) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -518,7 +518,10 @@ Ver la tabla completa (M1–M29) en el [plan del MPC](plan_mpc.md#7-decisiones).
 | M26 | Variante que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en vez de la probabilidad de un evento |
 | M27 | Validación «como en la práctica»: personas fijas, terapia titulada, historial, gemelo ajustado solo con el historial y calculadoras de uso común |
 | M28 | Personas de otro modelo (UVA/Padova) para no evaluar con el mismo modelo con que se planifica |
-| M29 | El UKF se ajusta a cada paciente con sus datos (`mpc/tuning.py`); con P001 quedó casi igual a `PLATFORM_15MIN` |
+| M29 | Gemelo oráculo (el límite está en el controlador, no en el modelo); stock de inyecciones e ingestas, presupuesto diario de TBR y otras variantes ([`informe_experimentos_mpc.pdf`](informe_experimentos_mpc.pdf)) |
+| M30 | Presupuesto de rescates, regla de los 15 inteligente y alarma menos sensible. **Ajuste actual**: `CURRENT_MPC`, `CURRENT_SAFETY` y `CURRENT_CALC` en `mpc/config.py` |
+| M31 | El gemelo y el MPC frente a personas UVA/Padova: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora con stock y rescates gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 ([`informe_uva_gemelo.pdf`](informe_uva_gemelo.pdf)) |
+| M34 | El UKF se ajusta a cada paciente con sus datos (`mpc/tuning.py`); con P001 quedó casi igual a `PLATFORM_15MIN` |
 
 ---
 

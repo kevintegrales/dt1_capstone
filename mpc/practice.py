@@ -44,7 +44,7 @@ from .calibration import calibrate_calculator
 from .closed_loop import SESSION_TYPES, TICK, SimWorld, make_day_plan, run_day
 from .config import CalculatorSettings
 from .strategies import CalculatorStrategy
-from .uva_padova import ADULTS, UVAPadovaWorld, basal_u_per_min, load_params, load_quest
+from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN, UVAPadovaWorld, basal_u_per_min, load_params, load_quest
 from .virtual_patients import VirtualPatient, _consistent, real_patient
 
 # Semillas propias (distintas de la evaluación, 500 000+, y de la calibración, 10 000+)
@@ -121,22 +121,30 @@ def make_persons(bases, settings=PracticeSettings()):
     return persons
 
 
+UVA_GROUPS = {"adult": ("adulto", 100), "adolescent": ("adolescente", 120), "child": ("niño", 140)}
+
+
 def uva_persons(names=ADULTS):
-    """Los adultos del simulador UVA/Padova (simglucose) como personas «reales» (fase 2).
+    """Pacientes del simulador UVA/Padova (simglucose) como personas «reales» (fase 2).
 
     Su paciente base solo da lo que se sabría de ellos: peso, basal (la de su equilibrio) y
-    carbohidratos del día, (TDI − basal) × CR de su tabla clínica (≈ 200 g). Los parámetros del
-    modelo de Deichmann del paciente base son los de la población (el gemelo se ajusta igual).
+    carbohidratos del día, (TDI − basal) × CR de su tabla clínica (≈ 200 g en los adultos). Los
+    parámetros del modelo de Deichmann del paciente base son los de la población (el gemelo se
+    ajusta igual). Acepta adultos, adolescentes y niños (``ADULTS``, ``ADOLESCENTS``, ``CHILDREN``);
+    los adultos conservan sus semillas (índices 100–109).
     """
     persons = []
-    for i, name in enumerate(names):
+    for name in names:
+        group, number = name.split("#")
+        label, offset = UVA_GROUPS[group]
+        i = int(number) - 1
         p, quest = load_params(name), load_quest(name)
         basal = basal_u_per_min(p) * 1440.0
         params = _consistent(update(POPULATION, BW=p["BW"], Gb=p["Gb"]), basal)
-        base = VirtualPatient(name=f"adulto {i + 1} (UVA/Padova)", params=params, basal_u_per_day=basal,
+        base = VirtualPatient(name=f"{label} {i + 1} (UVA/Padova)", params=params, basal_u_per_day=basal,
                               daily_carbs=float(round((quest["TDI"] - basal) * quest["CR"])),
                               info={"fuente": f"simglucose {name}", "quest": quest})
-        persons.append(Person(name=base.name, base=base, params=params, index=100 + i, uva=p, sessions=("none",)))
+        persons.append(Person(name=base.name, base=base, params=params, index=offset + i, uva=p, sessions=("none",)))
     return persons
 
 
@@ -267,18 +275,19 @@ def history(person, calc, settings=PracticeSettings()):
                    tdd=bolus_day + person.base.basal_u_per_day, metrics=glycemic_metrics(cgm))
 
 
-def fit_twin(person, days, settings=PracticeSettings()):
+def fit_twin(person, days, settings=PracticeSettings(), fixed_p1=False):
     """Gemelo ajustado con el historial: (VirtualPatient, detalle del ajuste).
 
     Como el gemelo de HUPA-0027 (decisión M12b): ventanas de 3 días con p1 y p3 comunes y
     resorte sobre las comidas (``RECOMMENDED_SETTINGS``); se usa la mediana de las ventanas. La
     absorción de referencia de las comidas es la mediana de las comidas no sospechosas.
+    Con ``fixed_p1``, p1 queda en el valor de la población y solo se ajustan p3, Gb y las comidas.
     """
     base = update(person.base.params, **FIT_START)
-    fs = replace(RECOMMENDED_SETTINGS, n_starts=settings.fit_starts, seed=person.index)
+    fs = replace(RECOMMENDED_SETTINGS, n_starts=settings.fit_starts, seed=person.index, fit_p1=not fixed_p1)
     w = settings.fit_window_days
     fits = [fit_days(days[i:i + w], base, fs) for i in range(0, len(days) - w + 1, w)]
-    p1 = float(np.median([f.shared("p1") for f in fits]))
+    p1 = float(np.median([f.shared("p1", base["p1"]) for f in fits]))
     p3 = float(np.median([f.shared("p3") for f in fits]))
     Gb = float(np.median([r.params["Gb"] for f in fits for r in f.days]))
     meal_f = [fv for f in fits for r in f.days for j, fv in enumerate(r.meal_f) if j not in r.suspicious_meals]

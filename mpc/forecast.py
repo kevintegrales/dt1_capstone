@@ -20,10 +20,11 @@ from .estimation import StateEstimator
 
 
 def ukf_forecast(day, params, meal_f, meal_tau, settings=None, horizons=(30, 60, 120, 240), every=30, x0=None,
-                 tau_d=60.0):
+                 tau_d=60.0, config=None):
     """RMSD y MARD del pronóstico a cada horizonte, con orígenes cada ``every`` minutos (en lecturas reales).
 
     ``tau_d`` puede ser una lista: entonces devuelve un resultado por valor (un solo paso del filtro).
+    ``config``: módulos del modelo del gemelo (por defecto, el del artículo).
     """
     taus = list(np.atleast_1d(tau_d))
     many = np.ndim(tau_d) > 0
@@ -33,7 +34,7 @@ def ukf_forecast(day, params, meal_f, meal_tau, settings=None, horizons=(30, 60,
     h_max = max(horizons)
     inputs = day.inputs(meal_f, meal_tau)
     est = StateEstimator(params, float(day.ub_series[0]), settings, tod0=day.tod0, G0=day.G0,
-                         horizon=day.n_minutes + h_max + 1)
+                         horizon=day.n_minutes + h_max + 1, **({"config": config} if config is not None else {}))
     sim = est.sim
     sim.timeline[0, :day.n_minutes] = inputs
     sim.timeline[0, day.n_minutes:] = inputs[-1]

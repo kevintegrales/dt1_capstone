@@ -1,0 +1,218 @@
+{
+ "nominal|libre|0": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "nominal|stock|0": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "oracle_day|510100": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "oracle_day|510000": {
+  "icr": 9.5,
+  "cf": 34.2
+ },
+ "oracle_day|510300": {
+  "icr": 4.7,
+  "cf": 48.8
+ },
+ "oracle_day|510400": {
+  "icr": 9.5,
+  "cf": 136.8
+ },
+ "oracle_day|510200": {
+  "icr": 6.8,
+  "cf": 68.4
+ },
+ "nominal|libre|1": {
+  "icr": 8.7,
+  "cf": 31.5
+ },
+ "nominal|stock|1": {
+  "icr": 8.7,
+  "cf": 31.5
+ },
+ "oracle_day|520000": {
+  "icr": 8.7,
+  "cf": 63.0
+ },
+ "oracle_day|520100": {
+  "icr": 17.5,
+  "cf": 15.7
+ },
+ "oracle_day|520200": {
+  "icr": 12.2,
+  "cf": 22.0
+ },
+ "oracle_day|520400": {
+  "icr": 8.7,
+  "cf": 22.0
+ },
+ "oracle_day|520300": {
+  "icr": 4.4,
+  "cf": 63.0
+ },
+ "nominal|stock|2": {
+  "icr": 12.3,
+  "cf": 44.4
+ },
+ "nominal|libre|2": {
+  "icr": 8.6,
+  "cf": 124.3
+ },
+ "oracle_day|530100": {
+  "icr": 8.6,
+  "cf": 88.8
+ },
+ "oracle_day|530000": {
+  "icr": 8.6,
+  "cf": 88.8
+ },
+ "oracle_day|530200": {
+  "icr": 8.6,
+  "cf": 44.4
+ },
+ "oracle_day|530300": {
+  "icr": 12.3,
+  "cf": 88.8
+ },
+ "nominal|libre|3": {
+  "icr": 9.5,
+  "cf": 68.5
+ },
+ "oracle_day|530400": {
+  "icr": 17.3,
+  "cf": 62.2
+ },
+ "nominal|stock|3": {
+  "icr": 9.5,
+  "cf": 68.5
+ },
+ "oracle_day|540000": {
+  "icr": 13.3,
+  "cf": 24.0
+ },
+ "oracle_day|540200": {
+  "icr": 13.3,
+  "cf": 47.9
+ },
+ "oracle_day|540100": {
+  "icr": 13.3,
+  "cf": 24.0
+ },
+ "oracle_day|540400": {
+  "icr": 13.3,
+  "cf": 191.7
+ },
+ "oracle_day|540300": {
+  "icr": 26.6,
+  "cf": 47.9
+ },
+ "nominal|stock|4": {
+  "icr": 22.4,
+  "cf": 112.8
+ },
+ "oracle_day|550100": {
+  "icr": 22.4,
+  "cf": 28.2
+ },
+ "nominal|libre|4": {
+  "icr": 22.4,
+  "cf": 112.8
+ },
+ "oracle_day|550000": {
+  "icr": 31.3,
+  "cf": 80.5
+ },
+ "oracle_day|550200": {
+  "icr": 31.3,
+  "cf": 56.4
+ },
+ "oracle_day|550300": {
+  "icr": 44.7,
+  "cf": 225.5
+ },
+ "oracle_day|550400": {
+  "icr": 22.4,
+  "cf": 80.5
+ },
+ "nominal|libre|5": {
+  "icr": 2.6,
+  "cf": 23.7
+ },
+ "oracle_day|560000": {
+  "icr": 2.6,
+  "cf": 47.4
+ },
+ "nominal|stock|5": {
+  "icr": 2.6,
+  "cf": 23.7
+ },
+ "oracle_day|560100": {
+  "icr": 2.6,
+  "cf": 66.3
+ },
+ "oracle_day|560200": {
+  "icr": 2.0,
+  "cf": 66.3
+ },
+ "oracle_day|560400": {
+  "icr": 2.6,
+  "cf": 94.7
+ },
+ "oracle_day|560300": {
+  "icr": 3.3,
+  "cf": 94.7
+ },
+ "smart|0": {
+  "icr": 19.0,
+  "cf": 34.2
+ },
+ "smart|3": {
+  "icr": 26.6,
+  "cf": 47.9
+ },
+ "smart|2": {
+  "icr": 24.7,
+  "cf": 31.1
+ },
+ "smart|1": {
+  "icr": 17.5,
+  "cf": 44.1
+ },
+ "smart|5": {
+  "icr": 3.3,
+  "cf": 16.6
+ },
+ "smart|4": {
+  "icr": 44.7,
+  "cf": 225.5
+ },
+ "smart3|1": {
+  "icr": 17.5,
+  "cf": 88.2
+ },
+ "smart3|3": {
+  "icr": 19.0,
+  "cf": 136.9
+ },
+ "smart3|2": {
+  "icr": 17.3,
+  "cf": 62.2
+ },
+ "smart3|0": {
+  "icr": 9.5,
+  "cf": 48.8
+ },
+ "smart3|4": {
+  "icr": 31.3,
+  "cf": 161.1
+ },
+ "smart3|5": {
+  "icr": 3.3,
+  "cf": 16.6
+ }
+}

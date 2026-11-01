@@ -8,14 +8,15 @@ con probabilidad de hipoglicemia certificada bajo 5 %. Ver ``docs/plan_mpc.md`` 
 """
 
 from .actions import Action, enumerate_actions
-from .config import CalculatorSettings, EstimatorSettings, MPCConfig, SafetyConfig, ScenarioSettings
+from .config import (CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY, CalculatorSettings, EstimatorSettings, MPCConfig,
+                     SafetyConfig, ScenarioSettings)
 from .controller import Decision, MPCController, clopper_pearson_upper
 from .estimation import StateEstimator, observability
 from .events import Event, PlannedSession
 from .strategies import CalculatorStrategy, MPCStrategy
 
 __all__ = [
-    "Action", "enumerate_actions", "CalculatorSettings", "EstimatorSettings", "MPCConfig", "SafetyConfig",
+    "Action", "enumerate_actions", "CURRENT_CALC", "CURRENT_MPC", "CURRENT_SAFETY", "CalculatorSettings", "EstimatorSettings", "MPCConfig", "SafetyConfig",
     "ScenarioSettings", "Decision", "MPCController", "clopper_pearson_upper", "StateEstimator", "observability",
     "Event", "PlannedSession", "CalculatorStrategy", "MPCStrategy",
 ]

@@ -10,6 +10,9 @@
 
 Si una sesión de ejercicio empieza dentro del horizonte, el horizonte se alarga hasta el fin
 de la sesión + 240 min (para ver la caída posterior), con un máximo de ``horizon_max``.
+
+Con ``MPCConfig.horizon_night`` (decisión M29), la decisión de la hora de dormir y las revisiones
+entre la hora de dormir y la de despertar usan ese horizonte en vez del de arriba.
 """
 
 from dataclasses import dataclass, field
@@ -69,9 +72,18 @@ class Event:
         return EVENT_LABELS[self.kind]
 
 
+def is_night(tod, cfg):
+    """¿La hora del día ``tod`` está entre la hora de dormir y la de despertar?"""
+    start, end = cfg.bedtime_tod % 1440, cfg.wake_tod % 1440
+    return (start <= tod or tod < end) if start > end else (start <= tod < end)
+
+
 def horizon_for(event, cfg, tod_now, sessions=()):
     """Horizonte [min] de la decisión."""
-    if event.kind == "meal":
+    night = getattr(cfg, "horizon_night", None)
+    if night is not None and (event.kind == "bedtime" or (event.kind == "review" and is_night(tod_now, cfg))):
+        h = night
+    elif event.kind == "meal":
         h = cfg.horizon_meal
     elif event.kind == "review":
         h = cfg.horizon_review

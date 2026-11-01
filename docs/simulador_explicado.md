@@ -32,7 +32,7 @@ Avance.
 
 **Estado.**
 
-- **Las 10 fases del plan están implementadas**, con **136 pruebas automáticas** que pasan.
+- **Las 10 fases del plan están implementadas**, con **137 pruebas automáticas** que pasan.
 - **El modelo base reproduce al código original de los autores:**
   - diferencia máxima de 0.09 mg/dL con el integrador rápido (RK4);
   - de $10^{-5}$ mg/dL con el integrador de referencia.
@@ -118,7 +118,7 @@ pregunta con $f(Y;\,1500,\,20)$. Es un «si … entonces» que no rompe la suavi
 | `t1dsim/test_world.py` | Mundo de prueba | 9 |
 | `t1dsim/config.py` | Interruptores del mundo de prueba (todo apagado = artículo) | 9 |
 | `reference/` | Código original, sus datos y sus salidas (la «respuesta correcta») | 0 |
-| `tests/` | Las 136 pruebas del simulador (más las 46 del MPC, `tests/test_mpc_*.py`) | todas |
+| `tests/` | Las 137 pruebas del simulador (más las 64 del MPC, `tests/test_mpc_*.py`) | todas |
 | `scripts/` | Figuras, tiempos y reporte de resultados | — |
 
 ### Cuatro ideas de diseño
@@ -179,7 +179,10 @@ algo falla más adelante, así sabemos que el error no está en la base.
 
 ![Niños](figuras/ninos_replay.png)
 
-*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. El RMSD y el
+*Fig. 5 del artículo: el replay de dos niños con sus parámetros publicados. Como en el
+artículo, cada día tiene tres paneles: glucosa con los carbohidratos consumidos; insulina
+plasmática modelada con los bolos y la basal; y acelerómetro con la intensidad modelada $Y$.
+En los tres, nuestra implementación (azul) va encima del código original (gris grueso). El RMSD y el
 MARD de los 10 días coinciden con la Tabla 1 del artículo. La única excepción es el niño #5,
 día 2: 42.0 en vez de 43.1 mg/dL. El propio código original da 42.0, así que es una
 diferencia del artículo, no nuestra.*
@@ -699,7 +702,7 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
-pytest                                     # corre todas las pruebas (187, ~1 min; 137 del simulador)
+pytest                                     # corre todas las pruebas (201, ~1 min; 137 del simulador)
 python scripts/make_figures.py             # regenera las figuras de este documento
 python scripts/validation_report.py        # regenera docs/resultados_validacion.md
 python scripts/timing.py                   # mide tiempos
@@ -791,7 +794,7 @@ Lo que falta es del RL (Anexo B del Informe):
      - el ruido del sensor;
      - la detección de sesiones.
 2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
-3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en HUPA-0027 (Hallazgo 4) y en P001 (Hallazgo 5). El filtro ahora se ajusta a cada paciente (`mpc/tuning.py`, decisión M29). Con P001 la configuración ajustada quedó casi igual a `PLATFORM_15MIN`. Falta probarlo con un paciente que mida siempre cada 5 min.
+3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en HUPA-0027 (Hallazgo 4) y en P001 (Hallazgo 5). El filtro ahora se ajusta a cada paciente (`mpc/tuning.py`, decisión M34). Con P001 la configuración ajustada quedó casi igual a `PLATFORM_15MIN`. Falta probarlo con un paciente que mida siempre cada 5 min.
 4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en HUPA-0027 (y en P001 en mayo) queda a menudo en la cota inferior (atenuación por registros imprecisos). El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4). Con P001, un ajuste de 7 días con comidas libres da una $p_3$ estable (Hallazgo 5); falta pasar esa ventana al gemelo que usa el MPC (`mpc/virtual_patients.py` usa hoy ajustes de 3 días) y sumar P001 a la cohorte.
 5. **Privacidad.** Los datos de la plataforma se descargan solo a `datos_locales/` (ignorada por git) y al repositorio llegan resultados agregados. Única excepción, por decisión del equipo: las figuras de [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md), que muestran el CGM, las comidas y los bolos de P001 del 8 al 10 de octubre de 2026.
 

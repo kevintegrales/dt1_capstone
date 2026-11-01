@@ -1,4 +1,4 @@
-"""Ajuste del filtro de Kalman del MPC (UKF) a cada paciente con sus datos reales (decisión M29).
+"""Ajuste del filtro de Kalman del MPC (UKF) a cada paciente con sus datos reales (decisión M34).
 
 `PLATFORM_15MIN` se eligió con HUPA-0027 (M19). Otro paciente puede tener otro sensor (5 o 15
 min), otra calidad de registro y otra variabilidad, así que la mejor confianza en la lectura

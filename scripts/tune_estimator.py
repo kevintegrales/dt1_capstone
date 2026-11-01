@@ -1,4 +1,4 @@
-"""Ajusta el filtro de Kalman del MPC a un paciente de la plataforma (decisión M29).
+"""Ajusta el filtro de Kalman del MPC a un paciente de la plataforma (decisión M34).
 
 Requiere red y credenciales en el entorno (ver t1dsim/data/mcp_client.py), o los datos ya en la
 caché local. Ejemplo:

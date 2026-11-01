@@ -13,7 +13,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 187 pruebas, ~1 min
+pytest                    # 201 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -48,13 +48,21 @@ print(decision.text)                          # recomendación, trayectoria prev
 
 # variante que restringe el tiempo esperado bajo 70 (≤ 4 %) en vez de la probabilidad de un evento
 mpc_tbr = MPCStrategy(p, cfg=MPCConfig(constraint="tbr"))
+
+# ajuste actual (M29–M30): presupuesto diario de TBR y de rescates, alarma menos sensible y stock
+from dataclasses import replace
+from mpc import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY
+pa = p.with_calc(replace(p.calc, **CURRENT_CALC))   # regla de los 15 inteligente
+mpc_actual = MPCStrategy(pa, cfg=CURRENT_MPC, safety=CURRENT_SAFETY)
 ```
 
 ```bash
 python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
-python scripts/tune_estimator.py --codigo … --desde … --hasta …   # filtro de Kalman ajustado a un paciente (M29)
+python scripts/tune_estimator.py --codigo … --desde … --hasta …   # filtro de Kalman ajustado a un paciente (M34)
 python scripts/mpc_validacion_practica.py # «como en la práctica»: gemelo ajustado con un historial → docs/resultados_mpc_practica.md
 python scripts/mpc_validacion_practica.py --uva   # lo mismo con personas del modelo UVA/Padova
+python scripts/uva_gemelo.py --personas 5   # gemelo y MPC frente a personas UVA/Padova → docs/resultados_uva_gemelo.md
+python scripts/mpc_experiments.py         # oráculo, stock, rescates y búsqueda de variantes → docs/resultados_experimentos_mpc.md
 python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
 
@@ -67,7 +75,11 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
 | [`docs/resultados_mpc_practica.md`](docs/resultados_mpc_practica.md) | MPC «como en la práctica»: gemelo ajustado con un historial, contra calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`; con `--uva`, [`..._uva.md`](docs/resultados_mpc_practica_uva.md)) |
-| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M29) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M31 y M34) |
+| [`docs/informe_experimentos_mpc.pdf`](docs/informe_experimentos_mpc.pdf) | **Ajuste actual del MPC** (experimentos M29–M30): oráculo, stock, rescates, la configuración elegida y cómo anda frente a la calculadora |
+| [`docs/informe_mpc_final.pdf`](docs/informe_mpc_final.pdf) | **El MPC hoy** (M33): resultados unificados en los dos mundos, qué mira y qué tolera cada versión, y la mejor para la P3 |
+| [`docs/informe_uva_gemelo.pdf`](docs/informe_uva_gemelo.pdf) | **El gemelo y el MPC frente a personas UVA/Padova** (M31): qué tan bien imita el gemelo a otro modelo y cómo le va al ajuste actual contra las reglas 500/1800 y 500/1500 |
+| [`docs/resultados_experimentos_mpc.md`](docs/resultados_experimentos_mpc.md) | Gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
 | [`docs/pronostico_P001_octubre2026.md`](docs/pronostico_P001_octubre2026.md) | Pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente |

@@ -10,9 +10,11 @@ sesiones planificadas y comidas anunciadas) y responden a los mismos eventos con
 """
 
 import time
+from dataclasses import replace
 
 import numpy as np
 
+from t1dsim.config import VANILLA
 from t1dsim.inputs import ub_from_daily_basal
 from t1dsim.layout import U
 from t1dsim.validation import AC_80
@@ -26,7 +28,7 @@ from .events import horizon_for
 from .record import PatientRecord
 from .scenarios import PlanningProblem
 from .rollout import BasePlan
-from .shield import apply_shield, closest_allowed, iob_cap
+from .shield import apply_shield, closest_allowed, iob_cap, snack_room
 
 CARB_KIND = {"alarm": "rescue", "pre_exercise": "pre_exercise", "bedtime": "snack", "review": "snack",
              "meal": "snack"}
@@ -65,10 +67,28 @@ class BaseStrategy:
         g = self.record.cgm_now(t)
         last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
         recent = last and t - max(last) < self.calc.rescue_every
-        return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent)
+        c = self.calc
+        low = np.isfinite(g) and g < c.rescue_threshold
+        if low and c.rescue_confirm > 1:   # M32: confirmar con varias lecturas (el ruido del sensor no basta)
+            low = g < c.rescue_urgent or self.record.low_streak(t, c.rescue_threshold, c.rescue_confirm)
+        if low and c.rescue_skip_rising and g >= c.rescue_urgent and self.record.cgm_slope(t, 10) > 0:
+            low = False                    # M32: las 3 últimas lecturas muestran que ya sube
+        return bool(low and not recent and not self.rescue_working(t))
 
-    def announce_meal(self, t, grams, t_meal=None):
-        """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla)."""
+    def rescue_working(self, t):
+        """Regla de los 15 inteligente (M30): tras un rescate, no repetir mientras el CGM ya esté subiendo."""
+        c = self.calc
+        if not c.rescue_smart:
+            return False
+        last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
+        return bool(last and t - max(last) < c.rescue_episode_wait
+                    and self.record.cgm_slope(t, c.rescue_every) > c.rescue_rising_slope)
+
+    def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
+        """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla).
+
+        ``f`` y ``tau``: absorción de la comida, solo si se conoce (experimento del oráculo).
+        """
         self.record.add_carbs(t if t_meal is None else t_meal, grams, "meal")
 
     def applied(self, event, action):
@@ -107,21 +127,28 @@ class CalculatorStrategy(BaseStrategy):
 class MPCStrategy(BaseStrategy):
     name = "MPC"
 
-    def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None):
+    def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None,
+                 model_config=None):
+        """``model_config``: módulos del modelo con que planifica el gemelo (por defecto, el del
+        artículo, ``VANILLA``); el oráculo usa los del mundo de prueba."""
         super().__init__(patient, safety)
         self.cfg = cfg or MPCConfig()
         self.est_settings = estimator or EstimatorSettings()
         self.fallback = dict(fallback or {})
         self.anaerobic = anaerobic
         self.fit = fit
-        self.controller = MPCController(self.cfg, self.safety, self.calc)
+        self.model_config = model_config or VANILLA
+        self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
+        self.base_cfg = self.cfg
         self.estimator = None
+        self.alarm_streak = 0
 
     def start(self, tod0, sessions=(), G0=None):
         super().start(tod0, sessions)
         ub = ub_from_daily_basal(self.patient.basal_u_per_day)
         self.estimator = StateEstimator(self.patient.params, ub, self.est_settings, tod0=tod0, G0=G0,
-                                        meal_f=self.patient.meal_f, meal_tau=self.patient.meal_tau)
+                                        meal_f=self.patient.meal_f, meal_tau=self.patient.meal_tau,
+                                        config=self.model_config)
         for s in sessions:
             self.estimator.add_session(s)
 
@@ -137,12 +164,21 @@ class MPCStrategy(BaseStrategy):
         last = [tc for tc, _, kind in self.record.carbs if tc <= t]
         if last and t - max(last) < self.calc.rescue_every:
             return False
-        G, _ = self.estimator.forecast(self.cfg.alarm_lookahead, self.cfg.tau_d)
-        return bool(np.min(G) < self.cfg.hypo)
+        if self.rescue_working(t):
+            return False
+        cfg = self.cfg
+        if cfg.alarm_cgm_max is not None:  # alarma predictiva menos sensible (M30): CGM bajo el tope y bajando
+            g = self.record.cgm_now(t)
+            if not (np.isfinite(g) and g < cfg.alarm_cgm_max and self.record.cgm_slope(t, 15) < 0):
+                self.alarm_streak = 0
+                return False
+        G, _ = self.estimator.forecast(cfg.alarm_lookahead, cfg.tau_d)
+        self.alarm_streak = self.alarm_streak + 1 if np.min(G) < self.calc.rescue_threshold else 0
+        return self.alarm_streak >= cfg.alarm_confirm
 
-    def announce_meal(self, t, grams, t_meal=None):
+    def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         super().announce_meal(t, grams, t_meal)
-        self.estimator.add_meal(t if t_meal is None else t_meal, grams)
+        self.estimator.add_meal(t if t_meal is None else t_meal, grams, tau=tau, f=f)
 
     def applied(self, event, action):
         super().applied(event, action)
@@ -193,12 +229,48 @@ class MPCStrategy(BaseStrategy):
                 afternoon = any(rec.tod(s.t_start) >= self.calc.afternoon_tod and s.t_start <= t + rel
                                 and rec.day_of(s.t_start) == rec.day_of(t + rel) for s in rec.sessions)
                 grams = self.calc.bedtime_grams_after_exercise if afternoon else self.calc.bedtime_grams
+        snacks = self.safety.max_snacks_per_day
+        if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M29)
+            left = snack_room(rec, self.safety, t)
+            planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None else []))
+            kept = planned[:max(int(left), 0)]
+            pre = [p for p, kind in kept if kind == "pre"]
+            if not any(kind == "bed" for _, kind in kept):
+                bedtime, grams = None, 0.0
         last = max((tb for tb, _ in rec.boluses), default=None)
         return BasePlan(reviews=reviews, pre_exercise=pre, bedtime=bedtime, bedtime_grams=grams,
                         last_bolus=-np.inf if last is None else float(last - t),
                         iob_cap=iob_cap(rec, self.safety))
 
+    def tbr_limit(self, t):
+        """Tope del tiempo bajo 70 para este horizonte, desde el presupuesto diario restante (M29)."""
+        cfg = self.base_cfg
+        day = 1440
+        elapsed = t % day                  # el día empieza al inicio del episodio
+        below = self.record.below_minutes(t, cfg.hypo, window=elapsed + 1)
+        remaining_budget = max(cfg.tbr_daily_target * day - below, 0.0)
+        frac = cfg.tbr_budget_gain * remaining_budget / max(day - elapsed, 60)
+        return float(np.clip(frac, *cfg.tbr_budget_bounds))
+
+    def rescue_limit(self, t, H):
+        """Rescates esperados que se aceptan en el horizonte, desde el presupuesto diario restante (M30)."""
+        cfg = self.base_cfg
+        start = self.safety.stock_day_start_tod
+        day = self.record.day_of(t, start)
+        used = sum(1 for tm, _, kind in self.record.carbs if kind == "rescue" and self.record.day_of(tm, start) == day)
+        left_min = 1440 - (self.record.tod(t) - start) % 1440
+        frac = cfg.rescue_budget_gain * max(cfg.rescue_budget - used, 0.0) * H / max(left_min, 60)
+        return float(np.clip(frac, *cfg.rescue_budget_bounds))
+
     def decide(self, event):
         if self._flagged(event):
             return self.calculator_decision(event, fallback=True)
-        return self.controller.decide(event, self.problem(event), self.record)
+        cfg = self.base_cfg
+        problem = self.problem(event)
+        changes = {}
+        if cfg.constraint == "tbr" and cfg.tbr_daily_budget:
+            changes["tbr70_max"] = self.tbr_limit(event.t)
+        if cfg.rescue_budget is not None:
+            changes["rescue_limit"] = self.rescue_limit(event.t, problem.horizon)
+        self.controller.cfg = replace(cfg, **changes) if changes else cfg
+        return self.controller.decide(event, problem, self.record)

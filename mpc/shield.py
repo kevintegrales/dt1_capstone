@@ -17,6 +17,12 @@ Reglas:
    cubre carbohidratos nuevos y no se limita por la IOB; decisión M8).
 6. Máximo de inyecciones al día: limita las correcciones; nunca bloquea el bolo de una comida.
 7. Presupuesto diario de carbohidratos extra (los rescates de la alarma nunca se bloquean).
+8. Stock (decisión M29, ``SafetyConfig.stock``): a lo más ``max_injections_stock`` bolos al día,
+   contando los de comida. Una corrección solo se permite si, después de ella, quedan inyecciones
+   para las comidas típicas que faltan hoy (nivel de protección, como en la gestión de ingresos).
+   El bolo de una comida nunca se bloquea (M8): la reserva es lo que evita pasarse del stock.
+   Con ``max_snacks_per_day``, las ingestas extra (no rescates) se limitan guardando
+   ``snack_rescue_reserve`` para un rescate.
 """
 
 from dataclasses import dataclass, field
@@ -46,6 +52,16 @@ def iob_cap(record, safety):
     return safety.max_iob_fraction_of_basal * record.basal_u_per_day
 
 
+def snack_room(record, safety, t):
+    """Colaciones que aún permite el stock hoy (``inf`` sin stock de ingestas)."""
+    if safety.max_snacks_per_day is None:
+        return np.inf
+    start = safety.stock_day_start_tod
+    if safety.snacks_exclude_rescues:   # M32: solo colaciones; los rescates tienen su propio presupuesto
+        return safety.max_snacks_per_day - record.snacks_today(t, start)
+    return safety.max_snacks_per_day - safety.snack_rescue_reserve - record.intakes_today(t, start)
+
+
 def apply_shield(actions, event, record, safety, calc_settings):
     t = event.t
     glucose = record.cgm_now(t)
@@ -58,6 +74,10 @@ def apply_shield(actions, event, record, safety, calc_settings):
     extra = record.extra_carbs_today(t)
     since = record.minutes_since_bolus(t)
     anaerobic = [s for s in record.recent_sessions(t, safety.anaerobic_window) if s.kind in safety.anaerobic_kinds]
+    start = safety.stock_day_start_tod
+    pending = record.pending_meals(t, safety.typical_meal_tods, safety.meal_reserve_window, start) if safety.stock else 0
+    stock_used = record.injections_today(t, start) if safety.stock else 0
+    room = snack_room(record, safety, t)
 
     notes = []
     if low or falling:
@@ -89,11 +109,18 @@ def apply_shield(actions, event, record, safety, calc_settings):
                     why = "tras sesión anaeróbica: corrección conservadora"
             if why is None and event.kind != "meal" and iob + a.dose > cap:
                 why = f"insulina activa sobre el tope ({cap:.1f} U)"
-            if why is None and event.kind != "meal" and injections + 1 > safety.max_injections_per_day:
+            if why is None and safety.stock and event.kind != "meal":  # M8: el bolo de una comida nunca se bloquea
+                if stock_used + 1 > safety.max_injections_stock:
+                    why = f"stock de {safety.max_injections_stock} inyecciones del día agotado"
+                elif stock_used + 1 + pending > safety.max_injections_stock:
+                    why = f"se reservan {pending} inyecciones para las comidas que faltan"
+            elif why is None and event.kind != "meal" and injections + 1 > safety.max_injections_per_day:
                 why = f"máximo de {safety.max_injections_per_day} inyecciones al día"
         if why is None and a.carbs > 0 and event.kind != "alarm":
             if extra + a.carbs > safety.extra_carbs_budget_g:
                 why = f"presupuesto diario de carbohidratos extra ({safety.extra_carbs_budget_g:g} g)"
+            elif room < 1:
+                why = f"stock de {safety.max_snacks_per_day} ingestas extra del día"
         if why is None:
             allowed.append(a)
         else:

@@ -33,6 +33,13 @@ class CalculatorSettings:
     rescue_grams: float = 15.0
     rescue_every: int = 15
     rescue_tau: float = 20.0           # min: absorción rápida (tabletas o jugo; decisión M11)
+    rescue_smart: bool = False         # regla de los 15 «inteligente» (M30): no repetir el rescate si el CGM
+    rescue_rising_slope: float = 0.5   # ya sube más que esto [mg/dL/min] dentro de la ventana del episodio
+    rescue_episode_wait: int = 30      # min tras un rescate en que se espera mientras el CGM suba
+    rescue_confirm: int = 1            # lecturas seguidas bajo el umbral para rescatar (M32; 1 = como antes)…
+    rescue_urgent: float = 55.0        # …salvo que una lectura esté bajo esto: se rescata de inmediato
+    rescue_skip_rising: bool = False   # M32: no rescatar (salvo urgencia) si la tendencia de las últimas 3
+                                       # lecturas (10 min) es de subida: con el ruido del CGM, 3 lecturas dicen hacia dónde va
     bedtime_threshold: float = 120.0   # colación si el CGM está bajo este valor al dormir
     bedtime_grams: float = 15.0
     bedtime_grams_after_exercise: float = 20.0
@@ -56,6 +63,17 @@ class SafetyConfig:
     anaerobic_window: int = 180         # min después de la sesión con corrección conservadora
     anaerobic_threshold: float = 250.0  # mg/dL: solo corregir sobre este valor…
     anaerobic_fraction: float = 0.5     # …y como máximo esta fracción de la corrección de la calculadora
+    # Stock de inyecciones e ingestas (decisión M29). Por defecto, apagado (comportamiento anterior).
+    stock: bool = False                 # True: el tope de inyecciones cuenta también los bolos de comida
+    max_injections_stock: int = 8       # bolos al día (comidas + correcciones; la basal no cuenta)
+    max_snacks_per_day: int | None = None  # ingestas extra al día (colaciones, pre-ejercicio, rescates);
+                                           # los rescates de la alarma nunca se bloquean, pero cuentan
+    snack_rescue_reserve: int = 1       # ingestas del stock que se guardan para un rescate
+    snacks_exclude_rescues: bool = False  # M32: el stock cuenta solo colaciones y pre-ejercicio (sin reserva);
+                                          # los rescates van por su propio presupuesto
+    typical_meal_tods: tuple = (450.0, 810.0, 1200.0)  # horas típicas de las comidas (historial): 7:30, 13:30, 20:00
+    meal_reserve_window: int = 90       # min: una comida típica «pendiente» si su hora + esto aún no pasa
+    stock_day_start_tod: float = 360.0  # el día del stock empieza a esta hora (6:00), no a medianoche
 
 
 @dataclass(frozen=True)
@@ -155,5 +173,38 @@ class MPCConfig:
     alarm_lookahead: int = 30           # alarma si el pronóstico baja de 70 en estos minutos
     tau_d: float = 60.0                 # min: decaimiento de la perturbación estimada al predecir
     extra_carbs_tau: float = 30.0       # min: absorción de los carbohidratos extra (no rescate)
+    # --- variantes (decisión M29; por defecto, el MPC anterior)
+    horizon_night: int | None = None    # min: horizonte de noche (revisiones entre la hora de dormir y
+                                        # la de despertar, y la decisión de la hora de dormir); None = como antes
+    objective: str = "time"             # "time": minutos sobre 180; "excess": ∫ max(0, G − 180) dt / 50
+                                        # (mg/dL·min en «minutos a 230»: misma escala que "time" con G ≈ 230)
+    terminal_minutes: int = 0           # cola proyectada: se agregan estos minutos con la glucosa proyectada
+                                        # G(H) + CF·(COB/ICR − IOB) a la trayectoria (ve la insulina que queda)
+    objective_minutes: int | None = None        # J solo en los primeros minutos del horizonte (de día); la
+    objective_minutes_night: int | None = None  # restricción de hipoglicemia sigue en todo el horizonte
+    tbr_daily_budget: bool = False      # modo "tbr": el límite por horizonte sale del presupuesto diario restante
+    tbr_daily_target: float = 0.03      # presupuesto diario: fracción del día bajo 70 que se acepta
+    tbr_budget_gain: float = 3.0        # tope del horizonte = ganancia × presupuesto restante / minutos restantes
+    tbr_budget_bounds: tuple = (0.01, 0.15)  # límites del tope por horizonte con presupuesto diario
+    injection_price: float = 0.0        # min de J por inyección de corrección cuando sobra stock (precio sombra)
+    snack_price: float = 0.0            # min de J por ingesta extra (también en la alarma) cuando sobra stock
+    # --- rescates (decisión M30; por defecto, como antes)
+    rescue_budget: float | None = None  # rescates al día: los esperados en el horizonte se restringen con lo que queda
+    rescue_budget_gain: float = 2.0     # tope del horizonte = ganancia × rescates restantes × H / minutos restantes
+    rescue_budget_bounds: tuple = (0.2, 2.0)  # límites del tope de rescates esperados por horizonte
+    rescue_limit: float | None = None   # tope de rescates esperados en el horizonte (lo fija la estrategia)
+    alarm_cgm_max: float | None = None  # alarma predictiva solo si el CGM está bajo esto y bajando (None = siempre)
+    alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
     seed: int = 0
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
+
+
+# Ajuste actual del MPC (decisiones M29–M30; docs/informe_experimentos_mpc.pdf): el que se usa por ahora.
+# Restricción en el tiempo bajo 70 con presupuesto diario, alarma predictiva menos sensible, presupuesto de
+# ≈ 3 rescates al día y stock (≤ 8 bolos contando comidas; ≤ 4 ingestas extra). En 300 días del mundo de prueba:
+# TIR 73,7 % contra 71,2 % de la calculadora, 2,7 % bajo 70 contra 4,6 %, 3,6 rescates al día contra 5,0.
+# Los valores por defecto de MPCConfig, SafetyConfig y CalculatorSettings no cambian (el MPC de la Propuesta).
+CURRENT_MPC = MPCConfig(constraint="tbr", tbr_daily_budget=True, alarm_cgm_max=80.0, alarm_confirm=2,
+                        rescue_budget=3.0)
+CURRENT_SAFETY = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=4)
+CURRENT_CALC = {"rescue_smart": True}   # cambios a la calculadora del paciente: regla de los 15 inteligente

@@ -22,6 +22,11 @@ Con cero violaciones en n escenarios, la cota es ≈ 3/n: con 200 queda en 1.5 %
 Variante (``MPCConfig.constraint = "tbr"``, decisión M26): en vez de la probabilidad de un
 evento, se restringe el **tiempo esperado** bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte,
 las metas del consenso, con una cota t de Student al 95 % sobre los 200 escenarios.
+
+Precio sombra del stock (decisión M29; ``MPCConfig.injection_price`` y ``snack_price``): una
+corrección o una ingesta extra suma a J un precio que crece a medida que se gasta el stock del
+día, como el control por precio sombra (*bid-price*) de la gestión de ingresos. Así la acción solo
+se elige si baja el tiempo sobre 180 más que lo que «cuesta» gastar una inyección o una ingesta.
 """
 
 import time
@@ -32,9 +37,10 @@ from scipy.stats import beta, t as student_t
 
 from .actions import enumerate_actions
 from .calculator import bolus_units, meal_reduction
+from .events import is_night
 from .rollout import rollout
 from .scenarios import sample_scenarios
-from .shield import apply_shield
+from .shield import apply_shield, snack_room
 
 
 def mean_upper(mean, sd, n, confidence=0.95):
@@ -94,11 +100,33 @@ class MPCController:
             max_dose = max(max_dose, calc_dose + self.cfg.meal_dose_margin)
         return enumerate_actions(event.kind, self.cfg, max_dose)
 
+    def prices(self, actions, event, record):
+        """Precio sombra [min de J] de cada acción por gastar stock (decisión M29)."""
+        cfg, safety, t = self.cfg, self.safety, event.t
+        start = safety.stock_day_start_tod
+        out = np.zeros(len(actions))
+        if cfg.injection_price > 0 and event.kind not in ("meal", "alarm"):
+            if safety.stock:
+                pending = record.pending_meals(t, safety.typical_meal_tods, safety.meal_reserve_window, start)
+                free = safety.max_injections_stock - record.injections_today(t, start) - 1 - pending
+            else:
+                free = safety.max_injections_per_day - record.injections_today(t) - 1
+            out += np.array([a.dose > 0 for a in actions]) * cfg.injection_price / (max(free, 0) + 1)
+        if cfg.snack_price > 0:  # también en la alarma: «esperar» compite con comer si el riesgo lo permite
+            if safety.max_snacks_per_day is not None:
+                free = snack_room(record, safety, t) - 1
+                price = cfg.snack_price / (max(free, 0) + 1)
+            else:
+                price = cfg.snack_price
+            out += np.array([a.carbs > 0 for a in actions]) * price
+        return out
+
     def decide(self, event, problem, record):
         t_start = time.perf_counter()
         cfg = self.cfg
         shield = apply_shield(self.candidate_actions(event, record), event, record, self.safety, self.calc)
         actions = shield.allowed
+        price = self.prices(actions, event, record)
         carbs_tau = self.calc.rescue_tau if event.kind == "alarm" else None
         n_sims = 0
 
@@ -106,7 +134,10 @@ class MPCController:
         scen1 = sample_scenarios(problem, cfg.n_scenarios, self._rng(event.t, 1), cfg.scenarios)
         res1 = rollout(actions, scen1, problem, self.calc, cfg, self.config, carbs_tau, rescue_now=event.kind == "alarm")
         n_sims += len(actions) * cfg.n_scenarios
-        st1 = res1.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
+        window = self.objective_window(event, record)
+        st1 = res1.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration, cfg.objective, cfg.terminal_minutes,
+                         window)
+        st1["J"] = st1["J"] + price
         hard_ok = st1["nominal_min"] >= cfg.severe
         screen_ok = hard_ok & self._screen(st1)
         order = sorted(range(len(actions)), key=lambda i: (not screen_ok[i], not hard_ok[i], st1["J"][i],
@@ -122,7 +153,7 @@ class MPCController:
         while queue and rounds < cfg.max_rounds and chosen is None:
             size = cfg.top_k * cfg.round_growth ** rounds
             batch, queue = queue[:size], queue[size:]
-            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event)
+            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event, price, window)
             ok = [i for i in batch if evaluated[i]["certified"]]
             if ok:
                 chosen = min(ok, key=lambda i: self._key(evaluated[i], actions[i]))
@@ -132,7 +163,7 @@ class MPCController:
             safest = sorted(range(len(actions)), key=lambda i: (danger[i], -st1["nominal_min"][i],
                                                                st1["J"][i], actions[i].dose))
             batch = [i for i in safest if i not in evaluated][:cfg.top_k]
-            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event)
+            n_sims += self._certify(batch, actions, scen2, problem, carbs_tau, evaluated, event, price, window)
             ok = [i for i in evaluated if evaluated[i]["certified"] and evaluated[i]["nominal_min"] >= cfg.severe]
             if ok:
                 chosen = min(ok, key=lambda i: self._key(evaluated[i], actions[i]))
@@ -153,13 +184,21 @@ class MPCController:
         dec.text = explain(dec, cfg)
         return dec
 
-    def _certify(self, batch, actions, scen2, problem, carbs_tau, evaluated, event):
+    def objective_window(self, event, record):
+        """Minutos del horizonte en que se mide J (decisión M29); None = todo el horizonte."""
+        night = event.kind == "bedtime" or (event.kind == "review" and is_night(record.tod(event.t), self.cfg))
+        return self.cfg.objective_minutes_night if night else self.cfg.objective_minutes
+
+    def _certify(self, batch, actions, scen2, problem, carbs_tau, evaluated, event, price=None, window=None):
         if not batch:
             return 0
         cfg = self.cfg
         res = rollout([actions[i] for i in batch], scen2, problem, self.calc, cfg, self.config, carbs_tau,
                       rescue_now=event.kind == "alarm")
-        st = res.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration)
+        st = res.stats(cfg.hypo, cfg.severe, cfg.hyper, cfg.hypo_min_duration, cfg.objective, cfg.terminal_minutes,
+                       window)
+        if price is not None:
+            st["J"] = st["J"] + price[batch]
         upper, safe = self._certificate(st, cfg.n_certify)
         for j, i in enumerate(batch):
             evaluated[i] = {"J": st["J"][j], "risk": st["risk"][j], "violations": int(st["violations"][j]),
@@ -173,11 +212,12 @@ class MPCController:
     def _screen(self, st):
         """Etapa 1 (20 escenarios): ¿la acción parece cumplir la restricción?"""
         cfg = self.cfg
+        ok = st["rescues_mean"] <= cfg.rescue_limit if cfg.rescue_limit is not None else True
         if cfg.constraint == "tbr":
-            return (st["tbr70_mean"] <= cfg.tbr70_max) & (st["tbr54_mean"] <= cfg.tbr54_max)
+            return (st["tbr70_mean"] <= cfg.tbr70_max) & (st["tbr54_mean"] <= cfg.tbr54_max) & ok
         screen_max = (cfg.screen_max_violations if cfg.screen_max_violations is not None
                       else max(1, int(cfg.epsilon * cfg.n_scenarios)))
-        return st["violations"] <= screen_max
+        return (st["violations"] <= screen_max) & ok
 
     def _certificate(self, st, n):
         """Etapa 2: cota superior al 95 % de lo que se restringe, y si cumple.
@@ -187,12 +227,15 @@ class MPCController:
           (decisión M26). Se devuelve la cota del tiempo bajo 70.
         """
         cfg = self.cfg
+        ok = True
+        if cfg.rescue_limit is not None:  # rescates esperados en el horizonte bajo su tope (M30)
+            ok = mean_upper(st["rescues_mean"], st["rescues_sd"], n, cfg.confidence) <= cfg.rescue_limit
         if cfg.constraint == "tbr":
             up70 = mean_upper(st["tbr70_mean"], st["tbr70_sd"], n, cfg.confidence)
             up54 = mean_upper(st["tbr54_mean"], st["tbr54_sd"], n, cfg.confidence)
-            return up70, (up70 < cfg.tbr70_max) & (up54 < cfg.tbr54_max)
+            return up70, (up70 < cfg.tbr70_max) & (up54 < cfg.tbr54_max) & ok
         upper = clopper_pearson_upper(st["violations"], n, cfg.confidence)
-        return upper, upper < cfg.epsilon
+        return upper, (upper < cfg.epsilon) & ok
 
     @staticmethod
     def _key(ev, action):

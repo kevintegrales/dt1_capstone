@@ -1,4 +1,4 @@
-"""MPC: ajuste del filtro de Kalman a cada paciente (decisión M29), con días sintéticos."""
+"""MPC: ajuste del filtro de Kalman a cada paciente (decisión M34), con días sintéticos."""
 
 from types import SimpleNamespace
 
