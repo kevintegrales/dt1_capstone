@@ -40,6 +40,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 from mpc.calibration import CALIBRATION_SESSIONS, calibrate_calculator  # noqa: E402
+from mpc.practice import rules_calculator  # noqa: E402
 from mpc.closed_loop import SESSION_LABELS, SESSION_TYPES, make_day_plan, run_day  # noqa: E402
 from mpc.config import CalculatorSettings, EstimatorSettings, MPCConfig, SafetyConfig, ScenarioSettings  # noqa: E402
 from mpc.strategies import CalculatorStrategy, MPCStrategy  # noqa: E402
@@ -160,9 +161,14 @@ def rescue_ranked(R):
     return out
 
 
+# Calculadoras que usa la gente hoy: reglas clínicas con la dosis diaria típica (TDD = 2 × basal), sin reglas de
+# ejercicio ni stock (como en la validación «como en la práctica», mpc/practice.py).
+RULE_SPECS = [spec("reglas 500/1800", "calc", calc="rules_1800"), spec("reglas 500/1500", "calc", calc="rules_1500")]
+
+
 def rescue_confirm_specs(R, top):
     specs = rescue_specs()
-    return [specs[0], spec("calc + stock", "calc", safety=STOCK), specs[1]] + [
+    return [specs[0], spec("calc + stock", "calc", safety=STOCK), specs[1]] + RULE_SPECS + [
         sp for sp, _, _ in rescue_ranked(R) if sp["name"] != specs[1]["name"]][:top]
 
 
@@ -443,6 +449,9 @@ class Runner:
         stock se calibra con su stock (es la regla que debe cumplir)."""
         if sp["calc"] == "oracle_day":
             return self.calib[f"oracle_day|{int(seed)}"]
+        if sp["calc"].startswith("rules_"):
+            c = rules_calculator(2.0 * cohort()[k].basal_u_per_day, 500.0, float(sp["calc"].split("_")[1]))
+            return {f: getattr(c, f) for f in c.__dataclass_fields__}
         stock = "stock" if sp["kind"] == "calc" and sp["safety"].get("stock") else "libre"
         return self.calib[f"nominal|{stock}|{k}"]
 

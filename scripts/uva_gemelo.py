@@ -16,7 +16,7 @@ Tres etapas, con las 30 personas de simglucose (10 niños, 10 adolescentes y 10 
    y en cada versión del gemelo: muestra en qué se parecen y en qué no (absorción, acción de la insulina).
 3. **Lazo cerrado.** 10 días nuevos por persona: el MPC con el ajuste actual (``CURRENT_MPC``,
    ``CURRENT_SAFETY``, ``CURRENT_CALC``, M29–M30) y el MPC de la validación práctica (TBR ≤ 4 %), contra
-   las calculadoras de la práctica (reglas 500/1800, habitual titulada, calibrada en el gemelo) y la
+   las calculadoras de la práctica (reglas 500/1800 y 500/1500, habitual titulada, calibrada en el gemelo) y la
    calibrada con el mismo stock y la regla de los 15 inteligente.
 
 Lo pesado (titulación, historial y ajustes) se guarda en ``datos_locales/uva_gemelo/`` (fuera del
@@ -81,11 +81,12 @@ VERSIONS = (("poblacion", "Deichmann original, población (sin ajustar)"),
             ("glucagon", "Deichmann modificado: ajustado + glucagón"))
 
 # Estrategias del lazo
-RULES, HABITUAL, TWIN_CALC = "reglas 500/1800", "habitual (titulada)", "calibrada en el gemelo"
+RULES, RULES_1500 = "reglas 500/1800", "reglas 500/1500"
+HABITUAL, TWIN_CALC = "habitual (titulada)", "calibrada en el gemelo"
 TWIN_STOCK = "calibrada + stock + regla"
 MPC_PRACTICE = "MPC (TBR ≤ 4 %)"
 MPC_CURRENT = "MPC ajuste actual"
-STRATEGIES = (RULES, HABITUAL, TWIN_CALC, TWIN_STOCK, MPC_PRACTICE, MPC_CURRENT)
+STRATEGIES = (RULES, RULES_1500, HABITUAL, TWIN_CALC, TWIN_STOCK, MPC_PRACTICE, MPC_CURRENT)
 FIELDS = ["persona", "grupo", "dia", "seed", "estrategia", "tir", "tbr70", "tbr54", "tar180", "tar250", "cv",
           "insulina", "carbs", "inyecciones", "ingestas", "rescates"]
 
@@ -201,6 +202,7 @@ def strategies(prep, extra):
 
     return {
         RULES: calc(calcs[RULES]),
+        RULES_1500: calc(calcs[RULES_1500]),
         HABITUAL: calc(calcs[HABITUAL]),
         TWIN_CALC: calc(calcs[TWIN_CALC]),
         TWIN_STOCK: calc(replace(extra["stock_calc"], **CURRENT_CALC), CURRENT_SAFETY),

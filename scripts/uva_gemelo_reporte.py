@@ -6,7 +6,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from uva_gemelo import (DOC, FIG, FORECAST_DAYS, GROUP_LABEL, HABITUAL, HORIZONS, MPC_CURRENT, MPC_PRACTICE, RULES,  # noqa: E402
+from uva_gemelo import (DOC, FIG, FORECAST_DAYS, GROUP_LABEL, HABITUAL, HORIZONS, MPC_CURRENT, MPC_PRACTICE, RULES,
+                        RULES_1500,  # noqa: E402
                         STRATEGIES, TWIN_CALC, TWIN_STOCK, VERSIONS, group_of)
 
 # Paleta de referencia validada (dataviz): una tonalidad por versión, en orden fijo.
@@ -183,7 +184,7 @@ def loop_section(runs):
         lines.append(f"| {s} | " + " | ".join(cells) + " |")
     lines += ["", "**Criterio del Informe 5.4 por persona** (bajo 70 ≤ 4 %, bajo 54 ≤ 1 %, sobre 180 ≤ 25 %, y más TIR "
               "que la calculadora sin más tiempo bajo 70):", ""]
-    for ref in (HABITUAL, TWIN_STOCK):
+    for ref in (RULES, RULES_1500, HABITUAL, TWIN_STOCK):
         for s in (MPC_CURRENT, MPC_PRACTICE):
             ok = 0
             for pn in persons:
