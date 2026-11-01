@@ -38,6 +38,8 @@ class CalculatorSettings:
     rescue_episode_wait: int = 30      # min tras un rescate en que se espera mientras el CGM suba
     rescue_confirm: int = 1            # lecturas seguidas bajo el umbral para rescatar (M32; 1 = como antes)…
     rescue_urgent: float = 55.0        # …salvo que una lectura esté bajo esto: se rescata de inmediato
+    rescue_skip_rising: bool = False   # M32: no rescatar (salvo urgencia) si la tendencia de las últimas 3
+                                       # lecturas (10 min) es de subida: con el ruido del CGM, 3 lecturas dicen hacia dónde va
     bedtime_threshold: float = 120.0   # colación si el CGM está bajo este valor al dormir
     bedtime_grams: float = 15.0
     bedtime_grams_after_exercise: float = 20.0

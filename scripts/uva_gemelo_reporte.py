@@ -7,7 +7,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from uva_gemelo import (DOC, FIG, FORECAST_DAYS, GROUP_LABEL, HABITUAL, HORIZONS, MPC_CURRENT, MPC_PRACTICE,
-                        MPC_PRACTICE_RESCUE, MPC_PRACTICE_STOCK, RULES, RULES_1500,  # noqa: E402
+                        MPC_CONS_REAL, MPC_PRACTICE_RESCUE, MPC_PRACTICE_STOCK, MPC_R1_REAL, RULES, RULES_1500,  # noqa: E402
+                        SMART_CALC_NAME,
                         STRATEGIES, TWIN_CALC, TWIN_STOCK, VERSIONS, group_of)
 
 # Paleta de referencia validada (dataviz): una tonalidad por versión, en orden fijo.
@@ -152,7 +153,7 @@ def loop_section(runs):
                      f"{mean_of(rows, 'insulina'):.1f} | {mean_of(rows, 'rescates'):.1f} "
                      f"({np.percentile([r['rescates'] for r in rows], 90):.0f}) | {mean_of(rows, 'ingestas'):.1f} | "
                      f"{mean_of(rows, 'inyecciones'):.1f} ({max(r['inyecciones'] for r in rows):.0f}) |")
-    for mine in (MPC_CURRENT, MPC_PRACTICE_RESCUE):
+    for mine in (MPC_CURRENT, MPC_PRACTICE_RESCUE, MPC_R1_REAL, MPC_CONS_REAL):
         lines += ["", f"**{mine} contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por "
                   "bootstrap sobre las personas):", "",
                   "| Contra | Δ TIR [puntos] | Δ bajo 70 [puntos] | Δ rescates/día | Personas con más TIR |",
@@ -185,8 +186,8 @@ def loop_section(runs):
         lines.append(f"| {s} | " + " | ".join(cells) + " |")
     lines += ["", "**Criterio del Informe 5.4 por persona** (bajo 70 ≤ 4 %, bajo 54 ≤ 1 %, sobre 180 ≤ 25 %, y más TIR "
               "que la calculadora sin más tiempo bajo 70):", ""]
-    for ref in (RULES, RULES_1500, HABITUAL, TWIN_STOCK):
-        for s in (MPC_PRACTICE, MPC_CURRENT, MPC_PRACTICE_STOCK, MPC_PRACTICE_RESCUE):
+    for ref in (RULES, RULES_1500, HABITUAL, TWIN_STOCK, SMART_CALC_NAME):
+        for s in (MPC_PRACTICE, MPC_CURRENT, MPC_PRACTICE_STOCK, MPC_PRACTICE_RESCUE, MPC_R1_REAL, MPC_CONS_REAL):
             ok = 0
             for pn in persons:
                 a, b = table[s].get(pn), table[ref].get(pn)

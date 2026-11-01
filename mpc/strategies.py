@@ -71,6 +71,8 @@ class BaseStrategy:
         low = np.isfinite(g) and g < c.rescue_threshold
         if low and c.rescue_confirm > 1:   # M32: confirmar con varias lecturas (el ruido del sensor no basta)
             low = g < c.rescue_urgent or self.record.low_streak(t, c.rescue_threshold, c.rescue_confirm)
+        if low and c.rescue_skip_rising and g >= c.rescue_urgent and self.record.cgm_slope(t, 10) > 0:
+            low = False                    # M32: las 3 últimas lecturas muestran que ya sube
         return bool(low and not recent and not self.rescue_working(t))
 
     def rescue_working(self, t):

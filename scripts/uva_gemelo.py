@@ -48,7 +48,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 from mpc.calibration import calibrate_calculator  # noqa: E402
-from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY, MPCConfig  # noqa: E402
+from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY, MPCConfig, SafetyConfig  # noqa: E402
+from t1dsim.test_world import TEST_SENSOR  # noqa: E402
 from mpc.forecast import ukf_forecast  # noqa: E402
 from mpc.practice import (EVALUATION_SEED, FIT_START, PracticeSettings, fit_twin, practice_day, prepare,  # noqa: E402
                           run_practice_day, to_daydata, uva_persons)
@@ -91,8 +92,15 @@ MPC_CURRENT = "MPC ajuste actual"
 # alarma menos sensible, que con estas personas dejaron más hipoglicemia).
 MPC_PRACTICE_STOCK = "MPC (TBR ≤ 4 %) + stock"
 MPC_PRACTICE_RESCUE = "MPC (TBR ≤ 4 %) + stock + rescates ≤ 3"
+# Topes realistas (decisión M32; ver scripts/mpc_experiments.py): ≤ 6 bolos, ≤ 3 colaciones y ≤ 2 rescates al día.
+SMART_CALC_NAME = "calc inteligente (3 lecturas)"
+MPC_R1_REAL = "MPC R1 realista (3 lecturas)"
+MPC_CONS_REAL = "MPC conservadora realista (3 lecturas)"
+REAL_STOCK = SafetyConfig(stock=True, max_injections_stock=6, max_snacks_per_day=3, snacks_exclude_rescues=True)
+SMART = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}   # 3 lecturas (M32)
+ALARM3 = {"alarm_cgm_max": 75.0, "alarm_confirm": 3}
 STRATEGIES = (RULES, RULES_1500, HABITUAL, TWIN_CALC, TWIN_STOCK, MPC_PRACTICE, MPC_CURRENT, MPC_PRACTICE_STOCK,
-              MPC_PRACTICE_RESCUE)
+              MPC_PRACTICE_RESCUE, SMART_CALC_NAME, MPC_R1_REAL, MPC_CONS_REAL)
 FIELDS = ["persona", "grupo", "dia", "seed", "estrategia", "tir", "tbr70", "tbr54", "tar180", "tar250", "cv",
           "insulina", "carbs", "inyecciones", "ingestas", "rescates"]
 
@@ -199,6 +207,17 @@ def responses(prepared):
 
 
 # ---------------------------------------------------------------------------- etapa 3: lazo cerrado
+def smart_calc(prep):
+    """Calculadora inteligente (M32) calibrada en el gemelo ajustado: regla inteligente, stock realista y ≤ 2 rescates."""
+    path = CACHE / f"smart3_{prep.person.uva['Name'].replace('#', '_')}.pkl"
+    if path.exists():
+        return pickle.loads(path.read_bytes())
+    twin = prep.twin.with_calc(replace(prep.twin.calc, **SMART))
+    calc, _ = calibrate_calculator(twin, safety=REAL_STOCK, sensor=TEST_SENSOR, rescue_max=2.0)
+    path.write_bytes(pickle.dumps(calc))
+    return calc
+
+
 def strategies(prep, extra):
     person, twin = prep.person, prep.twin
     calcs = prep.calculators
@@ -215,6 +234,12 @@ def strategies(prep, extra):
         MPC_PRACTICE: MPCStrategy(twin, cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01)),
         MPC_CURRENT: MPCStrategy(twin.with_calc(replace(twin.calc, **CURRENT_CALC)), cfg=CURRENT_MPC,
                                  safety=CURRENT_SAFETY),
+        SMART_CALC_NAME: calc(extra["smart_calc"], REAL_STOCK),
+        MPC_R1_REAL: MPCStrategy(twin.with_calc(replace(twin.calc, **SMART)),
+                                 cfg=replace(CURRENT_MPC, rescue_budget=2.0, **ALARM3), safety=REAL_STOCK),
+        MPC_CONS_REAL: MPCStrategy(twin.with_calc(replace(twin.calc, **SMART)),
+                                   cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01, rescue_budget=2.0,
+                                                 **ALARM3), safety=REAL_STOCK),
         MPC_PRACTICE_STOCK: MPCStrategy(twin, cfg=MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01),
                                         safety=CURRENT_SAFETY),
         MPC_PRACTICE_RESCUE: MPCStrategy(twin.with_calc(replace(twin.calc, **CURRENT_CALC)),
@@ -290,7 +315,9 @@ def main():
         OUT.mkdir(parents=True, exist_ok=True)
         done = {(r["persona"], int(r["dia"]), r["estrategia"]) for r in load_runs()}
         # sin el historial (pesado de enviar a cada proceso): el lazo solo usa la persona, el gemelo y las calculadoras
-        lite = [(replace(prep, history=None), {"stock_calc": extra["stock_calc"]}) for prep, extra in prepared]
+        smart = dict(zip([p.person.name for p, _ in prepared], pool.map(smart_calc, [p for p, _ in prepared])))
+        lite = [(replace(prep, history=None), {"stock_calc": extra["stock_calc"], "smart_calc": smart[prep.person.name]})
+                for prep, extra in prepared]
         tasks = [(prep, extra, day, name) for day in range(args.dias) for prep, extra in lite
                  for name in STRATEGIES if (prep.person.name, day, name) not in done]
         deadline = t0 + 60 * args.minutos

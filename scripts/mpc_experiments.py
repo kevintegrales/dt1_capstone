@@ -147,6 +147,60 @@ def rescue_specs():
     ]
 
 
+# Etapa «realista» (decisión M32): topes de la literatura + 1. Bolos ≈ 5/día (Hellman 2024; Adolfsson 2022) → ≤ 6;
+# colaciones 1–2/día (Øverby 2008; SEARCH) → ≤ 3, sin contar rescates; hipoglicemias ≈ 1/día con CGM (Hill 2023)
+# → ≤ 2 rescates. La calculadora «inteligente» confirma el rescate con 2 lecturas, no lo repite si la glucosa ya
+# sube y se calibra también con un tope de 2 rescates al día (en el gemelo, con el sensor ruidoso).
+REAL_STOCK = {"stock": True, "max_injections_stock": 6, "max_snacks_per_day": 3, "snacks_exclude_rescues": True}
+SMART_CALC = {"rescue_smart": True, "rescue_confirm": 2}
+SMART3 = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}
+ALARM3 = {"alarm_cgm_max": 75.0, "alarm_confirm": 3}
+REAL_RESCUES = 2.0
+
+
+def realistic_specs():
+    def mpc(name, cfg, model=None):
+        return spec(name, cfg={**REF, **cfg}, safety=REAL_STOCK, calc_over=SMART_CALC, model=model)
+    R1 = {**ALARM, **BUDGET}
+    return [
+        spec("calc + stock + regla", "calc", safety=STOCK, calc_over=SMART),
+        spec("calc inteligente", "calc", safety=REAL_STOCK, calc="smart", calc_over=SMART_CALC),
+        mpc("R1 realista", {**R1, "rescue_budget": REAL_RESCUES}),
+        mpc("R1 realista, rescates ≤ 1,5", {**R1, "rescue_budget": 1.5}),
+        mpc("R1 realista, TBR diario 2 %", {**R1, "rescue_budget": REAL_RESCUES, "tbr_daily_target": 0.02}),
+        mpc("R1 realista sin alarma menos sensible", {**BUDGET, "rescue_budget": REAL_RESCUES}),
+        mpc("conservadora realista", {"rescue_budget": REAL_RESCUES}),
+        # 3 lecturas (sugerencia del equipo): rescate con 3 lecturas bajo 70 y sin tendencia de subida; la alarma
+        # predictiva exige 3 pronósticos seguidos bajo 70 con CGM < 75 y bajando
+        spec("calc inteligente, 3 lecturas", "calc", safety=REAL_STOCK, calc="smart3", calc_over=SMART3),
+        spec("R1 realista, 3 lecturas", cfg={**REF, **BUDGET, **ALARM3, "rescue_budget": REAL_RESCUES},
+             safety=REAL_STOCK, calc_over=SMART3),
+        spec("R1 realista sin alarma menos sensible, 3 lecturas", cfg={**REF, **BUDGET, "rescue_budget": REAL_RESCUES},
+             safety=REAL_STOCK, calc_over=SMART3),
+        spec("conservadora realista, 3 lecturas", cfg={**REF, **ALARM3, "rescue_budget": REAL_RESCUES},
+             safety=REAL_STOCK, calc_over=SMART3),
+    ]
+
+
+def realistic_ok(st):
+    """Metas de hipoglicemia y topes realistas en promedio (≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día)."""
+    return st["hypo_ok"] and st["resc"] <= REAL_RESCUES and st["iny"] <= 6 and st["ing"] - st["resc"] <= 3
+
+
+def realistic_confirm_specs(R, top):
+    calc = R.select("realista", "calc inteligente")
+    ranked_ = []
+    for sp in realistic_specs():
+        if sp["kind"] != "mpc":
+            continue
+        st = summarize(R.select("realista", sp["name"]), calc)
+        if st:
+            ranked_.append((not realistic_ok(st), -st.get("d_tir", -np.inf), sp["name"], sp))
+    ranked_.sort(key=lambda x: x[:3])
+    calcs = [sp for sp in realistic_specs() if sp["kind"] == "calc"]
+    return calcs + [r[3] for r in ranked_[:top]]
+
+
 def rescue_ranked(R):
     """Variantes de la etapa de rescates: primero las que cumplen hipoglicemia y ≤ 4 rescates al día en promedio
     (y en al menos 3 de cada 4 días); luego por ΔTIR pareado contra la calculadora con stock y la regla inteligente."""
@@ -316,6 +370,9 @@ def calibrate_task(task):
     sp = replace(SafetyConfig(), **safety)
     if which == "nominal":
         calc, _ = calibrate_calculator(p, safety=sp)
+    elif which in ("smart", "smart3"):   # M32: con la regla inteligente, el stock realista y ≤ 2 rescates al día
+        p = p.with_calc(replace(p.calc, **(SMART_CALC if which == "smart" else SMART3)))
+        calc, _ = calibrate_calculator(p, safety=sp, sensor=TEST_SENSOR, rescue_max=REAL_RESCUES)
     else:
         real = real_patient(p, np.random.default_rng([seed, 1]))
         calc, _ = calibrate_calculator(p, worlds=[real] * len(CALIBRATION_SESSIONS), config=ModelConfig.test_world(),
@@ -449,6 +506,8 @@ class Runner:
         stock se calibra con su stock (es la regla que debe cumplir)."""
         if sp["calc"] == "oracle_day":
             return self.calib[f"oracle_day|{int(seed)}"]
+        if sp["calc"] in ("smart", "smart3"):
+            return self.calib[f"{sp['calc']}|{k}"]
         if sp["calc"].startswith("rules_"):
             c = rules_calculator(2.0 * cohort()[k].basal_u_per_day, 500.0, float(sp["calc"].split("_")[1]))
             return {f: getattr(c, f) for f in c.__dataclass_fields__}
@@ -530,6 +589,8 @@ def main():
                     for day in range(args.dias_oraculo):
                         seed = day_seed(EVAL_BASE, k, j, day)
                         needs.append(("oracle_day", k, {}, seed, f"oracle_day|{seed}"))
+        if "realista" in etapas:
+            needs += [(w, k, REAL_STOCK, 0, f"{w}|{k}") for k in patients for w in ("smart", "smart3")]
         R.calibrations(needs)
         if "oraculo" in etapas:
             R.run("oraculo", oracle_specs(), EVAL_BASE, args.dias_oraculo, patients, "oráculo")
@@ -541,6 +602,10 @@ def main():
             R.run("confirmacion", confirm_specs(R, args.top), EVAL_BASE, args.dias, patients, "confirmación")
         if "rescates" in etapas:
             R.run("rescates", rescue_specs(), TUNE_BASE, args.dias_busqueda, patients, "rescates, búsqueda")
+        if "realista" in etapas:
+            R.run("realista", realistic_specs(), TUNE_BASE, args.dias_busqueda, patients, "realista, búsqueda")
+            R.run("realista_conf", realistic_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
+                  "realista, confirmación")
         if "rescates" in etapas or "rescates_conf" in etapas:
             R.run("rescates_conf", rescue_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
                   "rescates, confirmación")
@@ -690,6 +755,22 @@ def write_report(R, args):
                       "≤ 4 rescates al día (en promedio y en 3 de cada 4 días), ordenadas por ΔTIR.", ""]
             lines += table(R, "rescates_conf", conf, "calc + stock + regla")
             lines += ["", "Por paciente (TIR / TBR < 70, %):", ""] + per_patient(R, "rescates_conf", conf)
+
+    # ---- realista
+    real = [sp["name"] for sp in realistic_specs()]
+    if any(R.select("realista", n) for n in real):
+        n_days = len({r["seed"] for r in R.rows if r["etapa"] == "realista"})
+        lines += ["", "## 5. Topes realistas (decisión M32)", "",
+                  f"Búsqueda: {n_days} días (semillas de ajuste). Topes de la literatura + 1: ≤ 6 bolos, ≤ 3 colaciones "
+                  "(sin contar rescates) y ≤ 2 rescates al día. «Calc inteligente»: confirma el rescate con 2 lecturas "
+                  "bajo 70 (o una bajo 55), no lo repite si la glucosa ya sube y se calibra con ≤ 2 rescates al día.", ""]
+        lines += table(R, "realista", real, "calc inteligente")
+        conf = list(dict.fromkeys(r["variante"] for r in R.rows if r["etapa"] == "realista_conf"))
+        if conf:
+            n_days = len({r["seed"] for r in R.rows if r["etapa"] == "realista_conf"})
+            lines += ["", f"Confirmación: {n_days} días (semillas de evaluación).", ""]
+            lines += table(R, "realista_conf", conf, "calc inteligente")
+            lines += ["", "Por paciente (TIR / TBR < 70, %):", ""] + per_patient(R, "realista_conf", conf)
 
     # ---- oráculo
     orc = [sp["name"] for sp in oracle_specs()]
