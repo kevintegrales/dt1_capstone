@@ -25,6 +25,7 @@ import numpy as np  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from mpc.config import MPCConfig  # noqa: E402
 from mpc.presets import PRESETS, grid_presets  # noqa: E402
 
 DOC = ROOT / "docs" / "resultados_mpc_final.md"
@@ -143,6 +144,45 @@ def best(world):
     return max(cands)[1] if cands else None
 
 
+def h(minutes):
+    return f"{minutes / 60:g} h".replace(".", ",")
+
+
+def params_table(names):
+    """Qué mira y qué tolera cada estrategia del MPC (desde mpc/presets.py y MPCConfig): lo común y lo que cambia."""
+    from mpc.config import CalculatorSettings
+    allp = {**PRESETS, **{g.name: g for g in grid_presets()}}
+    c0 = MPCConfig()
+    lines = [f"**Común a todos los MPC.** Mira **{h(c0.horizon_meal)}** hacia adelante en cada comida y en cada revisión "
+             f"(cada 30 min); a la hora de dormir (22:30), **hasta las 7:00 (~8,5 h)**; en una alarma, {h(c0.horizon_alarm)}; "
+             f"antes del ejercicio, hasta el fin de la sesión + {h(c0.horizon_after_exercise)} (máximo {h(c0.horizon_max)}). "
+             f"**Tolera por decisión**: tiempo esperado bajo 70 ≤ {100 * c0.tbr70_max:g} % del horizonte y bajo 54 ≤ "
+             f"{100 * c0.tbr54_max:g} %, con cota al {100 * c0.confidence:g} % sobre 200 escenarios, y el escenario nominal "
+             f"nunca bajo {c0.severe:g} mg/dL. Elige dosis de 0 a 10 U en pasos de 1 U (en comidas, hasta la calculadora + "
+             "3 U), carbohidratos extra de 0 a 45 g y, en comidas, inyectar ahora o en 15 o 30 min. Objetivo: menos tiempo "
+             "sobre 180.", "", "**Lo que cambia entre ellos:**", "",
+             "| MPC | Presupuesto diario bajo 70 | Rescates al día | Alarma predictiva (pronóstico < 70 en 30 min) | "
+             "Regla de rescate (15 g) | Topes al día |", "|---|---|---|---|---|---|"]
+    for n in names:
+        p = allp.get(n)
+        if p is None or p.kind != "mpc":
+            continue
+        c = p.mpc_config()
+        calc = CalculatorSettings(**p.calc_over)
+        budget = (f"{100 * c.tbr_daily_target:g} % del día (relaja el 4 % si el día va bien)" if c.tbr_daily_budget
+                  else "no (siempre ≤ 4 %)")
+        resc = f"≤ {c.rescue_budget:g}".replace(".", ",") if c.rescue_budget else "sin límite"
+        alarm = (f"si CGM < {c.alarm_cgm_max:g}, bajando, {c.alarm_confirm} lecturas seguidas" if c.alarm_cgm_max
+                 else "siempre")
+        rule = ("3 lecturas bajo 70 (o 1 bajo 55), no si sube" if calc.rescue_confirm >= 3
+                else "1 lectura bajo 70, no repite si sube" if calc.rescue_smart else "1 lectura bajo 70, cada 15 min")
+        sf = p.safety
+        caps = (f"≤ {sf.max_injections_stock} bolos, ≤ {sf.max_snacks_per_day} "
+                + ("colaciones" if sf.snacks_exclude_rescues else "ingestas extra") if sf.stock else "sin topes")
+        lines.append(f"| {n} | {budget} | {resc} | {alarm} | {rule} | {caps} |")
+    return lines
+
+
 def figure(D, U):
     fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.2), dpi=200)
     for ax, (world, title) in zip(axes, ((D, "Mundo de Deichmann (300 días)"), (U, "UVA/Padova (15 personas, 150 días)"))):
@@ -197,7 +237,9 @@ def main():
               "× colaciones (≤ 2 o ≤ 3); 3 lecturas y topes realistas |", "", "## Resultados", ""]
     lines += table(D, "Mundo de Deichmann", nd, "días (6 pacientes × 5 tipos de día × 10)") + [""]
     lines += table(U, "UVA/Padova", nu, "días (15 personas × 10, sin ejercicio)") + [""]
-    lines += ["![TIR contra rescates](figuras/mpc_final.png)", "", "## La mejor estrategia del MPC hoy", "",
+    lines += ["![TIR contra rescates](figuras/mpc_final.png)", "", "## Qué mira y qué tolera cada MPC", ""]
+    lines += params_table(list(D)) + [""]
+    lines += ["## La mejor estrategia del MPC hoy", "",
               "Entre las que cumplen metas y carga realista, la de más TIR:", "",
               f"- Mundo de Deichmann: **{best(D) or 'ninguna'}**.", f"- UVA/Padova: **{best(U) or 'ninguna'}**.", ""]
     both = [n for n in D if n in U and n.startswith("MPC") and all(stats(w[n])["metas"] and stats(w[n])["carga"]
@@ -206,6 +248,24 @@ def main():
     lines += ["Cumplen metas y carga en **los dos mundos** (ordenadas por TIR promedio de ambos): "
               + ("; ".join(f"{n} ({stats(D[n])['tir']:.1f} % y {stats(U[n])['tir']:.1f} %)" for n in both) or "ninguna")
               + ".", ""]
+    relaxed = [n for n in D if n in U and n.startswith("MPC") and all(
+        stats(w[n])["carga"] and stats(w[n])["tbr70"] <= 4 and stats(w[n])["tbr54"] <= 1 for w in (D, U))]
+    relaxed.sort(key=lambda n: -(stats(D[n])["tir"] + stats(U[n])["tir"]))
+    pick = both or relaxed
+    if pick:
+        n = pick[0]
+        why = ("cumple las metas de hipoglicemia y la carga realista en los dos mundos" if both else
+               "cumple la carga realista y las metas en promedio en los dos mundos (en UVA/Padova, la peor persona pasa "
+               "el 4 % bajo 70)")
+        box = [f"> **Lo que importa para la P3.** La mejor versión del MPC hoy es **{n}**: {why}."]
+        for world, label in ((D, "Mundo de Deichmann"), (U, "UVA/Padova")):
+            st = stats(world[n])
+            r, sm = paired(world[n], world[REF_RULES]), paired(world[n], world[REF_SMART])
+            box.append(f"> - **{label}:** TIR {st['tir']:.1f} %, bajo 70 {st['tbr70']:.1f} %, {st['rescates']:.1f} "
+                       f"rescates, {st['snacks']:.1f} colaciones y {st['inyecciones']:.1f} bolos al día. "
+                       f"Frente a las reglas 500/1800: {fmt_d(r)} puntos de TIR; frente a la calculadora inteligente: "
+                       f"{fmt_d(sm)}.")
+        lines[4:4] = box + [""]
     DOC.write_text("\n".join(lines) + "\n")
     figure(D, U)
     print(f"Listo: {DOC.relative_to(ROOT)}")
