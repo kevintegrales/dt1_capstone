@@ -196,7 +196,27 @@ deslizante, elige por grilla $R$, el ruido de $d$, el ruido de proceso de la glu
 el mismo criterio (pronóstico a 30–240 min) en los primeros días predichos, y compara en los
 últimos contra los valores por defecto, `PLATFORM_15MIN` y la persistencia. El script
 `scripts/tune_estimator.py --codigo <paciente> --desde … --hasta …` lo corre con los datos de la
-plataforma y escribe un reporte con resultados agregados.
+plataforma y escribe un reporte con resultados agregados. La grilla corre en un solo proceso
+(~0,05 s por día y configuración); solo los ajustes D11 se reparten en procesos.
+
+**Resultado con P001** (1 de julio al 10 de octubre de 2026: 54 días predichos con D11, 38 para
+elegir y 16 de prueba, del 27/8 al 10/10). Configuración elegida: $R$ = 2², ruido de $d$ de 0,4,
+ruido de proceso de la glucosa al doble y $τ_d$ = 30 min. RMSD [mg/dL] en los días de prueba:
+
+| Pronóstico | 30 min | 60 min | 120 min | 240 min | Media |
+|---|---|---|---|---|---|
+| Filtro ajustado a P001 | 18,0 | **25,4** | **32,4** | 34,4 | **27,5** |
+| `PLATFORM_15MIN` (HUPA-0027) | **17,9** | 26,3 | 32,7 | 34,3 | 27,8 |
+| Valores por defecto | 20,4 | 27,2 | 32,9 | **34,1** | 28,7 |
+| Persistencia | 18,3 | 27,2 | 38,0 | 44,2 | 31,9 |
+
+Para P001 la configuración de HUPA-0027 ya estaba casi en el óptimo: las cinco mejores
+combinaciones quedan a menos de 0,1 mg/dL entre sí, y el ajuste solo mejora a 60 min. Por eso no
+se agregó una configuración fija de P001 en `mpc/config.py`: la función queda para pacientes cuyo
+sensor o registro difieran más. El pronóstico del 8 al 10 de octubre con este filtro, para las
+configuraciones A, 3 días, 7 días y D11, está en
+[`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md): con D11, 15,9 / 23,3 / 26,6 /
+28,4 mg/dL a 30 / 60 / 120 / 240 min, contra 16,5 / 25,2 / 34,6 / 43,4 de la persistencia.
 
 En el lazo cerrado de la secc. 9 se mantienen los valores por defecto. Allí las lecturas llegan
 cada 5 min con un sensor más ruidoso (σ ≈ 18 mg/dL), y confiar tanto en cada lectura haría que el
@@ -480,7 +500,7 @@ contra 50 U/día y 10 g/U).
 
 ## 11. Decisiones tomadas
 
-Ver la tabla completa (M1–M28) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M29) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -498,6 +518,7 @@ Ver la tabla completa (M1–M28) en el [plan del MPC](plan_mpc.md#7-decisiones).
 | M26 | Variante que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en vez de la probabilidad de un evento |
 | M27 | Validación «como en la práctica»: personas fijas, terapia titulada, historial, gemelo ajustado solo con el historial y calculadoras de uso común |
 | M28 | Personas de otro modelo (UVA/Padova) para no evaluar con el mismo modelo con que se planifica |
+| M29 | El UKF se ajusta a cada paciente con sus datos (`mpc/tuning.py`); con P001 quedó casi igual a `PLATFORM_15MIN` |
 
 ---
 
@@ -511,8 +532,8 @@ Ver la tabla completa (M1–M28) en el [plan del MPC](plan_mpc.md#7-decisiones).
    Una perilla más, sin probar: el gemelo no tiene glucagón y sobrestima el riesgo de las dosis grandes (secc. 9 y 10). Darle una contrarregulación aproximada podría recuperar TIR, a costa de confiar en un efecto que habría que validar.
 2. **Carbohidratos extra.** En la validación práctica, el MPC recomienda 2 a 4 veces más carbohidratos extra que la calculadora titulada (118–194 g/día): sube la insulina y previene las bajas con colaciones y rescates. Hay que acordar con el médico un tope diario que incluya los rescates, o poner un costo a los carbohidratos en el objetivo, y volver a medir.
 3. **Datos reales.** Con los parámetros D11, el filtro del MPC gana a la persistencia (secc. 5). Pero para dosificar falta:
-   - una sensibilidad a la insulina confiable: la de D11 es demasiado baja (M12b). Los escenarios deberían cubrir el $p_3$ de D11 y el de comidas libres;
-   - personalizar con el Paciente 1 cuando sus datos estén anonimizados: comidas mejor registradas y peso real;
+   - una sensibilidad a la insulina confiable: la de D11 es demasiado baja (M12b). Los escenarios deberían cubrir el $p_3$ de D11 y el de comidas libres. Con P001, un ajuste de 7 días con comidas libres da una $p_3$ estable ([`simulador_explicado.md`](simulador_explicado.md), Hallazgo 5); el gemelo de HUPA-0027 usa todavía ajustes de 3 días;
+   - sumar a P001 (paciente real, autorizado en la plataforma desde el 31-10-2026) a la cohorte del MPC, con su peso real y comidas mejor registradas;
    - el estrato «sin ejercicio» sigue con la marca de respaldo (RMSD de 39 mg/dL con D11).
 4. **Cohorte virtual.** En la secc. 9 los pacientes son el mismo modelo que el gemelo, con efectos agregados; en la secc. 10 se probó además con otro modelo (UVA/Padova, sin ejercicio). La realidad será más difícil. A los niños se les acotó $G_b$ a 100–140 mg/dL (basal bien titulada), porque el artículo estimó valores de 30 a 177 mg/dL según el día.
 5. **Escudo, dispersión de los escenarios y supuestos de la validación práctica** (titulación semanal, error de registro, variabilidad diaria; `PracticeSettings`). Son valores por defecto razonables, a acordar con el médico.

@@ -69,6 +69,8 @@ mpc/
 ├── shield.py           # escudo de seguridad: qué acciones se descartan y por qué
 ├── scenarios.py        # muestreo de escenarios con números aleatorios comunes
 ├── estimation.py       # reconstrucción + UKF (X, Q1, Q2, Gcgm, d) + test NIS + observabilidad
+├── forecast.py         # pronóstico a 30–240 min con el UKF sobre días de datos reales
+├── tuning.py           # ajuste del UKF a cada paciente con sus datos (M29)
 ├── rollout.py          # simula acciones × escenarios con la política base (por lotes)
 ├── controller.py       # MPCController.decide: dos etapas, Clopper–Pearson, desempate, explicación
 ├── strategies.py       # estrategias intercambiables: MPC y calculadora (línea base)
@@ -195,6 +197,7 @@ Cada escenario $s$ fija, para **todas** las acciones (números aleatorios comune
 3. **Test NIS:** si $ν^2/S > χ^2_{1;0,999} = 10,8$ en 3 lecturas seguidas, se reinicia con la reconstrucción.
 4. **Observabilidad:** se calcula el rango numérico (y la condición) de la matriz de observabilidad linealizada por diferencias finitas, y se reporta.
 5. **En la predicción**, $d$ decae: $d(t) = \hat d\, e^{-(t - t_0)/τ_d}$. $Q$ y $τ_d$ se eligen con el pronóstico a 30–240 min sobre la primera mitad de la ventana de HUPA-0027 y se reportan sobre la segunda mitad.
+6. **Ajuste por paciente** (`tuning.py`, M29): `tune_for_patient` repite esa elección con los días del paciente (D11 con ventana deslizante; grilla de $R$, ruido de $d$, ruido de la glucosa y $τ_d$; calibración con los primeros días predichos y prueba con los últimos). `scripts/tune_estimator.py` lo corre con los datos de la plataforma.
 
 ### 3.7 Rollout por lotes (`rollout.py`)
 
@@ -285,6 +288,7 @@ siendo Deichmann. Sin ejercicio (ese modelo no lo tiene).
 | Clopper–Pearson | 0 de 200 → 1,49 %; 0 de 60 → 4,87 %; valores contra `scipy.stats.beta` |
 | Rollout | sin política base = `Simulator.advance`; el rescate se activa bajo 70; bolo de la calculadora en una comida futura; números comunes entre acciones |
 | UKF | con una comida no registrada, $\hat d > 0$ y el pronóstico mejora frente al lazo abierto; el NIS reinicia ante un desajuste grande; observabilidad de rango completo |
+| Ajuste del UKF (M29) | la grilla devuelve su mejor fila y coincide con `evaluate`; la configuración elegida no es peor que la por defecto; calibración con los días anteriores y prueba con los posteriores; proceso completo con días sintéticos |
 | Controlador | glucosa alta y sin IOB → corrige; glucosa baja → no inyecta y la alarma da carbohidratos; desempate hacia menos dosis; respeta el piso de 54; tiempo de decisión acotado |
 | Lazo cerrado | un día corre de punta a punta con ambas estrategias; mismas comidas y sesiones para ambas; métricas finitas |
 | Práctica (M27, M28) | personas fijas y días reproducibles; lo registrado tiene los gramos anunciados y no las colaciones ocultas; reglas 500/1800 y 1500; escala de dosis; titulación, historial y ajuste del gemelo; la copia del modelo UVA/Padova da los mismos valores que simglucose; `run_day` con otro «mundo» |
@@ -336,7 +340,7 @@ siendo Deichmann. Sin ejercicio (ese modelo no lo tiene).
 | M26 | Opción `MPCConfig(constraint="tbr")`: restringir el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en el horizonte, con una cota t de Student al 95 % sobre los 200 escenarios | ε = 5 % resultó mucho más estricto que la meta clínica; así la restricción usa las mismas metas que el consenso |
 | M27 | Validación «como en la práctica»: personas fijas, terapia habitual titulada, historial de 28 días con registro imperfecto, gemelo ajustado solo con el historial y calculadoras de uso común (reglas 500/1800 y 1500) | En la evaluación anterior el paciente sale del gemelo y la calculadora está calibrada en él: la comparación es justa entre estrategias pero optimista. Supuestos (titulación semanal, error de registro, ±12 % de sensibilidad diaria, colaciones ocultas) en `PracticeSettings` |
 | M28 | Personas de otro modelo (UVA/Padova de *simglucose*, MIT) para la validación práctica; copia de sus ecuaciones en `mpc/uva_padova.py`, sin importar el paquete | Evita evaluar con el mismo modelo con que se planifica. El paquete depende de `gym`, que no funciona con Python 3.13; la copia se verificó contra el original (diferencia 0) |
-| M29 | El UKF se ajusta a cada paciente con `mpc/tuning.py` (`tune_for_patient`, `scripts/tune_estimator.py`): grilla de R, ruido de d, ruido de proceso de la glucosa y τ_d, elegidos con el pronóstico a 30–240 min en los primeros días predichos con D11 y probados en los últimos | `PLATFORM_15MIN` (M19) salió de un solo paciente; P001 tiene otro sensor (15 min con tramos de 5) y otra variabilidad. Se elige igual que en M19, sin mirar los días de prueba |
+| M29 | El UKF se ajusta a cada paciente con `mpc/tuning.py` (`tune_for_patient`, `scripts/tune_estimator.py`): grilla de R, ruido de d, ruido de proceso de la glucosa y τ_d, elegidos con el pronóstico a 30–240 min en los primeros días predichos con D11 y probados en los últimos | `PLATFORM_15MIN` (M19) salió de un solo paciente; P001 tiene otro sensor (15 min con tramos de 5) y otra variabilidad. Se elige igual que en M19, sin mirar los días de prueba. Con P001 (16 días de prueba) quedó R = 2², ruido de d de 0,4, ruido de glucosa ×2 y τ_d = 30 min: RMSD medio 27,5 mg/dL contra 27,8 de `PLATFORM_15MIN` y 31,9 de la persistencia. Como la diferencia es mínima, no se agregó una configuración fija de P001 |
 
 ---
 

@@ -13,7 +13,7 @@ Este repositorio contiene:
 
 ```bash
 pip install -e ".[dev]"   # Python ≥ 3.11: numpy, scipy, pandas, numba (+ pytest, matplotlib)
-pytest                    # 182 pruebas, ~1 min
+pytest                    # 187 pruebas, ~1 min
 ```
 
 ## Datos de la plataforma (servidor MCP)
@@ -24,9 +24,11 @@ El adaptador `t1dsim/data/platform.py` lee los pacientes autorizados para IA des
 export DM1LAB_MCP_CONFIG=/ruta/al/archivo_del_equipo.txt   # el archivo con el comando «claude mcp add …»
 # o bien: DM1LAB_MCP_TOKEN, DM1LAB_CF_ID y DM1LAB_CF_SECRET
 python scripts/platform_validation.py --codigo HUPA-0027   # escribe docs/resultados_plataforma.md
+python scripts/tune_estimator.py --codigo P001 --desde 2026-07-01 --hasta 2026-10-10 --out reporte.md
+                                                           # ajusta el filtro de Kalman del MPC al paciente
 ```
 
-Los datos descargados quedan en `datos_locales/`, una caché local que git ignora.
+Hoy hay dos pacientes autorizados: HUPA-0027 (conjunto público HUPA-UCM) y P001 (paciente real de la plataforma). El intervalo del sensor se infiere día por día (5 o 15 min). Los datos descargados quedan en `datos_locales/`, una caché local que git ignora.
 
 ## El MPC
 
@@ -50,6 +52,7 @@ mpc_tbr = MPCStrategy(p, cfg=MPCConfig(constraint="tbr"))
 
 ```bash
 python scripts/mpc_evaluation.py          # MPC contra la calculadora en lazo cerrado → docs/resultados_mpc.md
+python scripts/tune_estimator.py --codigo … --desde … --hasta …   # filtro de Kalman ajustado a un paciente (M29)
 python scripts/mpc_validacion_practica.py # «como en la práctica»: gemelo ajustado con un historial → docs/resultados_mpc_practica.md
 python scripts/mpc_validacion_practica.py --uva   # lo mismo con personas del modelo UVA/Padova
 python scripts/mpc_decision_figure.py     # figura de una decisión
@@ -64,9 +67,10 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/mpc_explicado.md`](docs/mpc_explicado.md) | **El MPC**: cómo decide, cómo se validó y qué resultó |
 | [`docs/resultados_mpc.md`](docs/resultados_mpc.md) | MPC contra la calculadora en lazo cerrado (generado por `scripts/mpc_evaluation.py`) |
 | [`docs/resultados_mpc_practica.md`](docs/resultados_mpc_practica.md) | MPC «como en la práctica»: gemelo ajustado con un historial, contra calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`; con `--uva`, [`..._uva.md`](docs/resultados_mpc_practica_uva.md)) |
-| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M28) |
+| [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M29) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
+| [`docs/pronostico_P001_octubre2026.md`](docs/pronostico_P001_octubre2026.md) | Pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
 | [`reference/README.md`](reference/README.md) | Código y datos públicos del artículo, y sus salidas de referencia |
@@ -83,4 +87,4 @@ reference/    código original de Deichmann et al., sus datos públicos y salida
 docs/         documentación y figuras
 ```
 
-Ningún dato de participantes se guarda en este repositorio (Informe de Avance, secc. 3.4).
+Ningún dato de participantes se guarda en este repositorio (Informe de Avance, secc. 3.4), con una excepción decidida por el equipo: las figuras de `docs/pronostico_P001_octubre2026.md` muestran el CGM, las comidas y los bolos de P001 del 8 al 10 de octubre de 2026. El resto son resultados agregados.

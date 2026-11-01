@@ -46,6 +46,7 @@ Avance.
 3. **Predecir un día completo a ciegas** da errores mucho mayores (RMSD medio 67 mg/dL). Predecir desde la lectura actual, corrigiendo nivel y tendencia con el CGM, gana a la persistencia a 30 min y es algo mejor a 2–4 h. Estos datos de niños son muy volátiles.
 4. **Con datos reales de la plataforma (HUPA-0027, 81 días)** el modelo se ajusta bien (RMSD 14 mg/dL) y en modo artículo cumple la meta en el 69 % de los días. Al predecir, en cambio, perdía contra una simple línea plana: ajustaba cada comida y cada día por separado, y eso no se puede hacer con un día que aún no ocurre.
 5. **Ajustar igual que se predice (D11)** lo corrige en buena parte: ventana de 14 días con las comidas y $G_b$ comunes. El error del día siguiente baja de 53 a 35 mg/dL (de 64 a 44 en una segunda ventana que no se usó para decidir), cerca de lo máximo que permiten los registros, y el pronóstico desde la lectura actual gana a la persistencia en todos los horizontes en ambas ventanas (un poco más con el filtro de Kalman del MPC). **Pero** esos parámetros achican el efecto de la insulina: sirven para pronosticar, no para dosificar.
+6. **Con un segundo paciente real (P001)** se repite lo mismo. El ajuste de un día describe bien ese día pero no predice el siguiente: su $p_3$ cambia hasta 35 veces entre días. D11 predice el día siguiente al nivel de una línea plana y gana a la persistencia desde la lectura actual. **Con 7 días**, $p_3$ queda estable (factor ~4 en 10 bloques de julio a octubre, nunca en la cota) y se puede usar para dosificar sin empeorar el pronóstico (Hallazgo 5).
 
 ---
 
@@ -402,7 +403,9 @@ Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta cor
 - `t1dsim/data/mcp_client.py` lee el servidor MCP de la plataforma, en modo solo lectura. Las credenciales se pasan por el entorno y nunca entran al repositorio.
 - `t1dsim/data/platform.py` arma un `DayData` por día.
 - `scripts/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](resultados_plataforma.md).
-- A la fecha, el único paciente autorizado para IA es **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos (y luego una segunda, para el Hallazgo 4).
+- Hay dos pacientes autorizados para IA:
+  - **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos (y luego una segunda, para el Hallazgo 4).
+  - **P001**, un paciente real de la plataforma, autorizado desde el 31-10-2026: 659 días entre enero de 2025 y octubre de 2026, con un sensor de 15 min que desde mediados de 2026 agrega tramos de 5 min, y 59 actividades con FC (Hallazgo 5).
 
 **Decisiones del adaptador.**
 
@@ -413,9 +416,9 @@ Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta cor
 | Eventos | En la hora del evento, no en la de recepción | Es lo que realmente pasó |
 | Día válido | ≥ 70 % de las casillas del intervalo real del sensor con al menos una lectura, hueco ≤ 3 h, ≥ 2 comidas con gramos y ≥ 2 bolos | La plataforma mide la cobertura en celdas de 5 min. Con un sensor de 15 min, como el de HUPA, ningún día pasaría |
 | Intervalo del sensor | Se infiere **día por día**: el mayor intervalo estándar (1, 5 o 15 min) presente en al menos un 25 % de las separaciones entre lecturas | Un paciente puede cambiar de sensor (P001 pasó de 15 a 5 min en 2026). El FreeStyle Libre guarda una lectura cada 15 min y agrega tramos cada 5 min: esos días se miden contra la serie de 15 min y no quedan con coberturas sobre 100 % |
-| Basal | Tasa constante con la dosis diaria estimada de las inyecciones recientes (mediana de 14 días) | 11 de los 90 días no traen la basal anotada; la dosis es muy estable (18–20 U) |
+| Basal | Tasa constante con la dosis diaria estimada de las inyecciones recientes (mediana de 14 días) | En HUPA-0027, 11 de los 90 días no traen la basal anotada; la dosis es muy estable (18–20 U) |
 | Peso | 70 kg | La plataforma no lo entrega |
-| Ejercicio | Sin sesiones | La plataforma no trae actividades de este paciente (la FC del Fitbit de HUPA no está importada) |
+| Ejercicio | Intensidad (AC) desde la FC cada 5 min de cada actividad (Fase 5) | HUPA-0027 no trae actividades (la FC del Fitbit de HUPA no está importada). P001 sí (fuerza y carrera, casi todas con FC) |
 
 **Primeros resultados** (antes de D11; RMSD en mg/dL):
 
@@ -505,7 +508,64 @@ primero y que **no se usó para decidir** nada: es la prueba independiente
 
 - **Para pronosticar** (este reporte, y el filtro del MPC): D11.
 - **Para decidir dosis**, el MPC no debe usar el $p_3$ de D11 tal cual. Debe tomar la sensibilidad del ajuste con comidas libres, o muestrear escenarios que cubran ambos valores, y dejar la seguridad a la capa de respaldo.
-- Hay que revisarlo con el Paciente 1. Con registros de comidas más precisos, la atenuación debería ser menor.
+- Con P001 se revisó (Hallazgo 5): una $p_3$ de 7 días con comidas libres es estable y no empeora el pronóstico.
+
+### Hallazgo 5: un segundo paciente real (P001)
+
+**Qué se hizo.** Los mismos análisis con P001, solo con resultados agregados (los scripts de
+análisis no están en el repositorio; el documento con sus figuras sí:
+[`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md)).
+
+**1. Un día no alcanza (igual que en HUPA-0027).** Ajustar con el día anterior y predecir el
+siguiente (como el artículo) falla:
+- el intervalo de confianza de $p_3$ con un día cubre todo el rango permitido (10⁻⁶–10⁻⁴), con
+  correlación de 0.8–0.9 con la absorción de la primera comida;
+- su $p_3$ cambia hasta 35 veces entre días seguidos;
+- $G_b$ absorbe lo que el modelo no explica del nivel de fondo (72 a 118 mg/dL en días seguidos).
+
+Ajustando 3 días juntos con $p_1$ y $p_3$ comunes y las comidas libres, los tres días se
+describen bien (RMSD 16, 24 y 10 mg/dL), pero las comidas tienen que aportar entre 0 y 60 % de
+lo registrado y un porcentaje distinto cada día: lo que varía es el efecto de las comidas, no la
+fisiología.
+
+**2. D11 en 23 días seguidos** (2 al 24 de mayo de 2026; cada día predicho sin mirarlo). RMSD
+mediano del día siguiente en mg/dL:
+
+| A (estándar) | 1 día | 3 días + resorte | **D11 (14 días)** | Línea plana |
+|---|---|---|---|---|
+| 42.0 | 41.7 | 35.5 | **31.4** | 31.9 |
+
+Como en HUPA-0027, D11 empata con la línea plana y deja $p_3$ en la cota inferior (21 de 22
+ventanas), con $f \approx 0.12$. Desde la lectura actual (corrección de nivel y tendencia) le gana
+a la persistencia en todos los horizontes: 17.1 / 25.7 / 31.0 / 31.5 contra 18.9 / 29.1 / 39.2 /
+43.2 mg/dL a 30 / 60 / 120 / 240 min.
+
+**3. $p_3$ con 7 días.** Ajustando bloques de 7 días válidos seguidos (`fit_days` con
+`RECOMMENDED_SETTINGS`, $p_1$ y $p_3$ comunes, comidas libres con resorte):
+
+- en 10 bloques de julio a octubre de 2026, $p_3$ va de 6.4·10⁻⁶ a 2.4·10⁻⁵ (mediana 9.7·10⁻⁶),
+  con un cambio típico de 42 % entre bloques y los intervalos de confianza cruzados;
+- nunca queda en la cota, y siempre bajo el valor del paciente estándar (2.78·10⁻⁵);
+- $G_b$ sigue variando día a día dentro de cada bloque: es propio de cada día por diseño.
+
+**4. Pronóstico del 8 al 10 de octubre** con los días previos, con el filtro de Kalman ajustado a
+P001 (`mpc/tuning.py`; ver [`mpc_explicado.md`](mpc_explicado.md), secc. 5). RMSD medio de los
+cuatro horizontes: A 32.3, 3 días 25.8, 7 días 25.1 y **D11 23.5 mg/dL**. D11 con la $p_3$ de 7
+días fija (`FitSettings(fit_p3=False)`) da lo mismo que D11 libre (23.7). En octubre, D11 no dejó
+$p_3$ en la cota (1.0–1.2·10⁻⁵, dentro del intervalo de la de 7 días). Detalle por día y
+horizonte en [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md).
+
+**Recomendación (P001).**
+
+- **Para dosificar:** $p_3$ de un ajuste de **7 días o más** con comidas libres. La ventana de 3
+  días (`RECOMMENDED_WINDOW_DAYS`) viene de días sintéticos. Con P001, 3 días todavía dejan
+  valores extremos: en las 22 ventanas de mayo, $p_3$ fue de 1·10⁻⁶ (la cota) a 2.1·10⁻⁵, 21 veces
+  de diferencia, contra 4 veces con 7 días.
+- **Para pronosticar:** D11. Con P001, fijar en D11 la $p_3$ de 7 días no empeora el pronóstico
+  (en HUPA-0027 sí lo empeoraba: ver la alternativa en dos etapas, más arriba).
+- **El límite lo ponen los registros.** La desviación de la glucosa dentro del día es de ~30
+  mg/dL y ningún método baja mucho de eso al predecir un día completo a ciegas. Faltan la hora
+  real y la composición de las comidas, y los rescates nocturnos.
 
 **Ruido del sensor (D8).** Los residuos del ajuste de cada día tienen desviación de 16.7 mg/dL
 y autocorrelación de 0.87 entre lecturas seguidas. Ese residuo mezcla el error del modelo con
@@ -639,7 +699,7 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
-pytest                                     # corre todas las pruebas (182, ~1 min; 136 del simulador)
+pytest                                     # corre todas las pruebas (187, ~1 min; 137 del simulador)
 python scripts/make_figures.py             # regenera las figuras de este documento
 python scripts/validation_report.py        # regenera docs/resultados_validacion.md
 python scripts/timing.py                   # mide tiempos
@@ -713,6 +773,7 @@ Lo que falta es del RL (Anexo B del Informe):
 | D9 | Dos configuraciones de ajuste con nombre: `PAPER_SETTINGS` (como el artículo) y `RECOMMENDED_SETTINGS` (resorte en comidas), con ventana de 3 días. Las comidas futuras usan la mediana de las comidas ajustadas del paciente. |
 | D10 | Merge a `main` al terminar con todas las pruebas en verde (instrucción del usuario). |
 | D11 | **Para predecir, ajustar igual que se predice:** ventana de 14 días con un solo $f$, un solo $\tau_m$ y un solo $G_b$ para toda la ventana (`PREDICTION_SETTINGS`, `share_unknowns=True`). `RECOMMENDED_SETTINGS` (D9) queda para describir días ya vistos. El pronóstico a horizonte corrige nivel y tendencia con el CGM. Validado con dos ventanas de HUPA-0027 (Hallazgo 4). Sirve para pronosticar; para dosificar, $p_3$ sale del ajuste con comidas libres (atenuación, Hallazgo 4). |
+| D12 | **Intervalo del sensor por día y cobertura por casillas** (`t1dsim/data/platform.py`: `day_sensor_interval`, `slot_coverage`). Cada día usa el mayor intervalo estándar (1, 5 o 15 min) presente en al menos un 25 % de sus separaciones, y la cobertura es la fracción de casillas de ese intervalo con al menos una lectura. `DayRules(sensor_interval_min=…)` sigue fijando uno para todos los días. Con HUPA-0027 no cambia nada (528 días válidos); con P001 corrige coberturas que llegaban a 270 %. |
 | C16 | Se usa numba: la personalización lo necesita para ser rápida. Sin numba, el código sigue funcionando, más lento. |
 | — | Se agregaron piezas no previstas en el plan: el ajuste de varios días (`fit_days`), el pronóstico a horizonte (`horizon_forecast`) y los predictores de referencia (`baselines.py`). Responden a los hallazgos de la Fase 6. |
 
@@ -721,17 +782,18 @@ Lo que falta es del RL (Anexo B del Informe):
 ## 15. Limitaciones y próximos pasos
 
 1. **Datos reales del proyecto.**
-   - La plataforma ya está conectada y se validó con HUPA-0027 (Hallazgo 3).
-   - Falta repetir el reporte con el Paciente 1 (cuando esté anonimizado) y con más pacientes de HUPA-UCM, idealmente con su FC importada.
+   - La plataforma ya está conectada y se validó con HUPA-0027 (Hallazgo 3) y P001 (Hallazgo 5).
+   - Falta generar con `scripts/platform_validation.py` el reporte completo de P001, que tiene ejercicio (fuerza y carrera) y días con sensor de 5 min, y sumar más pacientes de HUPA-UCM, idealmente con su FC importada.
+   - Falta el peso real de P001 (hoy se suponen 70 kg).
    - Si los números difieren, se ajustarán:
      - las cotas de los parámetros;
      - el resorte de las comidas;
      - el ruido del sensor;
      - la detección de sesiones.
 2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
-3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en ambas ventanas (Hallazgo 4). Falta repetirlo con el Paciente 1 y con sensores que midan cada 5 min, donde la configuración del filtro puede cambiar.
-4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en la ventana 2 queda en la cota inferior (atenuación por registros imprecisos). Los bolos sin comida cerca no alcanzan para decidir cuál es el correcto. El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4), y conviene revisarlo con el Paciente 1.
-5. **Privacidad.** Los datos del Paciente 1 se procesan en el servidor del equipo y nunca entran al repositorio.
+3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en HUPA-0027 (Hallazgo 4) y en P001 (Hallazgo 5). El filtro ahora se ajusta a cada paciente (`mpc/tuning.py`, decisión M29). Con P001 la configuración ajustada quedó casi igual a `PLATFORM_15MIN`. Falta probarlo con un paciente que mida siempre cada 5 min.
+4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en HUPA-0027 (y en P001 en mayo) queda a menudo en la cota inferior (atenuación por registros imprecisos). El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4). Con P001, un ajuste de 7 días con comidas libres da una $p_3$ estable (Hallazgo 5); falta pasar esa ventana al gemelo que usa el MPC (`mpc/virtual_patients.py` usa hoy ajustes de 3 días) y sumar P001 a la cohorte.
+5. **Privacidad.** Los datos de la plataforma se descargan solo a `datos_locales/` (ignorada por git) y al repositorio llegan resultados agregados. Única excepción, por decisión del equipo: las figuras de [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md), que muestran el CGM, las comidas y los bolos de P001 del 8 al 10 de octubre de 2026.
 
 ---
 
