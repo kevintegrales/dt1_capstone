@@ -31,6 +31,8 @@ from t1dsim.test_world import TEST_SENSOR
 DATA = Path(__file__).resolve().parent / "data" / "uva_padova"
 EAT_RATE = 5.0   # g/min, como simglucose
 ADULTS = tuple(f"adult#{i:03d}" for i in range(1, 11))
+ADOLESCENTS = tuple(f"adolescent#{i:03d}" for i in range(1, 11))
+CHILDREN = tuple(f"child#{i:03d}" for i in range(1, 11))
 
 
 def load_params(name):
