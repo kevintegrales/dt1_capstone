@@ -61,6 +61,13 @@
   .red { color:#d32f2f; font-weight:700; }
   .card.todo { background:#fff; border:4px solid #d32f2f; }
   .tag { display:inline-block; background:#d32f2f; color:#fff; border-radius:30px; padding:6px 20px; font-size:22px; font-weight:700; vertical-align:middle; }
+  .eq2 { background:#fff; border-radius:34px; padding:24px 20px 18px; display:flex; align-items:flex-start; justify-content:center; gap:4px; }
+  .eq2 .t { display:flex; flex-direction:column; align-items:center; }
+  .eq2 .m { font-family:"Times New Roman", "DejaVu Serif", serif; font-size:35px; line-height:54px; white-space:nowrap; }
+  .eq2 .n { margin-top:6px; border-top:3px solid currentColor; padding-top:6px; font-size:18px; line-height:1.2; text-align:center; font-weight:600; width:100%; min-width:128px; }
+  .eq2 .br { font-family:"Times New Roman", serif; font-size:56px; line-height:50px; color:#222; }
+  .ctag { display:inline-block; border-radius:20px; padding:3px 14px; font-size:18px; font-weight:700; color:#fff; vertical-align:middle; margin-left:8px; }
+  .ctag.g { background:#3a72a9; } .ctag.o { background:#87349c; }
 </style>
 </head>
 <body>
@@ -81,26 +88,17 @@
 </section>
 
 <!-- 2 · El gemelo: Deichmann -->
-<section class="slide" style="padding-top:56px">
-  <h2 style="margin-bottom:26px">Gemelo digital: modelo de Deichmann</h2>
-  <div class="eq">
-    <div class="t"><div class="m">dQ<sub>1</sub>/dt</div></div><div class="op">=</div>
-    <div class="t" style="color:#3a72a9"><div class="m">−p<sub>1</sub>Q<sub>1</sub></div><div class="n fl">efecto propio<br>de la glucosa</div></div>
-    <div class="t" style="color:#87349c"><div class="m">−(1+Z)XQ<sub>1</sub></div><div class="n fl">insulina,<br>potenciada por ejercicio</div></div>
-    <div class="t" style="color:#87349c"><div class="m">−(r<sub>GU</sub>−r<sub>GP</sub>+r<sub>depl</sub>)Q<sub>1</sub></div><div class="n fl">ejercicio: músculo<br>consume, hígado produce</div></div>
-    <div class="t" style="color:#555"><div class="m">−p<sub>4</sub>Q<sub>1</sub>+p<sub>5</sub>Q<sub>2</sub></div><div class="n fl">intercambio<br>con tejidos</div></div>
-    <div class="t" style="color:#3a72a9"><div class="m">+(p<sub>1</sub>+X<sub>b</sub>)Q<sub>1b</sub></div><div class="n fl">producción<br>basal del hígado</div></div>
-    <div class="t" style="color:#c0504d"><div class="m">+Ra/BW</div><div class="n fl">comida</div></div>
-    <div class="t" style="color:#222"><div class="m">+d</div><div class="n fl">lo no registrado<br>(nuestro)</div></div>
-  </div>
-  <div style="text-align:center; font-size:23px; color:var(--ink2); margin:10px 0 22px">Q<sub>1</sub>: glucosa en sangre · X: acción de la insulina · Z: sensibilidad extra tras el ejercicio · 14 ecuaciones en total</div>
+<section class="slide" style="padding-top:50px">
+  <h2 style="margin-bottom:22px">Gemelo digital: modelo de Deichmann</h2>
+  <div class="eq2"><div class="t"><div class="m" style="color:#222"><i>dQ</i><sub>1</sub>/<i>dt</i>&nbsp;=&nbsp;−</div></div><div class="br">[</div><div class="t" style="color:#3a72a9"><div class="m"><i>p</i><sub>1</sub></div><div class="n">efecto propio<br>de la glucosa</div></div><div class="t"><div class="m" style="color:#222">&nbsp;+&nbsp;</div></div><div class="t" style="color:#87349c"><div class="m"><i>r</i><sub>GU</sub></div><div class="n">músculo consume<br>(ejercicio)</div></div><div class="t"><div class="m" style="color:#222">&nbsp;−&nbsp;</div></div><div class="t" style="color:#87349c"><div class="m">(<i>r</i><sub>GP</sub> − <i>r</i><sub>depl</sub>)</div><div class="n">hígado produce más<br>(salvo sin glucógeno)</div></div><div class="t"><div class="m" style="color:#222">&nbsp;+&nbsp;</div></div><div class="t" style="color:#87349c"><div class="m">(1+<i>Z</i>)<i>X</i></div><div class="n">insulina, potenciada<br>por el ejercicio</div></div><div class="br">]</div><div class="t"><div class="m" style="color:#222"><i>Q</i><sub>1</sub>&nbsp;</div></div><div class="t" style="color:#555"><div class="m">−&nbsp;<i>p</i><sub>4</sub><i>Q</i><sub>1</sub> + <i>p</i><sub>5</sub><i>Q</i><sub>2</sub></div><div class="n">intercambio<br>con tejidos</div></div><div class="t"><div class="m" style="color:#222">&nbsp;</div></div><div class="t" style="color:#3a72a9"><div class="m">+&nbsp;(<i>p</i><sub>1</sub>+<i>X</i><sub>b</sub>)<i>Q</i><sub>1b</sub></div><div class="n">producción basal<br>del hígado</div></div><div class="t"><div class="m" style="color:#222">&nbsp;</div></div><div class="t" style="color:#c0504d"><div class="m">+&nbsp;<i>Ra</i>/<i>BW</i></div><div class="n">comida</div></div><div class="t"><div class="m" style="color:#222">&nbsp;</div></div><div class="t" style="color:#222"><div class="m">+&nbsp;<i>d</i></div><div class="n">lo no registrado<br>(agregado nuestro)</div></div></div>
+  <div style="text-align:center; font-size:22px; color:var(--ink2); margin:10px 0 18px"><i>Q</i><sub>1</sub>: glucosa en sangre · <i>X</i>: acción de la insulina · <i>Z</i>: sensibilidad extra que deja el ejercicio por horas · morado: efectos del ejercicio · 14 ecuaciones en total</div>
   <div class="row" style="align-items:center">
-    <div style="width:980px">
-      <div class="frame" style="padding:16px"><img src="figuras/comida_insulina.png" alt="Glucosa tras una comida con y sin insulina"></div>
+    <div style="width:1060px">
+      <div class="frame" style="padding:14px"><img src="figuras/dia_ejercicio.png" alt="Un día con y sin ejercicio"></div>
     </div>
     <div class="col" style="flex:1">
-      <div class="card w" style="font-size:26px">La insulina inyectada llega <b>~1,5 h después</b> que la comida: de ahí el pico, y el valor de <b>proyectar</b>.</div>
-      <div class="card b" style="font-size:26px"><h3 style="color:#fff">¿Por qué este modelo?</h3>Único <b>abierto</b>, <b>validado</b> y <b>con ejercicio</b>.<br><span style="font-size:22px">UVA/Padova: cerrado · simglucose: sin ejercicio</span></div>
+      <div class="card w" style="font-size:25px"><h3>¿Por qué importa el ejercicio?</h3>Un trote baja la glucosa <b>durante</b> la sesión y la deja más baja <b>toda la noche</b>. Un modelo sin ejercicio no lo vería.</div>
+      <div class="card b" style="font-size:25px"><h3 style="color:#fff">¿Por qué Deichmann?</h3>Único <b>abierto</b>, <b>validado</b> y <b>con ejercicio</b>.<br><span style="font-size:21px">UVA/Padova: cerrado · simglucose: sin ejercicio</span></div>
     </div>
   </div>
   <div class="ref" style="bottom:22px">[4]: Deichmann J, et al. New model of glucose-insulin regulation. PLoS Comput Biol (2023).</div>
@@ -296,6 +294,26 @@
       <div class="card p" style="font-size:26px"><b>A revisar con el doctor:</b> qué falta en el registro y si conviene un <b>detector de «falta de registro»</b>.</div>
     </div>
   </div>
+</section>
+
+<!-- 6c · Calculadoras de comparación -->
+<section class="slide" style="padding-top:50px">
+  <h2 style="margin-bottom:22px">¿Contra qué nos comparamos?</h2>
+  <div class="card w" style="text-align:center; padding:22px 30px">
+    <div style="font-family:'Times New Roman', serif; font-size:40px; line-height:1.4">bolo = redondeo<sub style="font-family:Inter,sans-serif; font-size:18px">lápiz</sub> ( máx { <span style="display:inline-block; vertical-align:middle; text-align:center"><span style="display:block; border-bottom:2px solid #222; padding:0 6px"><i>CH</i></span><span style="display:block; padding:0 6px"><i>ICR</i></span></span> + <span style="display:inline-block; vertical-align:middle; text-align:center"><span style="display:block; border-bottom:2px solid #222; padding:0 6px"><i>G</i> − 120</span><span style="display:block; padding:0 6px"><i>CF</i></span></span> − <i>IOB</i> , 0 } · (1 − <i>r</i><sub>ejercicio</sub>) )</div>
+    <div style="font-size:21px; color:var(--ink2); margin-top:4px"><i>CH</i>: gramos · <i>ICR</i>: gramos que cubre 1 U · <i>CF</i>: cuánto baja 1 U · <i>IOB</i>: insulina aún activa · <i>r</i><sub>ejercicio</sub>: reducción de Riddell<sup>11</sup> (0–75 %) <span class="ctag g">guía clínica</span></div>
+  </div>
+  <div class="row" style="gap:22px; margin-top:30px">
+    <div class="card w" style="flex:1; font-size:27px"><b>Regla de los 15 inteligente</b> <span class="ctag o">nuestra</span><br>15 g si el CGM &lt; 70, salvo que ya haya rescatado hace &lt; 15 min, o hace &lt; 30 min y el CGM <b>ya esté subiendo</b>.</div>
+    <div class="card w" style="flex:1; font-size:27px"><b>Stock</b> <span class="ctag o">nuestro, informado por literatura</span><br>≤ 8 inyecciones al día (reservando las de las comidas que faltan) y ≤ 4 ingestas extra. <b>Nunca se bloquea un bolo de comida ni un rescate.</b></div>
+  </div>
+  <div class="row" style="gap:22px; margin-top:30px">
+    <div class="card b" style="flex:1; font-size:25px"><b>Reglas 500/1800</b> <span class="ctag" style="background:#fff; color:#3a72a9">regla clínica</span><br>ICR = 500/dosis diaria, CF = 1800/dosis diaria. Lo que muchos usan sin ajustar.<br><span style="font-size:21px; opacity:.9">Usada en: «como en la práctica» y UVA/Padova</span></div>
+    <div class="card b" style="flex:1; font-size:25px"><b>Titulada</b> <span class="ctag" style="background:#fff; color:#3a72a9">metas del consenso</span><br>Parte de 500/1800 y se ajusta cada semana: baja si &gt; 4 % bajo 70, sube si &gt; 25 % sobre 180.<br><span style="font-size:21px; opacity:.9">Usada en: «como en la práctica» y UVA/Padova</span></div>
+    <div class="card p" style="flex:1; font-size:25px"><b>Calibrada en el gemelo</b> <span class="ctag" style="background:#fff; color:#87349c">nuestra</span><br>El mejor ICR y CF de cada paciente: <b>línea base fuerte</b> a propósito.<br><span style="font-size:21px; opacity:.9">Usada en: mundo de prueba (contra R1)</span></div>
+  </div>
+  <div style="text-align:center; font-size:27px; margin-top:28px; color:var(--ink)">El MPC usa <b>el mismo escudo, stock y regla</b>: la comparación no favorece a ninguno.</div>
+  <div class="ref" style="bottom:20px; font-size:19px">[11]: Riddell MC, et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes Endocrinol (2017).</div>
 </section>
 
 <!-- 7 · Historia del MPC -->
