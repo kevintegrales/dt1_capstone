@@ -33,7 +33,7 @@ puedes saltarte lo que está entre *[opcional]*.
 ### Diapo 3 · Ajustes y personalización, con datos [0:35 · acumulado 1:30]
 
 > Le hicimos **cuatro ajustes**: ejercicio desde la frecuencia cardíaca, sensor, lápiz de insulina y simulación por
-> lotes. **Reproduce el código original con error menor a 0,1 mg/dL**, y **un día de datos no basta**: con tres, el error
+> lotes. **Reproduce el código original con error menor a 0,1 mg/dL, cien veces menor que el error del propio sensor**, y **un día de datos no basta**: con tres, el error
 > de la sensibilidad baja de 30 a 10 %. Con datos reales nunca usados para decidir, **el pronóstico a horas le gana a
 > suponer que la glucosa seguirá igual**: a cuatro horas, 46 contra 57 mg/dL.
 
@@ -125,6 +125,7 @@ puedes saltarte lo que está entre *[opcional]*.
 | ¿No están evaluando con el mismo modelo con que deciden? | No: el paciente de prueba tiene efectos que el MPC no conoce, el gemelo se ajusta solo con historial y probamos con pacientes de otro modelo. |
 | ¿Basta un día para calibrar? | No: 30 % de error en la sensibilidad; con 3 días, 10 %. |
 | ¿Probabilidad de hipoglicemia o tiempo bajo 70? | No son lo mismo; por eso cambiamos a restringir el tiempo bajo 70, que es la meta clínica. |
+| ¿Es bueno un error de 0,1 mg/dL? | Sí: el sensor del paciente (Libre 2) tiene un error típico de ~9 % (unos 9 mg/dL a 100) y la norma ISO 15197 acepta ±15 mg/dL en un glucómetro. El error numérico es ~100 veces menor, así que no cambia ninguna decisión. Además es el máximo, no el promedio, y RK4 tiene error de orden h⁴. |
 | ¿Cuánto tarda una decisión? | Mediana 0,1 s; la peor, unos segundos. |
 | ¿Se anuncia la comida antes? | Hoy, al comer. En simulación, anunciarla 20 min antes sube todas las estrategias 3–4 puntos; lo vamos a probar con R1. |
 | ¿Y el ejercicio? | Hoy se conoce el plan desde el inicio del día y hay una decisión 45 min antes; vamos a medir si hace falta tanta antelación. |
