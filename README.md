@@ -74,6 +74,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/resultados_mpc_practica.md`](docs/resultados_mpc_practica.md) | MPC «como en la práctica»: gemelo ajustado con un historial, contra calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`; con `--uva`, [`..._uva.md`](docs/resultados_mpc_practica_uva.md)) |
 | [`docs/plan_mpc.md`](docs/plan_mpc.md) | Plan del MPC y sus decisiones (M1–M31) |
 | [`docs/informe_experimentos_mpc.pdf`](docs/informe_experimentos_mpc.pdf) | **Ajuste actual del MPC** (experimentos M29–M30): oráculo, stock, rescates, la configuración elegida y cómo anda frente a la calculadora |
+| [`docs/informe_mpc_final.pdf`](docs/informe_mpc_final.pdf) | **El MPC hoy** (M33): resultados unificados en los dos mundos, qué mira y qué tolera cada versión, y la mejor para la P3 |
 | [`docs/informe_uva_gemelo.pdf`](docs/informe_uva_gemelo.pdf) | **El gemelo y el MPC frente a personas UVA/Padova** (M31): qué tan bien imita el gemelo a otro modelo y cómo le va al ajuste actual contra las reglas 500/1800 y 500/1500 |
 | [`docs/resultados_experimentos_mpc.md`](docs/resultados_experimentos_mpc.md) | Gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |

@@ -183,31 +183,41 @@ def params_table(names):
     return lines
 
 
+BEST_NAME = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
+SHORT = {"Reglas 500/1800": "Reglas 500/1800", "Reglas 500/1500": "Reglas 500/1500",
+         "Calculadora calibrada + stock": "Calc. calibrada", "Calculadora inteligente": "Calc. inteligente",
+         "Habitual (titulada)": "Habitual", "MPC R1 (M30)": "MPC R1", "MPC R1 realista": "MPC R1 realista",
+         BEST_NAME: "MPC mejor"}
+OFFS = {"Reglas 500/1500": (6, -10), "Habitual": (6, -10), "MPC mejor": (7, -11)}
+
+
 def figure(D, U):
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.2), dpi=200)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.4), dpi=200)
     for ax, (world, title) in zip(axes, ((D, "Mundo de Deichmann (300 días)"), (U, "UVA/Padova (15 personas, 150 días)"))):
         ax.axvspan(0, 2.0, color="#eef4fb", zorder=0)
-        ax.text(0.05, 0.03, "≤ 2 rescates al día", transform=ax.transAxes, fontsize=7, color="#52514e")
+        ax.text(0.02, 0.97, "zona ≤ 2 rescates al día", transform=ax.transAxes, fontsize=7, color="#52514e", va="top")
         for name, rows in world.items():
-            if name.startswith("MPC realista ·"):
+            if name not in SHORT:
                 continue
             s = stats(rows)
             calc = name in CALCS
-            ax.scatter(s["rescates"], s["tir"], s=60, color="#eb6834" if calc else "#2a78d6",
-                       marker="s" if calc else "o", edgecolor="#fcfcfb", linewidth=1.5, zorder=3)
-            ax.annotate(name.replace("Calculadora", "Calc.").replace("MPC ", ""), (s["rescates"], s["tir"]),
-                        xytext=(5, 3), textcoords="offset points", fontsize=6.5)
-        grid = [(stats(r)["rescates"], stats(r)["tir"]) for n, r in world.items() if n.startswith("MPC realista ·")]
-        if grid:
-            ax.scatter(*zip(*grid), s=24, color="#2a78d6", alpha=0.45, zorder=2, label="grilla del MPC realista")
-            ax.legend(fontsize=6.5, frameon=False, loc="lower right")
+            best = name == BEST_NAME
+            ax.scatter(s["rescates"], s["tir"], s=110 if best else 55, color="#eb6834" if calc else "#2a78d6",
+                       marker="s" if calc else ("*" if best else "o"), edgecolor="#fcfcfb", linewidth=1.2, zorder=3)
+            dx, dy = OFFS.get(SHORT[name], (6, 3))
+            ax.annotate(SHORT[name], (s["rescates"], s["tir"]), xytext=(dx, dy), textcoords="offset points",
+                        fontsize=7, fontweight="bold" if best else "normal")
         ax.set_title(title, fontsize=9, loc="left")
         ax.set_xlabel("Rescates por día", fontsize=8, color="#52514e")
         ax.set_ylabel("Tiempo en rango 70–180 [%]", fontsize=8, color="#52514e")
+        ax.set_xlim(0, 6.2)
         ax.grid(color="#e4e3df", lw=0.6)
         ax.tick_params(labelsize=7)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
+    axes[0].scatter([], [], marker="s", color="#eb6834", label="Calculadora")
+    axes[0].scatter([], [], marker="o", color="#2a78d6", label="MPC")
+    axes[0].legend(fontsize=7, frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(FIG)
     plt.close(fig)
