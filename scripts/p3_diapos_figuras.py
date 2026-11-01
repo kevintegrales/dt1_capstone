@@ -263,6 +263,45 @@ def fig_dos_mundos():
     save(fig, "dos_mundos.png")
 
 
+def fig_realista_pacientes():
+    """MPC realista (R1, alarma normal, 3 lecturas) contra las calculadoras, por paciente (300 días, mismos días).
+
+    Fuente: docs/experimentos_mpc/runs.csv de la rama claude/mpc-stock-oraculo (etapas realista_conf y
+    rescates_conf, mismas semillas de evaluación).
+    """
+    pats = ["niño 1", "niño 2", "niño 3", "niño 4", "niño 5", "HUPA-0027"]
+    data = {  # (TIR, bajo 70) por paciente
+        "reglas 500/1800": [(52.0, 2.1), (80.3, 7.4), (72.6, 3.6), (66.0, 1.1), (68.9, 4.1), (58.5, 0.0)],
+        "calculadora inteligente (3 lecturas)": [(56.8, 4.2), (76.7, 5.3), (69.2, 3.0), (65.2, 1.8), (67.9, 3.9),
+                                                 (81.3, 2.8)],
+        "MPC realista (R1, 3 lecturas)": [(60.2, 0.7), (78.9, 1.5), (75.5, 0.7), (71.0, 0.7), (68.7, 0.5), (81.9, 0.3)],
+    }
+    sty = {"reglas 500/1800": dict(marker="D", color="#c4c4c4", s=110),
+           "calculadora inteligente (3 lecturas)": dict(marker="s", color=GRAY_D, s=120),
+           "MPC realista (R1, 3 lecturas)": dict(marker="o", color=PURPLE, s=170)}
+    y = np.arange(len(pats))[::-1]
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.6), sharey=True, gridspec_kw=dict(width_ratios=[1.4, 1]))
+    for k, (ax, title) in enumerate([(axes[0], "Tiempo en rango 70–180 [%]  (más es mejor)"),
+                                     (axes[1], "Tiempo bajo 70 [%]  (meta ≤ 4)")]):
+        for i, yi in enumerate(y):
+            vals = [data[n][i][k] for n in data]
+            ax.plot([min(vals), max(vals)], [yi, yi], color=GRID, lw=5, zorder=1)
+        for n, vals in data.items():
+            ax.scatter([v[k] for v in vals], y, zorder=3, edgecolor="white", linewidth=1.5, label=n, **sty[n])
+        ax.set_title(title, loc="left")
+        ax.grid(axis="y", visible=False)
+    axes[1].axvspan(4, 8, color=HYPO, lw=0, zorder=0)
+    axes[1].set_xlim(-0.2, 8)
+    axes[0].set_xlim(48, 86)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels(pats)
+    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.99), ncol=3)
+    note(fig, "En simulación (mundo de Deichmann): 300 días, 50 por paciente, los mismos para las tres estrategias.")
+    save(fig, "realista_pacientes.png")
+
+
 def main():
     setup()
     fig_comida_insulina()
@@ -271,6 +310,7 @@ def main():
     fig_oraculo()
     fig_dia_ejercicio()
     fig_dos_mundos()
+    fig_realista_pacientes()
 
 
 if __name__ == "__main__":
