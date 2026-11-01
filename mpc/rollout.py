@@ -209,6 +209,8 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         if t >= H:
             break
         need = (sensor < calc.rescue_threshold) & (t - last_rescue >= calc.rescue_every)
+        if calc.rescue_confirm > 1:  # M32: dos lecturas seguidas bajo el umbral (o una muy baja)
+            need &= (prev_sensor < calc.rescue_threshold) | (sensor < calc.rescue_urgent)
         if calc.rescue_smart:  # regla de los 15 inteligente (M30): no repetir si ya sube
             rising = (sensor - prev_sensor) / max(t - prev_t, 1) > calc.rescue_rising_slope
             need &= ~(rising & (t - last_rescue < calc.rescue_episode_wait))

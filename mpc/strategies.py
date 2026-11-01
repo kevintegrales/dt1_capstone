@@ -28,7 +28,7 @@ from .events import horizon_for
 from .record import PatientRecord
 from .scenarios import PlanningProblem
 from .rollout import BasePlan
-from .shield import apply_shield, closest_allowed, iob_cap
+from .shield import apply_shield, closest_allowed, iob_cap, snack_room
 
 CARB_KIND = {"alarm": "rescue", "pre_exercise": "pre_exercise", "bedtime": "snack", "review": "snack",
              "meal": "snack"}
@@ -67,7 +67,11 @@ class BaseStrategy:
         g = self.record.cgm_now(t)
         last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
         recent = last and t - max(last) < self.calc.rescue_every
-        return bool(np.isfinite(g) and g < self.calc.rescue_threshold and not recent and not self.rescue_working(t))
+        c = self.calc
+        low = np.isfinite(g) and g < c.rescue_threshold
+        if low and c.rescue_confirm > 1:   # M32: confirmar con varias lecturas (el ruido del sensor no basta)
+            low = g < c.rescue_urgent or self.record.low_streak(t, c.rescue_threshold, c.rescue_confirm)
+        return bool(low and not recent and not self.rescue_working(t))
 
     def rescue_working(self, t):
         """Regla de los 15 inteligente (M30): tras un rescate, no repetir mientras el CGM ya esté subiendo."""
@@ -225,7 +229,7 @@ class MPCStrategy(BaseStrategy):
                 grams = self.calc.bedtime_grams_after_exercise if afternoon else self.calc.bedtime_grams
         snacks = self.safety.max_snacks_per_day
         if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M29)
-            left = snacks - self.safety.snack_rescue_reserve - rec.intakes_today(t, self.safety.stock_day_start_tod)
+            left = snack_room(rec, self.safety, t)
             planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None else []))
             kept = planned[:max(int(left), 0)]
             pre = [p for p, kind in kept if kind == "pre"]

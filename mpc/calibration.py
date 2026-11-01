@@ -27,11 +27,13 @@ CALIBRATION_SESSIONS = ("none", "aerobic_low", "aerobic_high", "intervals")
 CALIBRATION_SEED = 10_000
 
 
-def _score(outcomes, tbr_max=4.0):
+def _score(outcomes, tbr_max=4.0, rescue_max=None):
     G = np.concatenate([o.G for o in outcomes])
     m = glycemic_metrics(G)
-    feasible = m["tbr70_pct"] <= tbr_max
-    return (feasible, m["tir_pct"] if feasible else -m["tbr70_pct"]), m
+    m["rescates_dia"] = float(np.mean([sum(1 for d in o.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0)
+                                       for o in outcomes]))
+    feasible = m["tbr70_pct"] <= tbr_max and (rescue_max is None or m["rescates_dia"] <= rescue_max)
+    return (feasible, m["tir_pct"] if feasible else -m["tbr70_pct"] - 10 * m["rescates_dia"]), m
 
 
 def _days(patient, calc, plans, worlds=None, config=VANILLA, sensor=None, safety=None):
@@ -42,13 +44,14 @@ def _days(patient, calc, plans, worlds=None, config=VANILLA, sensor=None, safety
 
 
 def calibrate_calculator(patient, sessions=CALIBRATION_SESSIONS, seed=CALIBRATION_SEED, tbr_max=4.0, worlds=None,
-                         config=VANILLA, sensor=None, safety=None):
+                         config=VANILLA, sensor=None, safety=None, rescue_max=None):
     """Devuelve (CalculatorSettings calibrado, tabla de lo probado).
 
     Por defecto se calibra en el gemelo nominal. Con ``worlds`` (parámetros de pacientes, uno por
     día de calibración), ``config`` y ``sensor`` se calibra en otro mundo: p. ej. en el paciente
     real del mundo de prueba (calculadora oráculo del experimento del gemelo oráculo).
-    ``safety``: escudo de la calculadora (p. ej. con stock de inyecciones).
+    ``safety``: escudo de la calculadora (p. ej. con stock de inyecciones). ``rescue_max``: además del
+    tiempo bajo 70, a lo más estos rescates al día en promedio (M32).
     """
     tdd = 2.0 * patient.basal_u_per_day
     icr0, cf0 = 500.0 / tdd, 1800.0 / tdd
@@ -57,7 +60,7 @@ def calibrate_calculator(patient, sessions=CALIBRATION_SESSIONS, seed=CALIBRATIO
 
     def evaluate(icr, cf):
         calc = replace(patient.calc, icr=round(icr, 1), cf=round(cf, 1))
-        key, m = _score(_days(patient, calc, plans, worlds, config, sensor, safety), tbr_max)
+        key, m = _score(_days(patient, calc, plans, worlds, config, sensor, safety), tbr_max, rescue_max)
         table.append({"icr": calc.icr, "cf": calc.cf, **{k: m[k] for k in ("tir_pct", "tbr70_pct", "tar180_pct")}})
         return key, calc
 

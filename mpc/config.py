@@ -36,6 +36,8 @@ class CalculatorSettings:
     rescue_smart: bool = False         # regla de los 15 «inteligente» (M30): no repetir el rescate si el CGM
     rescue_rising_slope: float = 0.5   # ya sube más que esto [mg/dL/min] dentro de la ventana del episodio
     rescue_episode_wait: int = 30      # min tras un rescate en que se espera mientras el CGM suba
+    rescue_confirm: int = 1            # lecturas seguidas bajo el umbral para rescatar (M32; 1 = como antes)…
+    rescue_urgent: float = 55.0        # …salvo que una lectura esté bajo esto: se rescata de inmediato
     bedtime_threshold: float = 120.0   # colación si el CGM está bajo este valor al dormir
     bedtime_grams: float = 15.0
     bedtime_grams_after_exercise: float = 20.0
@@ -65,6 +67,8 @@ class SafetyConfig:
     max_snacks_per_day: int | None = None  # ingestas extra al día (colaciones, pre-ejercicio, rescates);
                                            # los rescates de la alarma nunca se bloquean, pero cuentan
     snack_rescue_reserve: int = 1       # ingestas del stock que se guardan para un rescate
+    snacks_exclude_rescues: bool = False  # M32: el stock cuenta solo colaciones y pre-ejercicio (sin reserva);
+                                          # los rescates van por su propio presupuesto
     typical_meal_tods: tuple = (450.0, 810.0, 1200.0)  # horas típicas de las comidas (historial): 7:30, 13:30, 20:00
     meal_reserve_window: int = 90       # min: una comida típica «pendiente» si su hora + esto aún no pasa
     stock_day_start_tod: float = 360.0  # el día del stock empieza a esta hora (6:00), no a medianoche

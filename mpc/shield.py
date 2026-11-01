@@ -52,6 +52,16 @@ def iob_cap(record, safety):
     return safety.max_iob_fraction_of_basal * record.basal_u_per_day
 
 
+def snack_room(record, safety, t):
+    """Colaciones que aún permite el stock hoy (``inf`` sin stock de ingestas)."""
+    if safety.max_snacks_per_day is None:
+        return np.inf
+    start = safety.stock_day_start_tod
+    if safety.snacks_exclude_rescues:   # M32: solo colaciones; los rescates tienen su propio presupuesto
+        return safety.max_snacks_per_day - record.snacks_today(t, start)
+    return safety.max_snacks_per_day - safety.snack_rescue_reserve - record.intakes_today(t, start)
+
+
 def apply_shield(actions, event, record, safety, calc_settings):
     t = event.t
     glucose = record.cgm_now(t)
@@ -67,7 +77,7 @@ def apply_shield(actions, event, record, safety, calc_settings):
     start = safety.stock_day_start_tod
     pending = record.pending_meals(t, safety.typical_meal_tods, safety.meal_reserve_window, start) if safety.stock else 0
     stock_used = record.injections_today(t, start) if safety.stock else 0
-    intakes = record.intakes_today(t, start) if safety.max_snacks_per_day is not None else 0
+    room = snack_room(record, safety, t)
 
     notes = []
     if low or falling:
@@ -109,9 +119,8 @@ def apply_shield(actions, event, record, safety, calc_settings):
         if why is None and a.carbs > 0 and event.kind != "alarm":
             if extra + a.carbs > safety.extra_carbs_budget_g:
                 why = f"presupuesto diario de carbohidratos extra ({safety.extra_carbs_budget_g:g} g)"
-            elif (safety.max_snacks_per_day is not None
-                  and intakes + 1 > safety.max_snacks_per_day - safety.snack_rescue_reserve):
-                why = f"stock de {safety.max_snacks_per_day} ingestas extra del día (se guarda una para un rescate)"
+            elif room < 1:
+                why = f"stock de {safety.max_snacks_per_day} ingestas extra del día"
         if why is None:
             allowed.append(a)
         else:

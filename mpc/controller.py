@@ -40,7 +40,7 @@ from .calculator import bolus_units, meal_reduction
 from .events import is_night
 from .rollout import rollout
 from .scenarios import sample_scenarios
-from .shield import apply_shield
+from .shield import apply_shield, snack_room
 
 
 def mean_upper(mean, sd, n, confidence=0.95):
@@ -114,7 +114,7 @@ class MPCController:
             out += np.array([a.dose > 0 for a in actions]) * cfg.injection_price / (max(free, 0) + 1)
         if cfg.snack_price > 0:  # también en la alarma: «esperar» compite con comer si el riesgo lo permite
             if safety.max_snacks_per_day is not None:
-                free = safety.max_snacks_per_day - safety.snack_rescue_reserve - record.intakes_today(t, start) - 1
+                free = snack_room(record, safety, t) - 1
                 price = cfg.snack_price / (max(free, 0) + 1)
             else:
                 price = cfg.snack_price

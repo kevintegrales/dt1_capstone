@@ -75,6 +75,16 @@ class PatientRecord:
         day = self.day_of(t, start_tod)
         return sum(1 for tm, _, kind in self.carbs if kind != "meal" and self.day_of(tm, start_tod) == day)
 
+    def snacks_today(self, t, start_tod=0.0):
+        """Colaciones y carbohidratos antes del ejercicio del día (sin comidas ni rescates)."""
+        day = self.day_of(t, start_tod)
+        return sum(1 for tm, _, kind in self.carbs if kind not in ("meal", "rescue") and self.day_of(tm, start_tod) == day)
+
+    def low_streak(self, t, threshold, n):
+        """¿Las últimas ``n`` lecturas (hasta ``t``) están todas bajo ``threshold``?"""
+        last = [v for tc, v in self.cgm if tc <= t][-n:]
+        return len(last) == n and all(v < threshold for v in last)
+
     def pending_meals(self, t, typical_tods, window=90, start_tod=0.0):
         """Comidas típicas (historial) que aún no ocurren en el día que empieza a las ``start_tod``: su
         hora + ``window`` no pasó y no hay una comida registrada a menos de ``window`` minutos de esa
