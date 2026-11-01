@@ -1,6 +1,6 @@
 # Experimentos del MPC: oráculo, stock y variantes
 
-> Generado por `scripts/mpc_experiments.py` (1 min en esta corrida, 1 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
+> Generado por `scripts/mpc_experiments.py` (6 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
 
 Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-0027; glucagón, sensibilidad intradiaria, absorción acelerada por el ejercicio, residuo anaeróbico y sensor más ruidoso). Cada día es el mismo para todas las estrategias, así que las diferencias se calculan **pareadas por día** (IC 95 % bootstrap). «Cumplen» = pacientes con el criterio del Informe 5.4 (TBR < 70 ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 % y más TIR que la calculadora de referencia sin más TBR < 70). «Stock» = ≤ 8 bolos al día contando los de comida y ≤ 4 ingestas extra (una guardada para un rescate; los rescates nunca se bloquean): ≤ 7 ingestas con las 3 comidas.
 
@@ -175,6 +175,46 @@ Por paciente (TIR / TBR < 70, %):
 | R0 + rescates ≤ 2 | 58 / 1.3 | 75 / 1.9 | 74 / 1.0 | 72 / 0.5 | 66 / 0.8 | 83 / 0.4 |
 | reglas 500/1800 | 52 / 2.1 | 80 / 7.4 | 73 / 3.6 | 66 / 1.1 | 69 / 4.1 | 58 / 0.0 |
 | reglas 500/1500 | 52 / 2.5 | 80 / 7.4 | 73 / 3.6 | 66 / 1.1 | 69 / 4.3 | 59 / 0.0 |
+
+## 5. Topes realistas (decisión M32)
+
+Búsqueda: 30 días (semillas de ajuste). Topes de la literatura + 1: ≤ 6 bolos, ≤ 3 colaciones (sin contar rescates) y ≤ 2 rescates al día. «Calc inteligente»: confirma el rescate con 2 lecturas bajo 70 (o una bajo 55), no lo repite si la glucosa ya sube y se calibra con ≤ 2 rescates al día.
+
+| Estrategia | Días | TIR [%] | TBR < 70 [%] (máx. paciente) | TBR < 54 [%] | TAR > 180 [%] | TAR > 250 [%] | ΔTIR vs calc inteligente [IC 95 %] | Días que gana [%] | Insulina [U/día] | Carbs extra [g/día] | Inyecciones/día (máx.) | Ingestas extra/día (rescates) | Días > 4 rescates [%] | Cumplen (de 6) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| calc + stock + regla | 30 | 72.7 | 4.11 (6.0) | 0.58 | 23.2 | 11.4 | +6.1 [+3.6, +9.0] | 76.7 | 22.9 | 77 | 3.4 (5) | 5.1 (5.0) | 53 | 0 |
+| calc inteligente | 30 | 66.6 | 2.21 (5.3) | 0.24 | 31.2 | 17.0 | — | — | 13.7 | 34 | 3.6 (6) | 2.2 (2.1) | 20 | 0 |
+| R1 realista | 30 | 72.2 | 1.45 (2.4) | 0.07 | 26.4 | 14.7 | +5.6 [+1.3, +10.1] | 63.3 | 22.7 | 102 | 4.5 (6) | 5.7 (2.7) | 3 | 1 |
+| R1 realista, rescates ≤ 1,5 | 30 | 71.6 | 1.39 (2.9) | 0.03 | 27.0 | 15.1 | +5.0 [+1.3, +9.3] | 66.7 | 21.4 | 97 | 4.4 (6) | 5.6 (2.6) | 3 | 1 |
+| R1 realista, TBR diario 2 % | 30 | 69.7 | 1.33 (2.7) | 0.02 | 29.0 | 16.7 | +3.1 [-0.5, +7.8] | 60.0 | 21.0 | 99 | 4.2 (6) | 5.4 (2.4) | 0 | 0 |
+| R1 realista sin alarma menos sensible | 30 | 73.6 | 0.34 (0.9) | 0.00 | 26.0 | 14.3 | +7.0 [+2.9, +11.5] | 73.3 | 21.6 | 106 | 4.4 (6) | 6.4 (3.4) | 13 | 2 |
+| conservadora realista | 30 | 68.5 | 0.55 (1.1) | 0.00 | 31.0 | 17.9 | +1.9 [-1.4, +6.5] | 56.7 | 17.6 | 88 | 4.2 (6) | 5.4 (2.4) | 7 | 1 |
+| calc inteligente, 3 lecturas | 30 | 70.5 | 3.58 (5.5) | 0.36 | 25.9 | 13.7 | +3.9 [+1.8, +6.6] | 66.7 | 16.2 | 38 | 3.3 (4) | 2.5 (2.3) | 13 | 0 |
+| R1 realista, 3 lecturas | 30 | 69.3 | 2.02 (3.5) | 0.13 | 28.6 | 15.8 | +2.7 [-1.2, +7.5] | 56.7 | 23.4 | 110 | 4.6 (6) | 5.3 (2.3) | 0 | 0 |
+| R1 realista sin alarma menos sensible, 3 lecturas | 30 | 73.7 | 0.34 (0.9) | 0.00 | 26.0 | 14.3 | +7.0 [+3.0, +11.5] | 73.3 | 21.6 | 105 | 4.4 (6) | 6.3 (3.3) | 10 | 2 |
+| conservadora realista, 3 lecturas | 30 | 66.8 | 1.05 (1.5) | 0.05 | 32.2 | 18.3 | +0.2 [-3.5, +4.6] | 53.3 | 17.7 | 84 | 4.3 (6) | 4.5 (1.5) | 0 | 0 |
+
+Confirmación: 300 días (semillas de evaluación).
+
+| Estrategia | Días | TIR [%] | TBR < 70 [%] (máx. paciente) | TBR < 54 [%] | TAR > 180 [%] | TAR > 250 [%] | ΔTIR vs calc inteligente [IC 95 %] | Días que gana [%] | Insulina [U/día] | Carbs extra [g/día] | Inyecciones/día (máx.) | Ingestas extra/día (rescates) | Días > 4 rescates [%] | Cumplen (de 6) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| calc + stock + regla | 300 | 71.2 | 4.61 (7.6) | 0.58 | 24.2 | 11.4 | +4.8 [+2.9, +6.6] | 76.3 | 24.0 | 78 | 3.4 (6) | 5.2 (5.0) | 47 | 0 |
+| calc inteligente, 3 lecturas | 300 | 69.5 | 3.48 (5.3) | 0.42 | 27.0 | 14.1 | +3.2 [+1.5, +5.0] | 67.7 | 17.0 | 39 | 3.3 (6) | 2.6 (2.3) | 13 | 0 |
+| calc inteligente | 300 | 66.3 | 2.23 (4.3) | 0.25 | 31.4 | 17.6 | — | — | 15.2 | 40 | 3.6 (6) | 2.7 (2.4) | 13 | 0 |
+| conservadora realista, 3 lecturas | 300 | 66.3 | 1.21 (2.1) | 0.02 | 32.5 | 18.0 | -0.0 [-4.3, +3.8] | 54.7 | 17.1 | 78 | 4.5 (6) | 4.4 (1.4) | 0 | 0 |
+| R1 realista sin alarma menos sensible, 3 lecturas | 300 | 72.7 | 0.73 (1.5) | 0.03 | 26.6 | 14.0 | +6.4 [+3.7, +8.9] | 76.3 | 21.9 | 100 | 4.4 (6) | 6.2 (3.2) | 13 | 3 |
+| R1 realista, 3 lecturas | 300 | 68.7 | 2.53 (3.0) | 0.13 | 28.8 | 14.9 | +2.4 [-1.0, +5.4] | 61.0 | 22.8 | 102 | 4.6 (6) | 5.1 (2.1) | 0 | 0 |
+
+Por paciente (TIR / TBR < 70, %):
+
+| Estrategia | niño 1 | niño 2 | niño 3 | niño 4 | niño 5 | HUPA-0027 |
+|---|---|---|---|---|---|---|
+| calc + stock + regla | 55 / 3.3 | 79 / 7.6 | 73 / 3.3 | 70 / 5.5 | 68 / 4.5 | 81 / 3.5 |
+| calc inteligente, 3 lecturas | 57 / 4.2 | 77 / 5.3 | 69 / 3.0 | 65 / 1.8 | 68 / 3.9 | 81 / 2.8 |
+| calc inteligente | 50 / 1.8 | 76 / 4.3 | 66 / 1.3 | 62 / 1.2 | 63 / 2.3 | 80 / 2.5 |
+| conservadora realista, 3 lecturas | 51 / 1.3 | 74 / 2.1 | 71 / 1.3 | 68 / 0.4 | 63 / 1.0 | 71 / 1.0 |
+| R1 realista sin alarma menos sensible, 3 lecturas | 60 / 0.7 | 79 / 1.5 | 75 / 0.7 | 71 / 0.7 | 69 / 0.5 | 82 / 0.3 |
+| R1 realista, 3 lecturas | 57 / 2.8 | 75 / 3.0 | 72 / 2.3 | 68 / 2.3 | 65 / 2.8 | 76 / 2.0 |
 
 ## 4. Gemelo oráculo (semillas de evaluación, sin stock)
 
