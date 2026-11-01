@@ -50,6 +50,17 @@
   .formula { background:#fff; border-radius:34px; padding:34px 40px; font-size:37px; text-align:center; line-height:1.5; }
   .formula .op { font-family:"Fraunces", serif; font-weight:700; color:var(--purple); }
   .check { color:#2e7d4f; font-weight:700; } .cross { color:#b23a3a; font-weight:700; }
+  .eq { background:#fff; border-radius:34px; padding:26px 30px 22px; display:flex; align-items:flex-start; justify-content:center; gap:10px; }
+  .eq .t { display:flex; flex-direction:column; align-items:center; }
+  .eq .m { font-family:"Times New Roman", "DejaVu Serif", serif; font-style:italic; font-size:44px; line-height:64px; white-space:nowrap; }
+  .eq .m .up { font-style:normal; }
+  .eq .op { font-family:"Times New Roman", serif; font-size:44px; line-height:64px; color:var(--ink); padding:0 2px; }
+  .eq .n { min-width:150px; margin-top:6px; border-top:3px solid currentColor; padding-top:6px; font-size:20px; line-height:1.2; text-align:center; font-weight:600; }
+  .eq .fl { width:100%; }
+  .slot { border:4px dashed #d32f2f; border-radius:40px; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#d32f2f; }
+  .red { color:#d32f2f; font-weight:700; }
+  .card.todo { background:#fff; border:4px solid #d32f2f; }
+  .tag { display:inline-block; background:#d32f2f; color:#fff; border-radius:30px; padding:6px 20px; font-size:22px; font-weight:700; vertical-align:middle; }
 </style>
 </head>
 <body>
@@ -70,21 +81,29 @@
 </section>
 
 <!-- 2 · El gemelo: Deichmann -->
-<section class="slide">
-  <h2>Gemelo digital: modelo de Deichmann</h2>
-  <div class="row" style="align-items:flex-start">
-    <div class="col" style="width:760px">
-      <div class="card w"><h3>Base fisiológica</h3>14 ecuaciones diferenciales: la glucosa sube con la <b>comida</b> y baja con la <b>insulina</b>, que llega desde la piel con <b>~1,5 h de retraso</b>.</div>
-      <div class="card w"><h3>Ejercicio</h3>Consumo de glucosa durante la sesión y <b>más sensibilidad a la insulina por horas</b> (hipoglicemia nocturna); agotamiento del glucógeno.</div>
-      <div class="card b"><h3 style="color:#fff">¿Por qué este modelo?</h3>Único <b>abierto</b>, <b>validado</b> y <b>con ejercicio</b>.<br>
-        <span style="font-size:24px">UVA/Padova: cerrado · simglucose: sin ejercicio (lo usamos para validar)</span></div>
+<section class="slide" style="padding-top:56px">
+  <h2 style="margin-bottom:26px">Gemelo digital: modelo de Deichmann</h2>
+  <div class="eq">
+    <div class="t"><div class="m">dQ<sub>1</sub>/dt</div></div><div class="op">=</div>
+    <div class="t" style="color:#3a72a9"><div class="m">−p<sub>1</sub>Q<sub>1</sub></div><div class="n fl">efecto propio<br>de la glucosa</div></div>
+    <div class="t" style="color:#87349c"><div class="m">−(1+Z)XQ<sub>1</sub></div><div class="n fl">insulina,<br>potenciada por ejercicio</div></div>
+    <div class="t" style="color:#87349c"><div class="m">−(r<sub>GU</sub>−r<sub>GP</sub>+r<sub>depl</sub>)Q<sub>1</sub></div><div class="n fl">ejercicio: músculo<br>consume, hígado produce</div></div>
+    <div class="t" style="color:#555"><div class="m">−p<sub>4</sub>Q<sub>1</sub>+p<sub>5</sub>Q<sub>2</sub></div><div class="n fl">intercambio<br>con tejidos</div></div>
+    <div class="t" style="color:#3a72a9"><div class="m">+(p<sub>1</sub>+X<sub>b</sub>)Q<sub>1b</sub></div><div class="n fl">producción<br>basal del hígado</div></div>
+    <div class="t" style="color:#c0504d"><div class="m">+Ra/BW</div><div class="n fl">comida</div></div>
+    <div class="t" style="color:#222"><div class="m">+d</div><div class="n fl">lo no registrado<br>(nuestro)</div></div>
+  </div>
+  <div style="text-align:center; font-size:23px; color:var(--ink2); margin:10px 0 22px">Q<sub>1</sub>: glucosa en sangre · X: acción de la insulina · Z: sensibilidad extra tras el ejercicio · 14 ecuaciones en total</div>
+  <div class="row" style="align-items:center">
+    <div style="width:980px">
+      <div class="frame" style="padding:16px"><img src="figuras/comida_insulina.png" alt="Glucosa tras una comida con y sin insulina"></div>
     </div>
-    <div style="flex:1">
-      <div class="frame"><img src="figuras/comida_insulina.png" alt="Glucosa tras una comida con y sin insulina"></div>
-      <div class="cap">Comida e insulina en el modelo (líneas verticales: comida e inyección)</div>
+    <div class="col" style="flex:1">
+      <div class="card w" style="font-size:26px">La insulina inyectada llega <b>~1,5 h después</b> que la comida: de ahí el pico, y el valor de <b>proyectar</b>.</div>
+      <div class="card b" style="font-size:26px"><h3 style="color:#fff">¿Por qué este modelo?</h3>Único <b>abierto</b>, <b>validado</b> y <b>con ejercicio</b>.<br><span style="font-size:22px">UVA/Padova: cerrado · simglucose: sin ejercicio</span></div>
     </div>
   </div>
-  <div class="ref">[4]: Deichmann J, et al. New model of glucose-insulin regulation. PLoS Comput Biol (2023).</div>
+  <div class="ref" style="bottom:22px">[4]: Deichmann J, et al. New model of glucose-insulin regulation. PLoS Comput Biol (2023).</div>
 </section>
 
 <!-- 3 · Ajustes y personalización con evidencia -->
@@ -245,6 +264,25 @@
   </div>
 </section>
 
+<!-- 6b · Replay con datos de nuestro paciente (EN CURSO) -->
+<section class="slide">
+  <h2>Gemelo con datos de nuestro paciente <span class="tag">EN CURSO</span></h2>
+  <div class="row" style="align-items:stretch; margin-top:40px">
+    <div class="slot" style="width:1060px; height:640px">
+      <div class="serif" style="font-size:44px">[ Figura del replay ]</div>
+      <div style="font-size:26px; margin-top:18px; color:var(--ink2); line-height:1.4">CGM real vs. gemelo, con líneas verticales<br>en comidas, bolos y ejercicio registrados</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:20px">
+        <div class="tile" style="padding:28px 16px"><div class="big" style="font-size:72px; color:#d32f2f">__</div><div class="lab">RMSD [mg/dL]<br>meta &lt; 25</div></div>
+        <div class="tile" style="padding:28px 16px"><div class="big" style="font-size:72px; color:#d32f2f">__</div><div class="lab">MARD [%]<br>meta &lt; 10</div></div>
+      </div>
+      <div class="card w" style="font-size:26px"><b>Lo que estamos viendo:</b> tramos donde la curva real se aleja del gemelo <b>sin un registro que lo explique</b>: posibles ingestas o bolos no anotados.</div>
+      <div class="card todo" style="font-size:26px"><b class="red">Pendiente, con el doctor:</b> qué falta en el registro y si conviene un <b>detector de «falta de registro»</b>.</div>
+    </div>
+  </div>
+</section>
+
 <!-- 7 · Historia del MPC -->
 <section class="slide">
   <h2>Cada cambio, justificado con datos</h2>
@@ -283,22 +321,25 @@
     <div class="tile"><div class="big" style="color:var(--purple2)">3 / 6</div><div class="vs">calculadora: 0 / 6</div><div class="lab">pacientes cumplen<br>todo el criterio*</div></div>
   </div>
   <div class="row" style="gap:30px; margin-top:44px">
-    <div class="card b" style="flex:1; font-size:28px"><b>Otro modelo de paciente</b> (UVA/Padova, 10 adultos, gemelo ajustado con 28 días de historial): el MPC gana <b>+3,8 puntos</b> [+0,8; +8,2] a la calculadora titulada. <i>(Versión anterior; R1 con UVA/Padova: en curso)</i></div>
+    <div class="card b" style="flex:1; font-size:28px"><b>Otro modelo de paciente</b> (UVA/Padova, 10 adultos, gemelo ajustado con 28 días de historial): el MPC gana <b>+3,8 puntos</b> [+0,8; +8,2] a la calculadora titulada. (versión anterior)<br><span class="tag" style="font-size:20px; margin-top:10px">EN CURSO: R1 con UVA/Padova</span></div>
     <div class="card w" style="flex:1; font-size:28px"><b>Limitaciones:</b> ganancia modesta; aún ~9 ingestas al día; el límite de hipoglicemia hay que titularlo con el médico; todo en simulación.</div>
   </div>
   <div class="ref" style="color:var(--ink2); font-size:20px">*Criterio del informe por paciente: ≤ 4 % bajo 70, ≤ 1 % bajo 54, ≤ 25 % sobre 180, y más TIR que la calculadora sin más hipoglicemia.</div>
 </section>
 
 <!-- 10 · Próximos pasos -->
-<section class="slide">
-  <h2>Próximos pasos</h2>
-  <div class="row" style="gap:36px; margin-top:20px">
-    <div class="card p" style="flex:1; min-height:520px"><h3 style="color:#fff; font-size:36px">MPC</h3>
-      <ul class="clean"><li>Unificar los presupuestos (hipoglicemia, rescates, inyecciones, ingestas) en un <b>MDP con restricciones</b></li><li>Anticipar las comidas típicas</li><li>Elegir los límites en días de ajuste, con el médico</li></ul></div>
-    <div class="card b" style="flex:1; min-height:520px"><h3 style="color:#fff; font-size:36px">Gemelo de Deichmann</h3>
-      <ul class="clean"><li>Sensibilidad a la insulina confiable <b>para dosificar</b></li><li>Probar la contrarregulación (glucagón) en el gemelo</li><li>Filtro de Kalman ajustado a cada paciente <i>(en curso)</i></li></ul></div>
-    <div class="card w" style="flex:1; min-height:520px"><h3 style="font-size:36px">Datos y validación</h3>
-      <ul class="clean"><li>Datos del <b>Paciente 1</b> (comidas, peso y ejercicio con FC)</li><li>R1 «como en la práctica» y con UVA/Padova <i>(en curso)</i></li><li>RL solo si el MPC queda validado</li></ul></div>
+<section class="slide" style="padding-top:50px">
+  <h2 style="margin-bottom:10px">Próximos pasos</h2>
+  <div style="text-align:center; font-size:24px; color:var(--ink2); margin-bottom:22px"><span class="tag">EN CURSO</span> &nbsp;y&nbsp; <span class="red">en rojo</span>: lo que estamos haciendo o falta por hacer</div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px">
+    <div class="card w"><h3 style="font-size:33px; color:var(--purple2)">MPC</h3>
+      <ul class="clean"><li class="red">Unificar los presupuestos en un MDP con restricciones</li><li class="red">Elegir los límites en días de ajuste, con el médico</li><li class="red">R1 «como en la práctica» y con UVA/Padova <span class="tag" style="font-size:18px">EN CURSO</span></li></ul></div>
+    <div class="card w"><h3 style="font-size:33px; color:var(--blue)">Gemelo de Deichmann</h3>
+      <ul class="clean"><li class="red">Sensibilidad a la insulina confiable para dosificar</li><li class="red">Probar la contrarregulación (glucagón) en el gemelo</li><li class="red">Filtro de Kalman ajustado a cada paciente <span class="tag" style="font-size:18px">EN CURSO</span></li></ul></div>
+    <div class="card w"><h3 style="font-size:33px">¿Cuándo avisar? (experimentos)</h3>
+      <ul class="clean"><li class="red">Prebolo: anunciar la comida 15–20 min antes <span style="color:var(--ink2); font-weight:400">(en simulación, +3–4 puntos de TIR)</span></li><li class="red">Ejercicio: ¿avisarlo al inicio del día, 45 min antes o no avisar?</li></ul></div>
+    <div class="card w"><h3 style="font-size:33px">Datos de nuestro paciente</h3>
+      <ul class="clean"><li class="red">Replay del gemelo <span class="tag" style="font-size:18px">EN CURSO</span></li><li class="red">Revisar con el doctor los registros faltantes</li><li class="red">Detector de «falta de registro»: si el CGM se aleja del gemelo (<i>d</i> grande), preguntar «¿comiste o te inyectaste?»</li></ul></div>
   </div>
 </section>
 
