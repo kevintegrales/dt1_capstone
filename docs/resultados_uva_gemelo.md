@@ -1,6 +1,6 @@
 # El gemelo de Deichmann frente a personas UVA/Padova
 
-> Generado por `scripts/uva_gemelo.py` (0 min en esta corrida). No editar a mano. Todos los datos son simulados.
+> Generado por `scripts/uva_gemelo.py` (6 min en esta corrida). No editar a mano. Todos los datos son simulados.
 
 Personas: 15 pacientes del simulador UVA/Padova 2008 (versión abierta *simglucose*): 5 niños, 5 adolescentes, 5 adultos. Sin ejercicio (ese modelo no lo tiene). Protocolo de la validación «como en la práctica» (M27–M28): terapia titulada, historial de 28 días y gemelo ajustado solo con ese historial.
 
@@ -113,6 +113,9 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 | MPC ajuste actual | 84.9 | 3.91 (6.7) | 0.61 | 11.2 | 2.6 | 32.2 | 4.1 (6) | 6.8 | 5.4 (8) |
 | MPC (TBR ≤ 4 %) + stock | 86.7 | 1.83 (3.9) | 0.31 | 11.5 | 2.5 | 28.2 | 4.1 (7) | 6.9 | 5.3 (8) |
 | MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 | 86.6 | 1.65 (3.9) | 0.22 | 11.8 | 2.6 | 27.7 | 3.9 (7) | 6.7 | 5.3 (8) |
+| calc inteligente (3 lecturas) | 75.9 | 1.39 (10.1) | 0.16 | 22.7 | 5.3 | 15.4 | 1.0 (3) | 1.2 | 3.6 (6) |
+| MPC R1 realista (3 lecturas) | 81.0 | 3.65 (7.1) | 0.63 | 15.4 | 4.5 | 27.9 | 2.2 (4) | 5.2 | 5.2 (6) |
+| MPC conservadora realista (3 lecturas) | 84.1 | 2.37 (6.6) | 0.34 | 13.5 | 3.3 | 23.9 | 1.5 (3) | 4.5 | 5.1 (6) |
 
 **MPC ajuste actual contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por bootstrap sobre las personas):
 
@@ -126,6 +129,9 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 | MPC (TBR ≤ 4 %) | -1.3 (-3.1 a +0.5) | +3.0 (+2.2 a +3.8) | +1.5 (+0.9 a +2.0) | 4 de 15 |
 | MPC (TBR ≤ 4 %) + stock | -1.8 (-3.1 a -0.4) | +2.1 (+1.5 a +2.7) | +0.0 (-0.5 a +0.5) | 4 de 15 |
 | MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 | -1.6 (-3.0 a -0.3) | +2.3 (+1.7 a +2.9) | +0.2 (-0.2 a +0.6) | 4 de 15 |
+| calc inteligente (3 lecturas) | +9.0 (+3.9 a +15.0) | +2.5 (+1.4 a +3.4) | +3.1 (+2.4 a +3.6) | 12 de 15 |
+| MPC R1 realista (3 lecturas) | +4.0 (+2.1 a +6.0) | +0.3 (-0.5 a +1.0) | +1.8 (+1.5 a +2.2) | 12 de 15 |
+| MPC conservadora realista (3 lecturas) | +0.8 (-0.9 a +2.6) | +1.5 (+0.7 a +2.4) | +2.6 (+2.2 a +3.0) | 8 de 15 |
 
 **MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por bootstrap sobre las personas):
 
@@ -139,6 +145,41 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 | MPC (TBR ≤ 4 %) | +0.3 (-0.7 a +1.5) | +0.7 (+0.3 a +1.2) | +1.3 (+0.9 a +1.6) | 7 de 15 |
 | MPC ajuste actual | +1.6 (+0.3 a +3.0) | -2.3 (-2.9 a -1.7) | -0.2 (-0.6 a +0.2) | 11 de 15 |
 | MPC (TBR ≤ 4 %) + stock | -0.1 (-0.4 a +0.1) | -0.2 (-0.3 a -0.0) | -0.2 (-0.4 a -0.0) | 7 de 15 |
+| calc inteligente (3 lecturas) | +10.6 (+6.4 a +15.8) | +0.3 (-1.3 a +1.3) | +2.8 (+2.0 a +3.6) | 14 de 15 |
+| MPC R1 realista (3 lecturas) | +5.6 (+3.3 a +8.0) | -2.0 (-2.8 a -1.2) | +1.6 (+1.1 a +2.2) | 14 de 15 |
+| MPC conservadora realista (3 lecturas) | +2.4 (+0.9 a +3.9) | -0.7 (-1.4 a -0.1) | +2.4 (+1.8 a +2.9) | 10 de 15 |
+
+**MPC R1 realista (3 lecturas) contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por bootstrap sobre las personas):
+
+| Contra | Δ TIR [puntos] | Δ bajo 70 [puntos] | Δ rescates/día | Personas con más TIR |
+|---|---|---|---|---|
+| reglas 500/1800 | +1.4 (-1.8 a +5.4) | +2.2 (+1.4 a +3.0) | +0.0 (-0.5 a +0.6) | 7 de 15 |
+| reglas 500/1500 | +1.6 (-1.6 a +5.3) | +2.0 (+1.2 a +2.7) | -0.2 (-0.7 a +0.3) | 8 de 15 |
+| habitual (titulada) | +0.2 (-2.9 a +4.0) | +1.8 (+0.6 a +2.8) | -0.3 (-1.0 a +0.4) | 7 de 15 |
+| calibrada en el gemelo | +0.3 (-3.2 a +4.5) | -0.7 (-1.9 a +0.7) | -2.7 (-4.0 a -1.4) | 5 de 15 |
+| calibrada + stock + regla | -0.3 (-3.9 a +4.1) | -0.9 (-2.3 a +0.6) | -2.8 (-4.3 a -1.5) | 5 de 15 |
+| MPC (TBR ≤ 4 %) | -5.3 (-7.8 a -2.9) | +2.7 (+1.9 a +3.6) | -0.3 (-1.1 a +0.2) | 1 de 15 |
+| MPC ajuste actual | -4.0 (-6.0 a -2.1) | -0.3 (-1.0 a +0.5) | -1.8 (-2.2 a -1.5) | 3 de 15 |
+| MPC (TBR ≤ 4 %) + stock | -5.7 (-8.2 a -3.4) | +1.8 (+1.0 a +2.6) | -1.8 (-2.6 a -1.2) | 1 de 15 |
+| MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 | -5.6 (-8.0 a -3.3) | +2.0 (+1.2 a +2.8) | -1.6 (-2.2 a -1.1) | 1 de 15 |
+| calc inteligente (3 lecturas) | +5.0 (-0.2 a +10.8) | +2.3 (+0.9 a +3.4) | +1.2 (+0.6 a +1.7) | 10 de 15 |
+| MPC conservadora realista (3 lecturas) | -3.2 (-5.0 a -1.3) | +1.3 (+0.6 a +2.0) | +0.7 (+0.5 a +0.9) | 2 de 15 |
+
+**MPC conservadora realista (3 lecturas) contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por bootstrap sobre las personas):
+
+| Contra | Δ TIR [puntos] | Δ bajo 70 [puntos] | Δ rescates/día | Personas con más TIR |
+|---|---|---|---|---|
+| reglas 500/1800 | +4.6 (+2.0 a +7.6) | +0.9 (+0.1 a +1.7) | -0.7 (-1.2 a -0.2) | 13 de 15 |
+| reglas 500/1500 | +4.8 (+2.3 a +7.6) | +0.7 (-0.1 a +1.4) | -1.0 (-1.5 a -0.4) | 12 de 15 |
+| habitual (titulada) | +3.4 (+0.1 a +6.7) | +0.5 (-0.6 a +1.6) | -1.0 (-1.7 a -0.4) | 10 de 15 |
+| calibrada en el gemelo | +3.5 (+0.9 a +6.8) | -1.9 (-3.3 a -0.7) | -3.4 (-4.8 a -2.1) | 10 de 15 |
+| calibrada + stock + regla | +2.9 (+0.1 a +6.4) | -2.2 (-3.7 a -0.7) | -3.6 (-5.0 a -2.1) | 9 de 15 |
+| MPC (TBR ≤ 4 %) | -2.1 (-3.8 a -0.2) | +1.4 (+0.8 a +2.2) | -1.1 (-1.8 a -0.6) | 4 de 15 |
+| MPC ajuste actual | -0.8 (-2.6 a +0.9) | -1.5 (-2.4 a -0.7) | -2.6 (-3.0 a -2.2) | 7 de 15 |
+| MPC (TBR ≤ 4 %) + stock | -2.5 (-4.1 a -1.0) | +0.5 (-0.1 a +1.2) | -2.6 (-3.3 a -1.9) | 4 de 15 |
+| MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 | -2.4 (-3.9 a -0.9) | +0.7 (+0.1 a +1.4) | -2.4 (-2.9 a -1.8) | 4 de 15 |
+| calc inteligente (3 lecturas) | +8.2 (+3.8 a +13.3) | +1.0 (-0.7 a +2.3) | +0.5 (-0.3 a +1.1) | 12 de 15 |
+| MPC R1 realista (3 lecturas) | +3.2 (+1.3 a +5.0) | -1.3 (-2.0 a -0.6) | -0.7 (-0.9 a -0.5) | 13 de 15 |
 
 **TIR por grupo** [%] (bajo 70 entre paréntesis):
 
@@ -153,6 +194,9 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 | MPC ajuste actual | 81.5 (4.9) | 80.3 (4.3) | 93.0 (2.5) |
 | MPC (TBR ≤ 4 %) + stock | 84.0 (2.6) | 82.3 (1.8) | 93.7 (1.1) |
 | MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 | 84.1 (2.3) | 82.2 (1.6) | 93.5 (1.1) |
+| calc inteligente (3 lecturas) | 73.1 (2.9) | 72.5 (1.3) | 82.2 (0.0) |
+| MPC R1 realista (3 lecturas) | 74.7 (5.6) | 75.6 (3.2) | 92.5 (2.1) |
+| MPC conservadora realista (3 lecturas) | 81.2 (3.6) | 77.6 (2.6) | 93.6 (0.9) |
 
 **Criterio del Informe 5.4 por persona** (bajo 70 ≤ 4 %, bajo 54 ≤ 1 %, sobre 180 ≤ 25 %, y más TIR que la calculadora sin más tiempo bajo 70):
 
@@ -160,16 +204,30 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 - MPC ajuste actual contra reglas 500/1800: 1 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock contra reglas 500/1800: 2 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra reglas 500/1800: 2 de 15 personas.
+- MPC R1 realista (3 lecturas) contra reglas 500/1800: 0 de 15 personas.
+- MPC conservadora realista (3 lecturas) contra reglas 500/1800: 3 de 15 personas.
 - MPC (TBR ≤ 4 %) contra reglas 500/1500: 7 de 15 personas.
 - MPC ajuste actual contra reglas 500/1500: 1 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock contra reglas 500/1500: 3 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra reglas 500/1500: 3 de 15 personas.
+- MPC R1 realista (3 lecturas) contra reglas 500/1500: 0 de 15 personas.
+- MPC conservadora realista (3 lecturas) contra reglas 500/1500: 4 de 15 personas.
 - MPC (TBR ≤ 4 %) contra habitual (titulada): 6 de 15 personas.
 - MPC ajuste actual contra habitual (titulada): 1 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock contra habitual (titulada): 1 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra habitual (titulada): 2 de 15 personas.
+- MPC R1 realista (3 lecturas) contra habitual (titulada): 0 de 15 personas.
+- MPC conservadora realista (3 lecturas) contra habitual (titulada): 3 de 15 personas.
 - MPC (TBR ≤ 4 %) contra calibrada + stock + regla: 8 de 15 personas.
 - MPC ajuste actual contra calibrada + stock + regla: 2 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock contra calibrada + stock + regla: 5 de 15 personas.
 - MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra calibrada + stock + regla: 7 de 15 personas.
+- MPC R1 realista (3 lecturas) contra calibrada + stock + regla: 1 de 15 personas.
+- MPC conservadora realista (3 lecturas) contra calibrada + stock + regla: 4 de 15 personas.
+- MPC (TBR ≤ 4 %) contra calc inteligente (3 lecturas): 4 de 15 personas.
+- MPC ajuste actual contra calc inteligente (3 lecturas): 0 de 15 personas.
+- MPC (TBR ≤ 4 %) + stock contra calc inteligente (3 lecturas): 1 de 15 personas.
+- MPC (TBR ≤ 4 %) + stock + rescates ≤ 3 contra calc inteligente (3 lecturas): 1 de 15 personas.
+- MPC R1 realista (3 lecturas) contra calc inteligente (3 lecturas): 0 de 15 personas.
+- MPC conservadora realista (3 lecturas) contra calc inteligente (3 lecturas): 1 de 15 personas.
 
