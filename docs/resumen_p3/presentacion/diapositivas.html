@@ -136,7 +136,7 @@
     <div class="col" style="width:760px; gap:22px">
       <div class="card w" style="font-size:26px"><h3>Personalizar</h3>Ajustamos solo lo que el CGM permite conocer: sensibilidad a la insulina, glucosa basal y absorción de las comidas. <b>Un día no basta</b>: 30 % de error en la sensibilidad; con 3 días, <b>10 %</b>.</div>
       <div class="card b" style="font-size:26px"><h3 style="color:#fff">Filtro de Kalman</h3>Con cada lectura del CGM, <b>combina lo que predice el gemelo con lo que mide el sensor</b>, confiando más en el que tenga menos incertidumbre. Así corrige lo que no se mide (insulina en acción, glucosa en tejidos) y lo no registrado (<i>d</i>).</div>
-      <div class="card lp" style="font-size:24px">Un día entero a ciegas no llega a la meta (44 mg/dL): por eso el MPC <b>pronostica a horas, corrigiendo con el CGM</b>.</div>
+      <div class="card lp" style="font-size:24px"><b>También con otro modelo</b> (15 personas UVA/Padova): personalizado, el gemelo gana a la persistencia (<b>41 vs. 69 mg/dL a 4 h</b>); sin personalizar, pierde.</div>
     </div>
     <div style="flex:1">
       <div class="frame"><img src="figuras/pronostico.png" alt="Error del pronóstico frente a la persistencia"></div>
@@ -312,7 +312,8 @@
     <div class="card b" style="flex:1; font-size:25px"><b>Titulada</b> <span class="ctag" style="background:#fff; color:#3a72a9">metas del consenso</span><br>Parte de 500/1800 y se ajusta cada semana: baja si &gt; 4 % bajo 70, sube si &gt; 25 % sobre 180.<br><span style="font-size:21px; opacity:.9">Usada en: «como en la práctica» y UVA/Padova</span></div>
     <div class="card p" style="flex:1; font-size:25px"><b>Calibrada en el gemelo</b> <span class="ctag" style="background:#fff; color:#87349c">nuestra</span><br>El mejor ICR y CF de cada paciente: <b>línea base fuerte</b> a propósito.<br><span style="font-size:21px; opacity:.9">Usada en: mundo de prueba (contra R1)</span></div>
   </div>
-  <div style="text-align:center; font-size:27px; margin-top:28px; color:var(--ink)">El MPC usa <b>el mismo escudo, stock y regla</b>: la comparación no favorece a ninguno.</div>
+  <div style="text-align:center; font-size:25px; margin-top:22px; color:var(--ink)">El MPC usa <b>el mismo escudo, stock y regla</b>: la comparación no favorece a ninguno.</div>
+  <div class="card todo" style="margin-top:16px; font-size:23px; padding:14px 28px"><span class="tag" style="font-size:18px">EN CURSO</span> <span class="red">Versión realista:</span> topes de la literatura (≤ 6 bolos, ≤ 3 colaciones, ≤ 2 rescates al día) y calculadora que <b>confirma la baja con 3 lecturas</b>: sus rescates bajan de ~5 a ~2,3 al día.</div>
   <div class="ref" style="bottom:20px; font-size:19px">[11]: Riddell MC, et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes Endocrinol (2017).</div>
 </section>
 
@@ -343,34 +344,28 @@
   </div>
 </section>
 
-<!-- 9 · Ajuste actual -->
-<section class="slide">
-  <h2 style="margin-top:40px">Ajuste actual del MPC (R1)</h2>
-  <div class="sub">300 días · 6 pacientes virtuales · mismos días que la calculadora · en simulación</div>
-  <div class="row" style="gap:30px">
-    <div class="tile"><div class="big" style="color:var(--purple2)">+2,5</div><div class="lab">puntos de tiempo en rango<br><b>IC 95 %: +0,5 a +4,7</b></div></div>
-    <div class="tile"><div class="big" style="color:var(--purple2)">2,7 %</div><div class="vs">calculadora: 4,6 %</div><div class="lab">tiempo bajo 70<br>(meta ≤ 4 %)</div></div>
-    <div class="tile"><div class="big" style="color:var(--purple2)">3,6</div><div class="vs">calculadora: 5,0</div><div class="lab">rescates al día</div></div>
-    <div class="tile"><div class="big" style="color:var(--purple2)">3 / 6</div><div class="vs">calculadora: 0 / 6</div><div class="lab">pacientes cumplen<br>todo el criterio*</div></div>
+<!-- 9 · Dos mundos -->
+<section class="slide" style="padding-top:50px">
+  <h2 style="margin-bottom:18px">¿Funciona fuera de su propio modelo?</h2>
+  <div class="frame" style="width:1400px; margin:0 auto; padding:14px"><img src="figuras/dos_mundos.png" alt="TIR contra tiempo bajo 70 en los dos mundos"></div>
+  <div class="row" style="gap:22px; margin-top:22px">
+    <div class="card w" style="flex:1; font-size:23px"><b>Mundo de Deichmann:</b> R1 gana <b>+2,5</b> puntos a la calibrada [IC +0,5; +4,7] y <b>+7,3</b> a las reglas 500/1800, con menos hipoglicemia.</div>
+    <div class="card w" style="flex:1; font-size:23px"><b>Mundo UVA/Padova:</b> R1 deja <b>3,9 %</b> bajo 70. El MPC conservador gana <b>+5,8</b> a la titulada [+2,4; +9,5] y <b>+7,0</b> a las reglas, <b>sin más hipoglicemia</b>.</div>
+    <div class="card p" style="flex:1; font-size:23px"><b>Lo que aprendimos:</b> el ajuste depende del mundo. Propuesta: <b>conservador por defecto</b>. El gemelo subestima ~1,7× el efecto de la insulina.</div>
   </div>
-  <div class="row" style="gap:30px; margin-top:44px">
-    <div class="card b" style="flex:1; font-size:28px"><b>Otro modelo de paciente</b> (UVA/Padova, 10 adultos, gemelo ajustado con 28 días de historial): el MPC gana <b>+3,8 puntos</b> [+0,8; +8,2] a la calculadora titulada. (versión anterior)<br><span class="tag" style="font-size:20px; margin-top:10px">EN CURSO: R1 con UVA/Padova</span></div>
-    <div class="card w" style="flex:1; font-size:28px"><b>Limitaciones:</b> ganancia modesta; aún ~9 ingestas al día; el límite de hipoglicemia hay que titularlo con el médico; todo en simulación.</div>
-  </div>
-  <div class="ref" style="color:var(--ink2); font-size:20px">*Criterio del informe por paciente: ≤ 4 % bajo 70, ≤ 1 % bajo 54, ≤ 25 % sobre 180, y más TIR que la calculadora sin más hipoglicemia.</div>
 </section>
 
 <!-- 10 · Próximos pasos -->
 <section class="slide" style="padding-top:50px">
   <h2 style="margin-bottom:10px">Próximos pasos</h2>
   <div style="text-align:center; font-size:24px; color:var(--ink2); margin-bottom:22px"><span class="tag">EN CURSO</span> &nbsp;en rojo: lo que estamos haciendo en este momento</div>
-  <div style="display:grid; grid-template-columns:1fr 1fr; gap:26px">
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
     <div class="card w"><h3 style="font-size:33px; color:var(--purple2)">MPC</h3>
-      <ul class="clean"><li>Unificar los presupuestos en un MDP con restricciones</li><li>Elegir los límites en días de ajuste, con el médico</li><li class="red">Ajuste actual (R1) con UVA/Padova como mundo de prueba <span class="tag" style="font-size:18px">EN CURSO</span></li></ul></div>
+      <ul class="clean"><li class="red">Confirmar la versión realista en 300 días y con UVA/Padova <span class="tag" style="font-size:18px">EN CURSO</span></li><li>Elegir el ajuste por defecto (R1 o conservador) y un presupuesto por persona</li><li>Unificar los presupuestos en un MDP con restricciones</li></ul></div>
     <div class="card w"><h3 style="font-size:33px; color:var(--blue)">Gemelo de Deichmann</h3>
-      <ul class="clean"><li>Sensibilidad a la insulina confiable para dosificar</li><li>Probar la contrarregulación (glucagón) en el gemelo</li><li>Filtro de Kalman ajustado a cada paciente</li></ul></div>
+      <ul class="clean"><li>Corregir el efecto de la insulina (subestimado ~1,7×)</li><li>Afinar el filtro de Kalman a cada paciente</li><li>Repetir con las 30 personas de UVA/Padova</li></ul></div>
     <div class="card w"><h3 style="font-size:33px">¿Cuándo avisar? (experimentos)</h3>
-      <ul class="clean"><li>Prebolo: anunciar la comida 15–20 min antes <span style="color:var(--ink2); font-weight:400">(en simulación, +3–4 puntos de TIR)</span></li><li>Ejercicio: ¿avisarlo al inicio del día, 45 min antes o no avisar?</li></ul></div>
+      <ul class="clean"><li>Prebolo: anunciar la comida 15–20 min antes <span style="color:var(--ink2)">(en simulación, +3–4 puntos de TIR)</span></li><li>Ejercicio: ¿avisarlo al inicio del día, 45 min antes o no avisar?</li></ul></div>
     <div class="card w"><h3 style="font-size:33px">Datos del doctor</h3>
       <ul class="clean"><li class="red">Replay con los datos del doctor <span class="tag" style="font-size:18px">EN CURSO</span></li><li>Revisar con el doctor los registros faltantes</li><li>Detector de «falta de registro»: si el CGM se aleja del gemelo (<i>d</i> grande), preguntar «¿comiste o te inyectaste?»</li></ul></div>
   </div>

@@ -218,6 +218,50 @@ def fig_dia_ejercicio():
     save(fig, "dia_ejercicio.png")
 
 
+def fig_dos_mundos():
+    """Tiempo en rango contra tiempo bajo 70 en los dos mundos de prueba.
+
+    Mundo Deichmann (6 pacientes, 300 días): informe_experimentos_mpc.md (rama claude/mpc-stock-oraculo).
+    Mundo UVA/Padova (15 personas, 150 días): informe_uva_gemelo.md, secc. 4 (M31).
+    «MPC conservador» = TBR ≤ 4 % por decisión + stock + rescates ≤ 3; en el mundo de Deichmann se muestra R0, la
+    versión parecida evaluada allí.
+    """
+    worlds = [
+        ("Mundo de Deichmann · 6 pacientes, 300 días", [
+            ("reglas 500/1800", 3.05, 66.4, "calc"), ("calculadora calibrada", 4.6, 71.2, "calc"),
+            ("MPC R1", 2.7, 73.7, "r1"), ("MPC conservador (R0)", 1.1, 70.7, "cons")]),
+        ("Mundo UVA/Padova · 15 personas, 150 días", [
+            ("reglas 500/1800", 1.5, 79.6, "calc"), ("titulada", 1.9, 80.8, "calc"),
+            ("calculadora calibrada", 4.5, 81.3, "calc"), ("MPC R1", 3.9, 84.9, "r1"),
+            ("MPC conservador", 1.7, 86.6, "cons")]),
+    ]
+    style = {"calc": dict(marker="s", color=GRAY, s=150), "r1": dict(marker="o", color=PURPLE, s=190),
+             "cons": dict(marker="o", color="white", edgecolor=PURPLE, linewidth=3, s=190)}
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.8))
+    for ax, (title, pts) in zip(axes, worlds):
+        ax.axvspan(4, 5.5, color=HYPO, lw=0, zorder=0)
+        for lab, x, y, k in pts:
+            kw = dict(style[k])
+            if k != "cons":
+                kw.update(edgecolor="white", linewidth=2)
+            ax.scatter(x, y, zorder=3, **kw)
+            off = {"reglas 500/1800": (0.12, -0.9), "titulada": (0.12, 0.35), "calculadora calibrada": (-0.15, 0.75),
+                   "MPC R1": (0.15, 0.2), "MPC conservador": (0.15, 0.2), "MPC conservador (R0)": (0.15, -0.9)}[lab]
+            ha = "right" if off[0] < 0 else "left"
+            ax.text(x + off[0], y + off[1], lab, fontsize=13, color=INK, ha=ha, va="center",
+                    fontweight="bold" if k != "calc" else "normal")
+        ax.set_title(title, loc="left")
+        ax.set_xlim(0, 5.5)
+        ax.set_xlabel("tiempo bajo 70 mg/dL [%]  (franja: sobre la meta de 4 %)")
+    axes[0].set_ylim(64, 77)
+    axes[1].set_ylim(77, 89)
+    axes[0].set_ylabel("tiempo en rango 70–180 [%]")
+    fig.tight_layout()
+    note(fig, "Arriba a la izquierda es mejor. En simulación. MPC conservador: restricción TBR ≤ 4 % + stock + rescates ≤ 3 "
+              "(en Deichmann, la versión parecida R0).")
+    save(fig, "dos_mundos.png")
+
+
 def main():
     setup()
     fig_comida_insulina()
@@ -225,6 +269,7 @@ def main():
     fig_historia()
     fig_oraculo()
     fig_dia_ejercicio()
+    fig_dos_mundos()
 
 
 if __name__ == "__main__":
