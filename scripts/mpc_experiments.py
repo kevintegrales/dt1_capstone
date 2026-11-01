@@ -604,8 +604,11 @@ def main():
             R.run("rescates", rescue_specs(), TUNE_BASE, args.dias_busqueda, patients, "rescates, búsqueda")
         if "realista" in etapas:
             R.run("realista", realistic_specs(), TUNE_BASE, args.dias_busqueda, patients, "realista, búsqueda")
-            R.run("realista_conf", realistic_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
-                  "realista, confirmación")
+        if "realista" in etapas or "realista_conf" in etapas:
+            specs = realistic_confirm_specs(R, args.top_rescates)
+            if args.solo:   # también variantes que no quedaron entre las primeras de la búsqueda
+                specs += [sp for sp in realistic_specs() if sp["name"] in args.solo.split(";") and sp not in specs]
+            R.run("realista_conf", specs, EVAL_BASE, args.dias, patients, "realista, confirmación")
         if "rescates" in etapas or "rescates_conf" in etapas:
             R.run("rescates_conf", rescue_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
                   "rescates, confirmación")
