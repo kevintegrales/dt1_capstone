@@ -123,9 +123,10 @@ def fig_historia():
         ("2. Restricción en TBR ≤ 4 %", 72.5, 71.2, 4.4, 0.7, None),
         ("3. + stock (60 días nuevos)", 71.6, 71.9, 4.6, 0.6, (-2.2, 2.7)),
         ("4. R1: presupuestos (300 días)", 71.2, 73.7, 4.6, 2.7, (0.5, 4.7)),
+        ("5. Versión realista (300 días)", 69.5, 72.7, 3.5, 0.7, (1.4, 5.0)),
     ][::-1]
     y = np.arange(len(rows))
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.4), sharey=True, gridspec_kw=dict(width_ratios=[1.55, 1]))
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.0), sharey=True, gridspec_kw=dict(width_ratios=[1.55, 1]))
     for ax, (ic, im), title in [(axes[0], (1, 2), "Tiempo en rango 70–180 [%]  (más es mejor)"),
                                 (axes[1], (3, 4), "Tiempo bajo 70 [%]  (meta ≤ 4)")]:
         for yi, r in zip(y, rows):
@@ -150,7 +151,7 @@ def fig_historia():
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.99), ncol=2)
     note(fig, "En simulación: 6 pacientes virtuales (5 niños + HUPA-0027) en el mundo de prueba. Δ = diferencia pareada de TIR; "
-              "entre corchetes, IC 95 % (bootstrap por paciente).")
+              "entre corchetes, IC 95 % (bootstrap por paciente).\nFila 5: topes de la literatura y rescate confirmado con 3 lecturas, en el MPC y en la calculadora (M32).")
     save(fig, "historia.png")
 
 

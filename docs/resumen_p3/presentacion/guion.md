@@ -4,7 +4,7 @@ title: "Guion — Modelamiento y Resultados preliminares (P3)"
 
 # Guion: Modelamiento y Resultados preliminares
 
-**Duración objetivo: 5 min como máximo** (el 40 % de 12 min son 4:48). Unas 710 palabras: a ~150 palabras por minuto, un ritmo de exposición fluido, son ~4:45, más ~15 s de pausas. Si te pasas, acorta primero la diapo 2 y luego la 9.
+**Duración objetivo: 5 min como máximo** (el 40 % de 12 min son 4:48). Unas 720 palabras: a ~150 palabras por minuto, un ritmo de exposición fluido, son ~4:48, más ~10 s de pausas. Si te pasas, acorta primero la diapo 2 y luego la 9.
 El tiempo de cada diapositiva está entre corchetes. **En negrita** van las frases que no pueden faltar. Si vas atrasado,
 puedes saltarte lo que está entre *[opcional]*.
 
@@ -85,39 +85,39 @@ puedes saltarte lo que está entre *[opcional]*.
 
 > Nos comparamos con la **calculadora de bolo estándar**, con las reglas de ejercicio de Riddell, en tres versiones: las
 > reglas 500/1800, la **titulada** y la **calibrada en el gemelo**, la más fuerte. El stock y la regla de los 15 son
-> nuestros, pero **el MPC usa los mismos**, en los mismos días. *En rojo*: estamos probando una versión más realista,
-> donde la calculadora confirma la baja con tres lecturas y sus rescates bajan de cinco a dos al día.
+> nuestros, pero **el MPC usa los mismos**, en los mismos días. En la **versión realista**, con topes de la
+> literatura y el rescate confirmado con tres lecturas, la calculadora baja de cinco a dos rescates al día.
 
 ---
 
-### Diapo 10 · Cada cambio, justificado con datos [0:22 · acumulado 3:50]
+### Diapo 10 · Cada cambio, justificado con datos [0:27 · acumulado 3:55]
 
 > En simulación con seis pacientes, **la primera versión del MPC era demasiado prudente**: 17 puntos menos de tiempo en
-> rango. Cambiamos la restricción a la meta clínica y la brecha bajó a un punto. La versión actual, con presupuestos
-> diarios, **gana en tiempo en rango y en hipoglicemia**.
+> rango. Cambiamos la restricción a la meta clínica y la brecha bajó a un punto. Con presupuestos diarios **gana en
+> tiempo en rango y en hipoglicemia**, también en la versión realista: **+3,2 puntos, con 0,7 % bajo 70 contra 3,5 %**.
 
 ---
 
-### Diapo 11 · ¿Fallaba el modelo o el controlador? [0:15 · acumulado 4:05]
+### Diapo 11 · ¿Fallaba el modelo o el controlador? [0:15 · acumulado 4:10]
 
 > Con un **oráculo**, dándole al MPC el paciente exacto, el tiempo en rango casi no subió: **el límite era el
 > controlador, no Deichmann**. Y lo que más ganaba lo pagaba con hasta diez rescates al día.
 
 ---
 
-### Diapo 12 · ¿Funciona fuera de su propio modelo? [0:33 · acumulado 4:38]
+### Diapo 12 · ¿Funciona fuera de su propio modelo? [0:28 · acumulado 4:38]
 
-> Probamos en dos mundos: el de Deichmann y personas de **otro simulador, UVA/Padova**. En el de Deichmann, el ajuste
-> actual gana **2,5 puntos** a la calculadora y 7 a las reglas. Pero en UVA/Padova deja **demasiada hipoglicemia**,
-> mientras la versión **conservadora** gana **casi 6 puntos** a la titulada **sin más hipoglicemia**. Lección: el ajuste
-> depende del mundo, así que proponemos **la conservadora por defecto**.
+> Probamos en dos mundos: el de Deichmann y personas de **otro simulador, UVA/Padova**. Allí, R1 deja **demasiada
+> hipoglicemia**, mientras una versión más **conservadora** gana **casi 6 puntos** a la titulada **sin más
+> hipoglicemia**. Lección: **el mejor ajuste depende del mundo**, y el gemelo subestima el efecto de la insulina.
+> **En rojo**: estamos probando la versión realista en UVA/Padova para elegir el ajuste final.
 
 ---
 
 ### Diapo 13 · Próximos pasos [0:20 · acumulado 4:58]
 
-> En rojo, lo que estamos haciendo: la versión realista y el replay. Lo que viene: **elegir el ajuste por defecto** y
-> unificar los presupuestos; **corregir el efecto de la insulina** en el gemelo, que lo subestima; experimentos sobre
+> En rojo, lo que estamos haciendo: la versión realista en UVA/Padova y el replay. Lo que viene: **elegir el ajuste
+> por defecto** y unificar los presupuestos; **corregir el efecto de la insulina** en el gemelo; experimentos sobre
 > **cuándo avisar**; y un **detector de registros faltantes**.
 
 *(La diapo 14, «Referencias», es de apoyo: no se presenta.)*
@@ -129,9 +129,9 @@ puedes saltarte lo que está entre *[opcional]*.
 - **Practica con cronómetro** diapositiva por diapositiva. Si en la diapo 2 pasas de 55 s, nombra solo los términos
   de insulina, comida y *d*.
 - **Puntos de control:** a la diapo 5 deberías llegar en ~1:50; a la 8, en ~2:45; a la 12, en ~4:05.
-- **No leas los números del gráfico de la diapo 10**: señala las filas 1 y 4. En la diapo 12, señala primero el panel de Deichmann y luego el de UVA/Padova.
-- **Lo rojo de las diapositivas** es lo que están haciendo en este momento (la versión realista del MPC y la
-  calculadora, y el replay con los datos del doctor): dilo como trabajo en curso, no como resultado.
+- **No leas los números del gráfico de la diapo 10**: señala las filas 1 y 5. En la diapo 12, señala primero el panel de Deichmann y luego el de UVA/Padova.
+- **Lo rojo de las diapositivas** es lo que están haciendo en este momento (la versión realista en UVA/Padova y el
+  replay con los datos del doctor): dilo como trabajo en curso, no como resultado.
 - **Diapo 8:** cuando tengan el replay, reemplaza la figura y los «__» y di el RMSD en una frase. Si el replay no está
   listo, di solo que está en curso y lo que ya observan (unos 15 s).
 - Si preguntan, el **resumen de estudio** (`docs/resumen_p3/resumen_p3.pdf`) tiene respuestas cortas en la secc. 11 y la
@@ -153,5 +153,6 @@ puedes saltarte lo que está entre *[opcional]*.
 | ¿Qué es *d*? | Una perturbación que estima el filtro de Kalman: glucosa que entra o sale sin registro. Vale 0 en el modelo original. |
 | ¿Cómo detectarían registros faltantes? | Si *d* (o la distancia entre el CGM y el gemelo) es grande por un rato, la app pregunta si hubo una comida o un bolo sin anotar; el umbral lo elegiríamos con los datos del paciente. |
 | ¿Por qué R1 falla en UVA/Padova? | Su presupuesto diario de hipoglicemia se eligió en un mundo con glucagón, que protege de las bajas; UVA/Padova 2008 no lo tiene. Además, el gemelo subestima ~1,7 veces el efecto de la insulina. |
-| ¿Por qué la calculadora rescataba tanto? | El 60 % de sus rescates ocurría con la glucosa real sobre 70 (ruido del sensor) y un tercio eran repeticiones; confirmando con 3 lecturas bajan a ~2,3 al día (en curso). |
+| ¿Por qué la calculadora rescataba tanto? | El 60 % de sus rescates ocurría con la glucosa real sobre 70 (ruido del sensor) y un tercio eran repeticiones; confirmando con 3 lecturas bajan a 2,3 al día (300 días). |
+| ¿El MPC realista rescata más que la calculadora? | Sí, algo más: 3,2 contra 2,3 al día, pero con 0,7 % bajo 70 contra 3,5 % y +3,2 puntos de TIR [+1,4; +5,0]. |
 | ¿Y el aprendizaje reforzado? | Queda condicionado a validar el MPC, como nos sugirieron. |
