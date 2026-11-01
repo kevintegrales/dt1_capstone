@@ -112,12 +112,12 @@
   <div class="row" style="align-items:center; margin-top:60px">
     <div class="col" style="width:780px; gap:26px">
       <div class="row" style="gap:18px">
-        <div class="card b" style="flex:1; font-size:25px"><b>Frecuencia cardíaca</b><br>→ intensidad del ejercicio</div>
-        <div class="card b" style="flex:1; font-size:25px"><b>Sensor CGM</b><br>retardo + ruido</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Frecuencia cardíaca</b><sup>5</sup><br>→ intensidad del ejercicio</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Sensor CGM</b><sup>6, 7</sup><br>retardo + ruido</div>
       </div>
       <div class="row" style="gap:18px">
-        <div class="card b" style="flex:1; font-size:25px"><b>Lápiz</b><br>bolos y basal fija</div>
-        <div class="card b" style="flex:1; font-size:25px"><b>Simulación por lotes</b><br>~0,1 s por decisión</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Lápiz</b><br>bolos y basal fija (decisión del informe)</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Simulación por lotes</b><br>Runge-Kutta 4 · ~0,1 s por decisión</div>
       </div>
       <div class="card w" style="font-size:29px">
         <ul class="clean">
@@ -132,6 +132,7 @@
       <div class="cap">El gemelo le gana a «la glucosa seguirá igual» en todos los horizontes</div>
     </div>
   </div>
+  <div class="ref" style="font-size:19px; line-height:1.4">[5]: Swain DP, Leutholtz BC. Med Sci Sports Exerc (1997). · [6]: Breton M, Kovatchev B. J Diabetes Sci Technol (2008). · [7]: Xie J. simglucose (2018).</div>
 </section>
 
 <!-- 4 · MPC -->
@@ -221,7 +222,7 @@
     <rect class="bx" x="870" y="270" width="300" height="70" style="stroke-dasharray:8 6"/>
     <text class="tt" x="1020" y="300">RL</text><text class="ts" x="1020" y="326">extensión condicional</text>
     <rect class="bx" x="870" y="385" width="300" height="70"/>
-    <text class="tt" x="1020" y="415">Calculadora</text><text class="ts" x="1020" y="441">línea base clínica</text>
+    <text class="tt" x="1020" y="415">Calculadora</text><text class="ts" x="1020" y="441">línea base clínica (Riddell [11])</text>
     <rect class="bx" x="870" y="520" width="300" height="70" style="stroke:#87349c;stroke-width:3.5"/>
     <text class="tt" x="1020" y="550" style="fill:#87349c">MPC</text><text class="ts" x="1020" y="576">estrategia principal</text>
     <path class="ln" d="M1170,305 H1238 V386" style="stroke-dasharray:8 6"/>
@@ -247,6 +248,7 @@
     <path class="lp" d="M1300,605 H1262 V650 H1020 V592"/>
   </svg>
   <div style="text-align:center; font-size:23px; color:var(--ink2); margin-top:6px">«×»: decisión · «+»: tareas en paralelo · línea punteada: extensión · morado: el ciclo que recorrimos con el MPC</div>
+  <div class="ref" style="font-size:19px">[11]: Riddell MC, et al. Exercise management in type 1 diabetes: a consensus statement. Lancet Diabetes Endocrinol (2017).</div>
 </section>
 
 <!-- 6 · Portada de sección -->
@@ -258,10 +260,11 @@
   <div class="right">
     <div class="col" style="gap:22px; width:100%; font-size:28px">
       <div class="card w"><b>6 pacientes virtuales</b><br>5 niños + HUPA-0027</div>
-      <div class="card w"><b>Paciente «real» ≠ gemelo</b><br>glucagón, sensibilidad variable, sensor más ruidoso</div>
+      <div class="card w"><b>Paciente «real» ≠ gemelo</b><br>glucagón<sup>8</sup>, sensibilidad que varía en el día<sup>9</sup>, absorción más rápida con ejercicio<sup>10</sup>, sensor más ruidoso</div>
       <div class="card w"><b>Todo en simulación</b></div>
     </div>
   </div>
+  <div class="ref" style="color:#fff; font-size:18px; line-height:1.4; max-width:1180px">[8]: Dalla Man C, et al. J Diabetes Sci Technol (2014). · [9]: Visentin R, et al. J Diabetes Sci Technol (2018). · [10]: Frank S, et al. J Pharmacokinet Pharmacodyn (2018).</div>
 </section>
 
 <!-- 6b · Replay con datos de nuestro paciente (EN CURSO) -->
@@ -340,6 +343,22 @@
       <ul class="clean"><li>Prebolo: anunciar la comida 15–20 min antes <span style="color:var(--ink2); font-weight:400">(en simulación, +3–4 puntos de TIR)</span></li><li>Ejercicio: ¿avisarlo al inicio del día, 45 min antes o no avisar?</li></ul></div>
     <div class="card w"><h3 style="font-size:33px">Datos del doctor</h3>
       <ul class="clean"><li class="red">Replay con los datos del doctor <span class="tag" style="font-size:18px">EN CURSO</span></li><li>Revisar con el doctor los registros faltantes</li><li>Detector de «falta de registro»: si el CGM se aleja del gemelo (<i>d</i> grande), preguntar «¿comiste o te inyectaste?»</li></ul></div>
+  </div>
+</section>
+
+<!-- 12 · Referencias (apoyo; no se presenta) -->
+<section class="slide" style="padding-top:56px">
+  <h2 style="margin-bottom:26px">Referencias</h2>
+  <div class="card w" style="font-size:22.5px; line-height:1.45; padding:30px 44px">
+    <p style="margin:0 0 10px">[3] Battelino, T., Danne, T., Bergenstal, R. M., et al. (2019). Clinical targets for continuous glucose monitoring data interpretation: recommendations from the International Consensus on Time in Range. <i>Diabetes Care</i>, 42(8), 1593–1603.</p>
+    <p style="margin:0 0 10px">[4] Deichmann, J., Bachmann, S., Burckhardt, M.-A., Pfister, M., Szinnai, G., &amp; Kaltenbach, H.-M. (2023). New model of glucose-insulin regulation characterizes effects of physical activity and facilitates personalized treatment evaluation in children and adults with type 1 diabetes. <i>PLoS Computational Biology</i>, 19(2), e1010289.</p>
+    <p style="margin:0 0 10px">[5] Swain, D. P., &amp; Leutholtz, B. C. (1997). Heart rate reserve is equivalent to %VO<sub>2</sub> reserve, not to %VO<sub>2</sub>max. <i>Medicine &amp; Science in Sports &amp; Exercise</i>, 29(3), 410–414. <span style="color:var(--ink2)">— frecuencia cardíaca → intensidad del ejercicio</span></p>
+    <p style="margin:0 0 10px">[6] Breton, M., &amp; Kovatchev, B. (2008). Analysis, modeling, and simulation of the accuracy of continuous glucose sensors. <i>Journal of Diabetes Science and Technology</i>, 2(5), 853–862. <span style="color:var(--ink2)">— ruido del sensor CGM</span></p>
+    <p style="margin:0 0 10px">[7] Xie, J. (2018). <i>Simglucose v0.2.1: a type 1 diabetes simulator implemented in Python</i>. github.com/jxx123/simglucose. <span style="color:var(--ink2)">— valores del ruido del sensor; personas UVA/Padova</span></p>
+    <p style="margin:0 0 10px">[8] Dalla Man, C., Micheletto, F., Lv, D., Breton, M., Kovatchev, B., &amp; Cobelli, C. (2014). The UVA/PADOVA type 1 diabetes simulator: new features. <i>Journal of Diabetes Science and Technology</i>, 8(1), 26–34. <span style="color:var(--ink2)">— contrarregulación por glucagón (mundo de prueba)</span></p>
+    <p style="margin:0 0 10px">[9] Visentin, R., et al. (2018). The UVA/Padova type 1 diabetes simulator goes from single meal to single day. <i>Journal of Diabetes Science and Technology</i>, 12(2), 273–281. <span style="color:var(--ink2)">— sensibilidad que varía en el día (mundo de prueba)</span></p>
+    <p style="margin:0 0 10px">[10] Frank, S., et al. (2018). Modeling the acute effects of exercise on insulin kinetics in type 1 diabetes. <i>Journal of Pharmacokinetics and Pharmacodynamics</i>. <span style="color:var(--ink2)">— absorción de insulina con ejercicio (mundo de prueba)</span></p>
+    <p style="margin:0">[11] Riddell, M. C., Gallen, I. W., Smart, C. E., et al. (2017). Exercise management in type 1 diabetes: a consensus statement. <i>The Lancet Diabetes &amp; Endocrinology</i>, 5(5), 377–390. <span style="color:var(--ink2)">— reglas de ejercicio de la calculadora</span></p>
   </div>
 </section>
 
