@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>P3 · Modelamiento y Resultados preliminares</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f4f4; --purple:#763481; --purple2:#87349c; --blue:#3a72a9; --ink:#222222; --ink2:#555555;
+          --lblue:#d6e3f1; --lpurple:#f2eaf4; --frame:#aec1d9; }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#888; }
+  body { font-family: "Inter", "DejaVu Sans", sans-serif; color: var(--ink); }
+  .slide { width:1920px; height:1080px; background:var(--bg); position:relative; overflow:hidden;
+           page-break-after: always; break-after: page; padding: 70px 110px 60px; }
+  .slide:last-child { page-break-after: auto; }
+  h1, h2, .serif { font-family: "Fraunces", "DejaVu Serif", Georgia, serif; font-weight:700; letter-spacing:-0.5px; }
+  h2 { font-size: 76px; line-height:1.05; margin: 10px 0 34px; text-align:center; }
+  .sub { text-align:center; font-size:30px; color:var(--ink2); margin:-20px 0 30px; }
+  .ref { position:absolute; left:52px; bottom:34px; color:var(--purple); font-size:22px; }
+  .row { display:flex; gap:40px; align-items:stretch; }
+  .col { display:flex; flex-direction:column; gap:22px; }
+  .card { border-radius:34px; padding:26px 34px; font-size:28px; line-height:1.3; }
+  .card b { font-weight:700; }
+  .card.p { background:var(--purple2); color:#fff; }
+  .card.b { background:var(--blue); color:#fff; }
+  .card.w { background:#fff; color:var(--ink); }
+  .card.lp { background:var(--lpurple); }
+  .card h3 { margin:0 0 8px; font-size:31px; }
+  .frame { background:var(--frame); border-radius:50px; padding:22px; }
+  .frame img { display:block; width:100%; background:#fff; border-radius:30px; padding:16px; }
+  .cap { text-align:center; font-weight:700; font-size:24px; margin-top:12px; }
+  .big { font-family:"Fraunces", serif; font-weight:700; font-size:96px; line-height:1; }
+  .tile { background:#fff; border-radius:34px; padding:44px 30px 38px; text-align:center; flex:1; }
+  .tile .lab { font-size:28px; color:var(--ink2); margin-top:12px; line-height:1.3; }
+  .tile .vs { font-size:27px; color:var(--ink2); margin-top:6px; }
+  .pill { display:inline-block; background:#fff; border-radius:40px; padding:18px 34px; font-size:29px; margin:8px; }
+  ul.clean { margin:0; padding-left:30px; } ul.clean li { margin:6px 0; }
+  /* portadas de sección (como en la P2) */
+  .divider { padding:0; display:flex; }
+  .divider .left { width:1293px; background:var(--purple); color:#fff; padding:0 130px; display:flex; flex-direction:column; justify-content:center; }
+  .divider .left h1 { font-size:110px; line-height:1.03; margin:0 0 40px; }
+  .divider .left p { font-size:34px; line-height:1.4; margin:0; opacity:.95; }
+  .divider .right { flex:1; background:var(--lblue); display:flex; align-items:center; justify-content:center; padding:60px; }
+  .flow { display:flex; align-items:center; justify-content:center; gap:16px; }
+  .step { background:var(--purple2); color:#fff; border-radius:30px; width:310px; height:250px; padding:20px 22px;
+          display:flex; flex-direction:column; justify-content:center; text-align:center; font-size:27px; line-height:1.3; }
+  .step b { font-size:33px; display:block; margin-bottom:8px; }
+  .arrow { font-size:46px; color:var(--ink); }
+  .formula { background:#fff; border-radius:34px; padding:34px 40px; font-size:37px; text-align:center; line-height:1.5; }
+  .formula .op { font-family:"Fraunces", serif; font-weight:700; color:var(--purple); }
+  .check { color:#2e7d4f; font-weight:700; } .cross { color:#b23a3a; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada de sección -->
+<section class="slide divider">
+  <div class="left">
+    <h1>Modelamiento</h1>
+    <p>Decidir sobre un simulador personalizado: un <b>gemelo digital</b> del paciente y un <b>control predictivo (MPC)</b> que prueba cada acción antes de recomendarla.</p>
+  </div>
+  <div class="right">
+    <div class="col" style="gap:26px; width:100%">
+      <div class="card b" style="text-align:center"><b>Gemelo digital</b><br>modelo de Deichmann et al. (2023)</div>
+      <div class="serif" style="text-align:center; font-size:60px; color:var(--ink)">+</div>
+      <div class="card p" style="text-align:center"><b>MPC</b><br>simula, compara y elige</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · El gemelo: Deichmann -->
+<section class="slide">
+  <h2>Gemelo digital: modelo de Deichmann</h2>
+  <div class="row" style="align-items:flex-start">
+    <div class="col" style="width:760px">
+      <div class="card w"><h3>Base fisiológica</h3>14 ecuaciones diferenciales: la glucosa sube con la <b>comida</b> y baja con la <b>insulina</b>, que llega desde la piel con <b>~1,5 h de retraso</b>.</div>
+      <div class="card w"><h3>Ejercicio</h3>Consumo de glucosa durante la sesión y <b>más sensibilidad a la insulina por horas</b> (hipoglicemia nocturna); agotamiento del glucógeno.</div>
+      <div class="card b"><h3 style="color:#fff">¿Por qué este modelo?</h3>Único <b>abierto</b>, <b>validado</b> y <b>con ejercicio</b>.<br>
+        <span style="font-size:24px">UVA/Padova: cerrado · simglucose: sin ejercicio (lo usamos para validar)</span></div>
+    </div>
+    <div style="flex:1">
+      <div class="frame"><img src="figuras/comida_insulina.png" alt="Glucosa tras una comida con y sin insulina"></div>
+      <div class="cap">Comida e insulina en el modelo (líneas verticales: comida e inyección)</div>
+    </div>
+  </div>
+  <div class="ref">[4]: Deichmann J, et al. New model of glucose-insulin regulation. PLoS Comput Biol (2023).</div>
+</section>
+
+<!-- 3 · Ajustes y personalización con evidencia -->
+<section class="slide">
+  <h2>Ajustes y personalización, con datos</h2>
+  <div class="row" style="align-items:center; margin-top:60px">
+    <div class="col" style="width:780px; gap:26px">
+      <div class="row" style="gap:18px">
+        <div class="card b" style="flex:1; font-size:25px"><b>Frecuencia cardíaca</b><br>→ intensidad del ejercicio</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Sensor CGM</b><br>retardo + ruido</div>
+      </div>
+      <div class="row" style="gap:18px">
+        <div class="card b" style="flex:1; font-size:25px"><b>Lápiz</b><br>bolos y basal fija</div>
+        <div class="card b" style="flex:1; font-size:25px"><b>Simulación por lotes</b><br>~0,1 s por decisión</div>
+      </div>
+      <div class="card w" style="font-size:29px">
+        <ul class="clean">
+          <li>Reproduce el código original: error <b>&lt; 0,1 mg/dL</b>.</li>
+          <li><b>Un día no basta</b> para personalizar: la sensibilidad a la insulina queda con 30 % de error; con 3 días, <b>10 %</b>.</li>
+          <li>Predecir un día entero a ciegas: 44 mg/dL (piso de los registros); <b>por eso el MPC pronostica a horas</b>, corrigiendo con el CGM.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="frame"><img src="figuras/pronostico.png" alt="Error del pronóstico frente a la persistencia"></div>
+      <div class="cap">El gemelo le gana a «la glucosa seguirá igual» en todos los horizontes</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · MPC -->
+<section class="slide">
+  <h2>MPC: decidir simulando</h2>
+  <div class="flow" style="margin-top:50px">
+    <div class="step"><b>1 · Evento</b>comida, revisión cada 30 min, ejercicio, alarma, dormir</div><div class="arrow">→</div>
+    <div class="step"><b>2 · Estimar</b>estado oculto con filtro de Kalman y el CGM</div><div class="arrow">→</div>
+    <div class="step"><b>3 · Escudo</b>descartar lo peligroso con reglas fijas</div><div class="arrow">→</div>
+    <div class="step"><b>4 · Simular</b>≤ 198 acciones × escenarios inciertos</div><div class="arrow">→</div>
+    <div class="step"><b>5 · Elegir</b>y explicar con la trayectoria prevista</div>
+  </div>
+  <div class="formula" style="margin:70px auto 0; width:1700px">
+    <span class="op">min</span>&nbsp; tiempo esperado sobre 180 mg/dL
+    &nbsp;&nbsp;<span class="op">sujeto a</span>&nbsp; tiempo esperado bajo 70 ≤ 4 %<br>
+    <span style="font-size:28px; color:var(--ink2)">certificado con una cota al 95 % sobre 200 escenarios · si nada certifica: la acción más segura, con aviso</span>
+  </div>
+  <div style="text-align:center; margin-top:56px">
+    <span class="pill"><b>Robusto:</b> error de la foto, absorción, ejercicio y parámetros</span>
+    <span class="pill"><b>Rápido:</b> mediana 0,1 s por decisión</span>
+    <span class="pill"><b>Explicable:</b> recomienda y muestra el riesgo</span>
+  </div>
+  <div class="ref">[3]: Metas basadas en Battelino T, et al. International Consensus on Time in Range. Diabetes Care (2019).</div>
+</section>
+
+<!-- 5 · Estrategia de solución (BPMN) -->
+<section class="slide" style="padding-top:50px">
+  <h2 style="margin-bottom:18px">Estrategia de solución</h2>
+  <svg width="1700" height="680" viewBox="0 0 1800 680" style="display:block; margin:0 auto" font-family="Inter, sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+      <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a72a9"/></marker>
+      <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#87349c"/></marker>
+    </defs>
+    <style>
+      .lane{stroke:none} .lt{font-size:24px;font-weight:700;fill:#763481}
+      .bx{fill:#fff;stroke:#3a72a9;stroke-width:2.5;rx:16}
+      .bk{fill:#fff;stroke:#222;stroke-width:2.5;rx:16}
+      .tt{font-size:23px;font-weight:700;fill:#3a72a9;text-anchor:middle}
+      .tk{font-size:23px;font-weight:700;fill:#222;text-anchor:middle}
+      .ts{font-size:19px;fill:#555;text-anchor:middle}
+      .ln{stroke:#3a72a9;stroke-width:2.5;fill:none;marker-end:url(#arb)}
+      .lk{stroke:#222;stroke-width:2.5;fill:none;marker-end:url(#ar)}
+      .lp{stroke:#87349c;stroke-width:2.5;fill:none;marker-end:url(#arp)}
+      .gw{fill:#fff;stroke:#3a72a9;stroke-width:2.5}
+      .gs{font-size:30px;fill:#3a72a9;text-anchor:middle;font-weight:700}
+      .lb{font-size:20px;font-weight:700;fill:#222}
+      .lbp{font-size:20px;font-weight:700;fill:#87349c}
+    </style>
+    <!-- carriles -->
+    <rect class="lane" x="0" y="0" width="1800" height="110" fill="#f2eaf4"/>
+    <rect class="lane" x="0" y="116" width="1800" height="120" fill="#f7f2f8"/>
+    <rect class="lane" x="0" y="242" width="1800" height="438" fill="#eaf1f8"/>
+    <text class="lt" transform="translate(38,55) rotate(-90)" text-anchor="middle">Paciente</text>
+    <text class="lt" transform="translate(38,176) rotate(-90)" text-anchor="middle">Datos</text>
+    <text class="lt" transform="translate(38,460) rotate(-90)" text-anchor="middle">Modelos</text>
+    <!-- paciente -->
+    <circle cx="110" cy="55" r="22" fill="#fff" stroke="#3a72a9" stroke-width="3"/>
+    <line class="lk" x1="132" y1="55" x2="160" y2="55"/>
+    <rect class="bk" x="160" y="18" width="330" height="76"/>
+    <text class="tk" x="325" y="50">Registra en la web</text><text class="ts" x="325" y="78">CGM, comidas, insulina, Strava</text>
+    <text class="ts" x="1560" y="62" style="text-anchor:end">Recibe estrategia y reporte</text>
+    <circle cx="1740" cy="55" r="24" fill="#fff" stroke="#87349c" stroke-width="6"/>
+    <!-- datos -->
+    <line class="lk" x1="325" y1="94" x2="325" y2="140"/>
+    <rect class="bk" x="190" y="140" width="270" height="76"/>
+    <text class="tk" x="325" y="173">1 · Recibir datos</text><text class="ts" x="325" y="200">vía la plataforma</text>
+    <line class="lk" x1="460" y1="178" x2="500" y2="178"/>
+    <rect class="bk" x="500" y="140" width="270" height="76"/>
+    <text class="tk" x="635" y="173">2 · Limpiar</text><text class="ts" x="635" y="200">solo días válidos</text>
+    <!-- modelos: gemelo -->
+    <line class="lk" x1="635" y1="216" x2="635" y2="262"/>
+    <rect class="bx" x="500" y="262" width="270" height="84"/>
+    <text class="tt" x="635" y="297">3 · Calibrar gemelo</text><text class="ts" x="635" y="326">Deichmann + 4 ajustes</text>
+    <line class="ln" x1="635" y1="346" x2="635" y2="386"/>
+    <polygon class="gw" points="635,386 669,420 635,454 601,420"/><text class="gs" x="635" y="431">×</text>
+    <text class="lb" x="635" y="490" text-anchor="middle">¿Pronostica mejor que</text>
+    <text class="lb" x="635" y="514" text-anchor="middle">«seguirá igual»?</text>
+    <path class="lp" d="M601,420 H440 V304 H500"/>
+    <text class="lbp" x="300" y="398">no: corregir</text><text class="lbp" x="300" y="422">el ajuste (D11)</text>
+    <line class="ln" x1="669" y1="420" x2="770" y2="420"/><text class="lb" x="705" y="408">sí</text>
+    <!-- paralelo -->
+    <polygon class="gw" points="804,386 838,420 804,454 770,420"/><text class="gs" x="804" y="431">+</text>
+    <path class="ln" d="M804,386 V305 H870" style="stroke-dasharray:8 6"/>
+    <line class="ln" x1="838" y1="420" x2="870" y2="420"/>
+    <path class="ln" d="M804,454 V555 H870"/>
+    <rect class="bx" x="870" y="270" width="300" height="70" style="stroke-dasharray:8 6"/>
+    <text class="tt" x="1020" y="300">RL</text><text class="ts" x="1020" y="326">extensión condicional</text>
+    <rect class="bx" x="870" y="385" width="300" height="70"/>
+    <text class="tt" x="1020" y="415">Calculadora</text><text class="ts" x="1020" y="441">línea base clínica</text>
+    <rect class="bx" x="870" y="520" width="300" height="70" style="stroke:#87349c;stroke-width:3.5"/>
+    <text class="tt" x="1020" y="550" style="fill:#87349c">MPC</text><text class="ts" x="1020" y="576">estrategia principal</text>
+    <path class="ln" d="M1170,305 H1238 V386" style="stroke-dasharray:8 6"/>
+    <line class="ln" x1="1170" y1="420" x2="1204" y2="420"/>
+    <path class="ln" d="M1170,555 H1238 V454"/>
+    <polygon class="gw" points="1238,386 1272,420 1238,454 1204,420"/><text class="gs" x="1238" y="431">+</text>
+    <!-- validar -->
+    <line class="ln" x1="1272" y1="420" x2="1300" y2="420"/>
+    <rect class="bx" x="1300" y="372" width="260" height="96"/>
+    <text class="tt" x="1430" y="402">4 · Validar</text><text class="ts" x="1430" y="428">mundo de prueba ·</text><text class="ts" x="1430" y="452">práctica · UVA/Padova</text>
+    <line class="ln" x1="1560" y1="420" x2="1606" y2="420"/>
+    <polygon class="gw" points="1640,386 1674,420 1640,454 1606,420"/><text class="gs" x="1640" y="431">×</text>
+    <text class="lb" x="1625" y="492" text-anchor="end">¿Más TIR sin más</text><text class="lb" x="1625" y="516" text-anchor="end">hipoglicemia?</text>
+    <!-- sí: entregar -->
+    <line class="ln" x1="1640" y1="386" x2="1640" y2="336"/><text class="lb" x="1652" y="370">sí</text>
+    <rect class="bx" x="1540" y="262" width="240" height="74"/>
+    <text class="tt" x="1660" y="292">5 · Entregar</text><text class="ts" x="1660" y="318">estrategia y reporte</text>
+    <line class="lk" x1="1740" y1="262" x2="1740" y2="81"/>
+    <!-- no: ajustar controlador -->
+    <path class="lp" d="M1640,454 V585 H1560"/><text class="lbp" x="1652" y="530">no</text>
+    <rect x="1300" y="548" width="260" height="74" rx="16" fill="#fff" stroke="#87349c" stroke-width="2.5"/>
+    <text class="tk" x="1430" y="578" style="fill:#87349c">Ajustar controlador</text><text class="ts" x="1430" y="604">ε → TBR → presupuestos</text>
+    <path class="lp" d="M1300,605 H1262 V650 H1020 V592"/>
+  </svg>
+  <div style="text-align:center; font-size:23px; color:var(--ink2); margin-top:6px">«×»: decisión · «+»: tareas en paralelo · línea punteada: extensión · morado: el ciclo que recorrimos con el MPC</div>
+</section>
+
+<!-- 6 · Portada de sección -->
+<section class="slide divider">
+  <div class="left">
+    <h1>Resultados preliminares</h1>
+    <p>Cada decisión del MPC se tomó con un experimento, contra la calculadora en <b>los mismos días</b> y confirmada en <b>días nuevos</b>.</p>
+  </div>
+  <div class="right">
+    <div class="col" style="gap:22px; width:100%; font-size:28px">
+      <div class="card w"><b>6 pacientes virtuales</b><br>5 niños + HUPA-0027</div>
+      <div class="card w"><b>Paciente «real» ≠ gemelo</b><br>glucagón, sensibilidad variable, sensor más ruidoso</div>
+      <div class="card w"><b>Todo en simulación</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Historia del MPC -->
+<section class="slide">
+  <h2>Cada cambio, justificado con datos</h2>
+  <div class="frame" style="width:1380px; margin:0 auto"><img src="figuras/historia.png" alt="Versiones del MPC contra la calculadora"></div>
+  <div class="row" style="gap:24px; margin-top:24px; justify-content:center">
+    <div class="card lp" style="font-size:25px; width:520px"><b>1 → 2:</b> la restricción original era demasiado prudente; pasamos a la meta clínica (tiempo bajo 70)</div>
+    <div class="card lp" style="font-size:25px; width:470px"><b>3:</b> con topes de inyecciones e ingestas: mismo TIR, ~8 veces menos hipoglicemia</div>
+    <div class="card lp" style="font-size:25px; width:470px"><b>4:</b> presupuestos diarios de hipoglicemia y rescates: <b>gana en TIR y en hipoglicemia</b></div>
+  </div>
+</section>
+
+<!-- 8 · Oráculo y ablaciones -->
+<section class="slide">
+  <h2>¿Fallaba el modelo o el controlador?</h2>
+  <div class="row" style="align-items:center">
+    <div style="width:880px">
+      <div class="frame"><img src="figuras/oraculo.png" alt="Gemelo oráculo"></div>
+      <div class="cap">Gemelo oráculo: le damos al MPC el paciente exacto</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card b"><h3 style="color:#fff">El modelo no era el límite</h3>Con el modelo perfecto, el TIR casi no sube (72 → 74 %). Cambiar Deichmann por otro modelo <b>no habría ayudado</b>.</div>
+      <div class="card p"><h3 style="color:#fff">El límite era el controlador</h3>Las variantes de a una que más TIR ganan lo pagan con <b>6 a 10 rescates al día</b> (la calculadora, ~5).</div>
+      <div class="card w"><b>Decisión:</b> agregar un <b>presupuesto de rescates</b> (≤ 3 al día) y uno diario de hipoglicemia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Ajuste actual -->
+<section class="slide">
+  <h2 style="margin-top:40px">Ajuste actual del MPC (R1)</h2>
+  <div class="sub">300 días · 6 pacientes virtuales · mismos días que la calculadora · en simulación</div>
+  <div class="row" style="gap:30px">
+    <div class="tile"><div class="big" style="color:var(--purple2)">+2,5</div><div class="lab">puntos de tiempo en rango<br><b>IC 95 %: +0,5 a +4,7</b></div></div>
+    <div class="tile"><div class="big" style="color:var(--purple2)">2,7 %</div><div class="vs">calculadora: 4,6 %</div><div class="lab">tiempo bajo 70<br>(meta ≤ 4 %)</div></div>
+    <div class="tile"><div class="big" style="color:var(--purple2)">3,6</div><div class="vs">calculadora: 5,0</div><div class="lab">rescates al día</div></div>
+    <div class="tile"><div class="big" style="color:var(--purple2)">3 / 6</div><div class="vs">calculadora: 0 / 6</div><div class="lab">pacientes cumplen<br>todo el criterio*</div></div>
+  </div>
+  <div class="row" style="gap:30px; margin-top:44px">
+    <div class="card b" style="flex:1; font-size:28px"><b>Otro modelo de paciente</b> (UVA/Padova, 10 adultos, gemelo ajustado con 28 días de historial): el MPC gana <b>+3,8 puntos</b> [+0,8; +8,2] a la calculadora titulada. <i>(Versión anterior; R1 con UVA/Padova: en curso)</i></div>
+    <div class="card w" style="flex:1; font-size:28px"><b>Limitaciones:</b> ganancia modesta; aún ~9 ingestas al día; el límite de hipoglicemia hay que titularlo con el médico; todo en simulación.</div>
+  </div>
+  <div class="ref" style="color:var(--ink2); font-size:20px">*Criterio del informe por paciente: ≤ 4 % bajo 70, ≤ 1 % bajo 54, ≤ 25 % sobre 180, y más TIR que la calculadora sin más hipoglicemia.</div>
+</section>
+
+<!-- 10 · Próximos pasos -->
+<section class="slide">
+  <h2>Próximos pasos</h2>
+  <div class="row" style="gap:36px; margin-top:20px">
+    <div class="card p" style="flex:1; min-height:520px"><h3 style="color:#fff; font-size:36px">MPC</h3>
+      <ul class="clean"><li>Unificar los presupuestos (hipoglicemia, rescates, inyecciones, ingestas) en un <b>MDP con restricciones</b></li><li>Anticipar las comidas típicas</li><li>Elegir los límites en días de ajuste, con el médico</li></ul></div>
+    <div class="card b" style="flex:1; min-height:520px"><h3 style="color:#fff; font-size:36px">Gemelo de Deichmann</h3>
+      <ul class="clean"><li>Sensibilidad a la insulina confiable <b>para dosificar</b></li><li>Probar la contrarregulación (glucagón) en el gemelo</li><li>Filtro de Kalman ajustado a cada paciente <i>(en curso)</i></li></ul></div>
+    <div class="card w" style="flex:1; min-height:520px"><h3 style="font-size:36px">Datos y validación</h3>
+      <ul class="clean"><li>Datos del <b>Paciente 1</b> (comidas, peso y ejercicio con FC)</li><li>R1 «como en la práctica» y con UVA/Padova <i>(en curso)</i></li><li>RL solo si el MPC queda validado</li></ul></div>
+  </div>
+</section>
+
+</body>
+</html>

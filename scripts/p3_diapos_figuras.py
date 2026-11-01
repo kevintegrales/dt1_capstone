@@ -1,0 +1,188 @@
+"""Figuras para las diapositivas de la P3 (docs/resumen_p3/presentacion/figuras/), con los colores de la P2.
+
+Uso:  python scripts/p3_diapos_figuras.py
+
+Colores: MPC = morado, gemelo/modelo = azul, referencias (calculadora, persistencia) = gris.
+Números: resultados_plataforma_ventana2.md (secc. 4), mpc_explicado.md (secc. 9) e
+informe_experimentos_mpc.md (secc. 3 y 5). Siguiendo las críticas del profesor, cada figura dice
+cuántos pacientes y días, si son días nunca usados para decidir, y muestra IC 95 % cuando existe.
+"""
+
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import matplotlib  # noqa: E402
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+
+from t1dsim import default_params  # noqa: E402
+from t1dsim.simulator import Simulator  # noqa: E402
+
+OUT = Path(__file__).resolve().parent.parent / "docs" / "resumen_p3" / "presentacion" / "figuras"
+
+PURPLE = "#87349c"     # MPC (como en la P2)
+PURPLE_D = "#763481"
+BLUE = "#3a72a9"       # gemelo / modelo (como en la P2)
+GRAY = "#9b9b9b"       # referencias: calculadora, persistencia
+GRAY_D = "#6b6b6b"
+INK = "#222222"
+INK2 = "#555555"
+GRID = "#e6e6e6"
+MEAL = "#c0504d"       # comida (marcador de evento)
+RANGE = "#e9f0e6"
+HYPO = "#f6e3e3"
+
+
+def setup():
+    plt.rcParams.update({
+        "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white",
+        "font.family": "Inter", "font.size": 14, "axes.titlesize": 15, "axes.titleweight": "bold",
+        "axes.titlecolor": INK, "axes.labelcolor": INK2, "axes.labelsize": 14, "xtick.color": INK2,
+        "ytick.color": INK2, "xtick.labelsize": 13, "ytick.labelsize": 13, "axes.edgecolor": GRID,
+        "axes.grid": True, "grid.color": GRID, "axes.spines.top": False, "axes.spines.right": False,
+        "legend.frameon": False, "legend.fontsize": 13, "lines.linewidth": 3.2, "lines.solid_capstyle": "round",
+        "savefig.dpi": 170, "savefig.bbox": "tight", "text.color": INK,
+    })
+
+
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / name)
+    plt.close(fig)
+    print("  ", name)
+
+
+def note(fig, text):
+    fig.text(0.01, -0.06, text, fontsize=11.5, color=INK2, ha="left", va="top")
+
+
+def fig_comida_insulina():
+    n, tod0, t0 = 420, 12 * 60, 30
+    out = {}
+    for key, ev in {"sin": [("m", t0, 60)], "con": [("m", t0, 60), ("b", t0, 4)],
+                    "pre": [("m", t0, 60), ("b", t0 - 20, 4)]}.items():
+        sim = Simulator(default_params(), horizon=n, tod0=tod0)
+        for k, t, q in ev:
+            (sim.add_meal if k == "m" else sim.add_bolus)(t, q)
+        sim.advance(n)
+        out[key] = sim.G_hist[0]
+    t = np.arange(n + 1)
+    fig, ax = plt.subplots(figsize=(8.4, 4.3))
+    ax.axhspan(70, 180, color=RANGE, lw=0, zorder=0)
+    ax.text(n - 6, 74, "rango 70–180 mg/dL", ha="right", color=INK2, fontsize=12)
+    ax.plot(t, out["sin"], color=GRAY, label="60 g sin insulina")
+    ax.plot(t, out["con"], color=BLUE, label="60 g + 4 U al comer")
+    ax.plot(t, out["pre"], color=BLUE, ls=(0, (2, 1.5)), lw=2.6, label="60 g + 4 U, 20 min antes")
+    ax.axvline(t0, color=MEAL, lw=2.4)
+    ax.axvline(t0 - 20, color=BLUE, lw=1.8, ls=(0, (3, 2)))
+    ax.text(t0 + 5, 274, "comida", fontsize=12.5, color=INK2, va="top")
+    ax.text(t0 - 24, 274, "prebolo", fontsize=12.5, color=INK2, va="top", ha="right")
+    ax.set_ylim(40, 280)
+    ticks = np.arange(0, n + 1, 120)
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([f"{(tod0 + x) // 60}:00" for x in ticks])
+    ax.set_xlim(-25, n)
+    ax.set_ylabel("glucosa [mg/dL]")
+    ax.legend(loc="upper right")
+    note(fig, "Simulación con el modelo de Deichmann (paciente estándar). Líneas verticales: comida (roja) e inyección (azul).")
+    save(fig, "comida_insulina.png")
+
+
+def fig_pronostico():
+    """Ventana 2 de HUPA-0027: 90 días nunca usados para decidir nada."""
+    h = ["30 min", "1 h", "2 h", "4 h"]
+    pers = [19.3, 31.2, 44.8, 57.4]
+    gem = [16.7, 28.5, 39.5, 45.5]
+    x = np.arange(4)
+    fig, ax = plt.subplots(figsize=(7.6, 4.3))
+    ax.bar(x - 0.2, pers, 0.38, color=GRAY, label="persistencia («seguirá igual»)", edgecolor="white", lw=2)
+    ax.bar(x + 0.2, gem, 0.38, color=BLUE, label="gemelo + filtro de Kalman", edgecolor="white", lw=2)
+    for xi, a, b in zip(x, pers, gem):
+        ax.text(xi - 0.2, a + 1, f"{a:.0f}", ha="center", fontsize=13, color=INK2)
+        ax.text(xi + 0.2, b + 1, f"{b:.0f}", ha="center", fontsize=13, color=INK, fontweight="bold")
+    ax.set_xticks(x)
+    ax.set_xticklabels(h)
+    ax.set_xlabel("horizonte del pronóstico")
+    ax.set_ylabel("error típico, RMSD [mg/dL]")
+    ax.set_ylim(0, 66)
+    ax.grid(axis="x", visible=False)
+    ax.legend(loc="upper left")
+    note(fig, "Datos reales HUPA-0027 (CC BY 4.0): 90 días nunca usados para elegir el modelo ni el filtro. Menos es mejor.")
+    save(fig, "pronostico.png")
+
+
+def fig_historia():
+    """Cada versión del MPC contra la calculadora en los mismos días."""
+    rows = [  # etiqueta, TIR calc, TIR MPC, TBR calc, TBR MPC, IC del ΔTIR (o None)
+        ("1. ε = 5 % (Propuesta)", 72.5, 55.2, 4.4, 0.2, None),
+        ("2. Restricción en TBR ≤ 4 %", 72.5, 71.2, 4.4, 0.7, None),
+        ("3. + stock (60 días nuevos)", 71.6, 71.9, 4.6, 0.6, (-2.2, 2.7)),
+        ("4. R1: presupuestos (300 días)", 71.2, 73.7, 4.6, 2.7, (0.5, 4.7)),
+    ][::-1]
+    y = np.arange(len(rows))
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.4), sharey=True, gridspec_kw=dict(width_ratios=[1.55, 1]))
+    for ax, (ic, im), title in [(axes[0], (1, 2), "Tiempo en rango 70–180 [%]  (más es mejor)"),
+                                (axes[1], (3, 4), "Tiempo bajo 70 [%]  (meta ≤ 4)")]:
+        for yi, r in zip(y, rows):
+            ax.plot([r[ic], r[im]], [yi, yi], color=GRID, lw=6, zorder=1)
+        ax.scatter([r[ic] for r in rows], y, s=150, marker="s", color=GRAY, zorder=3, edgecolor="white", lw=2,
+                   label="calculadora (mismos días)")
+        ax.scatter([r[im] for r in rows], y, s=170, color=PURPLE, zorder=3, edgecolor="white", lw=2, label="MPC")
+        ax.set_title(title, loc="left")
+        ax.grid(axis="y", visible=False)
+    axes[0].set_xlim(52, 80.5)
+    for yi, r in zip(y, rows):
+        d = r[2] - r[1]
+        txt = f"Δ {d:+.1f}".replace(".", ",")
+        if r[5]:
+            txt += f"\n[{r[5][0]:+.1f}; {r[5][1]:+.1f}]".replace(".", ",")
+        axes[0].text(76.3, yi, txt, va="center", fontsize=12, color=INK, fontweight="bold" if r[5] else "normal")
+    axes[1].set_xlim(0, 5.3)
+    axes[1].axvspan(4, 5.3, color=HYPO, lw=0, zorder=0)
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([r[0] for r in rows])
+    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 0.99), ncol=2)
+    note(fig, "En simulación: 6 pacientes virtuales (5 niños + HUPA-0027) en el mundo de prueba. Δ = diferencia pareada de TIR; "
+              "entre corchetes, IC 95 % (bootstrap por paciente).")
+    save(fig, "historia.png")
+
+
+def fig_oraculo():
+    lab = ["MPC\nactual", "+ modelo\nexacto", "+ comidas y\nejercicio exactos", "+ sin\nincertidumbre"]
+    v = [72.1, 71.9, 73.5, 73.7]
+    fig, ax = plt.subplots(figsize=(7.2, 4.3))
+    ax.bar(range(4), [x - 60 for x in v], bottom=60, color=PURPLE, width=0.6, edgecolor="white", lw=2)
+    ax.axhline(72.8, color=GRAY_D, lw=2.4, ls=(0, (5, 3)))
+    ax.text(-0.35, 73.15, "calculadora: 72,8 %", ha="left", va="bottom", fontsize=12.5, color=INK2)
+    for i, x in enumerate(v):
+        ax.text(i, x - 3, f"{x:.1f}".replace(".", ","), ha="center", fontsize=14, color="white", fontweight="bold")
+    ax.set_xticks(range(4))
+    ax.set_xticklabels(lab, fontsize=12)
+    ax.set_ylim(60, 77)
+    ax.set_ylabel("TIR del MPC [%]")
+    ax.grid(axis="x", visible=False)
+    note(fig, "Gemelo oráculo: 30 días, 6 pacientes virtuales, en simulación.")
+    save(fig, "oraculo.png")
+
+
+def fig_r1_pacientes():
+    """No se tiene el detalle por paciente en los documentos: se muestra solo lo agregado (ver informe)."""
+
+
+def main():
+    setup()
+    fig_comida_insulina()
+    fig_pronostico()
+    fig_historia()
+    fig_oraculo()
+
+
+if __name__ == "__main__":
+    main()
