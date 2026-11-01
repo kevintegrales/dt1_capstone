@@ -1,6 +1,6 @@
 # El gemelo de Deichmann frente a personas UVA/Padova
 
-> Generado por `scripts/uva_gemelo.py` (6 min en esta corrida). No editar a mano. Todos los datos son simulados.
+> Generado por `scripts/uva_gemelo.py` (10 min en esta corrida). No editar a mano. Todos los datos son simulados.
 
 Personas: 15 pacientes del simulador UVA/Padova 2008 (versión abierta *simglucose*): 5 niños, 5 adolescentes, 5 adultos. Sin ejercicio (ese modelo no lo tiene). Protocolo de la validación «como en la práctica» (M27–M28): terapia titulada, historial de 28 días y gemelo ajustado solo con ese historial.
 
@@ -116,6 +116,9 @@ Desde el equilibrio con la basal: una comida de 50 g sin bolo, o un bolo de 0,05
 | calc inteligente (3 lecturas) | 75.9 | 1.39 (10.1) | 0.16 | 22.7 | 5.3 | 15.4 | 1.0 (3) | 1.2 | 3.6 (6) |
 | MPC R1 realista (3 lecturas) | 81.0 | 3.65 (7.1) | 0.63 | 15.4 | 4.5 | 27.9 | 2.2 (4) | 5.2 | 5.2 (6) |
 | MPC conservadora realista (3 lecturas) | 84.1 | 2.37 (6.6) | 0.34 | 13.5 | 3.3 | 23.9 | 1.5 (3) | 4.5 | 5.1 (6) |
+| MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2 | 84.8 | 2.56 (5.8) | 0.34 | 12.7 | 2.9 | 24.1 | 1.8 (4) | 3.8 | 5.0 (6) |
+| MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 3 | 84.1 | 2.40 (6.6) | 0.34 | 13.5 | 3.3 | 23.9 | 1.5 (3) | 4.5 | 5.1 (6) |
+| MPC realista · sin presupuesto TBR · rescates ≤ 2 · colaciones ≤ 3 | 84.1 | 2.37 (6.6) | 0.34 | 13.5 | 3.3 | 23.9 | 1.5 (3) | 4.5 | 5.1 (6) |
 
 **MPC ajuste actual contra cada estrategia** (diferencia por persona, mismos días; media e IC 95 % por bootstrap sobre las personas):
 

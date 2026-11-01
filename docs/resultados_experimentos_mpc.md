@@ -1,6 +1,6 @@
 # Experimentos del MPC: oráculo, stock y variantes
 
-> Generado por `scripts/mpc_experiments.py` (6 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
+> Generado por `scripts/mpc_experiments.py` (31 min en esta corrida, 4 procesos). Datos de cada simulación en `docs/experimentos_mpc/runs.csv`. No editar a mano.
 
 Mundo de prueba y pacientes: los de `docs/resultados_mpc.md` (5 niños y HUPA-0027; glucagón, sensibilidad intradiaria, absorción acelerada por el ejercicio, residuo anaeróbico y sensor más ruidoso). Cada día es el mismo para todas las estrategias, así que las diferencias se calculan **pareadas por día** (IC 95 % bootstrap). «Cumplen» = pacientes con el criterio del Informe 5.4 (TBR < 70 ≤ 4 %, < 54 ≤ 1 %, TAR ≤ 25 % y más TIR que la calculadora de referencia sin más TBR < 70). «Stock» = ≤ 8 bolos al día contando los de comida y ≤ 4 ingestas extra (una guardada para un rescate; los rescates nunca se bloquean): ≤ 7 ingestas con las 3 comidas.
 

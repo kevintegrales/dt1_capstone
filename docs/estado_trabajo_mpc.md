@@ -71,7 +71,20 @@ Hay un intercambio claro entre TIR y rescates.
 
 **Candidata por defecto: conservadora realista con 3 lecturas.** Cumple los topes en los dos mundos.
 
-## Pendiente
+## M33: criterios unificados (resumen en `docs/resultados_mpc_final.md`)
+
+Las estrategias con nombre están en `mpc/presets.py`. `scripts/mpc_resumen_final.py` las compara en los dos mundos
+con los mismos criterios.
+
+**Mejor MPC hoy: «MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2».** Es la conservadora
+realista con ≤ 2 colaciones. Mira 5 h hacia adelante (de noche, hasta las 7:00) y tolera ≤ 4 % bajo 70 por decisión.
+
+- **Mundo de Deichmann:** TIR 66,6 %, igual a las reglas 500/1800. Deja 1,4 % bajo 70 (las reglas, 3,1 %) y hace
+  1,6 rescates al día (las reglas, 3,8).
+- **UVA/Padova:** TIR 84,8 %, +5,2 puntos sobre las reglas 500/1800 (IC +2,5 a +8,5). Hace 1,8 rescates y 2
+  colaciones al día.
+
+
 
 - Elegir con el usuario el ajuste por defecto: R1 contra la versión conservadora, que es TBR ≤ 4 % por decisión, sin
   presupuesto diario de TBR ni alarma menos sensible, más stock y rescates. Luego actualizar `CURRENT_*`.
