@@ -191,11 +191,14 @@ def test_rescue_budget_tightens_after_rescues():
     assert s.rescue_limit(300, 300) < fresh
 
 
-def test_current_tuning_is_the_confirmed_variant():
+def test_current_tuning_is_the_confirmed_variant(monkeypatch):
     """El ajuste actual (CURRENT_*) es la variante «R1 + rescates ≤ 3» confirmada en 300 días."""
-    import sys
     from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+    import numba
+    # el script fija NUMBA_NUM_THREADS al importarse: se deja el valor actual para no romper las demás pruebas
+    monkeypatch.setenv("NUMBA_NUM_THREADS", str(numba.config.NUMBA_NUM_THREADS))
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parent.parent / "scripts"))
     from mpc_experiments import rescue_specs
     from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY
     sp = next(s for s in rescue_specs() if s["name"] == "R1 + rescates ≤ 3")
