@@ -51,6 +51,26 @@ Todas las opciones nuevas vienen **apagadas por defecto**: las evaluaciones ante
   - el «R1 realista, 3 lecturas» logra 69,3 % y 2,3 rescates;
   - la «conservadora realista, 3 lecturas» es la única que cumple todos los topes: 66,8 % y 1,5 rescates.
 
+## Resultado de M32 (ya terminado)
+
+**Mundo de Deichmann, 300 días** (topes: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día):
+
+- Calculadora inteligente (3 lecturas): TIR 69,5 %, 3,5 % bajo 70 y 2,3 rescates al día.
+- R1 realista (3 lecturas): 68,7 %, 2,5 % y 2,1 rescates.
+- Conservadora realista (3 lecturas): 66,3 %, 1,2 % y 1,4 rescates. Es la única que cumple todos los topes.
+- R1 con la alarma normal: 72,7 %, 0,7 % y 3,2 rescates.
+
+Hay un intercambio claro entre TIR y rescates.
+
+**UVA/Padova, 15 personas, 150 días:**
+
+- Conservadora realista: TIR 84,1 %, 2,4 % bajo 70 y 1,5 rescates al día.
+- Reglas 500/1800: 79,6 %, 1,5 % y 2,2 rescates.
+- Calculadora inteligente: 75,9 % y 1,0 rescate.
+- R1 realista: 81,0 %, con 3,65 % bajo 70 (demasiado).
+
+**Candidata por defecto: conservadora realista con 3 lecturas.** Cumple los topes en los dos mundos.
+
 ## Pendiente
 
 - Elegir con el usuario el ajuste por defecto: R1 contra la versión conservadora, que es TBR ≤ 4 % por decisión, sin
