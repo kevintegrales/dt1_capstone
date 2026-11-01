@@ -248,12 +248,25 @@ def strategies(prep, extra):
     }
 
 
+def preset_strategy(prep, extra, name):
+    """Una estrategia de mpc/presets.py (M33) por su nombre: las de la grilla, por ejemplo."""
+    from mpc.presets import PRESETS, grid_presets
+    p = {**PRESETS, **{g.name: g for g in grid_presets()}}[name]
+    twin = prep.twin
+    if p.kind == "mpc":
+        return MPCStrategy(twin.with_calc(replace(twin.calc, **p.calc_over)), cfg=p.mpc_config(), safety=p.safety)
+    source = {"inteligente": extra["smart_calc"], "reglas_1800": prep.calculators[RULES],
+              "reglas_1500": prep.calculators[RULES_1500], "calibrada_stock": extra["stock_calc"]}[p.calc_source]
+    return CalculatorStrategy(prep.person.patient(replace(source, **p.calc_over)), safety=p.safety)
+
+
 def loop_task(task):
     prep, extra, day, name = task
     person = prep.person
     seed = EVALUATION_SEED + 1000 * person.index + day   # los mismos días que la validación práctica (--uva)
     plan = practice_day(person, "none", seed, PracticeSettings())
-    strat = strategies(prep, extra)[name]
+    table = strategies(prep, extra)
+    strat = table[name] if name in table else preset_strategy(prep, extra, name)
     o = run_practice_day(person, strat, plan, PracticeSettings())
     m = o.metrics
     return {"persona": person.name, "grupo": group_of(person), "dia": day, "seed": seed, "estrategia": name,
@@ -292,6 +305,7 @@ def main():
     ap.add_argument("--minutos", type=float, default=60.0, help="tiempo máximo del lazo cerrado")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--personas", type=int, default=None, help="solo las primeras N de cada grupo (prueba)")
+    ap.add_argument("--presets", default="", help="estrategias extra de mpc/presets.py, separadas por «;»")
     args = ap.parse_args()
     t0 = time.time()
     names = [n for g in args.grupos.split(",") for n in GROUPS[g][:args.personas]]
@@ -319,7 +333,8 @@ def main():
         lite = [(replace(prep, history=None), {"stock_calc": extra["stock_calc"], "smart_calc": smart[prep.person.name]})
                 for prep, extra in prepared]
         tasks = [(prep, extra, day, name) for day in range(args.dias) for prep, extra in lite
-                 for name in STRATEGIES if (prep.person.name, day, name) not in done]
+                 for name in list(STRATEGIES) + [n for n in args.presets.split(";") if n]
+                 if (prep.person.name, day, name) not in done]
         deadline = t0 + 60 * args.minutos
         log(f"lazo cerrado: {len(tasks)} simulaciones")
         futs = [pool.submit(loop_task, t) for t in tasks]

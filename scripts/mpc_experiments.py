@@ -201,6 +201,37 @@ def realistic_confirm_specs(R, top):
     return calcs + [r[3] for r in ranked_[:top]]
 
 
+# Grilla M33 (mpc/presets.py): presupuesto diario de TBR × rescates × colaciones, todas con 3 lecturas y topes realistas.
+def preset_spec(p):
+    from dataclasses import asdict
+    if p.kind == "calc":
+        source = {"inteligente": "smart3", "calibrada_stock": "nominal", "reglas_1800": "rules_1800",
+                  "reglas_1500": "rules_1500"}.get(p.calc_source, "nominal")
+        return spec(p.name, "calc", safety=asdict(p.safety), calc=source, calc_over=p.calc_over)
+    return spec(p.name, cfg=p.cfg, safety=asdict(p.safety), calc_over=p.calc_over)
+
+
+def grid_specs():
+    from mpc.presets import PRESETS, grid_presets
+    return [preset_spec(PRESETS["Calculadora inteligente"])] + [preset_spec(p) for p in grid_presets()]
+
+
+def grid_ok(sp, st):
+    caps = sp["safety"]
+    return (st["hypo_ok"] and st["resc"] <= REAL_RESCUES and st["iny"] <= caps.get("max_injections_stock", 6)
+            and st["ing"] - st["resc"] <= caps.get("max_snacks_per_day", 3))
+
+
+def grid_confirm_specs(R, top):
+    ranked_ = []
+    for sp in grid_specs()[1:]:
+        st = summarize(R.select("grilla", sp["name"]), None)
+        if st:
+            ranked_.append((not grid_ok(sp, st), -st["tir"], sp["name"], sp))
+    ranked_.sort(key=lambda x: x[:3])
+    return grid_specs()[:1] + [r[3] for r in ranked_[:top]]
+
+
 def rescue_ranked(R):
     """Variantes de la etapa de rescates: primero las que cumplen hipoglicemia y ≤ 4 rescates al día en promedio
     (y en al menos 3 de cada 4 días); luego por ΔTIR pareado contra la calculadora con stock y la regla inteligente."""
@@ -609,6 +640,12 @@ def main():
             if args.solo:   # también variantes que no quedaron entre las primeras de la búsqueda
                 specs += [sp for sp in realistic_specs() if sp["name"] in args.solo.split(";") and sp not in specs]
             R.run("realista_conf", specs, EVAL_BASE, args.dias, patients, "realista, confirmación")
+        if "grilla" in etapas:
+            if "smart3|0" not in R.calib:
+                R.calibrations([("smart3", k, REAL_STOCK, 0, f"smart3|{k}") for k in patients])
+            R.run("grilla", grid_specs(), TUNE_BASE, args.dias_busqueda, patients, "grilla, búsqueda")
+            R.run("grilla_conf", grid_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
+                  "grilla, confirmación")
         if "rescates" in etapas or "rescates_conf" in etapas:
             R.run("rescates_conf", rescue_confirm_specs(R, args.top_rescates), EVAL_BASE, args.dias, patients,
                   "rescates, confirmación")

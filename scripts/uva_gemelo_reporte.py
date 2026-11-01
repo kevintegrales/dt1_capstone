@@ -134,6 +134,8 @@ def shared_days(runs):
 
 def loop_section(runs):
     runs = shared_days(runs)
+    extra = [n for n in dict.fromkeys(r["estrategia"] for r in runs) if n not in STRATEGIES]
+    names = list(STRATEGIES) + extra
     persons = sorted({r["persona"] for r in runs})
     days = len({(r["persona"], r["dia"]) for r in runs})
     table = per_person(runs)
@@ -143,7 +145,7 @@ def loop_section(runs):
              "| Estrategia | TIR [%] | Bajo 70 [%] (peor persona) | Bajo 54 [%] | Sobre 180 [%] | Sobre 250 [%] | "
              "Insulina [U/día] | Rescates/día (p90) | Ingestas extra/día | Inyecciones/día (máx.) |",
              "|---|---|---|---|---|---|---|---|---|---|"]
-    for s in STRATEGIES:
+    for s in names:
         rows = [r for r in runs if r["estrategia"] == s]
         if not rows:
             continue
