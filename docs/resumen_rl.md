@@ -56,6 +56,10 @@ alcanzaron 5 de 30.
   la cohorte (72,7 %) con un peor paciente mejor (4,6 %); en pacientes nuevos empata con el mejor MPC en TIR (+1,3) y
   le gana mucho en niños poco sensibles (+8,9), pero cumple la meta de hipoglicemia en el 75 % de los pacientes
   contra el 98 % del MPC. Detalle en `resultados_rl.md` §7.
+- **Recompensa de riesgo de Kovatchev** (ablación v1-K, igual a la v1 salvo la recompensa): el mismo TIR (73,9 %) pero
+  casi el doble de tiempo bajo 70 (5,4 % contra 2,9 % en la cohorte; solo el 35 % de los pacientes nuevos cumple la
+  meta). Para el riesgo de Kovatchev, 60 mg/dL cuesta lo mismo que 200–220 mg/dL, y sin restricción el agente cambia
+  hiperglicemia por hipoglicemia leve. La recompensa binaria con multiplicadores es mejor. Detalle en §8.
 - Lo más prometedor para seguir: una **política condicionada a los parámetros del gemelo** del paciente (o presets
   por p1 y p3) entrenada desde el inicio con una población amplia, con más cómputo.
 

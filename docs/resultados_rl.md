@@ -25,6 +25,9 @@
    con el mismo presupuesto en 4 de 5 tipos, y al mejor MPC en el tipo de niños poco sensibles (+8,9 puntos), pero
    sigue con más hipoglicemia que el MPC (cumple en el 75 % de los pacientes contra 98 %).
 
+7. **Ablación con la recompensa de Kovatchev (§8)**: el mismo TIR que la v1 pero casi el doble de hipoglicemia; la
+   recompensa binaria con restricciones es mejor.
+
 **Veredicto: el RL no le gana al mejor MPC de forma robusta.** Le gana en TIR en la cohorte con que se entrenó y en
 niños, pero a costa de más hipoglicemia, y cuando se le exige la misma seguridad su ventaja desaparece. El MPC
 con presupuesto de rescates (el «mejor MPC») sigue siendo la opción más segura, y el **MPC R1** sigue teniendo el
@@ -250,6 +253,41 @@ En el mundo original el patrón es el mismo (presets − v4: +4,3 / +0,2 / +3,8 
 5. **Qué sugiere**: el diseño por tipos es la dirección correcta (la v4 general es peor en 4 de 5 tipos). El
    siguiente paso sería entrenar cada preset más tiempo y con una meta más estricta en los tipos 2 y 3, o una
    política condicionada a (p1, p3) que comparta lo común entre tipos.
+
+## 8. Ablación: recompensa = riesgo de Kovatchev (v1-K)
+
+La v1-K es **idéntica a la v1** (imitación inicial, 500 000 decisiones, los mismos 6 pacientes, currículo e
+hiperparámetros); solo cambia la recompensa. En vez de horas fuera de rango con multiplicadores y shaping, usa el
+riesgo de Kovatchev integrado minuto a minuto sobre la glucosa en sangre, que tiene gradiente en todo el rango:
+
+$$r_k = -0{,}1\int_{t_k}^{t_{k+1}} \text{riesgo}\big(G(t)\big)\,dt \;-\; \lambda_3\,\mathbb{1}\{\text{rescate}\}$$
+
+(sin λ₁, λ₂ ni shaping; se mantiene el multiplicador de los rescates para que la carga sea comparable). Se entrenó
+en 16 min.
+
+| Mundo | Mejor MPC | RL v1 (binaria + λ + shaping) | **RL v1-K (Kovatchev)** |
+|---|---|---|---|
+| Cohorte del MPC — TIR / bajo 70 (peor) / bajo 54 | 66,6 % / 1,4 % (2,4) / 0,01 % | 73,1 % / 2,9 % (5,9) / 0,38 % | **73,9 % / 5,4 % (10,1) / 0,74 %** |
+| 60 nuevos, modificado — TIR / bajo 70 / pacientes que cumplen | 81,0 % / 1,6 % / 98 % | 82,9 % / 3,8 % / 60 % | **83,0 % / 6,0 % / 35 %** |
+| 60 nuevos, original — TIR / bajo 70 / pacientes que cumplen | 83,0 % / 0,9 % / 100 % | 84,0 % / 3,0 % / 73 % | **83,7 % / 5,4 % / 35 %** |
+| UVA/Padova (5) — TIR / bajo 70 | 85,5 % / 2,5 % | 83,9 % / 2,5 % | **83,2 % / 6,8 %** |
+| Rescates/día (cohorte) | 1,6 | 1,2 | 0,9 |
+
+Por tipo de día (cohorte), el mayor daño está en el ejercicio: aeróbico intenso 9,3 % bajo 70 (v1: 5,1 %), aeróbico
+suave 6,0 % (v1: 3,3 %), fuerza 5,7 % (v1: 3,0 %).
+
+**Lectura.** Con el riesgo de Kovatchev el TIR sube apenas (+0,1 a +0,8 puntos) pero el tiempo bajo 70 casi se
+**duplica** en todos los mundos, y solo el 35 % de los pacientes nuevos cumple la meta (contra 60 % con la v1).
+La razón está en la forma de la función: el riesgo de una glucosa de **60 mg/dL (≈ 14) es parecido al de 200–220
+mg/dL (≈ 12–15)**. El agente aprende que pasar un rato levemente bajo «cuesta» lo mismo que estar moderadamente alto
+y, como el tiempo sobre 180 es mucho mayor (~20 %) que el tiempo bajo 70, le conviene inyectar más. Además, sin una
+restricción explícita no hay nada que limite el tiempo bajo 70 a una meta. Con la binaria + multiplicadores de
+Lagrange, la meta de hipoglicemia se impone directamente (λ sube mientras no se cumpla), y el shaping de Kovatchev
+solo orienta.
+
+**Conclusión:** la recompensa binaria con restricciones (la de la Propuesta) es mejor para este problema. Si se
+quisiera un gradiente continuo en el objetivo, habría que combinarlo con la restricción de tiempo bajo 70 (riesgo de
+Kovatchev + λ₁·horas bajo 70) o usar una versión asimétrica que castigue más la hipoglicemia.
 
 ## 6. Limitaciones
 
