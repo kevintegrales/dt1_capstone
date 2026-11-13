@@ -1,6 +1,6 @@
 {
  "nombre": "v3",
- "pasos": 500000,
+ "pasos": 400000,
  "envs": 3,
  "semilla": 0,
  "lambdas": [
@@ -30,7 +30,7 @@
   256,
   256
  ],
- "checkpoint": 250000,
+ "checkpoint": 100000,
  "imitacion": 60000,
  "desde": "modelos_rl/v1/final"
 }
