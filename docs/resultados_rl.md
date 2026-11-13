@@ -1,6 +1,6 @@
 # Resultados del RL frente al MPC
 
-> Versión 1 del RL de la Propuesta (secc. 4–5) y tres variantes, entrenadas y evaluadas el 13-11-2026 en
+> Versión 1 del RL de la Propuesta (secc. 4–5), tres variantes y una biblioteca de 5 presets (§7), entrenadas y evaluadas el 13-11-2026 en
 > ~5,5 h de trabajo (4 núcleos de CPU, sin GPU). Metodología en [`rl_explicado.md`](rl_explicado.md); resumen corto
 > en [`resumen_rl.md`](resumen_rl.md). Tablas generadas por `scripts/rl_reporte.py` y
 > `scripts/rl_poblacion_reporte.py` a partir de `docs/experimentos_rl/*.csv`.
@@ -20,6 +20,10 @@
    efectividad de la glucosa (p1) y alta respuesta al ejercicio (b)**, que no estaban en su entrenamiento.
 5. **En UVA/Padova** (5 personas que alcanzaron a prepararse, de 30), ningún RL supera al mejor MPC (v1: −1,6 puntos,
    no significativo).
+
+6. **Biblioteca de presets (§7)**: una política por tipo de paciente (según p1 y p3) le gana a la política general
+   con el mismo presupuesto en 4 de 5 tipos, y al mejor MPC en el tipo de niños poco sensibles (+8,9 puntos), pero
+   sigue con más hipoglicemia que el MPC (cumple en el 75 % de los pacientes contra 98 %).
 
 **Veredicto: el RL no le gana al mejor MPC de forma robusta.** Le gana en TIR en la cohorte con que se entrenó y en
 niños, pero a costa de más hipoglicemia, y cuando se le exige la misma seguridad su ventaja desaparece. El MPC
@@ -183,6 +187,69 @@ igual que en Deichmann (ρ edad–Δ TIR = −0,95 con 5 personas).
 
 Los modelos finales son el último checkpoint de cada entrenamiento (no se eligió el checkpoint con los datos de
 evaluación). El de 600 k de la v3 se menciona solo como referencia.
+
+## 7. Biblioteca de presets: una política por tipo de paciente
+
+Prueba de la «biblioteca de presets» de la Propuesta (secc. 5): **5 políticas, una por tipo de paciente**, y a cada
+paciente se le aplica la de su tipo según el p1 y el p3 de **su gemelo** (`rl/presets.py`). Tipos (cortes sacados
+solo de la población de entrenamiento):
+
+| Tipo | p1 (efectividad de la glucosa) | p3 (sensibilidad a la insulina) | Pacientes de entrenamiento | Pacientes de prueba |
+|---|---|---|---|---|
+| 0 | < 0,005 | < 1,95·10⁻⁵ | 25 (incluye niños 1–4 y HUPA-0027) | 15 |
+| 1 | < 0,005 | ≥ 1,95·10⁻⁵ | 22 (incluye niño 5) | 10 |
+| 2 | ≥ 0,005 | < 6,9·10⁻⁶ | 20 | 13 |
+| 3 | ≥ 0,005 | 6,9·10⁻⁶ – 1,36·10⁻⁵ | 19 | 10 |
+| 4 | ≥ 0,005 | ≥ 1,36·10⁻⁵ | 20 | 12 |
+
+Cada política parte de la v1 y entrena 200 000 decisiones más **solo con los pacientes de su tipo** (~7 min cada
+una; ~35 min las cinco). La **política general comparable es la v4**: el mismo punto de partida y el mismo
+presupuesto por política, pero con todos los tipos juntos. Así la única diferencia es especializarse.
+
+### Resultado global
+
+| Mundo | Mejor MPC | MPC R1 | RL v1 (general, 6 pacientes) | RL v4 (general, población) | **RL presets** |
+|---|---|---|---|---|---|
+| Cohorte del MPC — TIR / bajo 70 (peor) | 66,6 % / 1,4 % (2,4) | 73,7 % / 2,7 % (3,5) | 73,1 % / 2,9 % (5,9) | 68,4 % / 2,3 % (4,0) | **72,7 % / 2,8 % (4,6)** |
+| Δ TIR vs mejor MPC | — | +7,1 [+5,0; +9,3] | +6,5 [+4,1; +9,8] | +1,8 [−0,5; +4,7] | **+6,1 [+4,0; +9,0]** |
+| 60 nuevos, modificado — TIR / bajo 70 | 81,0 % / 1,6 % | 84,4 % / 2,1 % | 82,9 % / 3,8 % | 79,7 % / 2,9 % | **82,4 % / 3,1 %** |
+| Pacientes con bajo 70 ≤ 4 % | 98 % | 93 % | 60 % | 72 % | **75 %** |
+| Δ TIR vs mejor MPC | — | +3,4 [+2,4; +4,4] | +1,9 [+0,5; +3,3] | −1,3 [−2,6; −0,1] | **+1,3 [−0,0; +2,8]** |
+| 60 nuevos, original — TIR / bajo 70 | 83,0 % / 0,9 % | 86,5 % / 1,7 % | 84,0 % / 3,0 % | 81,0 % / 2,3 % | **83,3 % / 2,9 %** |
+| Pacientes con bajo 70 ≤ 4 % | 100 % | 100 % | 73 % | 78 % | **70 %** |
+| UVA/Padova (5 personas) — TIR / bajo 70 | 85,5 % / 2,5 % | 85,4 % / 4,1 % | 83,9 % / 2,5 % | 78,5 % / 2,3 % | **83,0 % / 2,1 %** |
+
+### Por tipo de paciente (Deichmann modificado, 60 pacientes nuevos; TIR / bajo 70 [%])
+
+| Tipo | Pacientes | Mejor MPC | MPC R1 | RL v1 | RL v4 | **RL presets** | Δ TIR presets − v4 | Δ TIR presets − mejor MPC |
+|---|---|---|---|---|---|---|---|---|
+| 0: p1 bajo · p3 baja | 15 | 64.1 / 1.3 | 72.3 / 2.4 | 73.3 / 2.6 | 67.7 / 1.9 | 73.0 / 2.2 | **+5.3 [+3.5; +7.3]** | **+8.9 [+6.4; +10.8]** |
+| 1: p1 bajo · p3 alta | 10 | 79.7 / 1.8 | 83.4 / 2.6 | 78.8 / 3.6 | 78.4 / 2.2 | 80.2 / 2.0 | +1.8 [+1.0; +2.7] | +0.5 [-0.6; +1.7] |
+| 2: p1 alto · p3 baja | 13 | 86.9 / 1.4 | 87.8 / 1.5 | 84.7 / 5.8 | 81.0 / 4.9 | 85.3 / 4.5 | +4.3 [+2.8; +6.0] | −1.6 [−3.3; −0.3] |
+| 3: p1 alto · p3 media | 10 | 91.0 / 1.7 | 92.7 / 1.5 | 91.4 / 3.8 | 87.8 / 3.3 | 86.6 / 3.8 | −1.2 [−2.2; −0.0] | **−4.5 [−5.8; −3.1]** |
+| 4: p1 alto · p3 alta | 12 | 88.6 / 1.9 | 89.7 / 2.3 | 89.4 / 3.4 | 87.8 / 2.1 | 89.2 / 2.9 | +1.4 [+0.4; +2.3] | +0.6 [−0.7; +2.1] |
+
+En el mundo original el patrón es el mismo (presets − v4: +4,3 / +0,2 / +3,8 / −0,3 / +2,1; presets − mejor MPC:
++5,7 / −0,3 / −2,1 / −4,9 / +0,9).
+
+### Lectura
+
+1. **Especializar ayuda frente a la política general con el mismo presupuesto**: los presets ganan a la v4 en
+   **4 de los 5 tipos** (+1,4 a +5,3 puntos de TIR) y en promedio (+2,7 puntos en el mundo modificado), con menos
+   hipoglicemia que la v1 (75 % de los pacientes cumplen, contra 60 %). En la cohorte del MPC recuperan casi todo el
+   TIR de la v1 (72,7 % contra 73,1 %) con un peor paciente mejor (4,6 % contra 5,9 %).
+2. **Frente al mejor MPC, los presets ganan donde el MPC es débil y pierden donde es fuerte**: **+8,9 puntos en el
+   tipo 0** (p1 bajo, p3 baja: niños poco sensibles, donde el MPC conservador se queda corto) y **−4,5 en el tipo 3**
+   (adultos con p1 alta y p3 media, donde el MPC ya logra 91 %). En los tipos 1 y 4 empatan.
+3. **La seguridad sigue siendo el problema**: el mejor MPC cumple bajo 70 ≤ 4 % en el 98–100 % de los pacientes; los
+   presets, en el 70–75 %. Los tipos 2 y 3 (p1 alta) concentran la hipoglicemia (4,5 y 3,8 % en promedio). Con 20
+   pacientes y 200 000 decisiones por tipo, los multiplicadores de esos tipos aún subían al terminar (λ₁ ≈ 8–10).
+4. **¿Le gana al MPC?** En TIR, sí en la cohorte (+6,1 puntos, significativo) y empata en pacientes nuevos (+1,3,
+   IC que toca el 0), pero **sin cumplir las metas de hipoglicemia** en todos los pacientes. Sigue sin superar al
+   mejor MPC de forma robusta; el MPC R1 tiene más TIR que los presets en todos los mundos.
+5. **Qué sugiere**: el diseño por tipos es la dirección correcta (la v4 general es peor en 4 de 5 tipos). El
+   siguiente paso sería entrenar cada preset más tiempo y con una meta más estricta en los tipos 2 y 3, o una
+   política condicionada a (p1, p3) que comparta lo común entre tipos.
 
 ## 6. Limitaciones
 

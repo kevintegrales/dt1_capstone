@@ -27,6 +27,9 @@ from scipy.stats import spearmanr  # noqa: E402
 warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parent.parent
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT))
 POB = ROOT / "docs" / "experimentos_rl" / "poblacion_runs.csv"
 UVA = ROOT / "docs" / "experimentos_rl" / "uva30_runs.csv"
 OUT = ROOT / "docs" / "experimentos_rl" / "poblacion_tablas.md"

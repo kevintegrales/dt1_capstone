@@ -104,6 +104,7 @@ Exactamente el protocolo del MPC:
 | v2 | +500 000 decisiones con 100 pacientes de la población y meta de bajo 70 ≤ 2 % (tenía un error al continuar el entrenamiento: no cargaba la normalización de la recompensa) |
 | v3 | +300 000 decisiones con **multiplicadores de Lagrange por paciente** (`--por-paciente`) |
 | v4 | +200 000 decisiones con la población (error corregido) y meta 3 % |
+| presets | 5 políticas (`rl/presets.py`, `--preset 0…4`): cada una +200 000 decisiones solo con los pacientes de su tipo según p1 y p3; al evaluar se elige con el gemelo del paciente |
 
 ## 6. Archivos
 

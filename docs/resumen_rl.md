@@ -51,6 +51,11 @@ alcanzaron 5 de 30.
 - **Dónde gana**: en **niños** (+6 puntos de TIR en la población). **Dónde pierde**: en adultos con **alta
   efectividad de la glucosa (p1)** y **alta respuesta al ejercicio (b)**, que no estaban en su entrenamiento: la
   política no generaliza fuera de su distribución, mientras que el MPC planifica con el gemelo de cada paciente.
+- **Biblioteca de presets** (una política por cada uno de 5 tipos de paciente, según p1 y p3): mejor que la política
+  general con el mismo presupuesto en 4 de 5 tipos (+2,7 puntos de TIR en pacientes nuevos); casi el TIR de la v1 en
+  la cohorte (72,7 %) con un peor paciente mejor (4,6 %); en pacientes nuevos empata con el mejor MPC en TIR (+1,3) y
+  le gana mucho en niños poco sensibles (+8,9), pero cumple la meta de hipoglicemia en el 75 % de los pacientes
+  contra el 98 % del MPC. Detalle en `resultados_rl.md` §7.
 - Lo más prometedor para seguir: una **política condicionada a los parámetros del gemelo** del paciente (o presets
   por p1 y p3) entrenada desde el inicio con una población amplia, con más cómputo.
 
