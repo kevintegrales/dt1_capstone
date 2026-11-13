@@ -50,6 +50,7 @@ class LagrangeCurriculum(BaseCallback):
         self.etas = tuple(args.etas)
         self.mins = (1.0, 2.0, 0.0)
         self.maxs = (40.0, 100.0, 10.0)
+        self.per = {}   # multiplicadores por paciente (--por-paciente)
         self.window = deque(maxlen=args.ventana)
         self.t0 = time.time()
         LOGS.mkdir(parents=True, exist_ok=True)
@@ -73,7 +74,7 @@ class LagrangeCurriculum(BaseCallback):
             d = MODELS / self.args.nombre
             self.model.save(d / f"ckpt_{self.num_timesteps}")
             self.training_env.save(str(d / f"ckpt_{self.num_timesteps}_vecnorm.pkl"))
-            (d / f"ckpt_{self.num_timesteps}_lambdas.json").write_text(json.dumps(self.lam))
+            (d / f"ckpt_{self.num_timesteps}_lambdas.json").write_text(json.dumps({"medio": self.lam, **self.per}))
         return True
 
     def _on_rollout_end(self):
@@ -82,12 +83,25 @@ class LagrangeCurriculum(BaseCallback):
         days = list(self.window)
         m = {k: float(np.mean([d[k] for d in days])) for k in ("tir", "tbr70", "tbr54", "tar180", "rescues", "snacks",
                                                                "injections")}
-        measures = (m["tbr70"], m["tbr54"], m["rescues"])
-        for i in range(3):
-            self.lam[i] = float(np.clip(self.lam[i] + self.etas[i] * (measures[i] - self.targets[i]), self.mins[i],
-                                        self.maxs[i]))
+        if self.args.por_paciente:   # una meta por paciente: también la cumple el peor (criterio del MPC)
+            groups = {}
+            for d in days:
+                groups.setdefault(d["patient"], []).append(d)
+            for name, ds in groups.items():
+                lam = self.per.setdefault(name, list(self.lam))
+                meas = [float(np.mean([d[k] for d in ds])) for k in ("tbr70", "tbr54", "rescues")]
+                for i in range(3):
+                    lam[i] = float(np.clip(lam[i] + self.etas[i] * len(ds) / len(days) * len(groups)
+                                           * (meas[i] - self.targets[i]), self.mins[i], self.maxs[i]))
+            self.lam = [float(np.mean([v[i] for v in self.per.values()])) for i in range(3)]
+            self.training_env.env_method("set_lambdas", {k: tuple(v) for k, v in self.per.items()})
+        else:
+            measures = (m["tbr70"], m["tbr54"], m["rescues"])
+            for i in range(3):
+                self.lam[i] = float(np.clip(self.lam[i] + self.etas[i] * (measures[i] - self.targets[i]),
+                                            self.mins[i], self.maxs[i]))
+            self.training_env.env_method("set_lambdas", self.lam)
         w = self.width()
-        self.training_env.env_method("set_lambdas", self.lam)
         self.training_env.env_method("set_width", w)
         mins = (time.time() - self.t0) / 60
         self.w.writerow([self.num_timesteps, round(mins, 2), len(days), round(w, 3), *[round(m[k], 3) for k in
@@ -162,6 +176,7 @@ def main():
     ap.add_argument("--meta-tbr70", type=float, default=3.0)
     ap.add_argument("--meta-tbr54", type=float, default=0.5)
     ap.add_argument("--meta-rescates", type=float, default=1.5)
+    ap.add_argument("--por-paciente", action="store_true", help="multiplicadores de Lagrange por paciente")
     ap.add_argument("--ventana", type=int, default=200, help="días recientes para medir las metas")
     ap.add_argument("--shaping", type=float, default=0.02)
     ap.add_argument("--gamma", type=float, default=0.99)
@@ -195,7 +210,9 @@ def main():
     model.learn(total_timesteps=args.pasos, callback=cb, reset_num_timesteps=not args.desde)
     model.save(out / "final")
     venv.save(str(out / "final_vecnorm.pkl"))
-    (out / "final_lambdas.json").write_text(json.dumps(cb.lam))
+    (out / "final_lambdas.json").write_text(json.dumps({"medio": cb.lam, **cb.per}, ensure_ascii=False, indent=1))
+    if cb.per:
+        print("λ por paciente:", json.dumps(cb.per, ensure_ascii=False))
     print(f"listo en {(time.time() - t0) / 60:.1f} min: {out}")
 
 

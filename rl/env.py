@@ -84,7 +84,13 @@ class GlucoseEventEnv(gym.Env):
 
     # -------------------------------------------------------------- control externo (currículo y λ)
     def set_lambdas(self, lambdas):
-        self.lambdas = list(lambdas)
+        """``lambdas``: (λ1, λ2, λ3) para todos, o {paciente: (λ1, λ2, λ3)} (metas por paciente)."""
+        self.lambdas = dict(lambdas) if isinstance(lambdas, dict) else list(lambdas)
+
+    def _lambdas(self):
+        if isinstance(self.lambdas, dict):
+            return self.lambdas.get(self.patient.name, next(iter(self.lambdas.values())))
+        return self.lambdas
 
     def set_width(self, width):
         self.width = float(width)
@@ -195,7 +201,7 @@ class GlucoseEventEnv(gym.Env):
         G = self._true_glucose(self.t_reward, t_now)
         self.G_day.append(G)
         self.t_reward = t_now
-        l1, l2, l3 = self.lambdas
+        l1, l2, l3 = self._lambdas()
         r = -(np.sum(G > 180) + l1 * np.sum(G < 70) + l2 * np.sum(G < 54)) / 60.0 - l3 * float(rescue)
         phi1 = 0.0 if done else self._potential(t_now)
         r += self.gamma * phi1 - phi0
