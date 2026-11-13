@@ -64,7 +64,11 @@ def strategy(name, i, patient_libre, patient_smart):
         s.policy = calc_policy_factory(s)
         return s, base
     if name.startswith("RL"):
-        path = str(ROOT / MODELS[name])
+        if name == "RL presets":   # la política del tipo del paciente, elegida con el p1 y el p3 de su gemelo
+            from rl.presets import model_path, preset_of
+            path = str(ROOT / model_path(preset_of(patient_libre.params)))
+        else:
+            path = str(ROOT / MODELS[name])
         if path not in _MODEL:
             from sb3_contrib import MaskablePPO
             _MODEL[path] = MaskablePPO.load(path, device="cpu")
@@ -115,7 +119,7 @@ def main():
     if RUNS.exists():
         done = {(r["mundo"], r["estrategia"], r["paciente"], int(r["seed"])) for r in csv.DictReader(open(RUNS))}
     names = [n for n in args.estrategias.split(";") if n]
-    names = [n for n in names if not n.startswith("RL") or (ROOT / (MODELS[n] + ".zip")).exists()]
+    names = [n for n in names if not n.startswith("RL") or n == "RL presets" or (ROOT / (MODELS[n] + ".zip")).exists()]
     tasks = []
     for day in range(args.dias):           # por día primero: si se corta, todas las estrategias tienen los mismos días
         for i in range(args.pacientes):

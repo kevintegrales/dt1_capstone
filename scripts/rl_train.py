@@ -168,6 +168,9 @@ def make_env(rank, args):
             patients = [p.with_calc(c) for p, c in zip(cohort(), cohort_calcs())]
             from rl.env import SMART3
             patients += population("train", args.poblacion, calc_over=SMART3)
+        if args.preset is not None:   # solo los pacientes de un tipo (rl/presets.py)
+            from rl.presets import training_patients
+            patients = training_patients(args.preset, args.poblacion or 100)
         return GlucoseEventEnv(seed=args.semilla * 100 + rank, width=args.ancho_ini, lambdas=args.lambdas,
                                shaping=args.shaping, gamma=args.gamma, patients=patients)
     return _init
@@ -185,6 +188,7 @@ def main():
     ap.add_argument("--meta-tbr54", type=float, default=0.5)
     ap.add_argument("--meta-rescates", type=float, default=1.5)
     ap.add_argument("--poblacion", type=int, default=0, help="agregar N pacientes de entrenamiento de la población")
+    ap.add_argument("--preset", type=int, default=None, help="entrenar solo con los pacientes del tipo 0–4 (rl/presets.py)")
     ap.add_argument("--por-paciente", action="store_true", help="multiplicadores de Lagrange por paciente")
     ap.add_argument("--ventana", type=int, default=200, help="días recientes para medir las metas")
     ap.add_argument("--shaping", type=float, default=0.02)

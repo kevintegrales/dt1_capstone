@@ -34,7 +34,7 @@ FIG = ROOT / "docs" / "figuras"
 BEST = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
 SHORT = {BEST: "Mejor MPC (realista)"}
 NUM = ("tir", "tbr70", "tbr54", "tar180", "rescates", "ingestas", "inyecciones")
-ORDER = ["Reglas 500/1800", "Habitual (titulada)", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)", BEST, "RL v3", "RL v4",
+ORDER = ["Reglas 500/1800", "Habitual (titulada)", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)", BEST, "RL presets", "RL v3", "RL v4",
          "RL v1", "RL v2"]
 
 
@@ -45,6 +45,10 @@ def load(path, world_key, patient_key, attrs):
     for r in csv.DictReader(open(path)):
         for k in NUM + tuple(attrs):
             r[k] = float(r[k])
+        if "p1" in r and "p3" in r:   # tipo de paciente de la biblioteca de presets (rl/presets.py)
+            from rl.presets import NAMES, preset_of
+            k_ = preset_of({"p1": float(r["p1"]), "p3": float(r["p3"])})
+            r["tipo"] = f"{k_}: {NAMES[k_]}"
         w = r[world_key] if world_key else "UVA/Padova"
         data.setdefault(w, {}).setdefault(r["estrategia"], {})[(r[patient_key], int(r["seed"]))] = r
     # solo los días que tienen todas las estrategias del mundo
@@ -120,6 +124,27 @@ def group_table(table, group_key, rl):
     return lines
 
 
+def type_table(table):
+    """Por tipo de paciente: mejor MPC, política general (v1, v4) y la política especializada (presets)."""
+    names = [n for n in (BEST, "MPC R1 (M30)", "RL v1", "RL v4", "RL presets") if n in table]
+    tipos = sorted({r["tipo"] for r in next(iter(table.values())).values()})
+    lines = ["| Tipo | Pacientes | " + " | ".join(SHORT.get(n, n) for n in names) + " | Δ TIR presets − v4 | Δ TIR presets − mejor MPC |",
+             "|---|---|" + "---|" * (len(names) + 2)]
+    for tp in tipos:
+        cells = []
+        for n in names:
+            rs = [r for r in table[n].values() if r["tipo"] == tp]
+            cells.append(f"{np.mean([r['tir'] for r in rs]):.1f} / {np.mean([r['tbr70'] for r in rs]):.1f}")
+        keys = [k for k, r in table["RL presets"].items() if r["tipo"] == tp]
+        sub = lambda n: {k: table[n][k] for k in keys}
+        d1 = paired(sub("RL presets"), sub("RL v4")) if "RL v4" in table else None
+        d2 = paired(sub("RL presets"), sub(BEST))
+        npat = len({k[0] for k in keys})
+        fmt = lambda d: "—" if d is None else f"{d[0]:+.1f} [{d[1]:+.1f}; {d[2]:+.1f}]"
+        lines.append(f"| {tp} | {npat} | " + " | ".join(cells) + f" | {fmt(d1)} | {fmt(d2)} |")
+    return lines
+
+
 def attribute_effects(table, rl, attrs, pkey):
     """Spearman entre cada atributo y la ventaja del RL sobre el mejor MPC (por paciente)."""
     a, b = per_patient(table[rl]), per_patient(table[BEST])
@@ -187,6 +212,8 @@ def main():
         lines += world_table(label, T) + [""]
         if rl in T and BEST in T:
             lines += ["TIR / bajo 70 [%] por origen del paciente:", ""] + group_table(T, "grupo", rl) + [""]
+            if "RL presets" in T:
+                lines += ["TIR / bajo 70 [%] por tipo de paciente (preset):", ""] + type_table(T) + [""]
             tab, pats, dtir, dtbr, vals = attribute_effects(T, rl, pob_attrs, "paciente")
             lines += [f"Qué explica la ventaja de {rl} sobre el mejor MPC ({len(pats)} pacientes):", ""] + tab + [""]
             grp = [per_patient(T[rl])[p]["_rows"]["grupo"] for p in pats]

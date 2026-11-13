@@ -71,7 +71,11 @@ def build(name, uva_name, smart):
         s.policy = calc_policy_factory(s)
         return prep, s
     if name.startswith("RL"):
-        path = str(ROOT / MODELS[name])
+        if name == "RL presets":   # la política del tipo del paciente, elegida con el p1 y el p3 de su gemelo
+            from rl.presets import model_path, preset_of
+            path = str(ROOT / model_path(preset_of(twin.params)))
+        else:
+            path = str(ROOT / MODELS[name])
         if path not in _MODEL:
             from sb3_contrib import MaskablePPO
             _MODEL[path] = MaskablePPO.load(path, device="cpu")
@@ -117,7 +121,7 @@ def main():
         smart[n] = c
     SMART_CACHE.write_text(json.dumps(smart))
     strategies = [s for s in args.estrategias.split(";") if s]
-    strategies = [s for s in strategies if not s.startswith("RL") or (ROOT / (MODELS[s] + ".zip")).exists()]
+    strategies = [s for s in strategies if not s.startswith("RL") or s == "RL presets" or (ROOT / (MODELS[s] + ".zip")).exists()]
     done = set()
     if RUNS.exists():
         done = {(r["estrategia"], r["persona"], int(r["dia"])) for r in csv.DictReader(open(RUNS))}

@@ -82,6 +82,9 @@ def one_task(task):
         strat = BaseRL(p, safety=RL_SAFETY)
         strat.policy = calc_policy_factory(strat)
     else:
+        if model_path == "presets":   # biblioteca de presets: la política del tipo del paciente (rl/presets.py)
+            from rl.presets import model_path as preset_path, preset_of
+            model_path = str(ROOT / preset_path(preset_of(p.params)))
         if model_path not in _MODEL:
             from sb3_contrib import MaskablePPO
             _MODEL[model_path] = MaskablePPO.load(model_path, device="cpu")
@@ -218,7 +221,8 @@ def main():
         print(f"base: {summary(rows)}  [{(time.time() - t0) / 60:.1f} min]")
     if args.modelo:
         name = args.nombre or Path(args.modelo).parent.name
-        rows = evaluate(str(ROOT / args.modelo) if not Path(args.modelo).is_absolute() else args.modelo, name,
+        path = args.modelo if args.modelo == "presets" or Path(args.modelo).is_absolute() else str(ROOT / args.modelo)
+        rows = evaluate(path, name,
                         args.dias, args.procesos, not args.no_guardar)
         print(f"{name}: {summary(rows)}  [{(time.time() - t0) / 60:.1f} min]")
 
