@@ -198,5 +198,1005 @@
 "icr": 28.6,
 "cf": 102.9
 }
+},
+"test|20": {
+"libre": {
+"icr": 16.7,
+"cf": 171.4
+},
+"inteligente": {
+"icr": 33.3,
+"cf": 171.4
+}
+},
+"test|21": {
+"libre": {
+"icr": 4.2,
+"cf": 30.5
+},
+"inteligente": {
+"icr": 11.8,
+"cf": 15.2
+}
+},
+"test|22": {
+"libre": {
+"icr": 3.3,
+"cf": 68.0
+},
+"inteligente": {
+"icr": 3.3,
+"cf": 68.0
+}
+},
+"test|23": {
+"libre": {
+"icr": 11.0,
+"cf": 39.7
+},
+"inteligente": {
+"icr": 31.5,
+"cf": 79.4
+}
+},
+"test|24": {
+"libre": {
+"icr": 8.0,
+"cf": 160.9
+},
+"inteligente": {
+"icr": 11.2,
+"cf": 114.9
+}
+},
+"test|25": {
+"libre": {
+"icr": 4.3,
+"cf": 31.1
+},
+"inteligente": {
+"icr": 6.2,
+"cf": 44.5
+}
+},
+"test|26": {
+"libre": {
+"icr": 6.3,
+"cf": 127.7
+},
+"inteligente": {
+"icr": 17.7,
+"cf": 127.7
+}
+},
+"test|27": {
+"libre": {
+"icr": 18.8,
+"cf": 96.6
+},
+"inteligente": {
+"icr": 18.8,
+"cf": 96.6
+}
+},
+"test|28": {
+"libre": {
+"icr": 3.9,
+"cf": 56.5
+},
+"inteligente": {
+"icr": 7.8,
+"cf": 79.1
+}
+},
+"test|29": {
+"libre": {
+"icr": 7.9,
+"cf": 57.2
+},
+"inteligente": {
+"icr": 22.2,
+"cf": 57.2
+}
+},
+"test|30": {
+"libre": {
+"icr": 13.7,
+"cf": 69.2
+},
+"inteligente": {
+"icr": 27.5,
+"cf": 138.5
+}
+},
+"test|31": {
+"libre": {
+"icr": 8.2,
+"cf": 42.2
+},
+"inteligente": {
+"icr": 16.4,
+"cf": 59.1
+}
+},
+"test|32": {
+"libre": {
+"icr": 5.7,
+"cf": 14.6
+},
+"inteligente": {
+"icr": 16.2,
+"cf": 10.2
+}
+},
+"test|33": {
+"libre": {
+"icr": 3.8,
+"cf": 27.1
+},
+"inteligente": {
+"icr": 10.7,
+"cf": 13.5
+}
+},
+"test|34": {
+"libre": {
+"icr": 11.3,
+"cf": 29.2
+},
+"inteligente": {
+"icr": 16.2,
+"cf": 29.2
+}
+},
+"test|35": {
+"libre": {
+"icr": 10.1,
+"cf": 18.2
+},
+"inteligente": {
+"icr": 14.1,
+"cf": 101.8
+}
+},
+"test|36": {
+"libre": {
+"icr": 6.1,
+"cf": 87.8
+},
+"inteligente": {
+"icr": 12.2,
+"cf": 87.8
+}
+},
+"test|37": {
+"libre": {
+"icr": 2.7,
+"cf": 136.7
+},
+"inteligente": {
+"icr": 13.6,
+"cf": 17.1
+}
+},
+"test|38": {
+"libre": {
+"icr": 35.4,
+"cf": 89.3
+},
+"inteligente": {
+"icr": 35.4,
+"cf": 127.5
+}
+},
+"test|39": {
+"libre": {
+"icr": 3.0,
+"cf": 120.2
+},
+"inteligente": {
+"icr": 4.2,
+"cf": 60.1
+}
+},
+"test|40": {
+"libre": {
+"icr": 5.9,
+"cf": 42.8
+},
+"inteligente": {
+"icr": 8.3,
+"cf": 42.8
+}
+},
+"test|41": {
+"libre": {
+"icr": 4.0,
+"cf": 20.7
+},
+"inteligente": {
+"icr": 23.0,
+"cf": 82.9
+}
+},
+"test|42": {
+"libre": {
+"icr": 3.4,
+"cf": 17.2
+},
+"inteligente": {
+"icr": 6.7,
+"cf": 96.5
+}
+},
+"test|43": {
+"libre": {
+"icr": 2.8,
+"cf": 40.7
+},
+"inteligente": {
+"icr": 5.7,
+"cf": 28.5
+}
+},
+"test|44": {
+"libre": {
+"icr": 6.7,
+"cf": 12.1
+},
+"inteligente": {
+"icr": 13.4,
+"cf": 69.1
+}
+},
+"test|45": {
+"libre": {
+"icr": 6.9,
+"cf": 12.4
+},
+"inteligente": {
+"icr": 19.6,
+"cf": 35.3
+}
+},
+"test|46": {
+"libre": {
+"icr": 11.8,
+"cf": 29.7
+},
+"inteligente": {
+"icr": 16.5,
+"cf": 59.5
+}
+},
+"test|47": {
+"libre": {
+"icr": 12.2,
+"cf": 15.4
+},
+"inteligente": {
+"icr": 24.4,
+"cf": 88.0
+}
+},
+"test|48": {
+"libre": {
+"icr": 11.1,
+"cf": 40.0
+},
+"inteligente": {
+"icr": 15.9,
+"cf": 57.1
+}
+},
+"test|49": {
+"libre": {
+"icr": 8.2,
+"cf": 117.8
+},
+"inteligente": {
+"icr": 11.7,
+"cf": 58.9
+}
+},
+"test|50": {
+"libre": {
+"icr": 2.6,
+"cf": 124.4
+},
+"inteligente": {
+"icr": 3.5,
+"cf": 174.1
+}
+},
+"test|51": {
+"libre": {
+"icr": 13.8,
+"cf": 17.4
+},
+"inteligente": {
+"icr": 27.7,
+"cf": 99.6
+}
+},
+"test|52": {
+"libre": {
+"icr": 4.0,
+"cf": 20.6
+},
+"inteligente": {
+"icr": 5.7,
+"cf": 82.5
+}
+},
+"test|53": {
+"libre": {
+"icr": 15.6,
+"cf": 224.0
+},
+"inteligente": {
+"icr": 31.1,
+"cf": 160.0
+}
+},
+"test|54": {
+"libre": {
+"icr": 3.4,
+"cf": 48.5
+},
+"inteligente": {
+"icr": 9.4,
+"cf": 67.8
+}
+},
+"test|55": {
+"libre": {
+"icr": 6.6,
+"cf": 34.0
+},
+"inteligente": {
+"icr": 13.2,
+"cf": 34.0
+}
+},
+"test|56": {
+"libre": {
+"icr": 13.4,
+"cf": 24.1
+},
+"inteligente": {
+"icr": 26.8,
+"cf": 67.6
+}
+},
+"test|57": {
+"libre": {
+"icr": 4.5,
+"cf": 16.3
+},
+"inteligente": {
+"icr": 6.5,
+"cf": 16.3
+}
+},
+"test|58": {
+"libre": {
+"icr": 12.0,
+"cf": 60.4
+},
+"inteligente": {
+"icr": 16.8,
+"cf": 21.6
+}
+},
+"test|59": {
+"libre": {
+"icr": 22.1,
+"cf": 39.7
+},
+"inteligente": {
+"icr": 22.1,
+"cf": 39.7
+}
+},
+"train|0": {
+"libre": {
+"icr": 4.8,
+"cf": 49.3
+}
+},
+"train|1": {
+"libre": {
+"icr": 5.4,
+"cf": 38.7
+}
+},
+"train|2": {
+"libre": {
+"icr": 7.0,
+"cf": 200.9
+}
+},
+"train|3": {
+"libre": {
+"icr": 10.3,
+"cf": 74.3
+}
+},
+"train|4": {
+"libre": {
+"icr": 4.6,
+"cf": 47.8
+}
+},
+"train|5": {
+"libre": {
+"icr": 8.9,
+"cf": 31.9
+}
+},
+"train|6": {
+"libre": {
+"icr": 6.8,
+"cf": 24.5
+}
+},
+"train|7": {
+"libre": {
+"icr": 6.1,
+"cf": 175.5
+}
+},
+"train|8": {
+"libre": {
+"icr": 11.1,
+"cf": 111.7
+}
+},
+"train|9": {
+"libre": {
+"icr": 12.5,
+"cf": 62.9
+}
+},
+"train|10": {
+"libre": {
+"icr": 1.8,
+"cf": 22.5
+}
+},
+"train|11": {
+"libre": {
+"icr": 10.0,
+"cf": 25.7
+}
+},
+"train|12": {
+"libre": {
+"icr": 14.0,
+"cf": 50.5
+}
+},
+"train|13": {
+"libre": {
+"icr": 13.0,
+"cf": 46.7
+}
+},
+"train|14": {
+"libre": {
+"icr": 2.7,
+"cf": 179.6
+}
+},
+"train|15": {
+"libre": {
+"icr": 7.9,
+"cf": 20.0
+}
+},
+"train|16": {
+"libre": {
+"icr": 3.4,
+"cf": 61.1
+}
+},
+"train|17": {
+"libre": {
+"icr": 8.8,
+"cf": 90.7
+}
+},
+"train|18": {
+"libre": {
+"icr": 19.8,
+"cf": 101.9
+}
+},
+"train|19": {
+"libre": {
+"icr": 14.5,
+"cf": 26.2
+}
+},
+"train|20": {
+"libre": {
+"icr": 4.3,
+"cf": 21.7
+}
+},
+"train|21": {
+"libre": {
+"icr": 14.7,
+"cf": 52.9
+}
+},
+"train|22": {
+"libre": {
+"icr": 14.1,
+"cf": 25.4
+}
+},
+"train|23": {
+"libre": {
+"icr": 1.7,
+"cf": 20.3
+}
+},
+"train|24": {
+"libre": {
+"icr": 5.1,
+"cf": 52.8
+}
+},
+"train|25": {
+"libre": {
+"icr": 13.2,
+"cf": 66.5
+}
+},
+"train|26": {
+"libre": {
+"icr": 13.0,
+"cf": 93.3
+}
+},
+"train|27": {
+"libre": {
+"icr": 3.9,
+"cf": 14.0
+}
+},
+"train|28": {
+"libre": {
+"icr": 19.2,
+"cf": 34.5
+}
+},
+"train|29": {
+"libre": {
+"icr": 3.2,
+"cf": 75.9
+}
+},
+"train|30": {
+"libre": {
+"icr": 16.1,
+"cf": 29.0
+}
+},
+"train|31": {
+"libre": {
+"icr": 11.2,
+"cf": 56.5
+}
+},
+"train|32": {
+"libre": {
+"icr": 12.2,
+"cf": 61.5
+}
+},
+"train|33": {
+"libre": {
+"icr": 8.6,
+"cf": 88.0
+}
+},
+"train|34": {
+"libre": {
+"icr": 5.7,
+"cf": 41.4
+}
+},
+"train|35": {
+"libre": {
+"icr": 12.3,
+"cf": 126.4
+}
+},
+"train|36": {
+"libre": {
+"icr": 5.3,
+"cf": 76.6
+}
+},
+"train|37": {
+"libre": {
+"icr": 1.9,
+"cf": 46.0
+}
+},
+"train|38": {
+"libre": {
+"icr": 4.7,
+"cf": 48.7
+}
+},
+"train|39": {
+"libre": {
+"icr": 2.8,
+"cf": 40.7
+}
+},
+"train|40": {
+"libre": {
+"icr": 13.5,
+"cf": 97.2
+}
+},
+"train|41": {
+"libre": {
+"icr": 12.6,
+"cf": 90.4
+}
+},
+"train|42": {
+"libre": {
+"icr": 3.7,
+"cf": 93.2
+}
+},
+"train|43": {
+"libre": {
+"icr": 2.4,
+"cf": 12.1
+}
+},
+"train|44": {
+"libre": {
+"icr": 3.8,
+"cf": 13.7
+}
+},
+"train|45": {
+"libre": {
+"icr": 19.3,
+"cf": 99.4
+}
+},
+"train|46": {
+"libre": {
+"icr": 6.1,
+"cf": 30.7
+}
+},
+"train|47": {
+"libre": {
+"icr": 10.9,
+"cf": 156.7
+}
+},
+"train|48": {
+"libre": {
+"icr": 10.8,
+"cf": 38.8
+}
+},
+"train|49": {
+"libre": {
+"icr": 3.1,
+"cf": 15.8
+}
+},
+"train|50": {
+"libre": {
+"icr": 11.8,
+"cf": 60.6
+}
+},
+"train|51": {
+"libre": {
+"icr": 3.6,
+"cf": 105.1
+}
+},
+"train|52": {
+"libre": {
+"icr": 6.0,
+"cf": 86.5
+}
+},
+"train|53": {
+"libre": {
+"icr": 11.1,
+"cf": 112.4
+}
+},
+"train|54": {
+"libre": {
+"icr": 8.5,
+"cf": 21.8
+}
+},
+"train|55": {
+"libre": {
+"icr": 4.3,
+"cf": 61.4
+}
+},
+"train|56": {
+"libre": {
+"icr": 10.1,
+"cf": 25.5
+}
+},
+"train|57": {
+"libre": {
+"icr": 2.1,
+"cf": 13.3
+}
+},
+"train|58": {
+"libre": {
+"icr": 9.8,
+"cf": 197.4
+}
+},
+"train|59": {
+"libre": {
+"icr": 3.7,
+"cf": 38.4
+}
+},
+"train|60": {
+"libre": {
+"icr": 26.0,
+"cf": 46.7
+}
+},
+"train|61": {
+"libre": {
+"icr": 15.6,
+"cf": 56.2
+}
+},
+"train|62": {
+"libre": {
+"icr": 8.2,
+"cf": 59.1
+}
+},
+"train|63": {
+"libre": {
+"icr": 4.0,
+"cf": 57.5
+}
+},
+"train|64": {
+"libre": {
+"icr": 5.5,
+"cf": 78.8
+}
+},
+"train|65": {
+"libre": {
+"icr": 4.7,
+"cf": 48.5
+}
+},
+"train|66": {
+"libre": {
+"icr": 5.9,
+"cf": 119.3
+}
+},
+"train|67": {
+"libre": {
+"icr": 4.0,
+"cf": 41.2
+}
+},
+"train|68": {
+"libre": {
+"icr": 7.8,
+"cf": 78.3
+}
+},
+"train|69": {
+"libre": {
+"icr": 7.3,
+"cf": 105.0
+}
+},
+"train|70": {
+"libre": {
+"icr": 7.8,
+"cf": 56.4
+}
+},
+"train|71": {
+"libre": {
+"icr": 9.2,
+"cf": 184.7
+}
+},
+"train|72": {
+"libre": {
+"icr": 6.9,
+"cf": 71.0
+}
+},
+"train|73": {
+"libre": {
+"icr": 4.1,
+"cf": 29.6
+}
+},
+"train|74": {
+"libre": {
+"icr": 3.4,
+"cf": 34.5
+}
+},
+"train|75": {
+"libre": {
+"icr": 9.0,
+"cf": 130.1
+}
+},
+"train|76": {
+"libre": {
+"icr": 4.6,
+"cf": 46.9
+}
+},
+"train|77": {
+"libre": {
+"icr": 16.5,
+"cf": 29.7
+}
+},
+"train|78": {
+"libre": {
+"icr": 7.8,
+"cf": 79.8
+}
+},
+"train|79": {
+"libre": {
+"icr": 8.6,
+"cf": 172.4
+}
+},
+"train|80": {
+"libre": {
+"icr": 6.3,
+"cf": 45.5
+}
+},
+"train|81": {
+"libre": {
+"icr": 2.4,
+"cf": 15.0
+}
+},
+"train|82": {
+"libre": {
+"icr": 14.0,
+"cf": 36.0
+}
+},
+"train|83": {
+"libre": {
+"icr": 8.5,
+"cf": 87.7
+}
+},
+"train|84": {
+"libre": {
+"icr": 13.7,
+"cf": 70.4
+}
+},
+"train|85": {
+"libre": {
+"icr": 4.2,
+"cf": 21.8
+}
+},
+"train|86": {
+"libre": {
+"icr": 10.2,
+"cf": 73.2
+}
+},
+"train|87": {
+"libre": {
+"icr": 9.1,
+"cf": 11.4
+}
+},
+"train|88": {
+"libre": {
+"icr": 14.5,
+"cf": 104.6
+}
+},
+"train|89": {
+"libre": {
+"icr": 11.9,
+"cf": 30.7
+}
+},
+"train|90": {
+"libre": {
+"icr": 6.5,
+"cf": 23.6
+}
+},
+"train|91": {
+"libre": {
+"icr": 16.4,
+"cf": 82.7
+}
+},
+"train|92": {
+"libre": {
+"icr": 9.8,
+"cf": 24.6
+}
+},
+"train|93": {
+"libre": {
+"icr": 6.9,
+"cf": 49.9
+}
+},
+"train|94": {
+"libre": {
+"icr": 2.9,
+"cf": 36.8
+}
+},
+"train|95": {
+"libre": {
+"icr": 12.8,
+"cf": 65.9
+}
+},
+"train|96": {
+"libre": {
+"icr": 7.8,
+"cf": 56.2
+}
+},
+"train|97": {
+"libre": {
+"icr": 7.1,
+"cf": 71.7
+}
+},
+"train|98": {
+"libre": {
+"icr": 2.0,
+"cf": 17.1
+}
+},
+"train|99": {
+"libre": {
+"icr": 7.5,
+"cf": 26.9
+}
 }
 }
