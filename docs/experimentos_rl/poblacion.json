@@ -1,0 +1,202 @@
+{
+"test|0": {
+"libre": {
+"icr": 3.5,
+"cf": 8.8
+},
+"inteligente": {
+"icr": 4.9,
+"cf": 8.8
+}
+},
+"test|1": {
+"libre": {
+"icr": 7.0,
+"cf": 12.7
+},
+"inteligente": {
+"icr": 20.1,
+"cf": 72.4
+}
+},
+"test|2": {
+"libre": {
+"icr": 3.8,
+"cf": 110.0
+},
+"inteligente": {
+"icr": 5.5,
+"cf": 39.3
+}
+},
+"test|3": {
+"libre": {
+"icr": 10.6,
+"cf": 106.5
+},
+"inteligente": {
+"icr": 10.6,
+"cf": 76.1
+}
+},
+"test|4": {
+"libre": {
+"icr": 2.8,
+"cf": 10.0
+},
+"inteligente": {
+"icr": 5.6,
+"cf": 14.4
+}
+},
+"test|5": {
+"libre": {
+"icr": 15.5,
+"cf": 55.7
+},
+"inteligente": {
+"icr": 22.1,
+"cf": 13.9
+}
+},
+"test|6": {
+"libre": {
+"icr": 2.6,
+"cf": 16.2
+},
+"inteligente": {
+"icr": 6.4,
+"cf": 16.2
+}
+},
+"test|7": {
+"libre": {
+"icr": 1.6,
+"cf": 39.0
+},
+"inteligente": {
+"icr": 2.2,
+"cf": 13.7
+}
+},
+"test|8": {
+"libre": {
+"icr": 4.0,
+"cf": 116.0
+},
+"inteligente": {
+"icr": 16.1,
+"cf": 41.4
+}
+},
+"test|9": {
+"libre": {
+"icr": 13.2,
+"cf": 47.4
+},
+"inteligente": {
+"icr": 18.4,
+"cf": 47.4
+}
+},
+"test|10": {
+"libre": {
+"icr": 3.5,
+"cf": 35.5
+},
+"inteligente": {
+"icr": 19.7,
+"cf": 71.0
+}
+},
+"test|11": {
+"libre": {
+"icr": 12.8,
+"cf": 131.7
+},
+"inteligente": {
+"icr": 25.6,
+"cf": 65.9
+}
+},
+"test|12": {
+"libre": {
+"icr": 5.0,
+"cf": 72.0
+},
+"inteligente": {
+"icr": 10.0,
+"cf": 36.0
+}
+},
+"test|13": {
+"libre": {
+"icr": 3.3,
+"cf": 79.1
+},
+"inteligente": {
+"icr": 4.4,
+"cf": 110.7
+}
+},
+"test|14": {
+"libre": {
+"icr": 10.5,
+"cf": 18.9
+},
+"inteligente": {
+"icr": 21.0,
+"cf": 37.8
+}
+},
+"test|15": {
+"libre": {
+"icr": 14.9,
+"cf": 53.7
+},
+"inteligente": {
+"icr": 42.6,
+"cf": 153.4
+}
+},
+"test|16": {
+"libre": {
+"icr": 27.7,
+"cf": 199.3
+},
+"inteligente": {
+"icr": 38.7,
+"cf": 139.5
+}
+},
+"test|17": {
+"libre": {
+"icr": 10.8,
+"cf": 155.3
+},
+"inteligente": {
+"icr": 30.8,
+"cf": 155.3
+}
+},
+"test|18": {
+"libre": {
+"icr": 2.1,
+"cf": 10.6
+},
+"inteligente": {
+"icr": 8.4,
+"cf": 10.6
+}
+},
+"test|19": {
+"libre": {
+"icr": 7.1,
+"cf": 72.0
+},
+"inteligente": {
+"icr": 28.6,
+"cf": 102.9
+}
+}
+}
