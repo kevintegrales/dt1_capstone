@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-RUNS = ROOT / "docs" / "experimentos_rl" / "poblacion_runs.csv"
+RUNS = Path(os.environ.get("RL_POB_RUNS", ROOT / "docs" / "experimentos_rl" / "poblacion_runs.csv"))
 SEED_BASE = 8_000_000
 BEST_MPC = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
 MODELS = {"RL v1": "modelos_rl/v1/final", "RL v2": "modelos_rl/v2/final", "RL v3": "modelos_rl/v3/final", "RL v4": "modelos_rl/v4/final"}
