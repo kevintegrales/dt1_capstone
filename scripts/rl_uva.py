@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 RUNS = ROOT / "docs" / "experimentos_rl" / "uva30_runs.csv"
 SMART_CACHE = ROOT / "datos_locales" / "uva_gemelo" / "smart_calcs.json"
 BEST_MPC = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
-MODELS = {"RL v1": "modelos_rl/v1/final", "RL v2": "modelos_rl/v2/final"}
+MODELS = {"RL v1": "modelos_rl/v1/final", "RL v2": "modelos_rl/v2/final", "RL v3": "modelos_rl/v3/final"}
 DEFAULT = ["Reglas 500/1800", "Habitual (titulada)", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)",
            BEST_MPC, "RL v1", "RL v2"]
 FIELDS = ["persona", "grupo", "edad", "peso", "tdi", "cr", "cf", "basal", "carbs_dia", "dia", "seed", "estrategia",
