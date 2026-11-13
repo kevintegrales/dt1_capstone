@@ -15,11 +15,16 @@ import csv
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
+import warnings  # noqa: E402
+
 from scipy.stats import spearmanr  # noqa: E402
+
+warnings.filterwarnings("ignore")
 
 ROOT = Path(__file__).resolve().parent.parent
 POB = ROOT / "docs" / "experimentos_rl" / "poblacion_runs.csv"
@@ -153,6 +158,7 @@ def scatter(fig_name, panels, title):
         ax.axhline(0, color="k", lw=0.8, ls=":")
         if logx:
             ax.set_xscale("log")
+            ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
         ax.set_xlabel(xl)
         ax.set_ylabel(yl)
     fig.suptitle(title, fontsize=10)
@@ -170,7 +176,7 @@ def main():
                  ("Gb", "Glucosa basal Gb [mg/dL]"), ("basal_por_kg", "Basal [U/kg/día]"),
                  ("carbs_dia", "Carbohidratos [g/día]"), ("b_ejercicio", "Respuesta al ejercicio b")]
     uva_attrs = [("edad", "Edad [años]"), ("peso", "Peso [kg]"), ("tdi", "Insulina diaria total [U]"),
-                 ("cr", "CR [g/U]"), ("cf", "CF [mg/dL/U]"), ("basal", "Basal [U/día]"), ("carbs_dia", "Carbohidratos [g/día]")]
+                 ("cr", "CR [g/U]"), ("cf", "CF [mg/dL/U]"), ("basal", "Basal [U/día]")]
     D = load(POB, "mundo", "paciente", [a for a, _ in pob_attrs])
     U = load(UVA, None, "persona", [a for a, _ in uva_attrs])
     lines = []
@@ -191,7 +197,7 @@ def main():
                     f"{label}: ventaja de {rl} sobre el mejor MPC por paciente")
     if "UVA/Padova" in U:
         T = U["UVA/Padova"]
-        lines += world_table("UVA/Padova (30 personas)", T) + [""]
+        lines += world_table(f"UVA/Padova ({stats(next(iter(T.values())))['n_pat']} personas preparadas de 30)", T) + [""]
         if rl in T and BEST in T:
             lines += ["TIR / bajo 70 [%] por grupo:", ""] + group_table(T, "grupo", rl) + [""]
             tab, pats, dtir, dtbr, vals = attribute_effects(T, rl, uva_attrs, "persona")

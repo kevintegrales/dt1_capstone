@@ -96,7 +96,16 @@ Exactamente el protocolo del MPC:
   realista (≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día). Δ TIR pareado por día con IC 95 % por bootstrap
   sobre pacientes.
 
-## 5. Archivos
+## 5. Versiones entrenadas
+
+| Versión | Qué cambia respecto a la v1 |
+|---|---|
+| v1 | La descrita arriba: 500 000 decisiones con la cohorte del MPC |
+| v2 | +500 000 decisiones con 100 pacientes de la población y meta de bajo 70 ≤ 2 % (tenía un error al continuar el entrenamiento: no cargaba la normalización de la recompensa) |
+| v3 | +300 000 decisiones con **multiplicadores de Lagrange por paciente** (`--por-paciente`) |
+| v4 | +200 000 decisiones con la población (error corregido) y meta 3 % |
+
+## 6. Archivos
 
 | Archivo | Qué hace |
 |---|---|
@@ -105,14 +114,22 @@ Exactamente el protocolo del MPC:
 | `scripts/rl_train.py` | Imitación + MaskablePPO-Lagrangiano + currículo; guarda en `modelos_rl/` |
 | `scripts/rl_evaluate.py` | Evalúa en los mismos días que el MPC (Deichmann y `--uva`) |
 | `scripts/rl_reporte.py` | Tablas y figuras frente al MPC |
+| `rl/population.py` | Población virtual amplia de Deichmann (160 pacientes: 60 de prueba, 100 de entrenamiento) |
+| `scripts/rl_poblacion.py` | RL, MPC y calculadoras en la población, en Deichmann original y modificado |
+| `scripts/rl_uva.py` | Lo mismo en las personas de UVA/Padova (con edad, peso, TDI, CR y CF) |
+| `scripts/rl_poblacion_reporte.py` | Tablas por mundo, por grupo y correlaciones con los atributos fisiológicos |
 | `tests/test_rl.py` | Entorno, máscara y «Δ = 0 = calculadora» |
 
 Para reproducir:
 
 ```bash
-pip install -e ".[dev]" gymnasium stable-baselines3 sb3-contrib torch
+pip install -e ".[dev,rl]"
 python scripts/rl_train.py --nombre v1 --pasos 2500000
 python scripts/rl_evaluate.py --base --modelo modelos_rl/v1/final --nombre "RL v1"
 python scripts/rl_evaluate.py --uva --base --modelo modelos_rl/v1/final --nombre "RL v1"
 python scripts/rl_reporte.py --rl "RL v1"
+python -m rl.population 100 60          # calibra las calculadoras de la población
+python scripts/rl_poblacion.py --pacientes 60 --dias 1
+python scripts/rl_uva.py --dias 10      # necesita datos_locales/uva_gemelo/ (scripts/uva_gemelo.py)
+python scripts/rl_poblacion_reporte.py --rl "RL v1"
 ```

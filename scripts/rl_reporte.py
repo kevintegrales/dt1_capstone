@@ -122,11 +122,16 @@ def progress_figure(trainings):
     plt.close(fig)
 
 
-def comparison_figure(D, U):
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
-    for ax, world, title in ((axes[0], D, "Mundo de Deichmann (300 días)"), (axes[1], U, "UVA/Padova (150 días)")):
+def comparison_figure(D):
+    """Izquierda: cohorte del MPC (300 días). Derecha: población de prueba en el mundo modificado (60 pacientes)."""
+    import rl_poblacion_reporte as rpr
+    P = rpr.load(rpr.POB, "mundo", "paciente", []).get("modificado", {})
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
+    panels = ((axes[0], D, mf.stats, "Cohorte del MPC: 6 pacientes, 300 días"),
+              (axes[1], P, rpr.stats, "Población de prueba: 60 pacientes nuevos, 300 días"))
+    for ax, world, st, title in panels:
         for name, rows in world.items():
-            s = mf.stats(rows)
+            s = st(rows)
             if name.startswith("RL"):
                 kw = {"marker": "*", "s": 260, "color": "tab:red", "zorder": 3}
             elif name.startswith("MPC"):
@@ -134,13 +139,12 @@ def comparison_figure(D, U):
             else:
                 kw = {"marker": "s", "s": 70, "color": "tab:gray"}
             ax.scatter(s["tbr70"], s["tir"], **kw)
-            ax.annotate(name.replace("MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2",
-                                     "Mejor MPC (realista)"), (s["tbr70"], s["tir"]), fontsize=7.5,
-                        xytext=(5, 4), textcoords="offset points")
+            label = name.replace(BEST_MPC, "Mejor MPC (realista)").replace(" (calculadora, Δ = 0)", "")
+            ax.annotate(label, (s["tbr70"], s["tir"]), fontsize=7.5, xytext=(5, 4), textcoords="offset points")
         ax.axvline(4, color="k", ls=":", lw=1)
         ax.set_xlabel("Tiempo bajo 70 [%] (meta ≤ 4)")
         ax.set_ylabel("TIR 70–180 [%]")
-        ax.set_title(title)
+        ax.set_title(title, fontsize=10)
     fig.tight_layout()
     fig.savefig(FIG / "rl_vs_mpc.png", dpi=130)
     plt.close(fig)
@@ -163,7 +167,7 @@ def main():
     TABLES.parent.mkdir(parents=True, exist_ok=True)
     TABLES.write_text("\n".join(lines) + "\n")
     progress_figure(args.entrenamientos.split(","))
-    comparison_figure(D, U)
+    comparison_figure(D)
     print("\n".join(lines))
 
 
