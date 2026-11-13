@@ -160,8 +160,16 @@ def imitate(model, venv, n_steps, gamma, epochs=8):
 
 def make_env(rank, args):
     def _init():
+        patients = None
+        if args.poblacion:   # la cohorte del MPC + pacientes de entrenamiento de la población (rl/population.py)
+            from mpc.virtual_patients import cohort
+            from rl.env import cohort_calcs
+            from rl.population import population
+            patients = [p.with_calc(c) for p, c in zip(cohort(), cohort_calcs())]
+            from rl.env import SMART3
+            patients += population("train", args.poblacion, calc_over=SMART3)
         return GlucoseEventEnv(seed=args.semilla * 100 + rank, width=args.ancho_ini, lambdas=args.lambdas,
-                               shaping=args.shaping, gamma=args.gamma)
+                               shaping=args.shaping, gamma=args.gamma, patients=patients)
     return _init
 
 
@@ -176,6 +184,7 @@ def main():
     ap.add_argument("--meta-tbr70", type=float, default=3.0)
     ap.add_argument("--meta-tbr54", type=float, default=0.5)
     ap.add_argument("--meta-rescates", type=float, default=1.5)
+    ap.add_argument("--poblacion", type=int, default=0, help="agregar N pacientes de entrenamiento de la población")
     ap.add_argument("--por-paciente", action="store_true", help="multiplicadores de Lagrange por paciente")
     ap.add_argument("--ventana", type=int, default=200, help="días recientes para medir las metas")
     ap.add_argument("--shaping", type=float, default=0.02)
