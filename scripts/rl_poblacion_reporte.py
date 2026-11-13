@@ -29,7 +29,7 @@ FIG = ROOT / "docs" / "figuras"
 BEST = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
 SHORT = {BEST: "Mejor MPC (realista)"}
 NUM = ("tir", "tbr70", "tbr54", "tar180", "rescates", "ingestas", "inyecciones")
-ORDER = ["Reglas 500/1800", "Habitual (titulada)", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)", BEST, "RL v3",
+ORDER = ["Reglas 500/1800", "Habitual (titulada)", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)", BEST, "RL v3", "RL v4",
          "RL v1", "RL v2"]
 
 
