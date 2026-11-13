@@ -205,7 +205,12 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     (out / "args.json").write_text(json.dumps(vars(args), indent=1))
     venv = SubprocVecEnv([make_env(i, args) for i in range(args.envs)])
-    venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=args.gamma)
+    stats = Path(str(args.desde) + "_vecnorm.pkl") if args.desde else None
+    if stats is not None and stats.exists():   # seguir con la misma escala de la recompensa (si no, el valor se desajusta)
+        venv = VecNormalize.load(str(stats), venv)
+        venv.training, venv.norm_reward, venv.norm_obs = True, True, False
+    else:
+        venv = VecNormalize(venv, norm_obs=False, norm_reward=True, gamma=args.gamma)
     if args.desde:
         model = MaskablePPO.load(args.desde, env=venv, device="cpu")
     else:
