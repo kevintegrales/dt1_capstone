@@ -63,8 +63,13 @@ class GlucoseEventEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, seed=0, width=1.0, lambdas=(4.0, 10.0, 0.5), shaping=0.02, gamma=0.99,
-                 noise_range=(1.0, 1.4), patients=None, session_types=SESSION_TYPES):
+                 noise_range=(1.0, 1.4), patients=None, session_types=SESSION_TYPES, reward="binaria", kov_scale=0.1):
+        """``reward``: "binaria" (horas fuera de rango con multiplicadores, la de la Propuesta) o "kovatchev"
+        (ablación: −kov_scale · riesgo de Kovatchev integrado en horas sobre la glucosa en sangre, sin λ1, λ2 ni
+        shaping; se mantiene λ3 de los rescates)."""
         super().__init__()
+        self.reward_mode = reward
+        self.kov_scale = float(kov_scale)
         self.patients = patients or [p.with_calc(c) for p, c in zip(cohort(), cohort_calcs())]
         self.session_types = tuple(session_types)
         self.width = float(width)
@@ -202,9 +207,13 @@ class GlucoseEventEnv(gym.Env):
         self.G_day.append(G)
         self.t_reward = t_now
         l1, l2, l3 = self._lambdas()
-        r = -(np.sum(G > 180) + l1 * np.sum(G < 70) + l2 * np.sum(G < 54)) / 60.0 - l3 * float(rescue)
-        phi1 = 0.0 if done else self._potential(t_now)
-        r += self.gamma * phi1 - phi0
+        if self.reward_mode == "kovatchev":   # gradiente continuo en todo el rango (riesgo 0 cerca de 112 mg/dL)
+            risk, _ = kovatchev_risk(np.maximum(G, 20.0)) if len(G) else (np.zeros(0), None)
+            r = -self.kov_scale * float(np.sum(risk)) / 60.0 - l3 * float(rescue)
+        else:
+            r = -(np.sum(G > 180) + l1 * np.sum(G < 70) + l2 * np.sum(G < 54)) / 60.0 - l3 * float(rescue)
+            phi1 = 0.0 if done else self._potential(t_now)
+            r += self.gamma * phi1 - phi0
         info = {}
         if done:
             g = np.concatenate(self.G_day) if self.G_day else np.array([120.0])

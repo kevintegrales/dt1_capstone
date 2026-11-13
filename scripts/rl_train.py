@@ -172,7 +172,8 @@ def make_env(rank, args):
             from rl.presets import training_patients
             patients = training_patients(args.preset, args.poblacion or 100)
         return GlucoseEventEnv(seed=args.semilla * 100 + rank, width=args.ancho_ini, lambdas=args.lambdas,
-                               shaping=args.shaping, gamma=args.gamma, patients=patients)
+                               shaping=args.shaping, gamma=args.gamma, patients=patients,
+                               reward=args.recompensa, kov_scale=args.escala_kov)
     return _init
 
 
@@ -188,6 +189,9 @@ def main():
     ap.add_argument("--meta-tbr54", type=float, default=0.5)
     ap.add_argument("--meta-rescates", type=float, default=1.5)
     ap.add_argument("--poblacion", type=int, default=0, help="agregar N pacientes de entrenamiento de la población")
+    ap.add_argument("--recompensa", choices=("binaria", "kovatchev"), default="binaria",
+                    help="binaria (horas fuera de rango + λ) o kovatchev (riesgo integrado; ablación)")
+    ap.add_argument("--escala-kov", type=float, default=0.1)
     ap.add_argument("--preset", type=int, default=None, help="entrenar solo con los pacientes del tipo 0–4 (rl/presets.py)")
     ap.add_argument("--por-paciente", action="store_true", help="multiplicadores de Lagrange por paciente")
     ap.add_argument("--ventana", type=int, default=200, help="días recientes para medir las metas")

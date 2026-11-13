@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 RUNS = Path(os.environ.get("RL_POB_RUNS", ROOT / "docs" / "experimentos_rl" / "poblacion_runs.csv"))
 SEED_BASE = 8_000_000
 BEST_MPC = "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"
-MODELS = {"RL v1": "modelos_rl/v1/final", "RL v2": "modelos_rl/v2/final", "RL v3": "modelos_rl/v3/final", "RL v4": "modelos_rl/v4/final"}
+MODELS = {"RL v1": "modelos_rl/v1/final", "RL v2": "modelos_rl/v2/final", "RL v3": "modelos_rl/v3/final", "RL v4": "modelos_rl/v4/final", "RL v1-K": "modelos_rl/v1k/final"}
 DEFAULT = ["Reglas 500/1800", "Calculadora inteligente", "Base del RL", "MPC R1 (M30)", BEST_MPC, "RL v1", "RL v2"]
 FIELDS = ["mundo", "estrategia", "paciente", "grupo", "peso", "p1", "p3", "Gb", "basal", "basal_por_kg", "carbs_dia",
           "b_ejercicio", "sesion", "dia", "seed", "tir", "tbr70", "tbr54", "tar180", "tar250", "cv", "insulina",
