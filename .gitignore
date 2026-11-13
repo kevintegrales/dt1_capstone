@@ -13,3 +13,6 @@ MCP_claude*.txt
 
 # Instalación local del paquete
 *.egg-info/
+
+# Checkpoints intermedios del RL (el modelo final sí se versiona)
+modelos_rl/*/ckpt_*
