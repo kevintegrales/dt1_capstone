@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\input{comun}
+
+\title{\textbf{Gemelo digital y MPC: qué hicimos y dónde estamos}\\[2pt]
+\large Versión corta (repaso rápido)}
+\author{Asistente digital para la dosificación de insulina en DT1 · IMT2116}
+\date{Estado del repositorio al 14 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\vspace{-6mm}
+
+\begin{idea}[Cómo leer este documento]
+Todos los resultados de control (MPC contra calculadoras) son \textbf{simulados}. Lo único medido con datos reales es
+qué tan bien el gemelo \emph{pronostica} la glucosa. Cada decisión lleva una etiqueta: \lit{} se apoya en un artículo o
+guía clínica (lo damos por validado); \nuestro{} la elegimos nosotros con un experimento de simulación; \medico{} hay que
+conversarla con el doctor. La versión detallada tiene las mismas secciones con más números y explicaciones.
+\end{idea}
+
+\section{El estado en una página}
+
+\begin{enumerate}
+\item \textbf{El simulador.} Reprogramamos el modelo de Deichmann et al.\ (2023), el único modelo abierto, validado y con
+  ejercicio. Reproduce el código original de los autores con un error máximo de 0,09\,mg/dL (unas 100 veces menor que
+  el error de un sensor).
+\item \textbf{Cuatro ajustes} para nuestro paciente: frecuencia cardíaca en vez de acelerómetro, sensor con atraso y
+  ruido, insulina con lápiz y basal fija, y simulación rápida en lotes. Las ecuaciones no cambiaron; solo se agregó un
+  término para «lo que no quedó registrado».
+\item \textbf{Personalizar.} Con un solo día no se puede conocer la sensibilidad a la insulina (30\,\% de error). Para
+  pronosticar usamos 14 días. Con datos reales (HUPA-0027 y, en una rama aparte, P001), el pronóstico de 30\,min a
+  4\,h le gana a suponer que «la glucosa seguirá igual».
+\item \textbf{El MPC.} En cada momento de decisión simula todas las acciones posibles en cientos de futuros inciertos y
+  recomienda la que deja menos tiempo sobre 180 mg/dL sin pasarse en hipoglicemia. Decide en \(\sim\)0,1\,s.
+\item \textbf{Cómo evolucionó.} La primera versión era demasiado prudente (17 puntos menos de tiempo en rango que la
+  calculadora). Cada cambio se probó con un experimento. Un experimento «oráculo» mostró que \textbf{el límite estaba en
+  el controlador, no en el modelo de Deichmann}.
+\item \textbf{Resultado vigente} (el más reciente): el «MPC mejor» cumple una carga realista (\(\le 2\) rescates,
+  \(\le 6\) bolos, \(\le 3\) colaciones al día) en los dos mundos de prueba. En el mundo de Deichmann empata en tiempo
+  en rango con las reglas 500/1800, con menos de la mitad de hipoglicemia y de rescates. Con personas de otro
+  simulador (UVA/Padova) les gana por +5,2 puntos.
+\item \textbf{Sin carga realista}, el MPC llega más alto (R1: 73,7\,\% en rango contra 71,2\,\% de la mejor
+  calculadora), pero con más rescates y colaciones. Elegir el punto entre «más en rango» y «menos carga» es una decisión
+  clínica \medico.
+\item \textbf{Quedan cabos sueltos} antes de la entrega (secc.~8): hay tres «versiones finales» distintas según el
+  documento, y dos ramas útiles sin fusionar.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\resizebox{\linewidth}{!}{\lineadetiempo}
+\caption{Cronología del repositorio (fechas de los commits).}
+\end{figure}
+
+\section{El problema en palabras simples}
+
+En la diabetes tipo 1 el páncreas no produce insulina, así que la persona se inyecta \textbf{basal} (insulina lenta, de
+fondo) y \textbf{bolos} (insulina rápida, para comidas o para corregir una glucosa alta). Lo difícil es el
+\textbf{tiempo}: la comida sube la glucosa en \(\sim\)45\,min, pero la insulina rápida actúa con máximo a las \(\sim\)2\,h. Además el
+\textbf{ejercicio} baja la glucosa durante la sesión y la deja más baja hasta la noche siguiente.
+
+\begin{idea}[Palabras que se repiten]
+\textbf{CGM}: sensor que mide la glucosa cada 5–15 min. \textbf{Tiempo en rango (TIR)}: \% del día entre 70 y 180
+mg/dL (meta \(\ge\)~70\,\%). \textbf{Tiempo bajo 70 (TBR)}: \% del día en hipoglicemia (meta \(\le\)~4\,\%; bajo 54,
+\(\le\)~1\,\%) \lit. \textbf{Rescate}: \(\sim\)15\,g de azúcar rápida cuando la glucosa baja. \textbf{Colación}: comida extra
+recomendada para prevenir una baja. \textbf{Calculadora de bolo}: la fórmula que usa hoy un paciente (gramos/ICR +
+corrección − insulina aún activa). \textbf{Gemelo digital}: el simulador ajustado a una persona.
+\end{idea}
+
+\section{El gemelo digital (modelo de Deichmann)}
+
+\textbf{Qué es.} Un conjunto de 14 ecuaciones que describen cómo se mueven la glucosa, la insulina y los efectos del
+ejercicio minuto a minuto. La ecuación central dice, en palabras: \emph{la glucosa en sangre baja por su propio efecto,
+por la insulina (que el ejercicio potencia por horas) y por el músculo en ejercicio; y sube por el hígado y por la
+comida}.
+
+\textbf{Por qué este modelo} \lit. UVA/Padova es la referencia de la FDA pero es comercial y cerrado; su versión
+abierta (simglucose) no tiene ejercicio; los modelos solo de datos necesitan muchos más pacientes. Deichmann es abierto,
+validado en 13 estudios y 5 niños, y modela los efectos del ejercicio que más mueven la glucosa de un deportista.
+
+\textbf{Qué le agregamos.} (1) La frecuencia cardíaca se convierte en intensidad del ejercicio con la fórmula de Swain y
+Leutholtz \lit. (2) Un sensor que mide 10\,min atrasado y con ruido realista (Breton y Kovatchev) \lit. (3) Bolos con
+lápiz y basal constante. (4) Simulación por lotes: miles de futuros en una fracción de segundo. Además, para
+\emph{evaluar} (nunca para decidir) armamos un \textbf{mundo de prueba}: un paciente «real» con efectos que el gemelo no
+conoce (glucagón que frena las bajas, sensibilidad que cambia en el día, sensor más ruidoso).
+
+\textbf{Qué aprendimos al personalizar.} Solo se ajustan los rasgos que el sensor permite conocer: cuánto baja la
+glucosa sola, la sensibilidad a la insulina, la glucosa de reposo y cómo se absorben las comidas. Lo del ejercicio queda
+con valores promedio (hay pocas sesiones). La tabla~\ref{tab:gemelo} resume la evolución.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Evolución del gemelo, en el orden en que se construyó. RMSD: error típico en mg/dL (más bajo es mejor).
+«Persistencia»: suponer que la glucosa seguirá igual que ahora.}
+\label{tab:gemelo}
+\begin{tabularx}{\textwidth}{@{}c L{3.3cm} Y Y@{}}
+\toprule
+\# & Versión & Qué cambió y por qué & Resultado clave \\
+\midrule
+1 & Deichmann original, reprogramado & Base fiel antes de tocar nada & Igual al código de los autores (\(\le 0{,}09\) mg/dL) \\
+2 & + 4 ajustes y término «no registrado» & Adaptarlo a nuestro paciente y al MPC & Una decisión del MPC en \(\sim\)0,1–0,5\,s \\
+3 & Personalizado con 1 día (como el artículo) & Lo que propuso el Informe & Sensibilidad con 30\,\% de error; día siguiente «a ciegas»: 67 mg/dL \\
+4 & 3 días juntos + «resorte» en las comidas & Un día no alcanza & Sensibilidad con 10\,\% de error \\
+5 & Datos reales HUPA-0027 (3 días) & Primera prueba real & Describe bien (14 mg/dL), pero predice peor que una línea plana (53) \\
+6 & 14 días con una sola absorción común (D11) & «Ajustar igual que se predice» & Día siguiente: 35 mg/dL (piso de los datos \(\sim\)34). Achica la sensibilidad: \textbf{sirve para pronosticar, no para dosificar} \\
+7 & + filtro de Kalman (corrige con cada lectura) & Lo que usa el MPC & A 4\,h: 37 contra 48 de la persistencia; en otros 90 días nunca usados: 46 contra 57 \\
+8 & Frente a 15 personas UVA/Padova & Probar con «otro cuerpo» & Sin ajustar, peor que la persistencia; ajustado, 41 contra 69 a 4\,h. Subestima el efecto de la insulina \(\sim\)1,7 veces \\
+9 & P001, paciente real \rama & Segundo paciente real; filtro ajustado a la persona & A 4\,h: 28 contra 43 de la persistencia; con 7 días la sensibilidad queda estable \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{prediccion_seguimiento_HUPA-0027_favorable.png}
+\caption{Datos reales (HUPA-0027). Azul: el gemelo sigue al sensor con el filtro de Kalman. Morado: lo que el MPC
+predice para las 5\,h siguientes a una comida, sin ver lecturas futuras. Es un ejemplo favorable.}
+\end{figure}
+
+\section{El MPC: decidir simulando}
+
+\textbf{La idea.} Como un GPS que recalcula: en cada «esquina» (comida, revisión cada 30\,min, antes del ejercicio,
+alarma de glucosa baja, hora de dormir) mira el mapa (el gemelo), prueba todas las rutas (hasta 198 combinaciones de
+dosis, carbohidratos extra y momento del bolo), considera el tráfico incierto (cientos de futuros posibles: error al
+contar gramos, absorción, ejercicio real, rasgos del paciente) y elige la mejor ruta que respeta las reglas. Solo se
+aplica el primer paso; en la siguiente esquina vuelve a calcular.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{esquema_mpc.png}
+\caption{Una decisión del MPC.}
+\end{figure}
+
+\textbf{Sus piezas, en una línea cada una.} \emph{Filtro de Kalman}: estima lo que el sensor no ve. \emph{Escudo}:
+reglas fijas que descartan lo peligroso (p.\,ej., no corregir bajo 150 mg/dL; nunca bloquea el bolo de una comida ni un
+rescate) \medico. \emph{Escenarios}: futuros posibles, los mismos para todas las acciones. \emph{Después de la acción}
+simula que la calculadora sigue decidiendo (así el MPC sabe que podrá rescatar o dar el próximo bolo) \lit.
+\emph{Elegir}: menos tiempo sobre 180 con el tiempo bajo 70 esperado \(\le\)~4\,\%, certificado con una cota estadística
+al 95\,\% sobre 200 escenarios.
+
+\textbf{Cómo se pone a prueba.} Siempre contra una calculadora, en los mismos días. Tres niveles cada vez más exigentes:
+(1) \emph{mundo de Deichmann}: 6 pacientes (5 niños del artículo y HUPA-0027) con los efectos ocultos del mundo de
+prueba; (2) \emph{«como en la práctica»}: el gemelo se ajusta solo con 28 días de historial imperfecto; (3)
+\emph{UVA/Padova}: personas de otro simulador, sin ejercicio.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Evolución del MPC en orden de creación. «Calc.» es la calculadora de comparación de ese experimento (en los
+mismos días). Rescates por día cuando se midieron.}
+\label{tab:mpc}
+\begin{tabularx}{\textwidth}{@{}c L{3.1cm} Y L{1.9cm} L{2.3cm} L{2.3cm}@{}}
+\toprule
+\# & Versión & Qué cambió y por qué & Prueba & En rango MPC / calc. & Bajo 70 MPC / calc. \\
+\midrule
+1 & Riesgo de hipo \(<\)~5\,\% (Propuesta) & Formulación original & Deichmann, 60 d & 55,2 / 72,5 & 0,2 / 4,4 \\
+2 & Riesgo \(<\)~40\,\% & Barrido: el 5\,\% era más estricto que la meta clínica & Igual & 69,4 / 72,5 & 0,6 / 4,4 \\
+3 & Tiempo bajo 70 \(\le\)~4\,\% & Restringir lo mismo que mide la meta clínica \lit & Igual & 71,2 / 72,5 & 0,7 / 4,4 \\
+4 & + anuncio 20 min antes & El prebolo es consejo clínico \lit & Igual & 74,2 / 76,1 & 0,7 / 3,9 \\
+5 & «Como en la práctica» & Gemelo ajustado solo con historial & 12 personas & 67,2 / 70,4 (titulada) & 0,5 / 3,1 \\
+6 & Con adultos UVA/Padova & Otro simulador & 10 adultos & 93,6 / 89,8 & 0,7 / 1,7 \\
+7 & + stock (\(\le 8\) bolos, \(\le 4\) ingestas) & Carga razonable & Deichmann, 60 d nuevos & 71,9 / 71,6 & 0,6 / 4,6 \\
+8 & R1: presupuesto diario de hipo + \(\le 3\) rescates & El TIR extra se «compraba» con 6–10 rescates & Deichmann, 300 d & 73,7 / 71,2 & 2,7 / 4,6 (3,6 / 5,0 resc.) \\
+9 & R1 con UVA/Padova & Otro simulador & 15 personas & 84,9 / 79,6 (reglas) & \textbf{3,9} / 1,5 \\
+10 & R1 realista (topes de la literatura, rescate con 3 lecturas) & Carga como la de un paciente real \lit & Deichmann 300 d & 68,7 / 69,5 & 2,5 / 3,5 \\
+11 & R1 realista, alarma normal & La que se mostró en la P3 & Deichmann 300 d & 72,7 / 69,5 & 0,7 / 3,5 (3,2 / 2,3 resc.) \\
+12 & \textbf{«MPC mejor»}: sin presupuesto diario, \(\le 1{,}5\) rescates, \(\le 2\) colaciones & Grilla con los mismos criterios en los dos mundos & Deichmann 300 d / UVA 150 d & 66,6 / 66,4 · 84,8 / 79,6 (reglas) & 1,4 / 3,1 · 2,6 / 1,5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Resultados vigentes}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{mpc_final.png}
+\caption{Tiempo en rango contra rescates al día. Arriba a la izquierda es mejor. Cuadrados: calculadoras; círculos y
+estrella: versiones del MPC.}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Comparación final, mismos criterios en los dos mundos. Entre paréntesis, el peor paciente.}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} Y Y Y Y Y@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{Mundo de Deichmann (300 días)}} & \multicolumn{3}{c}{\textbf{UVA/Padova (150 días)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Estrategia & En rango & Bajo 70 · rescates/día & En rango & Bajo 70 & Rescates/día \\
+\midrule
+Reglas 500/1800 (uso común) & 66,4\,\% & 3,1\,\% (7,4) · 3,8 & 79,6\,\% & 1,5\,\% (4,5) & 2,2 \\
+Calculadora calibrada & 71,2\,\% & 4,6\,\% (7,6) · 5,0 & 81,3\,\% & 4,5\,\% (10,1) & 5,1 \\
+Calculadora inteligente & 69,5\,\% & 3,5\,\% (5,3) · 2,3 & 75,9\,\% & 1,4\,\% (10,1) & 1,0 \\
+MPC R1 & \textbf{73,7\,\%} & 2,7\,\% (3,5) · 3,6 & 84,9\,\% & 3,9\,\% (6,7) & 4,1 \\
+MPC R1 realista & 68,7\,\% & 2,5\,\% (3,0) · 2,1 & 81,0\,\% & 3,7\,\% (7,1) & 2,2 \\
+\textbf{MPC mejor} & 66,6\,\% & \textbf{1,4\,\% (2,4) · 1,6} & \textbf{84,8\,\%} & 2,6\,\% (5,8) & 1,8 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{itemize}
+\item \textbf{Lo que se puede afirmar:} en el mundo de Deichmann, todas las versiones del MPC tuvieron menos hipoglicemia que las calculadoras; con personas
+  de otro simulador gana en tiempo en rango a todas las calculadoras (+5,2 puntos a las reglas, IC 95\,\%: +2,5 a +8,5);
+  y en el mundo de Deichmann, si se acepta algo más de carga, gana +2,5 puntos a la calculadora más fuerte (IC +0,5 a
+  +4,7).
+\item \textbf{Lo que no:} con carga realista, en el mundo de Deichmann el MPC solo empata en tiempo en rango; su ventaja
+  ahí es la seguridad (menos de la mitad de hipoglicemia y de rescates). En UVA/Padova su peor persona pasa el 4\,\%
+  bajo 70 (5,8\,\%), porque el gemelo subestima el efecto de la insulina.
+\item \textbf{El precio general:} el MPC recomienda más colaciones que la calculadora (\(\sim\)2 al día contra \(\sim\)0,3).
+\end{itemize}
+
+\section{Decisiones principales y su respaldo}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{4.6cm} Y c@{}}
+\toprule
+Decisión & Por qué & Respaldo \\
+\midrule
+Usar el modelo de Deichmann & Único abierto, validado y con ejercicio; el oráculo mostró que no es el cuello de botella & \lit\,\nuestro \\
+FC → intensidad (Swain y Leutholtz); ruido de sensor (Breton y Kovatchev) & Fórmulas publicadas & \lit \\
+Metas: en rango \(\ge\)~70\,\%, bajo 70 \(\le\)~4\,\%, bajo 54 \(\le\)~1\,\% & Consenso internacional (Battelino 2019) & \lit \\
+Ajustar con varios días; 14 días para pronosticar & Con 1 día la sensibilidad no se puede conocer & \nuestro \\
+Sensibilidad «de comidas libres» para dosificar & La de 14 días sale artificialmente baja & \nuestro \\
+Restringir el tiempo bajo 70 y no la probabilidad de un evento & Mide lo mismo que la meta clínica; dio más TIR & \lit\,\nuestro \\
+Calculadora con reglas de ejercicio de Riddell y regla de los 15 & Guías clínicas & \lit \\
+Topes de carga (bolos, colaciones, rescates) = literatura + 1 & Hill 2023, Hellman 2024, Øverby 2008 & \lit \\
+Confirmar el rescate con 3 lecturas & 60\,\% de los rescates eran ruido del sensor & \nuestro\,\medico \\
+Valores del escudo (90, 150, 120 min, topes) & Puntos de partida razonables & \medico \\
+Versión por defecto del MPC y su nivel de prudencia & Frontera entre «más en rango» y «menos carga» & \medico \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pendientes para conversar con el doctor}
+
+\begin{enumerate}
+\item \textbf{Cuánta carga es aceptable}: ¿1,5 o 2 rescates al día? ¿2 o 3 colaciones? Cada rescate menos cuesta algo de
+  tiempo en rango. Con eso se elige la versión por defecto (R1 o «MPC mejor»).
+\item \textbf{Valores del escudo}: no corregir bajo 90 o si baja; corregir solo sobre 150; 2\,h entre correcciones; tope
+  de insulina activa; máximo de inyecciones.
+\item \textbf{Confirmar el rescate con 3 lecturas bajo 70} (o una bajo 55): ¿es aceptable esperar unos 10 minutos más antes de comer el rescate?
+\item \textbf{El nivel de prudencia por decisión}: el «4\,\% bajo 70» por decisión termina siendo mucho menos en la
+  práctica (el gemelo exagera el riesgo). ¿Se puede titular como una dosis?
+\item \textbf{Registros}: tramos donde la glucosa se aleja del gemelo sin una comida o bolo anotado; hora real de las
+  comidas; rescates nocturnos; peso real del paciente (hoy se suponen 70\,kg).
+\item \textbf{Tipo de basal} (glargina o degludec): el gemelo la trata como constante, que calza mejor con degludec.
+\item \textbf{Viabilidad práctica}: anunciar la comida 20\,min antes; avisar el ejercicio 45\,min antes.
+\end{enumerate}
+
+\section{Cabos sueltos antes de la entrega}
+
+\begin{aviso}[Para ordenar]
+\begin{itemize}
+\item \textbf{Tres «versiones finales» distintas}: el código usa R1 por defecto; la P3 presentó «R1 realista con
+  alarma normal» (72,7\,\% en rango); el informe más reciente elige «MPC mejor». Hay que elegir una y alinear todo.
+\item «R1 realista con alarma normal» \textbf{no se probó con UVA/Padova}.
+\item La validación «como en la práctica» (12 personas) se hizo con una versión antigua del MPC.
+\item Ramas sin fusionar: P001 y el filtro de Kalman por paciente (8 commits); retoques de la P3 (3); pruebas de RL (26).
+\item Todo el control es simulado; con datos reales solo se midió el pronóstico.
+\end{itemize}
+\end{aviso}
+
+\textbf{Próximos pasos propuestos:} unificar los presupuestos (hipoglicemia, rescates, inyecciones, colaciones) en una
+sola formulación con un «precio» por recurso (Altman, 1999) \lit; corregir el efecto de la insulina del gemelo; sumar
+P001 al grupo de pacientes del MPC.
+
+\end{document}
