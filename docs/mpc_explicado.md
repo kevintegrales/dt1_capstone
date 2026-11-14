@@ -50,6 +50,7 @@ sin cambiar sus ecuaciones.
 | `mpc/shield.py` | Escudo de seguridad: qué acciones se descartan y por qué |
 | `mpc/estimation.py` | Estimación del estado: reconstrucción + UKF + test NIS + observabilidad |
 | `mpc/forecast.py` | Pronóstico con el UKF sobre días de datos reales |
+| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M34; `scripts/tune_estimator.py`) |
 | `mpc/scenarios.py` | Escenarios con números aleatorios comunes |
 | `mpc/rollout.py` | Simula acciones × escenarios con la política base, por lotes |
 | `mpc/controller.py` | Selección en dos etapas con Clopper–Pearson, desempate y explicación |
@@ -187,6 +188,35 @@ y [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md), secc
 
 El filtro gana a la persistencia en todos los horizontes y mejora un poco la corrección simple de
 D11 hasta 2 h. A 4 h coinciden, porque la corrección ya se apagó y solo queda el modelo.
+
+**Ajuste por paciente (M34).** `PLATFORM_15MIN` se eligió con un solo paciente. Otro paciente
+puede tener otro sensor (5 o 15 min), otra calidad de registro y otra variabilidad. Para eso está
+`mpc/tuning.py`: `tune_for_patient(días, parámetros base)` personaliza con D11 y la ventana
+deslizante, elige por grilla $R$, el ruido de $d$, el ruido de proceso de la glucosa y $τ_d$ con
+el mismo criterio (pronóstico a 30–240 min) en los primeros días predichos, y compara en los
+últimos contra los valores por defecto, `PLATFORM_15MIN` y la persistencia. El script
+`scripts/tune_estimator.py --codigo <paciente> --desde … --hasta …` lo corre con los datos de la
+plataforma y escribe un reporte con resultados agregados. La grilla corre en un solo proceso
+(~0,05 s por día y configuración); solo los ajustes D11 se reparten en procesos.
+
+**Resultado con P001** (1 de julio al 10 de octubre de 2026: 54 días predichos con D11, 38 para
+elegir y 16 de prueba, del 27/8 al 10/10). Configuración elegida: $R$ = 2², ruido de $d$ de 0,4,
+ruido de proceso de la glucosa al doble y $τ_d$ = 30 min. RMSD [mg/dL] en los días de prueba:
+
+| Pronóstico | 30 min | 60 min | 120 min | 240 min | Media |
+|---|---|---|---|---|---|
+| Filtro ajustado a P001 | 18,0 | **25,4** | **32,4** | 34,4 | **27,5** |
+| `PLATFORM_15MIN` (HUPA-0027) | **17,9** | 26,3 | 32,7 | 34,3 | 27,8 |
+| Valores por defecto | 20,4 | 27,2 | 32,9 | **34,1** | 28,7 |
+| Persistencia | 18,3 | 27,2 | 38,0 | 44,2 | 31,9 |
+
+Para P001 la configuración de HUPA-0027 ya estaba casi en el óptimo: las cinco mejores
+combinaciones quedan a menos de 0,1 mg/dL entre sí, y el ajuste solo mejora a 60 min. Por eso no
+se agregó una configuración fija de P001 en `mpc/config.py`: la función queda para pacientes cuyo
+sensor o registro difieran más. El pronóstico del 8 al 10 de octubre con este filtro, para las
+configuraciones A, 3 días, 7 días y D11, está en
+[`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md): con D11, 15,9 / 23,3 / 26,6 /
+28,4 mg/dL a 30 / 60 / 120 / 240 min, contra 16,5 / 25,2 / 34,6 / 43,4 de la persistencia.
 
 En el lazo cerrado de la secc. 9 se mantienen los valores por defecto. Allí las lecturas llegan
 cada 5 min con un sensor más ruidoso (σ ≈ 18 mg/dL), y confiar tanto en cada lectura haría que el
@@ -470,7 +500,7 @@ contra 50 U/día y 10 g/U).
 
 ## 11. Decisiones tomadas
 
-Ver la tabla completa (M1–M31) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M31 y M34) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -491,6 +521,7 @@ Ver la tabla completa (M1–M31) en el [plan del MPC](plan_mpc.md#7-decisiones).
 | M29 | Gemelo oráculo (el límite está en el controlador, no en el modelo); stock de inyecciones e ingestas, presupuesto diario de TBR y otras variantes ([`informe_experimentos_mpc.pdf`](informe_experimentos_mpc.pdf)) |
 | M30 | Presupuesto de rescates, regla de los 15 inteligente y alarma menos sensible. **Ajuste actual**: `CURRENT_MPC`, `CURRENT_SAFETY` y `CURRENT_CALC` en `mpc/config.py` |
 | M31 | El gemelo y el MPC frente a personas UVA/Padova: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora con stock y rescates gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 ([`informe_uva_gemelo.pdf`](informe_uva_gemelo.pdf)) |
+| M34 | El UKF se ajusta a cada paciente con sus datos (`mpc/tuning.py`); con P001 quedó casi igual a `PLATFORM_15MIN` |
 
 ---
 
@@ -504,8 +535,8 @@ Ver la tabla completa (M1–M31) en el [plan del MPC](plan_mpc.md#7-decisiones).
    Una perilla más, sin probar: el gemelo no tiene glucagón y sobrestima el riesgo de las dosis grandes (secc. 9 y 10). Darle una contrarregulación aproximada podría recuperar TIR, a costa de confiar en un efecto que habría que validar.
 2. **Carbohidratos extra.** En la validación práctica, el MPC recomienda 2 a 4 veces más carbohidratos extra que la calculadora titulada (118–194 g/día): sube la insulina y previene las bajas con colaciones y rescates. Hay que acordar con el médico un tope diario que incluya los rescates, o poner un costo a los carbohidratos en el objetivo, y volver a medir.
 3. **Datos reales.** Con los parámetros D11, el filtro del MPC gana a la persistencia (secc. 5). Pero para dosificar falta:
-   - una sensibilidad a la insulina confiable: la de D11 es demasiado baja (M12b). Los escenarios deberían cubrir el $p_3$ de D11 y el de comidas libres;
-   - personalizar con el Paciente 1 cuando sus datos estén anonimizados: comidas mejor registradas y peso real;
+   - una sensibilidad a la insulina confiable: la de D11 es demasiado baja (M12b). Los escenarios deberían cubrir el $p_3$ de D11 y el de comidas libres. Con P001, un ajuste de 7 días con comidas libres da una $p_3$ estable ([`simulador_explicado.md`](simulador_explicado.md), Hallazgo 5); el gemelo de HUPA-0027 usa todavía ajustes de 3 días;
+   - sumar a P001 (paciente real, autorizado en la plataforma desde el 31-10-2026) a la cohorte del MPC, con su peso real y comidas mejor registradas;
    - el estrato «sin ejercicio» sigue con la marca de respaldo (RMSD de 39 mg/dL con D11).
 4. **Cohorte virtual.** En la secc. 9 los pacientes son el mismo modelo que el gemelo, con efectos agregados; en la secc. 10 se probó además con otro modelo (UVA/Padova, sin ejercicio). La realidad será más difícil. A los niños se les acotó $G_b$ a 100–140 mg/dL (basal bien titulada), porque el artículo estimó valores de 30 a 177 mg/dL según el día.
 5. **Escudo, dispersión de los escenarios y supuestos de la validación práctica** (titulación semanal, error de registro, variabilidad diaria; `PracticeSettings`). Son valores por defecto razonables, a acordar con el médico.

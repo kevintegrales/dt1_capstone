@@ -69,6 +69,8 @@ mpc/
 ├── shield.py           # escudo de seguridad: qué acciones se descartan y por qué
 ├── scenarios.py        # muestreo de escenarios con números aleatorios comunes
 ├── estimation.py       # reconstrucción + UKF (X, Q1, Q2, Gcgm, d) + test NIS + observabilidad
+├── forecast.py         # pronóstico a 30–240 min con el UKF sobre días de datos reales
+├── tuning.py           # ajuste del UKF a cada paciente con sus datos (M34)
 ├── rollout.py          # simula acciones × escenarios con la política base (por lotes)
 ├── controller.py       # MPCController.decide: dos etapas, Clopper–Pearson, desempate, explicación
 ├── strategies.py       # estrategias intercambiables: MPC y calculadora (línea base)
@@ -195,6 +197,7 @@ Cada escenario $s$ fija, para **todas** las acciones (números aleatorios comune
 3. **Test NIS:** si $ν^2/S > χ^2_{1;0,999} = 10,8$ en 3 lecturas seguidas, se reinicia con la reconstrucción.
 4. **Observabilidad:** se calcula el rango numérico (y la condición) de la matriz de observabilidad linealizada por diferencias finitas, y se reporta.
 5. **En la predicción**, $d$ decae: $d(t) = \hat d\, e^{-(t - t_0)/τ_d}$. $Q$ y $τ_d$ se eligen con el pronóstico a 30–240 min sobre la primera mitad de la ventana de HUPA-0027 y se reportan sobre la segunda mitad.
+6. **Ajuste por paciente** (`tuning.py`, M34): `tune_for_patient` repite esa elección con los días del paciente (D11 con ventana deslizante; grilla de $R$, ruido de $d$, ruido de la glucosa y $τ_d$; calibración con los primeros días predichos y prueba con los últimos). `scripts/tune_estimator.py` lo corre con los datos de la plataforma.
 
 ### 3.7 Rollout por lotes (`rollout.py`)
 
@@ -285,6 +288,7 @@ siendo Deichmann. Sin ejercicio (ese modelo no lo tiene).
 | Clopper–Pearson | 0 de 200 → 1,49 %; 0 de 60 → 4,87 %; valores contra `scipy.stats.beta` |
 | Rollout | sin política base = `Simulator.advance`; el rescate se activa bajo 70; bolo de la calculadora en una comida futura; números comunes entre acciones |
 | UKF | con una comida no registrada, $\hat d > 0$ y el pronóstico mejora frente al lazo abierto; el NIS reinicia ante un desajuste grande; observabilidad de rango completo |
+| Ajuste del UKF (M34) | la grilla devuelve su mejor fila y coincide con `evaluate`; la configuración elegida no es peor que la por defecto; calibración con los días anteriores y prueba con los posteriores; proceso completo con días sintéticos |
 | Controlador | glucosa alta y sin IOB → corrige; glucosa baja → no inyecta y la alarma da carbohidratos; desempate hacia menos dosis; respeta el piso de 54; tiempo de decisión acotado |
 | Lazo cerrado | un día corre de punta a punta con ambas estrategias; mismas comidas y sesiones para ambas; métricas finitas |
 | Práctica (M27, M28) | personas fijas y días reproducibles; lo registrado tiene los gramos anunciados y no las colaciones ocultas; reglas 500/1800 y 1500; escala de dosis; titulación, historial y ajuste del gemelo; la copia del modelo UVA/Padova da los mismos valores que simglucose; `run_day` con otro «mundo» |
@@ -339,6 +343,7 @@ siendo Deichmann. Sin ejercicio (ese modelo no lo tiene).
 | M29 | Opciones nuevas, todas apagadas por defecto (`scripts/mpc_experiments.py` las compara; resultados en `docs/resultados_experimentos_mpc.md`): **stock** del día (`SafetyConfig(stock=True)`: ≤ 8 bolos contando los de comida, con inyecciones reservadas para las comidas típicas que faltan; `max_snacks_per_day`: ≤ 4 ingestas extra, una guardada para un rescate; el día del stock empieza a las 6:00; los rescates nunca se bloquean); **precio sombra** de inyecciones y colaciones (`injection_price`, `snack_price`); **horizonte de noche** (`horizon_night`) y **ventana del objetivo** (`objective_minutes`, `objective_minutes_night`: J en la ventana corta, la restricción en todo el horizonte); **cola proyectada** G(H) + CF·(COB/ICR − IOB) (`terminal_minutes`); **objetivo por exceso** (`objective="excess"`); **presupuesto diario** de tiempo bajo 70 (`tbr_daily_budget`); gemelo con otros módulos (`MPCStrategy(model_config=…)`) y `run_day(oracle_info=True)` para el **experimento del gemelo oráculo** | El equipo pidió horizontes cortos (1 h de día, 3–5 h de noche), un umbral de 65 mg/dL y un tope de inyecciones y de ingestas; el stock es un problema de capacidad limitada (niveles de protección y precio sombra de la gestión de ingresos, Talluri y van Ryzin 2004). El oráculo separa el costo del modelo del costo del controlador |
 | M30 | Rescates: **regla de los 15 inteligente** (`CalculatorSettings(rescue_smart=True)`: no repetir el rescate mientras el CGM ya suba, dentro de 30 min; también en el rollout), **alarma predictiva menos sensible** (`alarm_cgm_max=80`, `alarm_confirm=2`: CGM < 80 y bajando, y 2 lecturas seguidas con pronóstico < 70) y **presupuesto diario de rescates** en la restricción (`rescue_budget`: los rescates esperados en el horizonte, con cota al 95 %, bajo una parte del presupuesto restante) | Las variantes que más subían el TIR lo hacían con 6–10 rescates al día; el equipo pide ≤ 4 (idealmente 2) |
 | M31 | El gemelo y el MPC frente a 15 personas UVA/Padova (5 niños, 5 adolescentes, 5 adultos; `scripts/uva_gemelo.py`): pronóstico de varias versiones del gemelo (sin ajustar, ajustado, $p_1$ fijo, con glucagón), respuesta a una comida y a un bolo, y lazo cerrado con el ajuste actual y variantes. Resultado: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora (TBR ≤ 4 % + stock + rescates ≤ 3) gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 sin más hipoglicemia ([`informe_uva_gemelo.pdf`](informe_uva_gemelo.pdf)) | Probar con personas de otro modelo antes de confiar en el ajuste elegido; el equipo pidió comparar con las calculadoras de uso común |
+| M34 | El UKF se ajusta a cada paciente con `mpc/tuning.py` (`tune_for_patient`, `scripts/tune_estimator.py`): grilla de R, ruido de d, ruido de proceso de la glucosa y τ_d, elegidos con el pronóstico a 30–240 min en los primeros días predichos con D11 y probados en los últimos | `PLATFORM_15MIN` (M19) salió de un solo paciente; P001 tiene otro sensor (15 min con tramos de 5) y otra variabilidad. Se elige igual que en M19, sin mirar los días de prueba. Con P001 (16 días de prueba) quedó R = 2², ruido de d de 0,4, ruido de glucosa ×2 y τ_d = 30 min: RMSD medio 27,5 mg/dL contra 27,8 de `PLATFORM_15MIN` y 31,9 de la persistencia. Como la diferencia es mínima, no se agregó una configuración fija de P001 |
 
 ---
 
