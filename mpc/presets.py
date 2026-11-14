@@ -62,7 +62,23 @@ PRESETS = {p.name: p for p in [
                                                                                     "rescue_budget": 2.0}),
     _mpc("MPC conservadora realista", "TBR ≤ 4 % en cada decisión (sin presupuesto diario), 3 lecturas, ≤ 2 rescates y "
          "topes realistas", {**ALARM3, "rescue_budget": 2.0}),
+    # La elegida en la grilla M33 («MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2»), con nombre corto
+    _mpc("MPC mejor", "TBR ≤ 4 % en cada decisión (sin presupuesto diario), 3 lecturas, ≤ 1,5 rescates, ≤ 6 bolos y "
+         "≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5}, safety=replace(REAL_STOCK, max_snacks_per_day=2)),
+    Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (solo en el "
+           "mundo UVA/Padova, donde hay historial)", calc_source="habitual"),
 ]}
+CALCULATORS = tuple(p.name for p in PRESETS.values() if p.kind == "calc")
+
+
+def get_preset(name):
+    """Una estrategia con nombre: las de ``PRESETS`` o las de la grilla M33."""
+    if name in PRESETS:
+        return PRESETS[name]
+    for g in grid_presets():
+        if g.name == name:
+            return g
+    raise KeyError(f"estrategia desconocida: {name!r}")
 
 
 def grid_presets():

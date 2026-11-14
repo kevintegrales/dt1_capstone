@@ -100,3 +100,14 @@ docs/         documentación y figuras
 ```
 
 Ningún dato de participantes se guarda en este repositorio (Informe de Avance, secc. 3.4), con una excepción decidida por el equipo: las figuras de `docs/pronostico_P001_octubre2026.md` muestran el CGM, las comidas y los bolos de P001 del 8 al 10 de octubre de 2026. El resto son resultados agregados.
+
+## Experimentos de lazo cerrado (corredor común)
+
+`scripts/bench.py` simula cualquier estrategia de `mpc/presets.py` en cualquier mundo (`deichmann` o `uva`) con las mismas reglas: mismos días para todas, días de ajuste y de evaluación separados, y cada estrategia comparada contra la **mejor calculadora** de ese mundo.
+
+```bash
+python scripts/bench.py --experimento base --mundo deichmann --estrategias "calculadoras;MPC mejor" --dias 2
+python scripts/bench.py --experimento base --reporte
+```
+
+Cada día simulado es una fila de `docs/experimentos/<experimento>/runs.csv`. Si una corrida se corta, el mismo comando sigue donde quedó; por eso una corrida se puede partir entre la nube y un computador local (basta subir el CSV). `docs/experimentos/base/` tiene las 300 + 150 jornadas de evaluación ya simuladas por los scripts anteriores, que el corredor reproduce día por día (`tests/test_bench.py`).
