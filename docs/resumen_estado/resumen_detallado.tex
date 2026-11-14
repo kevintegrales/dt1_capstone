@@ -830,6 +830,108 @@ M34 & Filtro de Kalman ajustado a cada persona \rama & El de HUPA-0027 salió de
 \bottomrule
 \end{xltabular}}
 
+\section{Plan para la presentación final}\label{sec:final}
+
+\subsection{Validación con miles de pacientes virtuales}
+
+\textbf{Por qué.} Todo lo anterior descansa en 6 pacientes del mundo de Deichmann (5 niños y HUPA-0027), 12 personas
+«como en la práctica» y 15 de UVA/Padova. Con tan pocos, un resultado puede deberse a cómo son \emph{esos} pacientes.
+Además, solo 5 de los 6 pacientes del mundo de Deichmann son niños, y ninguno es un deportista de alto rendimiento, que es
+justamente el caso que motivó elegir el modelo de Deichmann. La pregunta para la presentación final es: \textbf{¿en qué
+tipo de personas y de días el MPC ayuda, en cuáles empata y en cuáles falla?}
+
+\textbf{La idea.} Generar miles de pacientes virtuales sorteando sus rasgos dentro de rangos plausibles, y repartirlos
+en tres perfiles de ejercicio. Cada paciente vive varios días, siempre los mismos para todas las estrategias.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Perfiles de ejercicio propuestos. Los números son un punto de partida para conversar con el doctor; las
+intensidades se expresan como \% del consumo máximo de oxígeno (VO\textsubscript{2}máx).}
+\label{tab:perfiles}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm} L{2.4cm} L{2.4cm} Y Y@{}}
+\toprule
+Perfil & Frecuencia & Sesiones & Intensidad y tipo & Qué efectos del modelo pone a prueba \\
+\midrule
+Sin ejercicio & Nunca & — & — & Comidas, errores al contar gramos, sensibilidad que cambia en el día. Comparable con UVA/Padova \\
+Casual o medio & 2–4 días por semana & 30–60 min & Suave a moderada (\(\sim\)30–60\,\%), aeróbico (caminar, trotar, bicicleta) & Efecto agudo y efecto tardío: bajas nocturnas tras ejercicio de tarde \\
+Alto rendimiento & 5–7 días por semana, a veces dos sesiones & 60–180 min & Alta (\(\ge\)~70–90\,\%), con intervalos y fuerza & Agotamiento de la reserva, subidas en alta intensidad, sensibilidad aumentada que se acumula entre días, residuo anaeróbico \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{De dónde sacar los rangos de los rasgos.}
+\begin{itemize}
+\item El repositorio de Deichmann trae \textbf{261 conjuntos de parámetros} ya estimados (los que usan para sus bandas
+  de predicción) \lit. El plan del simulador ya los señalaba como fuente para sortear pacientes.
+\item Los rasgos ajustados a personas: los 5 niños, HUPA-0027, P001 y, si se suman, otras personas de HUPA-UCM
+  (secc.~\ref{sec:hupa}).
+\item Los 30 pacientes de UVA/Padova (niños, adolescentes y adultos) como referencia de cuánto varían peso, dosis diaria
+  y sensibilidad.
+\item Un filtro de plausibilidad: descartar pacientes que con su propia basal no queden estables, o cuya calculadora
+  calibrada no logre un tiempo en rango razonable. Sin ese filtro, la cohorte se llena de casos que no existen.
+\end{itemize}
+
+\textbf{Reglas de juego} (las mismas que ya usamos, a mayor escala).
+\begin{enumerate}
+\item El paciente «real» es distinto del gemelo: tiene los efectos del mundo de prueba (glucagón, sensibilidad que
+  cambia en el día, sensor ruidoso) y sus rasgos se sortean alrededor de lo que el gemelo cree.
+\item Mismos días para todas las estrategias, para comparar de forma pareada.
+\item Las versiones del MPC y sus parámetros se fijan \textbf{antes}, con otros pacientes. La cohorte grande solo
+  se usa para medir, no para elegir.
+\item Comparar contra las reglas 500/1800, la calculadora calibrada y la inteligente, con las reglas de ejercicio de
+  Riddell \lit.
+\end{enumerate}
+
+\textbf{Qué reportar.} No solo el promedio: el \% de pacientes que cumple las metas clínicas y la carga realista, el
+peor 10\,\% de pacientes, y los resultados separados por perfil de ejercicio, por edad o peso y por sensibilidad a la
+insulina. Así se ve \emph{para quién} conviene el MPC. Con miles de pacientes los intervalos de confianza serán
+estrechos, así que importa más el tamaño de la diferencia que su significancia.
+
+\textbf{Costo de cómputo (estimación).} El simulador solo es muy rápido: 1.000 pacientes × 1 día en 0,24\,s. Lo caro es
+el MPC: decide \(\sim\)50–60 veces al día (revisiones cada 30\,min, comidas, dormir, alarmas) a \(\sim\)0,1–0,15\,s cada
+vez, es decir \(\sim\)6–8\,s por día simulado. Por ejemplo, 1.000 pacientes × 3 días × 3 versiones del MPC son 9.000
+días: unas 15–20\,h en un núcleo, o 4–5\,h en 4 núcleos. Las calculadoras cuestan casi nada. Antes de lanzar, conviene
+medirlo con 20 pacientes y, si no alcanza, reducir días por paciente o versiones.
+
+\begin{aviso}[Límites de esta validación]
+\begin{itemize}[leftmargin=12pt]
+\item Los perfiles con ejercicio solo existen en el mundo de Deichmann: UVA/Padova 2008 no tiene ejercicio. El gemelo y
+  el «paciente» comparten ecuaciones, aunque el paciente tenga efectos ocultos.
+\item La alta intensidad (\(>\)80\,\%) y el ejercicio anaeróbico del modelo no están validados con datos reales, y los
+  valores del residuo anaeróbico son supuestos. El perfil de alto rendimiento mide \textbf{robustez dentro del modelo},
+  no eficacia clínica.
+\item Para el perfil sin ejercicio sí se puede repetir con miles de personas UVA/Padova sorteadas alrededor de sus 30
+  pacientes.
+\end{itemize}
+\end{aviso}
+
+\subsection{HUPA-UCM: 25 personas, no una}\label{sec:hupa}
+
+\textbf{Lo que verificamos.} El conjunto público HUPA-UCM (Hidalgo et al., 2024, \emph{Data in Brief} 55:110559;
+Mendeley Data, DOI 10.17632/3hbcscwz44.1) contiene datos de \textbf{25 personas con DT1}: glucosa del FreeStyle Libre
+2, insulina, carbohidratos y, de un reloj Fitbit, pasos, calorías, frecuencia cardíaca y sueño. Es de uso libre para
+investigación (CC BY 4.0). Otro trabajo que integra varios conjuntos usa 18 de esas personas, probablemente un
+subconjunto.
+
+\textbf{Lo que usamos hoy.} Solo \textbf{HUPA-0027}, porque era la única persona de HUPA autorizada para IA en la
+plataforma del equipo; todos los resultados con «datos reales HUPA» son de ella. El Informe de Avance ya indicaba que,
+de las personas de HUPA-UCM, 12 usan inyecciones (las demás, bomba) y 5 tienen días suficientes para ajustar.
+
+\textbf{Qué ganaríamos al sumar más personas.}
+\begin{enumerate}
+\item \textbf{Validar el pronóstico con varias personas reales}: hoy la afirmación «el gemelo le gana a la persistencia
+  con datos reales» descansa en una persona de HUPA y en P001.
+\item \textbf{Rangos reales de rasgos} (sensibilidad, glucosa de reposo, absorción) para la cohorte virtual.
+\item \textbf{La primera prueba del ejercicio con datos reales}: la frecuencia cardíaca del Fitbit no está importada en
+  la plataforma; con ella se podrían detectar sesiones y probar la conversión FC → intensidad.
+\item Revisar si la sensibilidad de 7 días también queda estable en otras personas (como en P001).
+\end{enumerate}
+
+\textbf{Qué hay que resolver.} Pedir la autorización de más personas en la plataforma, o decidir con el equipo leer el
+conjunto público directamente (la licencia lo permite, pero el adaptador actual lee la plataforma); quedarse con las
+personas con inyecciones (el gemelo supone lápiz y basal constante); y confirmar que hay días válidos suficientes. El
+análisis puede reutilizar los mismos scripts de validación con datos reales.
+
 \section{Pendientes para conversar con el doctor}
 
 Las decisiones respaldadas por artículos o guías (metas clínicas, reglas de Riddell, regla de los 15, prebolo, topes de
@@ -854,6 +956,7 @@ respaldo y depende de criterio clínico:
   prueba de esfuerzo para la FC máxima.
 \item \textbf{Viabilidad práctica}: ¿puede el paciente anunciar la comida 20\,min antes? ¿Avisar el ejercicio 45\,min
   antes? ¿Cuántas colaciones recomendadas tolera?
+\item \textbf{La cohorte virtual}: qué cuenta como ejercicio «casual» y como «alto rendimiento» (tabla~\ref{tab:perfiles}); si los rangos de rasgos son plausibles; si conviene incluir otros perfiles (por ejemplo, niños o adultos mayores).
 \item \textbf{Supuestos de la validación «como en la práctica»}: titulación semanal, error de registro, variabilidad
   diaria de ±12\,\%, colaciones no anunciadas.
 \end{enumerate}
@@ -892,7 +995,8 @@ MPC & Ajustar el presupuesto a cada persona según su historial, como se titula 
 MPC & Anticipar comidas típicas en vez de recomendar colaciones; contar el episodio de hipoglicemia y no cada repetición; rescate según el peso (\(\sim\)0,3\,g/kg, ISPAD) \lit & Muchas colaciones se dan con la glucosa alta \\
 Gemelo & Corregir el efecto de la insulina (velocidad de absorción del bolo, más peso a días con correcciones) & Subestimado \(\times\)1,7 en UVA/Padova \\
 Gemelo & Escenarios que cubran la sensibilidad de 14 días y la de comidas libres & Una pronostica, la otra dosifica \\
-Datos & Reporte completo de P001 (tiene ejercicio con FC), más pacientes HUPA-UCM & Hoy solo hay dos pacientes reales \\
+Datos & Reporte completo de P001 (tiene ejercicio con FC); sumar más de las 25 personas de HUPA-UCM (secc.~\ref{sec:hupa}) & Hoy solo hay dos pacientes reales \\
+Validación & Miles de pacientes virtuales en tres perfiles de ejercicio (secc.~\ref{sec:final}) & Hoy son 6 + 15 pacientes de prueba \\
 App & Detector de registros faltantes: si \(d\) es grande por un rato, preguntar si hubo una comida o bolo sin anotar & Tramos sin explicación en los datos reales \\
 \bottomrule
 \end{tabularx}
