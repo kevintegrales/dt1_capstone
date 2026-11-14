@@ -37,6 +37,12 @@
   «HUPA» son de una sola persona (HUPA-0027); sumar más da pronóstico validado en varias personas reales, rangos reales
   para la cohorte virtual y la frecuencia cardíaca del Fitbit para probar el ejercicio con datos reales
   (secc.~\ref{sec:hupa}).
+\item \textbf{Imputar las comidas que parecen obvias}: en HUPA-0027, el 27\,\% de los bolos de 3\,U o más no tiene comida
+  anotada cerca. Si después del bolo la glucosa sube como tras una comida, estimar los gramos y marcarlos como
+  imputados; luego medir si el gemelo pronostica mejor (secc.~\ref{sec:imputar}).
+\item \textbf{Una alarma de registros faltantes} para la práctica: cuando la glucosa se aleja de lo que el gemelo
+  espera, preguntar «¿comiste algo sin anotar?» o «¿te inyectaste sin anotar?». Una inyección no anotada es el caso más
+  peligroso, porque el MPC creería que no hay insulina activa (secc.~\ref{sec:alarma}).
 \end{enumerate}
 \end{tcolorbox}
 
@@ -69,6 +75,9 @@
 \item \textbf{Si se acepta más carga}, la versión R1 llega a 73,7\,\% en rango en el mundo de Deichmann, +2,5 puntos
   sobre la calculadora más fuerte, con la mitad de su hipoglicemia, pero con más rescates y colaciones que una persona
   real suele aceptar. Dónde pararse entre «más en rango» y «menos carga» es una decisión clínica \medico.
+\item \textbf{Prioridades para la presentación final} (secc.~\ref{sec:final}): validar con miles de pacientes virtuales
+  en tres perfiles de ejercicio; usar varias de las 25 personas de HUPA-UCM; imputar las comidas obvias que no se
+  anotaron; y una alarma que detecte comidas o inyecciones sin anotar.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -934,6 +943,68 @@ conjunto público directamente (la licencia lo permite, pero el adaptador actual
 personas con inyecciones (el gemelo supone lápiz y basal constante); y confirmar que hay días válidos suficientes. El
 análisis puede reutilizar los mismos scripts de validación con datos reales.
 
+\subsection{Imputar las comidas que parecen obvias}\label{sec:imputar}
+
+\textbf{Por qué.} Con HUPA-0027 nunca imputamos carbohidratos, porque ninguna comida venía con 0\,g
+(secc.~\ref{sec:hupa0027}). El problema real son las comidas que \textbf{no se anotaron}: 528 de sus 1.929 bolos de
+3\,U o más (27\,\%) no tienen ninguna comida a \(\pm\)90\,min; en P001 son 118. Para el gemelo, eso es una inyección
+sin comida: espera una bajada que no ocurre. Es una explicación probable de dos problemas que vimos: el ajuste que
+mejor pronostica \emph{achica} la sensibilidad a la insulina (si muchas inyecciones «no bajan» la glucosa, el modelo
+concluye que la insulina funciona poco), y el 40\,\% de comidas «sospechosas» (absorción mayor a lo anotado).
+
+\textbf{Propuesta} (era el paso 3 del documento de próximos pasos del pronóstico, que se descartó al no encontrar
+comidas con 0\,g):
+\begin{enumerate}
+\item \textbf{Detectar cuándo es obvia.} Un bolo de 3\,U o más sin comida anotada a \(\pm\)90\,min \emph{y} con la
+  glucosa subiendo en las 2\,h siguientes más de lo que explica el gemelo (o con \(d\) del filtro claramente positivo).
+  Un bolo sin esa subida es probablemente una corrección real y no se toca. Lo mismo vale al revés: una subida típica de
+  comida sin bolo ni comida anotada (comida sin anotar y sin inyectar).
+\item \textbf{Estimar los gramos.} De mejor a más simple: (a) los que cubriría ese bolo según la propia persona
+  (gramos por unidad aprendidos de sus comidas completas, descontando la parte de corrección); (b) el promedio de la
+  persona a esa hora del día; (c) el promedio general.
+\item \textbf{Marcarlas} como imputadas y no usarlas para aprender la absorción de las comidas, porque mezclan la
+  absorción con el error de la imputación. Exigir al menos una comida real por día para que la absorción quede anclada.
+\item \textbf{Medir si sirvió}, con y sin imputación: error del pronóstico (día siguiente y desde la lectura actual),
+  si la sensibilidad deja de quedar en la cota inferior, la proporción de comidas sospechosas y la autocorrelación de
+  los residuos. Decidir en la ventana 1 y comprobar en la ventana 2; repetir con P001.
+\end{enumerate}
+\textbf{Riesgo.} Si se imputa de más, el gemelo «inventa» comidas y vuelve a sobreestimar la sensibilidad. Por eso
+solo se imputan los casos obvios y se comparan las dos versiones.
+
+\subsection{Alarma de registros faltantes}\label{sec:alarma}
+
+\textbf{Por qué.} En la práctica, el MPC solo sabe lo que la persona anota. Un registro que falta lo engaña de dos
+formas, y no son igual de graves:
+\begin{itemize}
+\item \textbf{Comida sin anotar}: el MPC subestima la glucosa que viene. Resultado: hiperglicemia, que se corrige en la
+  siguiente revisión.
+\item \textbf{Inyección sin anotar}: el MPC cree que no hay insulina activa y puede recomendar otra dosis encima
+  («apilar» insulina). Resultado posible: \textbf{hipoglicemia grave}. Es el caso más peligroso de todo el sistema, y
+  ni el escudo ni la restricción lo cubren, porque ambos usan la insulina activa registrada.
+\end{itemize}
+
+\textbf{Cómo.} El filtro de Kalman ya estima una perturbación \(d\): la glucosa que entra o sale sin que nada registrado
+lo explique. La alarma usaría esa señal (o la distancia entre el sensor y el gemelo):
+\begin{itemize}
+\item \(d\) positivo y sostenido \(\Rightarrow\) «parece que comiste algo que no anotaste: ¿cuánto?». Si responde, se
+  registra; si no, el MPC sigue con \(d\) estimado.
+\item \(d\) negativo y sostenido sin ejercicio registrado \(\Rightarrow\) «¿te inyectaste o hiciste ejercicio sin
+  anotarlo?». Mientras no responda, el MPC debería ponerse prudente: no recomendar correcciones y suponer que puede
+  haber insulina activa.
+\end{itemize}
+
+\textbf{Cómo elegir el umbral y validarlo.}
+\begin{enumerate}
+\item \textbf{Con datos reales}: los bolos sin comida y las comidas sin bolo de HUPA-0027 y P001 sirven como casos
+  «positivos» aproximados. Se mide cuántos detecta la alarma, con cuánto atraso y cuántas veces suena sin motivo.
+\item \textbf{En simulación}: agregar al mundo de prueba comidas e inyecciones no anotadas (la validación «como en la
+  práctica» ya tiene colaciones no anunciadas) y medir detección, atraso, falsas alarmas al día y, sobre todo,
+  \textbf{cuánta hipoglicemia evita} cuando la inyección no anotada es real.
+\item Elegir el umbral en unos días y comprobarlo en otros, como en el resto del proyecto.
+\end{enumerate}
+\textbf{Ojo con la fatiga de alarmas:} si suena muchas veces sin motivo, la persona la ignora. El número aceptable de
+falsas alarmas es una decisión para conversar con el doctor \medico.
+
 \section{Decisiones y su justificación}
 
 \subsection{Del simulador}
@@ -1009,6 +1080,7 @@ respaldo y depende de criterio clínico:
   prueba de esfuerzo para la FC máxima.
 \item \textbf{Viabilidad práctica}: ¿puede el paciente anunciar la comida 20\,min antes? ¿Avisar el ejercicio 45\,min
   antes? ¿Cuántas colaciones recomendadas tolera?
+\item \textbf{Alarma de registros faltantes}: cómo preguntar sin molestar; cuántas falsas alarmas al día son aceptables; ante una posible inyección no anotada, ¿bloquear las correcciones hasta que la persona responda?
 \item \textbf{La cohorte virtual}: qué cuenta como ejercicio «casual» y como «alto rendimiento» (tabla~\ref{tab:perfiles}); si los rangos de rasgos son plausibles; si conviene incluir otros perfiles (por ejemplo, niños o adultos mayores).
 \item \textbf{Supuestos de la validación «como en la práctica»}: titulación semanal, error de registro, variabilidad
   diaria de ±12\,\%, colaciones no anunciadas.
@@ -1058,7 +1130,8 @@ Gemelo & Corregir el efecto de la insulina (velocidad de absorción del bolo, m�
 Gemelo & Escenarios que cubran la sensibilidad de 14 días y la de comidas libres & Una pronostica, la otra dosifica \\
 Datos & Reporte completo de P001 (tiene ejercicio con FC); sumar más de las 25 personas de HUPA-UCM (secc.~\ref{sec:hupa}) & Hoy solo hay dos pacientes reales \\
 Validación & Miles de pacientes virtuales en tres perfiles de ejercicio (secc.~\ref{sec:final}) & Hoy son 6 + 15 pacientes de prueba \\
-App & Detector de registros faltantes: si \(d\) es grande por un rato, preguntar si hubo una comida o bolo sin anotar & Tramos sin explicación en los datos reales \\
+Datos & Imputar las comidas obvias que no se anotaron (secc.~\ref{sec:imputar}) & 27\,\% de los bolos grandes de HUPA-0027 sin comida \\
+App & Alarma de registros faltantes a partir de \(d\) (secc.~\ref{sec:alarma}) & Una inyección no anotada es el error más peligroso \\
 \bottomrule
 \end{tabularx}
 \end{table}

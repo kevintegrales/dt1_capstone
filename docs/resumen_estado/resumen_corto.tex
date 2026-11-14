@@ -27,6 +27,12 @@ conversarla con el doctor. La versión detallada tiene las mismas secciones con 
   «HUPA» son de una sola persona (HUPA-0027); sumar más da pronóstico validado en varias personas reales, rangos reales
   para la cohorte virtual y la frecuencia cardíaca del Fitbit para probar el ejercicio con datos reales
   (secc.~\ref{sec:hupa}).
+\item \textbf{Imputar las comidas que parecen obvias}: en HUPA-0027, el 27\,\% de los bolos de 3\,U o más no tiene comida
+  anotada cerca. Si después del bolo la glucosa sube como tras una comida, estimar los gramos y marcarlos como
+  imputados; luego medir si el gemelo pronostica mejor (secc.~\ref{sec:imputar}).
+\item \textbf{Una alarma de registros faltantes} para la práctica: cuando la glucosa se aleja de lo que el gemelo
+  espera, preguntar «¿comiste algo sin anotar?» o «¿te inyectaste sin anotar?». Una inyección no anotada es el caso más
+  peligroso, porque el MPC creería que no hay insulina activa (secc.~\ref{sec:alarma}).
 \end{enumerate}
 \end{tcolorbox}
 
@@ -58,8 +64,9 @@ conversarla con el doctor. La versión detallada tiene las mismas secciones con 
 \item \textbf{Quedan cabos sueltos} antes de la entrega (secc.~\ref{sec:cabos}): hay tres «versiones finales» distintas según el
   documento, y dos ramas útiles sin fusionar.
 \item \textbf{Prioridades para la presentación final} (secc.~\ref{sec:final}): validar con
-  \textbf{miles de pacientes virtuales} en tres perfiles de ejercicio (sin ejercicio, casual y alto rendimiento), y
-  aprovechar que \textbf{HUPA-UCM tiene 25 personas}, no una.
+  \textbf{miles de pacientes virtuales} en tres perfiles de ejercicio (sin ejercicio, casual y alto rendimiento);
+  aprovechar que \textbf{HUPA-UCM tiene 25 personas}, no una; \textbf{imputar las comidas obvias} que no se anotaron;
+  y una \textbf{alarma de registros faltantes} (comidas o inyecciones sin anotar).
 \end{enumerate}
 
 \begin{figure}[H]
@@ -292,6 +299,37 @@ está importada, para la primera prueba del ejercicio con datos reales. \textbf{
 autoricen más personas en la plataforma (o leer el conjunto público directamente), y quedarse con las que usan lápiz,
 porque el gemelo supone inyecciones.
 
+\subsection{Imputar las comidas que parecen obvias}\label{sec:imputar}
+
+Nunca imputamos carbohidratos: no había comidas con 0\,g. Pero hay comidas que \textbf{no se anotaron}: en HUPA-0027,
+528 de 1.929 bolos de 3\,U o más (27\,\%) no tienen comida a \(\pm\)90\,min (en P001, 118 bolos). El gemelo ve una
+inyección sin comida y espera una bajada que no ocurre. La propuesta:
+\begin{itemize}
+\item \textbf{Cuándo es «obvia»}: bolo sin comida cerca \emph{y} la glucosa sube en las 2\,h siguientes más de lo que
+  explica el gemelo. Un bolo sin subida es probablemente una corrección real y no se toca.
+\item \textbf{Cuántos gramos}: los que cubriría ese bolo según la propia persona (gramos por unidad aprendidos de sus
+  comidas completas, descontando la parte de corrección).
+\item \textbf{Cómo usarlas}: marcarlas como imputadas y no usarlas para aprender la absorción de las comidas.
+\item \textbf{Cómo saber si sirvió}: comparar con y sin imputación el error del pronóstico, si la sensibilidad a la
+  insulina deja de quedar artificialmente baja y la proporción de comidas «sospechosas». Decidir en la ventana 1 y
+  comprobar en la ventana 2.
+\end{itemize}
+
+\subsection{Alarma de registros faltantes}\label{sec:alarma}
+
+En la práctica, el MPC depende de lo que la persona anota. Si comió sin anotar, subestima la glucosa que viene; si
+\textbf{se inyectó sin anotar}, cree que no hay insulina activa y podría recomendar otra dosis encima: es el error más
+peligroso. El filtro de Kalman ya estima una perturbación \(d\) (glucosa que entra o sale sin explicación), así que la
+alarma puede salir de ahí:
+\begin{itemize}
+\item \(d\) positivo y sostenido (sube más de lo esperado) \(\Rightarrow\) «¿comiste algo que no anotaste?»;
+\item \(d\) negativo y sostenido sin ejercicio registrado (baja más de lo esperado) \(\Rightarrow\) «¿te inyectaste o
+  hiciste ejercicio sin anotarlo?». Mientras no responda, el MPC debería ser más prudente con las correcciones.
+\end{itemize}
+El umbral (cuánto y por cuánto tiempo) se elegiría con los datos reales, usando los bolos sin comida de arriba como
+casos de prueba, y en simulación agregando comidas e inyecciones no anotadas: medir cuántas detecta, con cuánto atraso
+y cuántas falsas alarmas al día. Pocas alarmas falsas importan: si suena demasiado, la persona la ignora.
+
 \section{Decisiones principales y su respaldo}
 
 \begin{table}[H]
@@ -329,6 +367,7 @@ Versión por defecto del MPC y su nivel de prudencia & Frontera entre «más en 
   comidas; rescates nocturnos; peso real del paciente (hoy se suponen 70\,kg).
 \item \textbf{Tipo de basal} (glargina o degludec): el gemelo la trata como constante, que calza mejor con degludec.
 \item \textbf{Viabilidad práctica}: anunciar la comida 20\,min antes; avisar el ejercicio 45\,min antes.
+\item \textbf{Alarma de registros faltantes}: ¿cómo preguntar sin molestar? ¿Cuántas falsas alarmas al día son aceptables? Ante una posible inyección no anotada, ¿bloquear las correcciones hasta que la persona responda?
 \item \textbf{La cohorte virtual}: ¿qué cuenta como ejercicio «casual» y como «alto rendimiento» (frecuencia, duración, intensidad)? ¿Qué rangos de rasgos son clínicamente plausibles?
 \end{enumerate}
 
