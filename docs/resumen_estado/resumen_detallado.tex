@@ -319,6 +319,17 @@ error; el día 2 «como el artículo» (reajustando las comidas) da 22,2 (cumple
 día siguiente \textbf{perdía contra una línea plana}. Diagnóstico: cada comida se ajustaba libre, y eso no se puede
 hacer con un día que todavía no ocurre.
 
+\textbf{¿Se imputaron carbohidratos?} No. Se planteó como paso a seguir (documento de próximos pasos del pronóstico,
+\texttt{next\_steps\_prediction.pdf}, paso 3): imputar las comidas sin gramos a partir del bolo cercano (gramos por
+unidad aprendidos de las comidas completas), o con el promedio del paciente a esa hora, y marcarlas para no usarlas al
+aprender la absorción. Pero al contar, \textbf{ninguna} de las 329 comidas de la ventana 1 (ni de las 346 de la ventana
+2) venía con 0\,g o sin gramos, así que se descartó: «no hay nada que imputar». El problema real no son comidas con
+0\,g, sino \textbf{comidas que no se anotaron}: en una revisión de toda la historia de HUPA-0027 en la plataforma
+(14 de noviembre; no está en los scripts del repositorio), 528 de sus 1.929 bolos de 3\,U o más (27\,\%) no tienen
+ninguna comida anotada a \(\pm\)90\,min, y la comida mínima anotada es de 5\,g. Hoy eso lo absorben, a medias, el
+ajuste común de la absorción (D11, que por eso achica la sensibilidad) y la perturbación \(d\) del filtro de Kalman.
+En P001 pasa algo parecido: 118 bolos de 3\,U o más sin comida cerca, y ninguna comida con 0\,g.
+
 \textbf{4. Ajustar igual que se predice (D11).} 14 días, una sola absorción común para todas las comidas y una sola
 glucosa de reposo. El error del día siguiente bajó de 53 a 35\,mg/dL (de 64 a 44 en otros 90 días nunca usados para
 decidir), cerca del piso que permiten los registros (una regresión flexible da 34). La glucosa de reposo quedó estable
@@ -381,6 +392,33 @@ tres días; la evaluación más amplia (16 días) dio 27,5 contra 31,9\,mg/dL de
 \caption{HUPA-0027. Izquierda: predecir el día siguiente a ciegas. Derecha: pronosticar desde la lectura actual, que es
 lo que usa el MPC.}
 \end{figure}
+
+\subsection{Todo lo que se hizo con HUPA-0027}\label{sec:hupa0027}
+
+HUPA-0027 es la persona de HUPA-UCM con que se probó el gemelo con datos reales. Lo hecho con ella, en orden:
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{Trabajo con HUPA-0027 (persona real del conjunto HUPA-UCM; sensor cada 15 min, inyecciones, sin ejercicio
+importado, peso supuesto de 70\,kg).}
+\begin{tabularx}{\textwidth}{@{}c L{3.4cm} Y Y@{}}
+\toprule
+\# & Paso & Qué se hizo & Resultado o decisión \\
+\midrule
+1 & Conexión a la plataforma & Lectura por el servidor del equipo; días en hora local; solo lecturas medidas (nunca las interpoladas); eventos en su hora real & Ningún dato crudo entra al repositorio, solo resultados agregados \\
+2 & Días válidos & Criterio adaptado al sensor de 15 min (la plataforma mide en celdas de 5 min y marcaba 0 días válidos): \(\ge\) 70\,\% de lecturas, hueco \(\le\) 3\,h, \(\ge\) 2 comidas con gramos y \(\ge\) 2 bolos & Ventana 1: 90 días seguidos con 81 válidos; ventana 2: otros 90 días, nunca usados para decidir \\
+3 & Basal y peso & Basal constante desde las inyecciones recientes (mediana de 14 días; 11 días sin basal anotada; dosis estable de 18–20\,U); peso 70\,kg & Supuestos documentados \\
+4 & Primer ajuste (3 días + resorte) & Ajuste de cada día y predicción del siguiente & Describe bien (14\,mg/dL; «como el artículo» 20,0, 69\,\% de los días bajo 25), pero predice peor que la persistencia y que una línea plana (53) \\
+5 & Diagnóstico, una hipótesis a la vez & ¿Faltan gramos? ¿Están corridos los tiempos de comidas y bolos? ¿Cuál es el piso con estos registros? ¿Es culpa de \(G_b\)? & No faltaban gramos (\textbf{no se imputó nada}); el prebolo es real (la glucosa baja 25\,mg/dL tras bolos anotados antes de la comida); piso \(\sim\)34\,mg/dL; \(G_b\) solo explica parte \\
+6 & D11: ajustar igual que se predice & 14 días, absorción común, una sola \(G_b\) & Día siguiente 53 \(\to\) 35 (ventana 2: 64 \(\to\) 44); \(G_b\) estable en 121–132 \\
+7 & La sensibilidad de D11 & Se vio que queda muy baja (en la cota en 39–62\,\% de las ventanas); se revisó con 19 bolos sin comida cerca; se probó una alternativa en dos etapas & \textbf{D11 para pronosticar, sensibilidad de comidas libres para dosificar} (M12b) \\
+8 & Filtro de Kalman para datos cada 15 min & Configuración elegida con la primera mitad de la ventana 1 (\texttt{PLATFORM\_15MIN}) & Gana a la persistencia en todos los horizontes y en las dos ventanas (4\,h: 37 contra 48; 46 contra 57) \\
+9 & Paciente del MPC & Sus parámetros (de 3 días) forman uno de los 6 pacientes del mundo de Deichmann & Es el paciente con más tiempo en rango en casi todas las estrategias \\
+10 & Figura de la P3 & Seguimiento con el filtro y predicción de 5\,h tras una comida, como haría el MPC & Ejemplo favorable: 20\,mg/dL a 5\,h contra 81 de la persistencia \\
+11 & Revisión del 14 de noviembre & Recuento de comidas y bolos en toda su historia & 2.327 comidas, ninguna con 0\,g; 27\,\% de los bolos de 3\,U o más sin comida anotada a \(\pm\)90\,min \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{La evolución del gemelo en una tabla}
 
@@ -878,7 +916,8 @@ subconjunto.
 
 \textbf{Lo que usamos hoy.} Solo \textbf{HUPA-0027}, porque era la única persona de HUPA autorizada para IA en la
 plataforma del equipo; todos los resultados con «datos reales HUPA» son de ella. El Informe de Avance ya indicaba que,
-de las personas de HUPA-UCM, 12 usan inyecciones (las demás, bomba) y 5 tienen días suficientes para ajustar.
+de las personas de HUPA-UCM, 12 usan inyecciones (las demás, bomba) y 5 tienen días suficientes para ajustar. Lo revisamos de nuevo en la plataforma el 14 de noviembre de 2026: \textbf{siguen autorizadas solo dos personas},
+HUPA-0027 (datos del 27-11-2019 al 22-01-2022) y P001.
 
 \textbf{Qué ganaríamos al sumar más personas.}
 \begin{enumerate}
@@ -997,6 +1036,10 @@ respaldo y depende de criterio clínico:
   HUPA-0027 (las «ventanas 1 y 2» son dos tramos de la misma persona). Hay que nombrarlo siempre como HUPA-0027 y no
   generalizar a «los pacientes de HUPA»; el plan del simulador preveía usar 5 personas (0017, 0023, 0026, 0027 y 0028)
   y solo se hizo con una.
+\item \textbf{Comidas sin anotar en HUPA-0027.} Nunca se imputaron carbohidratos: no había comidas con 0\,g. Pero
+  el 27\,\% de sus bolos de 3\,U o más no tiene comida anotada cerca. Vale la pena probar la imputación desde el bolo
+  (gramos por unidad) y ver si mejora el pronóstico y reduce la atenuación de la sensibilidad; es también el caso que
+  motivaría un detector de registros faltantes.
 \end{enumerate}
 \end{aviso}
 

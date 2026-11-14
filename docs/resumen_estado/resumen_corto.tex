@@ -104,6 +104,15 @@ conoce (glucagón que frena las bajas, sensibilidad que cambia en el día, senso
 glucosa sola, la sensibilidad a la insulina, la glucosa de reposo y cómo se absorben las comidas. Lo del ejercicio queda
 con valores promedio (hay pocas sesiones). La tabla~\ref{tab:gemelo} resume la evolución.
 
+\textbf{Lo que se hizo con HUPA-0027} (la única persona de HUPA-UCM que usamos). Se leyó desde la plataforma (solo
+lecturas medidas), se adaptó el criterio de «día válido» a su sensor de 15 min (81 días válidos en la primera ventana de
+90) y se ajustó el gemelo. Describía bien los días vistos, pero predecía peor que una línea plana. Se probó una
+hipótesis a la vez: \textbf{no faltaban gramos} (ninguna comida venía con 0\,g, así que \textbf{no se imputaron
+carbohidratos}), los tiempos de comidas y bolos eran coherentes y el piso de error con esos registros era
+\(\sim\)34\,mg/dL. La solución fue ajustar con 14 días y una absorción común (D11), y se comprobó en otros 90 días. El
+filtro de Kalman del MPC se configuró con sus datos, y sus parámetros forman uno de los 6 pacientes del mundo de
+Deichmann. Lo que sí hay son \textbf{comidas sin anotar}: el 27\,\% de sus bolos de 3\,U o más no tiene comida cerca.
+
 \begin{table}[H]
 \centering\footnotesize
 \caption{Evolución del gemelo, en el orden en que se construyó. RMSD: error típico en mg/dL (más bajo es mejor).
@@ -117,7 +126,7 @@ con valores promedio (hay pocas sesiones). La tabla~\ref{tab:gemelo} resume la e
 2 & + 4 ajustes y término «no registrado» & Adaptarlo a nuestro paciente y al MPC & Una decisión del MPC en \(\sim\)0,1–0,5\,s \\
 3 & Personalizado con 1 día (como el artículo) & Lo que propuso el Informe & Sensibilidad con 30\,\% de error; día siguiente «a ciegas»: 67 mg/dL \\
 4 & 3 días juntos + «resorte» en las comidas & Un día no alcanza & Sensibilidad con 10\,\% de error \\
-5 & Datos reales HUPA-0027 (3 días) & Primera prueba real & Describe bien (14 mg/dL), pero predice peor que una línea plana (53) \\
+5 & Datos reales HUPA-0027 (3 días) & Primera prueba real. No se imputaron carbohidratos: ninguna comida venía con 0\,g & Describe bien (14 mg/dL), pero predice peor que una línea plana (53) \\
 6 & 14 días con una sola absorción común (D11) & «Ajustar igual que se predice» & Día siguiente: 35 mg/dL (piso de los datos \(\sim\)34). Achica la sensibilidad: \textbf{sirve para pronosticar, no para dosificar} \\
 7 & + filtro de Kalman (corrige con cada lectura) & Lo que usa el MPC & A 4\,h: 37 contra 48 de la persistencia; en otros 90 días nunca usados: 46 contra 57 \\
 8 & Frente a 15 personas UVA/Padova & Probar con «otro cuerpo» & Sin ajustar, peor que la persistencia; ajustado, 41 contra 69 a 4\,h. Subestima el efecto de la insulina \(\sim\)1,7 veces \\
@@ -274,7 +283,7 @@ intensidad y el ejercicio anaeróbico del modelo no están validados con datos r
 Lo confirmamos: el conjunto HUPA-UCM (Hidalgo et al., 2024, \emph{Data in Brief} 55:110559) tiene datos de
 \textbf{25 personas con DT1}: CGM FreeStyle Libre 2 cada 15 min, insulina, carbohidratos y un reloj Fitbit (pasos,
 calorías, frecuencia cardíaca y sueño). Es de libre uso para investigación (CC BY 4.0). Nosotros usamos solo
-\textbf{HUPA-0027} porque era el único autorizado para IA en la plataforma. El Informe de Avance ya contaba 12 personas
+\textbf{HUPA-0027} porque era el único autorizado para IA en la plataforma. Al 14 de noviembre la plataforma sigue autorizando solo a HUPA-0027 y P001. El Informe de Avance ya contaba 12 personas
 con inyecciones (las demás usarían bomba) y 5 con días suficientes.
 
 \textbf{Qué ganaríamos.} (1) Probar el pronóstico del gemelo con varias personas reales, no con una o dos. (2) Tener
@@ -337,6 +346,8 @@ Versión por defecto del MPC y su nivel de prudencia & Frontera entre «más en 
   HUPA-0027 (las «ventanas 1 y 2» son dos tramos de la misma persona). Hay que nombrarlo siempre como HUPA-0027 y no
   generalizar a «los pacientes de HUPA»; el plan del simulador preveía usar 5 personas (0017, 0023, 0026, 0027 y 0028)
   y solo se hizo con una.
+\item \textbf{Comidas sin anotar en HUPA-0027.} No se imputaron carbohidratos (ninguna comida tenía 0\,g), pero el
+  27\,\% de sus bolos de 3\,U o más no tiene comida anotada a \(\pm\)90\,min. Conviene probar imputarlas desde el bolo.
 
 \end{itemize}
 \end{aviso}
