@@ -57,7 +57,7 @@ NUM = ("tir", "tbr70", "tbr54", "tar180", "rescates", "ingestas", "inyecciones",
 def read(path):
     if not path.exists():
         return []
-    rows = list(csv.DictReader(open(path, newline="")))
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8")))
     for r in rows:
         for k in NUM + ("seed",):
             if k in r and r[k] != "":
@@ -276,7 +276,7 @@ def main():
                        f"Frente a las reglas 500/1800: {fmt_d(r)} puntos de TIR; frente a la calculadora inteligente: "
                        f"{fmt_d(sm)}.")
         lines[4:4] = box + [""]
-    DOC.write_text("\n".join(lines) + "\n")
+    DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
     figure(D, U)
     print(f"Listo: {DOC.relative_to(ROOT)}")
 

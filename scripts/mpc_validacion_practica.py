@@ -484,7 +484,7 @@ def write_report(args, settings, preps, runs, elapsed, suffix=""):
                  f"{np.median(secs):.2f} / {np.percentile(secs, 95):.2f} / {secs.max():.2f} |")
     L.append("")
     doc = DOCS / f"resultados_mpc_practica{suffix}.md"
-    doc.write_text("\n".join(L))
+    doc.write_text("\n".join(L), encoding="utf-8")
     print(f"  {doc.relative_to(ROOT)}")
 
 

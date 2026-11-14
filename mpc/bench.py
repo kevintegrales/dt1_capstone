@@ -142,10 +142,10 @@ class DeichmannWorld:
     @property
     def calib(self):
         if self._calib is None:
-            self._calib = json.loads(self.calib_path.read_text()) if self.calib_path.exists() else {}
+            self._calib = json.loads(self.calib_path.read_text(encoding="utf-8")) if self.calib_path.exists() else {}
             legacy = ROOT / "docs" / "experimentos_mpc" / "calibracion.json"   # las de scripts/mpc_experiments.py
             if legacy.exists():
-                old = json.loads(legacy.read_text())
+                old = json.loads(legacy.read_text(encoding="utf-8"))
                 for k in self.subjects():
                     for key, new in ((f"nominal|libre|{k}", self._key(k, "calibrada", {}, SafetyConfig(), None)),
                                      (f"nominal|stock|{k}", self._key(k, "calibrada_stock", {}, _M29, None)),
@@ -191,7 +191,7 @@ class DeichmannWorld:
 
     def save_calib(self):
         self.calib_path.parent.mkdir(parents=True, exist_ok=True)
-        self.calib_path.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False, sort_keys=True))
+        self.calib_path.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
     def strategy(self, k, v):
         from .config import CalculatorSettings
@@ -424,7 +424,7 @@ def load_runs(experiment):
     path = runs_path(experiment)
     if not path.exists():
         return []
-    with open(path, newline="") as fh:
+    with open(path, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     for r in rows:
         for k in FIELDS:
@@ -438,7 +438,7 @@ def _append(experiment, row):
     path = runs_path(experiment)
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
-    with open(path, "a", newline="") as fh:
+    with open(path, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()
@@ -653,7 +653,7 @@ LEGACY = {
 def import_legacy(experiment="base"):
     """Copia al experimento las simulaciones de evaluación ya hechas por los scripts anteriores. Devuelve cuántas."""
     def read(path):
-        return list(csv.DictReader(open(path, newline=""))) if path.exists() else []
+        return list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if path.exists() else []
 
     done = {_key(r) for r in load_runs(experiment)}
     d_old = read(ROOT / "docs" / "experimentos_mpc" / "runs.csv")

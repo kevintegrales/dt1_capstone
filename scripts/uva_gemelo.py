@@ -279,7 +279,7 @@ def loop_task(task):
 def load_runs():
     if not RUNS.exists():
         return []
-    rows = list(csv.DictReader(open(RUNS, newline="")))
+    rows = list(csv.DictReader(open(RUNS, newline="", encoding="utf-8")))
     for r in rows:
         for k in FIELDS:
             if k not in ("persona", "grupo", "estrategia"):
@@ -289,7 +289,7 @@ def load_runs():
 
 def append_run(row):
     new = not RUNS.exists()
-    with open(RUNS, "a", newline="") as fh:
+    with open(RUNS, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()

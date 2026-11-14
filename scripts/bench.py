@@ -59,12 +59,15 @@ def report(experiment, seeds=EVAL):
         lines += bench.markdown_table(table)[0] + [""]
     path = bench.OUT / experiment / "resumen.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(lines))
+    path.write_text("\n".join(lines), encoding="utf-8")
     print("\n".join(lines))
     print(f"\n→ {path.relative_to(ROOT)}")
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):      # consola de Windows (cp1252): los símbolos como ★ o ≤ fallan
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--experimento", required=True, help="nombre: los resultados van a docs/experimentos/<nombre>/")
     ap.add_argument("--mundo", choices=list(bench.WORLDS), default="deichmann")

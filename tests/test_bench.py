@@ -13,7 +13,7 @@ OLD = ROOT / "docs" / "experimentos_mpc" / "runs.csv"
 
 
 def old_row(etapa, variante, seed):
-    for r in csv.DictReader(open(OLD, newline="")):
+    for r in csv.DictReader(open(OLD, newline="", encoding="utf-8")):
         if r["etapa"] == etapa and r["variante"] == variante and int(float(r["seed"])) == seed:
             return r
     raise KeyError((etapa, variante, seed))

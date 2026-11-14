@@ -108,7 +108,7 @@ def write(prepared, resp, runs, elapsed):
     # ---- 4. lazo cerrado
     if runs:
         lines += loop_section(runs)
-    DOC.write_text("\n".join(lines) + "\n")
+    DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
     make_figures(prepared, resp)
 
 

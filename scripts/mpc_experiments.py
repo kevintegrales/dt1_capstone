@@ -415,7 +415,7 @@ def calibrate_task(task):
 def load_runs():
     if not RUNS.exists():
         return []
-    with open(RUNS, newline="") as fh:
+    with open(RUNS, newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
     for r in rows:
         for key in FIELDS:
@@ -426,7 +426,7 @@ def load_runs():
 
 def append_run(row):
     new = not RUNS.exists()
-    with open(RUNS, "a", newline="") as fh:
+    with open(RUNS, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()
@@ -515,7 +515,7 @@ class Runner:
         self.done = {key_of(r["etapa"], r["variante"], r["seed"]) for r in self.rows}
         self.skipped = []
         self.pool = ProcessPoolExecutor(max_workers=args.procesos, mp_context=multiprocessing.get_context("spawn"))
-        self.calib = json.loads(CALIB.read_text()) if CALIB.exists() else {}
+        self.calib = json.loads(CALIB.read_text(encoding="utf-8")) if CALIB.exists() else {}
 
     def log(self, msg):
         print(f"[{(time.time() - self.t0) / 60:5.1f} min] {msg}", flush=True)
@@ -529,7 +529,7 @@ class Runner:
             for f in as_completed(futs):
                 self.calib[futs[f]] = f.result()[2]
             OUT.mkdir(parents=True, exist_ok=True)
-            CALIB.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False))
+            CALIB.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def calc_for(self, sp, k, seed):
         """Calculadora de la estrategia. El MPC usa siempre la calibrada en el gemelo sin stock (la de
@@ -839,7 +839,7 @@ def write_report(R, args):
         cells = ["—" if x is None else f"{x['icr']:g} / {x['cf']:g}" for x in c]
         cells.append("—" if not orc else f"{np.median([x['icr'] for x in orc]):g} / {np.median([x['cf'] for x in orc]):g}")
         lines.append(f"| {p.name} | " + " | ".join(cells) + " |")
-    DOC.write_text("\n".join(lines) + "\n")
+    DOC.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
