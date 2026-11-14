@@ -27,6 +27,20 @@
 \end{itemize}
 \end{idea}
 
+\begin{tcolorbox}[colback=red!4,colframe=medc,boxrule=0.9pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,title=Prioridades para la presentación final]
+\begin{enumerate}[leftmargin=14pt]
+\item \textbf{Validar con miles de pacientes virtuales}, con rasgos sorteados en rangos plausibles y en tres perfiles:
+  \textbf{sin ejercicio}, \textbf{ejercicio casual o medio} y \textbf{alto rendimiento}. Hoy el MPC se probó con
+  6 + 15 pacientes; con miles se puede decir \emph{para quién} ayuda, empata o falla (secc.~\ref{sec:final}).
+\item \textbf{Usar varias personas de HUPA-UCM}, que tiene \textbf{25 personas} y no una. Todos nuestros resultados
+  «HUPA» son de una sola persona (HUPA-0027); sumar más da pronóstico validado en varias personas reales, rangos reales
+  para la cohorte virtual y la frecuencia cardíaca del Fitbit para probar el ejercicio con datos reales
+  (secc.~\ref{sec:hupa}).
+\end{enumerate}
+\end{tcolorbox}
+
+
 \section{Resumen ejecutivo}
 
 \begin{enumerate}
@@ -779,57 +793,6 @@ R1 realista & 3\,\% del día & \(\le\) 2 & \(<\) 75, bajando, 3 lecturas & 3 lec
   con asistencia por simulación; nosotros estamos en simulación y frente a una calculadora fuerte.
 \end{itemize}
 
-\section{Decisiones y su justificación}
-
-\subsection{Del simulador}
-
-{\footnotesize\begin{xltabular}{\textwidth}{@{}L{1cm} L{4.2cm} Y L{2.5cm}@{}}
-\toprule
-Código & Decisión & Por qué & Respaldo \\
-\midrule
-\endhead
-D1–D2 & Ejecutar el código original e incluir sus datos públicos & Tener una «respuesta correcta» exacta & Autorizado \\
-D3 & Formato común de datos y lectura de la plataforma por su servidor & Usar datos reales sin subir datos al repo & \nuestro \\
-D4 & FC máxima y de reposo: prueba de esfuerzo si existe; si no, percentiles de la FC & Un error de 5 latidos cambia el régimen del modelo & \lit\,\medico \\
-D5 & Sesiones de ejercicio en FC continua: FC de reserva \(\ge\) 30\,\% por \(\ge\) 10 min & Sin sesiones no hay ejercicio en el modelo & \nuestro \\
-D6 & Peso: obligatorio; 70\,kg si falta & Es una entrada del modelo & \medico{} (peso real) \\
-D7 & Basal constante & Lo pide el Informe; calza con degludec & \medico{} (tipo de basal) \\
-D8 & Ruido de Breton y Kovatchev, atraso de 10 min & Estructura publicada & \lit{} (falta calibrar Libre 2) \\
-D9 & 3 días + resorte para describir & 1 día deja 30\,\% de error en la sensibilidad & \nuestro \\
-D11 & 14 días con absorción común para pronosticar & Lo único que le ganó a la línea plana & \nuestro \\
-M12b & Sensibilidad de comidas libres para dosificar & D11 la subestima por registros imprecisos & \nuestro \\
-D12 & Intervalo del sensor día por día \rama & P001 cambió de 15 a 5 min & \nuestro \\
-\bottomrule
-\end{xltabular}}
-
-\subsection{Del MPC}
-
-{\footnotesize\begin{xltabular}{\textwidth}{@{}L{1.1cm} L{4.2cm} Y L{2.5cm}@{}}
-\toprule
-Código & Decisión & Por qué & Respaldo \\
-\midrule
-\endhead
-M2 & Mismos escenarios para todas las acciones & Comparar acciones en igualdad & \lit \\
-M4 & Restricciones sobre la glucosa en sangre, no sobre el sensor & El ruido del sensor no debe decidir & \nuestro \\
-M6 & Si nada cumple, la acción más segura con aviso & Siempre hay recomendación, explícita sobre su riesgo & \nuestro \\
-M7, M17 & Nunca bloquear el bolo de una comida; los topes limitan solo correcciones & Bloquearlo causa hiperglicemia segura & \nuestro \\
-M8 & Valores del escudo (90, 150, 120 min, tope de insulina activa, inyecciones) & Puntos de partida & \medico \\
-M9 & Calculadora calibrada por paciente & Línea base fuerte & \nuestro \\
-M15 & Después de la acción decide la calculadora (rollout) & Evita que el MPC sea sobreconservador & \lit{} Bertsekas \\
-M16 & Hipoglicemia = 15 min seguidos bajo 70 & Definición del consenso & \lit \\
-M22 & El filtro estima la sensibilidad del día & El paciente puede responder distinto; lo hace el MPC de ETH Zúrich & \lit \\
-M23 & Corregir solo sobre 150 & Evita microcorrecciones de 1\,U & \nuestro\,\medico \\
-M25 & Probar el prebolo de 20 min & Consejo clínico habitual & \lit \\
-M26 & Restringir el tiempo esperado bajo 70 & Mide lo mismo que la meta clínica & \lit\,\nuestro \\
-M27–M28 & Validar «como en la práctica» y con UVA/Padova & No evaluar con el mismo modelo con que se decide & \nuestro \\
-M29 & Stock de inyecciones e ingestas & Carga razonable; idea de capacidad limitada (Talluri y van Ryzin) & \lit\,\nuestro \\
-M30 & Presupuesto de rescates, regla inteligente, alarma menos sensible & El rango extra se compraba con 6–10 rescates & \nuestro \\
-M32 & Topes de la literatura + 1; rescate con 3 lecturas & Carga de un paciente real; 60\,\% de los rescates eran ruido & \lit\,\nuestro\,\medico \\
-M33 & Mismos criterios en los dos mundos; «MPC mejor» & Elegir una versión que funcione fuera de su modelo & \nuestro \\
-M34 & Filtro de Kalman ajustado a cada persona \rama & El de HUPA-0027 salió de un solo paciente & \nuestro \\
-\bottomrule
-\end{xltabular}}
-
 \section{Plan para la presentación final}\label{sec:final}
 
 \subsection{Validación con miles de pacientes virtuales}
@@ -932,6 +895,57 @@ conjunto público directamente (la licencia lo permite, pero el adaptador actual
 personas con inyecciones (el gemelo supone lápiz y basal constante); y confirmar que hay días válidos suficientes. El
 análisis puede reutilizar los mismos scripts de validación con datos reales.
 
+\section{Decisiones y su justificación}
+
+\subsection{Del simulador}
+
+{\footnotesize\begin{xltabular}{\textwidth}{@{}L{1cm} L{4.2cm} Y L{2.5cm}@{}}
+\toprule
+Código & Decisión & Por qué & Respaldo \\
+\midrule
+\endhead
+D1–D2 & Ejecutar el código original e incluir sus datos públicos & Tener una «respuesta correcta» exacta & Autorizado \\
+D3 & Formato común de datos y lectura de la plataforma por su servidor & Usar datos reales sin subir datos al repo & \nuestro \\
+D4 & FC máxima y de reposo: prueba de esfuerzo si existe; si no, percentiles de la FC & Un error de 5 latidos cambia el régimen del modelo & \lit\,\medico \\
+D5 & Sesiones de ejercicio en FC continua: FC de reserva \(\ge\) 30\,\% por \(\ge\) 10 min & Sin sesiones no hay ejercicio en el modelo & \nuestro \\
+D6 & Peso: obligatorio; 70\,kg si falta & Es una entrada del modelo & \medico{} (peso real) \\
+D7 & Basal constante & Lo pide el Informe; calza con degludec & \medico{} (tipo de basal) \\
+D8 & Ruido de Breton y Kovatchev, atraso de 10 min & Estructura publicada & \lit{} (falta calibrar Libre 2) \\
+D9 & 3 días + resorte para describir & 1 día deja 30\,\% de error en la sensibilidad & \nuestro \\
+D11 & 14 días con absorción común para pronosticar & Lo único que le ganó a la línea plana & \nuestro \\
+M12b & Sensibilidad de comidas libres para dosificar & D11 la subestima por registros imprecisos & \nuestro \\
+D12 & Intervalo del sensor día por día \rama & P001 cambió de 15 a 5 min & \nuestro \\
+\bottomrule
+\end{xltabular}}
+
+\subsection{Del MPC}
+
+{\footnotesize\begin{xltabular}{\textwidth}{@{}L{1.1cm} L{4.2cm} Y L{2.5cm}@{}}
+\toprule
+Código & Decisión & Por qué & Respaldo \\
+\midrule
+\endhead
+M2 & Mismos escenarios para todas las acciones & Comparar acciones en igualdad & \lit \\
+M4 & Restricciones sobre la glucosa en sangre, no sobre el sensor & El ruido del sensor no debe decidir & \nuestro \\
+M6 & Si nada cumple, la acción más segura con aviso & Siempre hay recomendación, explícita sobre su riesgo & \nuestro \\
+M7, M17 & Nunca bloquear el bolo de una comida; los topes limitan solo correcciones & Bloquearlo causa hiperglicemia segura & \nuestro \\
+M8 & Valores del escudo (90, 150, 120 min, tope de insulina activa, inyecciones) & Puntos de partida & \medico \\
+M9 & Calculadora calibrada por paciente & Línea base fuerte & \nuestro \\
+M15 & Después de la acción decide la calculadora (rollout) & Evita que el MPC sea sobreconservador & \lit{} Bertsekas \\
+M16 & Hipoglicemia = 15 min seguidos bajo 70 & Definición del consenso & \lit \\
+M22 & El filtro estima la sensibilidad del día & El paciente puede responder distinto; lo hace el MPC de ETH Zúrich & \lit \\
+M23 & Corregir solo sobre 150 & Evita microcorrecciones de 1\,U & \nuestro\,\medico \\
+M25 & Probar el prebolo de 20 min & Consejo clínico habitual & \lit \\
+M26 & Restringir el tiempo esperado bajo 70 & Mide lo mismo que la meta clínica & \lit\,\nuestro \\
+M27–M28 & Validar «como en la práctica» y con UVA/Padova & No evaluar con el mismo modelo con que se decide & \nuestro \\
+M29 & Stock de inyecciones e ingestas & Carga razonable; idea de capacidad limitada (Talluri y van Ryzin) & \lit\,\nuestro \\
+M30 & Presupuesto de rescates, regla inteligente, alarma menos sensible & El rango extra se compraba con 6–10 rescates & \nuestro \\
+M32 & Topes de la literatura + 1; rescate con 3 lecturas & Carga de un paciente real; 60\,\% de los rescates eran ruido & \lit\,\nuestro\,\medico \\
+M33 & Mismos criterios en los dos mundos; «MPC mejor» & Elegir una versión que funcione fuera de su modelo & \nuestro \\
+M34 & Filtro de Kalman ajustado a cada persona \rama & El de HUPA-0027 salió de un solo paciente & \nuestro \\
+\bottomrule
+\end{xltabular}}
+
 \section{Pendientes para conversar con el doctor}
 
 Las decisiones respaldadas por artículos o guías (metas clínicas, reglas de Riddell, regla de los 15, prebolo, topes de
@@ -979,6 +993,10 @@ respaldo y depende de criterio clínico:
   más estable. Falta pasar esa ventana al gemelo del MPC y sumar P001 a la cohorte.
 \item Detalle menor: el plan del MPC menciona dos valores distintos para el ruido del sensor del mundo de prueba
   (\(\sim\)18 y \(\sim\)27\,mg/dL).
+\item \textbf{HUPA no es «un paciente», es una persona de 25.} Todo lo que dice «datos reales HUPA» viene solo de
+  HUPA-0027 (las «ventanas 1 y 2» son dos tramos de la misma persona). Hay que nombrarlo siempre como HUPA-0027 y no
+  generalizar a «los pacientes de HUPA»; el plan del simulador preveía usar 5 personas (0017, 0023, 0026, 0027 y 0028)
+  y solo se hizo con una.
 \end{enumerate}
 \end{aviso}
 

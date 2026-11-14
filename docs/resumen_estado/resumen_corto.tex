@@ -17,6 +17,20 @@ guía clínica (lo damos por validado); \nuestro{} la elegimos nosotros con un e
 conversarla con el doctor. La versión detallada tiene las mismas secciones con más números y explicaciones.
 \end{idea}
 
+\begin{tcolorbox}[colback=red!4,colframe=medc,boxrule=0.9pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,title=Prioridades para la presentación final]
+\begin{enumerate}[leftmargin=14pt]
+\item \textbf{Validar con miles de pacientes virtuales}, con rasgos sorteados en rangos plausibles y en tres perfiles:
+  \textbf{sin ejercicio}, \textbf{ejercicio casual o medio} y \textbf{alto rendimiento}. Hoy el MPC se probó con
+  6 + 15 pacientes; con miles se puede decir \emph{para quién} ayuda, empata o falla (secc.~\ref{sec:final}).
+\item \textbf{Usar varias personas de HUPA-UCM}, que tiene \textbf{25 personas} y no una. Todos nuestros resultados
+  «HUPA» son de una sola persona (HUPA-0027); sumar más da pronóstico validado en varias personas reales, rangos reales
+  para la cohorte virtual y la frecuencia cardíaca del Fitbit para probar el ejercicio con datos reales
+  (secc.~\ref{sec:hupa}).
+\end{enumerate}
+\end{tcolorbox}
+
+
 \section{El estado en una página}
 
 \begin{enumerate}
@@ -43,7 +57,7 @@ conversarla con el doctor. La versión detallada tiene las mismas secciones con 
   clínica \medico.
 \item \textbf{Quedan cabos sueltos} antes de la entrega (secc.~\ref{sec:cabos}): hay tres «versiones finales» distintas según el
   documento, y dos ramas útiles sin fusionar.
-\item \textbf{Para la presentación final} (secc.~\ref{sec:final}) hay dos ideas nuevas: validar con
+\item \textbf{Prioridades para la presentación final} (secc.~\ref{sec:final}): validar con
   \textbf{miles de pacientes virtuales} en tres perfiles de ejercicio (sin ejercicio, casual y alto rendimiento), y
   aprovechar que \textbf{HUPA-UCM tiene 25 personas}, no una.
 \end{enumerate}
@@ -209,46 +223,6 @@ MPC R1 realista & 68,7\,\% & 2,5\,\% (3,0) · 2,1 & 81,0\,\% & 3,7\,\% (7,1) & 2
 \item \textbf{El precio general:} el MPC recomienda más colaciones que la calculadora (\(\sim\)2 al día contra \(\sim\)0,3).
 \end{itemize}
 
-\section{Decisiones principales y su respaldo}
-
-\begin{table}[H]
-\centering\footnotesize
-\begin{tabularx}{\textwidth}{@{}L{4.6cm} Y c@{}}
-\toprule
-Decisión & Por qué & Respaldo \\
-\midrule
-Usar el modelo de Deichmann & Único abierto, validado y con ejercicio; el oráculo mostró que no es el cuello de botella & \lit\,\nuestro \\
-FC → intensidad (Swain y Leutholtz); ruido de sensor (Breton y Kovatchev) & Fórmulas publicadas & \lit \\
-Metas: en rango \(\ge\)~70\,\%, bajo 70 \(\le\)~4\,\%, bajo 54 \(\le\)~1\,\% & Consenso internacional (Battelino 2019) & \lit \\
-Ajustar con varios días; 14 días para pronosticar & Con 1 día la sensibilidad no se puede conocer & \nuestro \\
-Sensibilidad «de comidas libres» para dosificar & La de 14 días sale artificialmente baja & \nuestro \\
-Restringir el tiempo bajo 70 y no la probabilidad de un evento & Mide lo mismo que la meta clínica; dio más TIR & \lit\,\nuestro \\
-Calculadora con reglas de ejercicio de Riddell y regla de los 15 & Guías clínicas & \lit \\
-Topes de carga (bolos, colaciones, rescates) = literatura + 1 & Hill 2023, Hellman 2024, Øverby 2008 & \lit \\
-Confirmar el rescate con 3 lecturas & 60\,\% de los rescates eran ruido del sensor & \nuestro\,\medico \\
-Valores del escudo (90, 150, 120 min, topes) & Puntos de partida razonables & \medico \\
-Versión por defecto del MPC y su nivel de prudencia & Frontera entre «más en rango» y «menos carga» & \medico \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Pendientes para conversar con el doctor}
-
-\begin{enumerate}
-\item \textbf{Cuánta carga es aceptable}: ¿1,5 o 2 rescates al día? ¿2 o 3 colaciones? Cada rescate menos cuesta algo de
-  tiempo en rango. Con eso se elige la versión por defecto (R1 o «MPC mejor»).
-\item \textbf{Valores del escudo}: no corregir bajo 90 o si baja; corregir solo sobre 150; 2\,h entre correcciones; tope
-  de insulina activa; máximo de inyecciones.
-\item \textbf{Confirmar el rescate con 3 lecturas bajo 70} (o una bajo 55): ¿es aceptable esperar unos 10 minutos más antes de comer el rescate?
-\item \textbf{El nivel de prudencia por decisión}: el «4\,\% bajo 70» por decisión termina siendo mucho menos en la
-  práctica (el gemelo exagera el riesgo). ¿Se puede titular como una dosis?
-\item \textbf{Registros}: tramos donde la glucosa se aleja del gemelo sin una comida o bolo anotado; hora real de las
-  comidas; rescates nocturnos; peso real del paciente (hoy se suponen 70\,kg).
-\item \textbf{Tipo de basal} (glargina o degludec): el gemelo la trata como constante, que calza mejor con degludec.
-\item \textbf{Viabilidad práctica}: anunciar la comida 20\,min antes; avisar el ejercicio 45\,min antes.
-\item \textbf{La cohorte virtual}: ¿qué cuenta como ejercicio «casual» y como «alto rendimiento» (frecuencia, duración, intensidad)? ¿Qué rangos de rasgos son clínicamente plausibles?
-\end{enumerate}
-
 \section{Lo que viene para la presentación final}\label{sec:final}
 
 \subsection{Validar con miles de pacientes virtuales}
@@ -295,7 +269,7 @@ intensidad y el ejercicio anaeróbico del modelo no están validados con datos r
 \emph{robustez dentro del modelo}, no eficacia clínica.
 \end{aviso}
 
-\subsection{HUPA-UCM tiene 25 personas, no una}
+\subsection{HUPA-UCM tiene 25 personas, no una}\label{sec:hupa}
 
 Lo confirmamos: el conjunto HUPA-UCM (Hidalgo et al., 2024, \emph{Data in Brief} 55:110559) tiene datos de
 \textbf{25 personas con DT1}: CGM FreeStyle Libre 2 cada 15 min, insulina, carbohidratos y un reloj Fitbit (pasos,
@@ -309,6 +283,46 @@ está importada, para la primera prueba del ejercicio con datos reales. \textbf{
 autoricen más personas en la plataforma (o leer el conjunto público directamente), y quedarse con las que usan lápiz,
 porque el gemelo supone inyecciones.
 
+\section{Decisiones principales y su respaldo}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{4.6cm} Y c@{}}
+\toprule
+Decisión & Por qué & Respaldo \\
+\midrule
+Usar el modelo de Deichmann & Único abierto, validado y con ejercicio; el oráculo mostró que no es el cuello de botella & \lit\,\nuestro \\
+FC → intensidad (Swain y Leutholtz); ruido de sensor (Breton y Kovatchev) & Fórmulas publicadas & \lit \\
+Metas: en rango \(\ge\)~70\,\%, bajo 70 \(\le\)~4\,\%, bajo 54 \(\le\)~1\,\% & Consenso internacional (Battelino 2019) & \lit \\
+Ajustar con varios días; 14 días para pronosticar & Con 1 día la sensibilidad no se puede conocer & \nuestro \\
+Sensibilidad «de comidas libres» para dosificar & La de 14 días sale artificialmente baja & \nuestro \\
+Restringir el tiempo bajo 70 y no la probabilidad de un evento & Mide lo mismo que la meta clínica; dio más TIR & \lit\,\nuestro \\
+Calculadora con reglas de ejercicio de Riddell y regla de los 15 & Guías clínicas & \lit \\
+Topes de carga (bolos, colaciones, rescates) = literatura + 1 & Hill 2023, Hellman 2024, Øverby 2008 & \lit \\
+Confirmar el rescate con 3 lecturas & 60\,\% de los rescates eran ruido del sensor & \nuestro\,\medico \\
+Valores del escudo (90, 150, 120 min, topes) & Puntos de partida razonables & \medico \\
+Versión por defecto del MPC y su nivel de prudencia & Frontera entre «más en rango» y «menos carga» & \medico \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pendientes para conversar con el doctor}
+
+\begin{enumerate}
+\item \textbf{Cuánta carga es aceptable}: ¿1,5 o 2 rescates al día? ¿2 o 3 colaciones? Cada rescate menos cuesta algo de
+  tiempo en rango. Con eso se elige la versión por defecto (R1 o «MPC mejor»).
+\item \textbf{Valores del escudo}: no corregir bajo 90 o si baja; corregir solo sobre 150; 2\,h entre correcciones; tope
+  de insulina activa; máximo de inyecciones.
+\item \textbf{Confirmar el rescate con 3 lecturas bajo 70} (o una bajo 55): ¿es aceptable esperar unos 10 minutos más antes de comer el rescate?
+\item \textbf{El nivel de prudencia por decisión}: el «4\,\% bajo 70» por decisión termina siendo mucho menos en la
+  práctica (el gemelo exagera el riesgo). ¿Se puede titular como una dosis?
+\item \textbf{Registros}: tramos donde la glucosa se aleja del gemelo sin una comida o bolo anotado; hora real de las
+  comidas; rescates nocturnos; peso real del paciente (hoy se suponen 70\,kg).
+\item \textbf{Tipo de basal} (glargina o degludec): el gemelo la trata como constante, que calza mejor con degludec.
+\item \textbf{Viabilidad práctica}: anunciar la comida 20\,min antes; avisar el ejercicio 45\,min antes.
+\item \textbf{La cohorte virtual}: ¿qué cuenta como ejercicio «casual» y como «alto rendimiento» (frecuencia, duración, intensidad)? ¿Qué rangos de rasgos son clínicamente plausibles?
+\end{enumerate}
+
 \section{Cabos sueltos antes de la entrega}\label{sec:cabos}
 
 \begin{aviso}[Para ordenar]
@@ -319,6 +333,11 @@ porque el gemelo supone inyecciones.
 \item La validación «como en la práctica» (12 personas) se hizo con una versión antigua del MPC.
 \item Ramas sin fusionar: P001 y el filtro de Kalman por paciente (8 commits); retoques de la P3 (3); pruebas de RL (26).
 \item Todo el control es simulado; con datos reales solo se midió el pronóstico.
+\item \textbf{HUPA no es «un paciente», es una persona de 25.} Todo lo que dice «datos reales HUPA» viene solo de
+  HUPA-0027 (las «ventanas 1 y 2» son dos tramos de la misma persona). Hay que nombrarlo siempre como HUPA-0027 y no
+  generalizar a «los pacientes de HUPA»; el plan del simulador preveía usar 5 personas (0017, 0023, 0026, 0027 y 0028)
+  y solo se hizo con una.
+
 \end{itemize}
 \end{aviso}
 
