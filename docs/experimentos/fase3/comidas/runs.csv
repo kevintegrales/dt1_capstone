@@ -465,3 +465,77 @@ deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,0,ajus
 deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,0,ajuste,320200,87.3005,4.0944,0.0,8.6051,5.7599,51.3077,3.0,150.0,3,5,3,53,0.4528,0.8846,7.5829
 deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,0,ajuste,330200,65.857,0.9022,0.0,33.2408,21.5128,59.3784,19.0,125.0,5,4,2,53,0.4528,0.9674,3.2966
 deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,0,ajuste,340200,70.6454,0.0,0.0,29.3546,22.6232,64.2091,10.0,45.0,6,4,2,52,0.6731,0.915,2.0592
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,57.0437,0.0,0.0,42.9563,15.7529,43.3424,36.0,95.0,6,4,2,52,0.7115,0.9187,1.6641
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,0,ajuste,320300,72.2415,0.0,0.0,27.7585,15.3366,53.0601,10.0,95.0,6,5,3,52,0.4808,0.9169,2.2961
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,0,ajuste,350200,68.9799,3.9556,0.0,27.0645,14.0874,44.7925,5.0,110.0,3,4,2,51,0.3529,0.9443,1.9139
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,0,ajuste,310300,53.9903,1.7349,0.0,44.2748,32.3387,66.452,25.0,105.0,5,3,1,52,0.6346,0.9722,2.9713
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,0,ajuste,330300,66.7592,0.0,0.0,33.2408,15.1978,57.1457,18.0,115.0,3,4,2,52,0.5577,0.8968,3.7293
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,53,0.5472,0.9235,1.8306
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,0,ajuste,360300,57.3907,0.0,0.0,42.6093,26.3012,63.8395,38.0,130.0,6,4,2,51,0.4706,0.9144,5.3388
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,0,ajuste,350300,63.7058,2.6371,0.9022,33.6572,14.0874,68.7818,5.0,105.0,3,6,4,55,0.4,0.9039,2.556
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,0,ajuste,320400,78.3484,0.0,0.0,21.6516,4.6495,40.4991,11.0,60.0,4,4,2,52,0.5769,0.9194,1.6232
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,0,ajuste,340400,66.898,6.0375,0.0,27.0645,20.4719,62.2958,10.0,45.0,4,4,2,51,0.6078,0.9438,2.4935
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,0,ajuste,310400,53.7821,3.4004,0.0,42.8175,25.9542,58.8032,12.0,20.0,4,2,0,49,0.551,0.9479,7.8553
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,0,ajuste,330400,65.3019,1.2491,0.0,33.449,12.0056,44.8821,27.0,125.0,6,5,3,52,0.4808,0.9015,3.012
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,none,1,ajuste,310001,52.8799,2.9146,0.0,44.2054,28.1055,58.0082,28.0,85.0,6,5,3,52,0.3462,0.8836,1.55
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,none,1,ajuste,320001,62.179,0.0,0.0,37.821,10.687,40.8685,21.0,190.0,6,6,4,53,0.5472,0.9035,1.4654
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,0,ajuste,350400,51.492,1.7349,0.0,46.7731,31.6447,61.2308,6.0,125.0,3,5,3,54,0.4815,0.9281,3.6146
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,0,ajuste,360400,73.6294,4.0944,0.0,22.2762,0.6246,39.4323,32.0,75.0,6,4,2,53,0.4717,0.8881,2.1107
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,none,1,ajuste,330001,64.8855,4.9271,0.0,30.1874,17.9736,55.0247,26.0,75.0,6,4,2,51,0.5686,0.908,3.5967
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.6038,0.9001,3.1919
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,none,1,ajuste,350001,65.5101,0.0,0.0,34.4899,24.1499,54.5681,5.0,35.0,3,3,1,51,0.8039,0.9239,1.4041
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8065,44.0,50.0,5,3,1,51,0.5098,0.9286,1.5742
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_low,1,ajuste,310101,57.5989,0.0,0.0,42.4011,30.8119,68.0563,13.0,65.0,4,3,1,52,0.5385,0.8965,1.9478
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_low,1,ajuste,320101,84.4552,0.0,0.0,15.5448,3.8168,38.1391,6.0,25.0,4,2,0,50,0.56,0.9033,2.0244
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_low,1,ajuste,340101,59.8196,8.3969,0.0,31.7835,24.4275,98.6185,12.0,135.0,4,5,3,53,0.4151,0.9056,2.9699
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_low,1,ajuste,330101,66.6204,0.0,0.0,33.3796,17.4185,54.7857,20.0,205.0,5,6,4,54,0.463,0.8997,3.5276
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.4902,0.9534,2.7738
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_low,1,ajuste,350101,62.5954,1.1797,0.0,36.2248,17.1409,74.8306,2.0,50.0,1,2,0,51,0.6275,0.9309,4.3807
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,1,ajuste,310201,65.9264,0.5552,0.0,33.5184,19.2228,61.0858,16.0,55.0,4,4,2,52,0.4038,0.9227,1.9384
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,1,ajuste,320201,77.238,0.0,0.0,22.762,11.5892,48.6677,10.0,40.0,4,3,1,52,0.4808,0.9336,1.7054
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,1,ajuste,330201,74.4622,0.0,0.0,25.5378,10.34,46.5798,15.0,80.0,4,6,4,55,0.5091,0.9211,1.6706
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,1,ajuste,340201,82.7203,1.8737,0.0,15.406,11.1728,66.2218,7.0,80.0,4,5,3,53,0.4717,0.9105,2.2661
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,80.3609,0.0,0.0,19.6391,3.331,38.6737,36.0,40.0,6,3,1,51,0.5098,0.9126,1.8544
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,1,ajuste,350201,64.1221,4.372,0.0,31.5059,17.0715,47.4838,5.0,80.0,3,4,2,53,0.3774,0.9457,1.6858
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,1,ajuste,320301,77.7238,0.0,0.0,22.2762,10.2706,45.2772,9.0,30.0,3,3,1,52,0.6731,0.8827,2.4659
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,1,ajuste,310301,68.7023,0.0,0.0,31.2977,12.4913,54.6187,11.0,30.0,4,3,1,52,0.5,0.8993,3.2014
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,1,ajuste,330301,74.1152,0.0,0.0,25.8848,17.8348,60.0945,14.0,70.0,4,3,1,51,0.5294,0.8883,3.8183
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,1,ajuste,340301,75.5031,0.0,0.0,24.4969,11.7974,39.196,12.0,35.0,6,3,1,52,0.5385,0.8832,3.8554
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.7255,0.9006,2.5157
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,1,ajuste,360301,75.6419,0.0,0.0,24.3581,10.9646,46.4116,27.0,80.0,4,5,3,53,0.4528,0.8969,2.0054
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,1,ajuste,310401,48.9938,0.7634,0.0,50.2429,36.0167,74.0007,24.0,70.0,5,3,1,52,0.6154,0.8761,2.2219
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,1,ajuste,320401,74.4622,0.0,0.0,25.5378,15.1978,52.3656,21.0,40.0,6,3,1,53,0.5849,0.9269,1.8092
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,1,ajuste,330401,66.204,0.0,0.0,33.796,17.1409,44.1948,16.0,70.0,4,4,2,51,0.7255,0.9123,1.7336
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,1,ajuste,340401,60.3053,1.3185,0.0,38.3761,27.4809,56.8805,17.0,95.0,6,4,2,52,0.5577,0.9188,1.6408
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,1,ajuste,350401,68.5635,2.6371,0.0,28.7994,16.6551,52.4371,4.0,65.0,3,4,2,52,0.5962,0.9364,3.0766
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,1,ajuste,360401,66.2734,0.0,0.0,33.7266,5.9681,35.9493,50.0,20.0,5,2,0,51,0.6471,0.9363,2.8417
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,none,2,ajuste,310002,49.8959,2.984,0.0,47.1201,23.5253,49.4684,35.0,85.0,6,4,2,51,0.6471,0.8971,1.5083
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,none,2,ajuste,320002,79.3893,6.2457,0.0,14.365,1.0409,36.9093,12.0,100.0,4,6,4,52,0.5192,0.9012,1.5748
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,none,2,ajuste,330002,73.4906,0.0,0.0,26.5094,17.3491,60.548,20.0,55.0,4,2,0,49,0.6531,0.8838,3.911
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,none,2,ajuste,340002,78.626,0.0,0.0,21.374,2.6371,35.7802,15.0,20.0,5,2,0,49,0.6531,0.9041,4.0444
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,none,2,ajuste,350002,62.4566,5.2741,0.0,32.2693,20.0555,46.8488,9.0,45.0,6,4,2,52,0.7692,0.8982,1.7048
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,none,2,ajuste,360002,79.8057,0.0,0.0,20.1943,7.7724,35.8535,47.0,20.0,4,2,0,49,0.6735,0.9155,2.3501
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.195,1.1797,0.0,39.6253,28.5913,70.7213,14.0,130.0,5,6,4,55,0.3818,0.9202,2.2221
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_low,2,ajuste,320102,67.7307,0.0,0.0,32.2693,8.1888,39.9688,7.0,135.0,2,5,3,53,0.3962,0.8822,2.5019
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_low,2,ajuste,330102,72.1027,0.0,0.0,27.8973,9.9931,40.8675,15.0,80.0,6,4,2,54,0.5556,0.9268,3.9142
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,53,0.5283,0.9176,2.6025
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_low,2,ajuste,350102,52.0472,1.3879,0.0,46.5649,34.2124,75.4662,3.0,75.0,3,3,1,51,0.4902,0.9013,4.4488
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,63.9833,0.9715,0.0,35.0451,9.7849,41.8924,24.0,135.0,6,4,2,53,0.4906,0.898,5.9974
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,2,ajuste,310202,37.127,8.2582,0.0,54.6149,34.143,65.1492,34.0,70.0,6,3,1,52,0.5962,0.9472,1.5283
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,2,ajuste,320202,68.6329,3.331,0.0,28.0361,18.1818,64.7099,7.0,130.0,2,4,2,52,0.4038,0.9113,1.9214
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,2,ajuste,330202,59.6808,8.4663,0.0,31.8529,16.7939,51.9646,17.0,135.0,5,5,3,53,0.3962,0.9287,2.6544
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,2,ajuste,340202,71.27,4.1638,0.0,24.5663,17.6266,70.8147,10.0,100.0,4,5,3,53,0.4906,0.8961,3.5359
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,74.254,0.0,0.0,25.746,9.9237,43.4434,23.0,90.0,4,4,2,51,0.451,0.8957,2.8509
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,2,ajuste,350202,59.6114,0.0,0.0,40.3886,28.2443,76.6915,2.0,60.0,2,2,0,50,0.68,0.8933,3.6738
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,2,ajuste,310302,61.9709,3.331,0.0,34.6981,20.6801,61.862,13.0,95.0,3,6,4,52,0.4423,0.9173,2.2666
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,2,ajuste,320302,79.5281,7.2172,0.0,13.2547,5.0659,46.5529,11.0,110.0,5,4,2,53,0.4151,0.8818,7.1602
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,2,ajuste,330302,65.857,7.356,1.1797,26.787,17.8348,57.4482,17.0,115.0,4,5,3,54,0.4259,0.9367,1.7593
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.8154,63.9123,13.0,20.0,4,2,0,50,0.66,0.9486,5.5524
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.7059,0.9305,1.8226
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,2,ajuste,360302,60.8605,0.0,0.0,39.1395,22.5538,56.495,55.0,100.0,5,3,1,51,0.4706,0.9224,2.0902
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,2,ajuste,310402,45.6627,1.8737,0.0,52.4636,42.1929,66.297,32.0,110.0,6,4,2,53,0.6038,0.9237,1.8588
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,2,ajuste,320402,73.6294,3.1228,0.0,23.2477,13.8793,65.1385,8.0,55.0,3,2,0,51,0.5294,0.9165,5.5847
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,2,ajuste,330402,73.0049,0.0,0.0,26.9951,13.7405,48.2875,15.0,135.0,5,4,2,52,0.3846,0.9415,3.2533
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,2,ajuste,340402,66.9674,0.0,0.0,33.0326,18.2512,51.8248,13.0,45.0,6,4,2,53,0.7925,0.9167,2.177
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,2,ajuste,350402,56.6967,0.0,0.0,43.3033,30.5344,55.8039,2.0,85.0,2,3,1,51,0.7647,0.3997,1.9542
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,2,ajuste,360402,62.2484,5.0659,0.0,32.6856,7.0784,42.3517,35.0,95.0,4,4,2,53,0.5472,0.3685,2.1571
