@@ -41,10 +41,10 @@ def test_lists_codes_and_builds_days(folder):
 
 
 def test_heart_rate_gives_exercise_sessions(folder):
-    d = hupa.build_days("HUPA-0099", folder)[2]
+    d = hupa.build_days("HUPA-0099", folder, hupa.HupaOptions(exercise=True))[2]
     assert d.sessions == [(1020, 1050, "aerobic")]
     assert d.ac[1020:1050].min() > 0 and d.ac[:1020].max() == 0
-    assert hupa.build_days("HUPA-0099", folder, hupa.HupaOptions(exercise=False))[2].sessions == []
+    assert hupa.build_days("HUPA-0099", folder)[2].sessions == []            # apagado por defecto
 
 
 def test_long_straight_stretch_is_not_used_as_readings(folder):
@@ -56,3 +56,19 @@ def test_long_straight_stretch_is_not_used_as_readings(folder):
 def test_summary_is_aggregated(folder):
     s = hupa.person_summary("HUPA-0099", folder)
     assert s["dias"] == 5 and s["validos"] == 2 and s["carb_input_mediana"] == 4.0 and s["basal_u_dia"] == 19.0
+
+
+def test_carb_units_are_detected_per_person():
+    def table(values):
+        return pd.DataFrame({"carb_input": values})
+    assert hupa.carb_units(table([0, 3, 0.5, 6, 4, 2, 0]))[0] == 10.0        # raciones
+    assert hupa.carb_units(table([0, 55, 80, 30, 100, 60]))[0] == 1.0        # gramos
+    assert hupa.carb_units(table([1, 1, 1, 1, 1, 0, 1]))[0] is None          # solo marcas
+    assert hupa.carb_units(table([0, 0]))[0] is None
+
+
+def test_day_without_basal_uses_previous_days(folder):
+    df = hupa.read_table("HUPA-0099", folder)
+    df.loc[df["time"].dt.date.astype(str) == "2020-06-28", "basal_rate"] = 0.0
+    d = hupa.build_days("HUPA-0099", folder, table=df)[2]
+    assert d.info["basal_u_dia"] == pytest.approx(19.0, abs=0.1) and not d.info["basal_registrada_hoy"] and d.valid

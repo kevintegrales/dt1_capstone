@@ -16,9 +16,13 @@ Supuestos (se revisan con ``scripts/hupa_personas.py``, que compara a HUPA-0027 
   largos (interpolación sobre un hueco del sensor).
 * **basal_rate**: unidades de insulina basal en esa fila de 5 min (HUPA-0027: 0,066 × 288 = 19 U/día, su basal).
   Se pasa al modelo minuto a minuto, así que sirve para lápiz (tasa constante) y para bomba (tasa variable).
-* **bolus_volume_delivered** [U] y **carb_input** en raciones de 10 g (``carb_grams_per_unit``).
+* **bolus_volume_delivered** [U]. **carb_input** no tiene la misma unidad en todas las personas: la mayoría anota
+  raciones de 10 g (HUPA-0027: 1 = 10 g, comprobado con la plataforma), algunas anotan gramos (medianas de 55 a
+  100) y otras solo marcan que comieron (siempre 1). La unidad se deduce por persona (:func:`carb_units`); las que
+  solo marcan no sirven para ajustar el gemelo.
+* Si un día no trae basal, se usa la mediana de los 14 días previos con basal (como el adaptador de la plataforma).
 * **heart_rate** [lpm]: promedio de 5 min del Fitbit. Con ``exercise=True`` se detectan sesiones (FC de reserva
-  ≥ 30 % por ≥ 15 min) y se convierten a la intensidad que usa el modelo.
+  ≥ 50 % por ≥ 20 min). Es experimental: con 30 % y 15 min marcaba 2 a 8 horas de «ejercicio» al día.
 """
 
 from dataclasses import dataclass
@@ -42,10 +46,12 @@ DEFAULT_DIR = Path("datos_locales") / "HUPA-UCM Diabetes Dataset" / "Preprocesse
 class HupaOptions:
     sensor_min: int = 15                # una lectura cada tantos minutos (el Libre 2 informa cada 15)
     max_straight_min: int = 60          # tramo recto más largo que se acepta como medido
-    carb_grams_per_unit: float = 10.0   # carb_input viene en raciones de 10 g
-    exercise: bool = True               # detectar sesiones con la frecuencia cardíaca
-    hrr_min: float = 0.3                # FC de reserva mínima de una sesión
-    min_session_min: int = 15
+    carb_grams_per_unit: float | None = None   # None: se deduce por persona (raciones de 10 g o gramos)
+    carbs_as_grams_from: float = 10.0   # mediana de carb_input desde la cual se entiende que ya viene en gramos
+    basal_lookback_days: int = 14       # día sin basal: se usa la mediana de los días previos (como la plataforma)
+    exercise: bool = False              # detectar sesiones con la frecuencia cardíaca (experimental)
+    hrr_min: float = 0.5                # FC de reserva mínima de una sesión
+    min_session_min: int = 20
     hr_max_floor: float = 170.0         # lpm: piso de la FC máxima (el máximo de promedios de 5 min la subestima)
     pump_distinct_rates: int = 3        # tasas basales distintas en un día para considerarlo de bomba
 
@@ -97,6 +103,31 @@ def straight_runs(values, step_min, max_straight_min):
     return bad
 
 
+def carb_units(df, options=HupaOptions()):
+    """(gramos por unidad de carb_input, descripción). Las personas anotan en raciones de 10 g o en gramos; algunas
+    solo marcan que comieron (siempre el mismo valor): esas no tienen cantidades y el factor es None."""
+    if options.carb_grams_per_unit is not None:
+        return options.carb_grams_per_unit, "fijado"
+    c = df["carb_input"].fillna(0).to_numpy(dtype=float)
+    c = c[c > 0]
+    if c.size == 0:
+        return None, "sin comidas"
+    if c.size >= 5 and np.all(c == c[0]):
+        return None, "solo marcas (sin cantidades)"
+    if np.median(c) >= options.carbs_as_grams_from:
+        return 1.0, "gramos"
+    return 10.0, "raciones de 10 g"
+
+
+def glucose_grid(df):
+    """Fracción de puntos interiores sin curvatura: ≈ 2/3 si la glucosa se interpoló desde lecturas cada 15 min,
+    ≈ 0 si el sensor informa cada 5 min."""
+    g = df["glucose"].to_numpy(dtype=float)
+    d2 = np.abs(np.diff(g, 2))
+    d2 = d2[np.isfinite(d2)]
+    return float(np.mean(d2 < 1e-9)) if d2.size else float("nan")
+
+
 def hr_profile_of(df, options=HupaOptions()):
     hr = df["heart_rate"].to_numpy(dtype=float)
     hr = hr[np.isfinite(hr) & (hr > 30)]
@@ -125,6 +156,8 @@ def build_days(code, folder=DEFAULT_DIR, options=HupaOptions(), rules=DayRules()
     """Un DayData por día calendario de la persona, en orden, con ``valid`` y el motivo cuando no lo es."""
     df = read_table(code, folder) if table is None else table
     profile = hr_profile_of(df, options) if options.exercise else None
+    grams_per_unit, carb_note = carb_units(df, options)
+    recent_basal = []
     day0, day1 = df["time"].iloc[0].normalize(), df["time"].iloc[-1].normalize()
     days = []
     for day in pd.date_range(day0, day1, freq="D"):
@@ -140,7 +173,7 @@ def build_days(code, folder=DEFAULT_DIR, options=HupaOptions(), rules=DayRules()
         # insulina y comidas
         bol = d["bolus_volume_delivered"].fillna(0).to_numpy(dtype=float)
         boluses = [(int(m), float(u)) for m, u in zip(minute, bol) if u > 0]
-        carbs = d["carb_input"].fillna(0).to_numpy(dtype=float) * options.carb_grams_per_unit
+        carbs = d["carb_input"].fillna(0).to_numpy(dtype=float) * (grams_per_unit or 0.0)
         meals = [(int(m), float(c)) for m, c in zip(minute, carbs) if c > 0]
         rate = d["basal_rate"].to_numpy(dtype=float)                      # U por fila de 5 min
         ub = np.zeros(n)
@@ -153,6 +186,12 @@ def build_days(code, folder=DEFAULT_DIR, options=HupaOptions(), rules=DayRules()
         if seen.any() and not seen.all():
             ub[~seen] = ub[seen].mean()
         distinct = len(np.unique(np.round(rate[np.isfinite(rate)], 4)))
+        basal_today = basal_day > 0
+        if basal_today:
+            recent_basal = (recent_basal + [basal_day])[-options.basal_lookback_days:]
+        elif recent_basal:                       # día sin basal anotada: la mediana de los días previos
+            basal_day = float(np.median(recent_basal))
+            ub[:] = basal_day * MICRO / n
 
         # ejercicio desde la frecuencia cardíaca
         ac, sessions = np.zeros(n), []
@@ -173,7 +212,9 @@ def build_days(code, folder=DEFAULT_DIR, options=HupaOptions(), rules=DayRules()
             reasons.append(f"cobertura {coverage:.0%} < {rules.min_coverage:.0%}")
         if max_gap > rules.max_gap_min:
             reasons.append(f"hueco de {max_gap:.0f} min")
-        if len(meals) < rules.min_meals:
+        if grams_per_unit is None:
+            reasons.append("comidas sin cantidades")
+        elif len(meals) < rules.min_meals:
             reasons.append(f"{len(meals)} comidas con gramos")
         if len(boluses) < rules.min_boluses:
             reasons.append(f"{len(boluses)} bolos")
@@ -185,7 +226,8 @@ def build_days(code, folder=DEFAULT_DIR, options=HupaOptions(), rules=DayRules()
             valid=not reasons,
             info={"codigo": code, "dia": day.date().isoformat(), "zona": "Europe/Madrid", "motivo": "; ".join(reasons),
                   "cobertura": coverage, "max_hueco_min": max_gap, "intervalo_sensor_min": float(options.sensor_min),
-                  "basal_u_dia": basal_day, "tasas_basales": distinct,
+                  "basal_u_dia": basal_day, "basal_registrada_hoy": basal_today, "tasas_basales": distinct,
+                  "unidad_carbohidratos": carb_note,
                   "bomba": distinct >= options.pump_distinct_rates, "weight_assumed": weight is None,
                   "hr_profile": profile, "atribucion": ATTRIBUTION}))
     return days
@@ -210,9 +252,16 @@ def person_summary(code, folder=DEFAULT_DIR, options=HupaOptions()):
     for d in days:
         for r in filter(None, d.info["motivo"].split("; ")):
             key = "cobertura" if r.startswith("cobertura") else "hueco" if r.startswith("hueco") else \
-                  "comidas" if "comidas" in r else "bolos" if "bolos" in r else r
+                  "sin cantidades" if "sin cantidades" in r else "comidas" if "comidas" in r else \
+                  "bolos" if "bolos" in r else r
             reasons[key] = reasons.get(key, 0) + 1
-    return {"codigo": code, "desde": days[0].info["dia"], "hasta": days[-1].info["dia"], "dias": len(days),
+    return {"codigo": code, "unidad_carbohidratos": carb_units(df, options)[1],
+            "glucosa_sin_curvatura_pct": round(100 * glucose_grid(df), 0),
+            "glucosa_tramos_rectos_pct": round(100 * float(np.mean(straight_runs(df["glucose"].to_numpy(dtype=float), 5,
+                                                                              options.max_straight_min))), 0),
+            "glucosa_valor_mas_repetido_pct": round(100 * float(df["glucose"].round(0).value_counts(normalize=True).iloc[0]), 0),
+            "dias_sin_basal": sum(not d.info["basal_registrada_hoy"] for d in days),
+            "desde": days[0].info["dia"], "hasta": days[-1].info["dia"], "dias": len(days),
             "validos": len(valid), "racha_valida": best,
             "glucosa_media": round(float(np.nanmean(g)), 1), "glucosa_faltante_pct": round(100 * float(np.mean(~np.isfinite(g))), 1),
             "tir_pct": round(100 * float(np.nanmean((g >= 70) & (g <= 180))), 1),
