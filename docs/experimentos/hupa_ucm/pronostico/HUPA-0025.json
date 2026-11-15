@@ -1,0 +1,9 @@
+{
+ "codigo": "HUPA-0025",
+ "dias": 15,
+ "validos": 5,
+ "bomba": true,
+ "unidad_carbohidratos": "raciones de 10 g",
+ "basal_u_dia": 25.049999999999994,
+ "omitida": "0 días de prueba (se piden 2)"
+}

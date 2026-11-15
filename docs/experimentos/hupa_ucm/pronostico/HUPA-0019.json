@@ -1,0 +1,9 @@
+{
+ "codigo": "HUPA-0019",
+ "dias": 14,
+ "validos": 0,
+ "bomba": false,
+ "unidad_carbohidratos": "solo marcas (sin cantidades)",
+ "basal_u_dia": 19.871999999999996,
+ "omitida": "0 días de prueba (se piden 2)"
+}
