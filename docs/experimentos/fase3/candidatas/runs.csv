@@ -643,3 +643,9 @@ deichmann,Reglas 500/1800,niño 3,deichmann,intervals,2,evaluacion,530302,75.988
 deichmann,Reglas 500/1500,niño 3,deichmann,intervals,2,evaluacion,530302,76.1971,0.0,0.0,23.8029,13.9486,50.3831,20.0,15.0,4,1,1,52,nan,0.0003,0.002
 deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,2,evaluacion,530302,75.9889,0.0,0.0,24.0111,13.9486,50.9176,20.0,15.0,3,1,1,52,nan,0.0003,0.0005
 deichmann,Calculadora inteligente,niño 3,deichmann,intervals,2,evaluacion,530302,71.2006,0.0,0.0,28.7994,17.9736,52.7956,15.0,0.0,4,0,0,51,nan,0.0003,0.0008
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,intervals,2,evaluacion,530302,78.8341,0.0,0.0,21.1659,11.1728,48.3533,23.0,20.0,5,2,0,51,0.902,0.8875,2.0905
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,2,evaluacion,530302,77.0298,0.0,0.0,22.9702,12.3525,49.7249,22.0,20.0,5,2,0,51,0.8627,0.9112,2.0008
+deichmann,MPC mejor,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,51,0.8627,0.9257,1.9616
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,intervals,2,evaluacion,530302,77.0298,0.0,0.0,22.9702,12.3525,50.6494,26.0,20.0,6,2,0,51,0.8235,0.9515,2.4943
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,2,evaluacion,540302,71.9639,0.9715,0.0,27.0645,15.7529,52.1864,13.0,50.0,4,3,2,52,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,2,evaluacion,540302,69.4656,2.1513,0.0,28.3831,14.5038,55.7828,14.0,50.0,4,3,2,51,nan,0.0003,0.0006
