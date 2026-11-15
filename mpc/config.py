@@ -197,6 +197,12 @@ class MPCConfig:
     alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
     alarm_fixed_rescue: bool = False    # en la alarma, el MPC solo elige entre esperar y el rescate de la regla
                                         # (``CalculatorSettings.rescue_grams``), no la cantidad
+    # --- alarma de registro faltante (fase 4; por defecto, apagada)
+    missing_d_min: float | None = None  # mg/kg/min: avisar si la perturbación d del filtro se mantiene sobre esto…
+    missing_confirm: int = 3            # …durante estas lecturas seguidas (cada 5 min)…
+    missing_after_meal: int = 90        # …sin una comida registrada a menos de estos minutos…
+    missing_cgm_min: float = 140.0      # …y con el CGM sobre este valor
+    missing_refractory: int = 120       # min entre dos avisos
     # --- comidas anticipadas (fase 3 del plan final; por defecto, apagado)
     anticipate_meals: bool = False      # contar con las comidas habituales de la persona que aún no se anuncian
                                         # (horas, gramos y probabilidad aprendidos de su historial: mpc/meal_pattern.py)

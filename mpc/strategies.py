@@ -84,6 +84,15 @@ class BaseStrategy:
         return bool(last and t - max(last) < c.rescue_episode_wait
                     and self.record.cgm_slope(t, c.rescue_every) > c.rescue_rising_slope)
 
+    def missing_record_alarm(self, t):
+        return False
+
+    def report_late(self, t, meal):
+        """La persona registra tarde una comida (y el bolo que se puso por su cuenta, si lo hubo)."""
+        self.announce_meal(t, meal.grams_announced, t_meal=meal.t)
+        if meal.own_bolus > 0:
+            self.record.add_bolus(meal.t, meal.own_bolus)
+
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla).
 
@@ -143,6 +152,8 @@ class MPCStrategy(BaseStrategy):
         self.base_cfg = self.cfg
         self.estimator = None
         self.alarm_streak = 0
+        self.missing_streak = 0
+        self.last_missing = -np.inf
 
     def start(self, tod0, sessions=(), G0=None):
         super().start(tod0, sessions)
@@ -176,6 +187,28 @@ class MPCStrategy(BaseStrategy):
         G, _ = self.estimator.forecast(cfg.alarm_lookahead, cfg.tau_d)
         self.alarm_streak = self.alarm_streak + 1 if np.min(G) < self.calc.rescue_threshold else 0
         return self.alarm_streak >= cfg.alarm_confirm
+
+    def missing_record_alarm(self, t):
+        """Alarma de registro faltante: la perturbación d del filtro se mantiene alta sin una comida que la explique."""
+        cfg = self.cfg
+        if cfg.missing_d_min is None:
+            return False
+        self.missing_streak = self.missing_streak + 1 if self.estimator.d >= cfg.missing_d_min else 0
+        if self.missing_streak < cfg.missing_confirm or t - self.last_missing < cfg.missing_refractory:
+            return False
+        if any(kind == "meal" and abs(t - tm) < cfg.missing_after_meal for tm, _, kind in self.record.carbs):
+            return False
+        g = self.record.cgm_now(t)
+        if not (np.isfinite(g) and g >= cfg.missing_cgm_min):
+            return False
+        self.last_missing, self.missing_streak = t, 0
+        return True
+
+    def report_late(self, t, meal):
+        super().report_late(t, meal)
+        if meal.own_bolus > 0:
+            self.estimator.add_bolus(meal.t, meal.own_bolus)
+        self.estimator.resync()
 
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         super().announce_meal(t, grams, t_meal)

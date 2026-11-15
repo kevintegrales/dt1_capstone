@@ -36,6 +36,7 @@ DAY_START_TOD = 360.0      # 6:00
 BEDTIME_TOD = 22.5 * 60    # 22:30
 TICK = 5                   # min entre lecturas de CGM
 PRE_EXERCISE_LEAD = 45     # min antes de la sesión
+MISSING_RECALL = 180       # min: la persona recuerda una comida sin registrar hasta este tiempo después
 SNACK_TAU = 30.0           # min: absorción real de colaciones y carbohidratos pre-ejercicio
 # Comidas: (hora mínima, hora máxima, fracción de los carbohidratos del día)
 MEAL_SLOTS = ((7.0, 8.0, 0.25), (13.0, 14.0, 0.40), (19.5, 20.5, 0.35))
@@ -48,6 +49,7 @@ class MealPlan:
     grams_announced: float
     f: float
     tau: float
+    own_bolus: float = 0.0        # U que la persona se pone por su cuenta (solo comidas sin registrar)
 
 
 @dataclass
@@ -59,6 +61,7 @@ class DayPlan:
     anaerobic: list               # (A, T) por sesión real (0 si no aplica)
     seed: int
     hidden_snacks: list = field(default_factory=list)   # (minuto, g): colaciones sin anunciar ni bolo
+    unlogged: list = field(default_factory=list)        # MealPlan que se comen y no se registran (fase 4)
     n_minutes: int = 1440
     tod0: float = DAY_START_TOD
     bedtime: int = int(BEDTIME_TOD - DAY_START_TOD)
@@ -145,6 +148,7 @@ class DayOutcome:
     injections: int = 0
     intakes: int = 0               # ingestas extra (colaciones, pre-ejercicio y rescates)
     events: object = None          # EventLog del paciente: lo que de verdad comió e inyectó
+    missing_alarms: list = field(default_factory=list)   # (minuto, ¿había algo sin registrar?) de la alarma de registro
     ac: np.ndarray | None = None   # counts/min por minuto (lo que mide el reloj)
 
 
@@ -163,6 +167,10 @@ class SimWorld:
         self.sim.reset(ub=ub_from_daily_basal(patient.basal_u_per_day))
         for m in plan.meals:
             self.sim.add_meal(m.t, m.grams_true, f=m.f, tau_m=m.tau)
+        for m in getattr(plan, "unlogged", ()):
+            self.sim.add_meal(m.t, m.grams_true, f=m.f, tau_m=m.tau, kind="unlogged")
+            if m.own_bolus > 0:
+                self.sim.add_bolus(m.t, m.own_bolus)
         for t_snack, grams in plan.hidden_snacks:
             self.sim.add_meal(t_snack, grams, f=1.0, tau_m=SNACK_TAU, kind="hidden_snack")
         for s, (A, T) in zip(plan.actual, plan.anaerobic):
@@ -217,6 +225,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         strategy.start(plan.tod0, known)
 
     decisions, cgm_t, cgm = [], [], []
+    missing, unlogged = [], list(getattr(plan, "unlogged", ()))
     insulin = carbs = 0.0
     injections = intakes = 0
     for t in range(0, plan.n_minutes + 1, TICK):
@@ -238,12 +247,22 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             event = Event("meal", t, meal_grams=grams, info={"t_meal": meal.t})
         elif strategy.wants_alarm(t):
             event = Event("alarm", t)
+        elif strategy.missing_record_alarm(t):   # «¿comiste algo que no registraste?» (fase 4)
+            late = [m for m in unlogged if 0 <= t - m.t <= MISSING_RECALL]
+            missing.append((t, bool(late)))
+            if late:                              # la persona lo confirma y lo registra con su hora (y su bolo)
+                meal = late[0]
+                unlogged.remove(meal)
+                strategy.report_late(t, meal)
+                event = Event("meal", t, meal_grams=meal.grams_announced, info={"t_meal": meal.t, "tardia": True})
         elif t in pre_at:
             event = Event("pre_exercise", t, session=pre_at[t])
         elif t == plan.bedtime:
             event = Event("bedtime", t)
         elif t % 30 == 0 and t > 0:
             event = Event("review", t)
+        if event is None and t % 30 == 0 and t > 0 and t != plan.bedtime and t not in meals_at and t not in pre_at:
+            event = Event("review", t)      # una alarma de registro sin confirmar no quita la revisión
         if event is None:
             continue
         dec = strategy.decide(event)
@@ -265,4 +284,5 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     G, events, ac_day = world.finish(plan.n_minutes)
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
-                      carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day)
+                      carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day,
+                      missing_alarms=missing)
