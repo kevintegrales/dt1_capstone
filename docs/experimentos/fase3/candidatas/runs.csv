@@ -715,3 +715,75 @@ deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,dei
 deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,2,evaluacion,560402,78.9729,0.0,0.0,21.0271,3.4698,31.7012,9.0,15.0,3,1,1,52,nan,0.0003,0.0004
 deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.7578,6.3151,0.0,4.9271,0.0,30.669,48.0,120.0,3,8,8,59,nan,0.0003,0.0011
 deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.2026,7.6336,0.0,4.1638,0.0,29.6605,39.0,95.0,3,6,5,56,nan,0.0003,0.0007
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,2,evaluacion,560402,80.3609,1.3185,0.0,18.3206,2.984,37.0104,30.0,105.0,6,5,3,53,0.5094,0.9318,2.9222
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,2,evaluacion,560402,74.948,0.7634,0.0,24.2887,0.694,38.8135,35.0,120.0,6,5,3,54,0.463,0.9443,1.7191
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,strength,2,evaluacion,560402,77.3768,0.347,0.0,22.2762,0.4164,33.8099,33.0,125.0,6,6,4,53,0.5094,0.9122,3.2785
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,strength,2,evaluacion,560402,86.3289,0.2082,0.0,13.4629,0.9022,31.1723,29.0,100.0,6,6,4,54,0.6296,0.9214,1.7541
+deichmann,Reglas 500/1800,niño 1,deichmann,none,3,evaluacion,510003,52.2554,1.1797,0.0,46.5649,34.3511,66.4578,19.0,30.0,4,2,2,51,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 1,deichmann,none,3,evaluacion,510003,52.2554,1.1797,0.0,46.5649,34.3511,66.4244,19.0,30.0,4,2,2,51,nan,0.0003,0.0021
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,3,evaluacion,510003,52.4636,1.8043,0.0,45.7321,30.3956,66.558,27.0,60.0,5,4,4,53,nan,0.0003,0.005
+deichmann,Calculadora inteligente,niño 1,deichmann,none,3,evaluacion,510003,60.2359,2.0125,0.0,37.7516,29.1464,71.1218,22.0,15.0,3,1,1,50,nan,0.0003,0.0032
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,3,evaluacion,510003,48.9938,0.0,0.0,51.0062,39.5559,60.8943,29.0,120.0,5,5,3,51,0.6275,0.9073,1.5628
+deichmann,MPC mejor,niño 1,deichmann,none,3,evaluacion,510003,51.3532,0.0,0.0,48.6468,35.7391,60.893,26.0,80.0,6,4,2,51,0.7451,0.8955,1.6966
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,none,3,evaluacion,510003,49.6877,0.0,0.0,50.3123,38.4455,61.9126,30.0,110.0,6,4,2,51,0.6471,0.8834,1.5057
+deichmann,Reglas 500/1800,niño 2,deichmann,none,3,evaluacion,520003,84.6634,6.5232,1.3185,8.8133,2.2901,37.6563,27.0,150.0,3,10,9,59,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,none,3,evaluacion,510003,49.6877,0.0,0.0,50.3123,38.1679,62.6368,31.0,125.0,6,5,3,52,0.6731,0.9156,2.0133
+deichmann,Reglas 500/1500,niño 2,deichmann,none,3,evaluacion,520003,84.6634,6.5232,1.3185,8.8133,2.2901,37.6563,27.0,150.0,3,10,9,59,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,3,evaluacion,520003,84.1083,7.0784,1.3185,8.8133,2.2901,39.377,27.0,135.0,3,9,9,59,nan,0.0003,0.0025
+deichmann,Calculadora inteligente,niño 2,deichmann,none,3,evaluacion,520003,79.3199,4.2332,0.0,16.4469,3.678,42.7033,13.0,45.0,3,3,2,52,nan,0.0003,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,3,evaluacion,520003,72.4497,10.687,0.0,16.8633,4.5108,45.3459,15.0,85.0,3,4,2,52,0.8269,0.8575,1.5382
+deichmann,MPC mejor,niño 2,deichmann,none,3,evaluacion,520003,74.1846,7.9806,0.0,17.8348,4.5802,44.3724,13.0,70.0,3,4,2,52,0.7692,0.8815,1.5537
+deichmann,Reglas 500/1800,niño 3,deichmann,none,3,evaluacion,530003,84.8022,0.0,0.0,15.1978,4.5108,40.37,13.0,15.0,3,1,1,51,nan,0.0003,0.0124
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,none,3,evaluacion,520003,80.4303,1.5267,0.0,18.043,4.2332,39.5089,14.0,100.0,5,6,4,53,0.8302,0.8577,1.5003
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,none,3,evaluacion,520003,73.6988,11.034,0.0,15.2672,4.8577,47.7511,17.0,90.0,3,4,2,53,0.8302,0.8833,1.6057
+deichmann,Reglas 500/1500,niño 3,deichmann,none,3,evaluacion,530003,83.3449,0.0,0.0,16.6551,4.5108,38.8555,12.0,15.0,3,1,1,51,nan,0.0003,0.0012
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,3,evaluacion,530003,84.8022,0.0,0.0,15.1978,4.5108,40.37,13.0,15.0,3,1,1,51,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,none,3,evaluacion,530003,77.7932,0.0,0.0,22.2068,7.9806,40.1185,9.0,0.0,3,0,0,50,nan,0.0003,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,3,evaluacion,530003,88.272,0.0,0.0,11.728,3.4004,39.2623,20.0,50.0,4,4,2,52,0.75,0.8575,1.3878
+deichmann,MPC mejor,niño 3,deichmann,none,3,evaluacion,530003,83.9001,0.0,0.0,16.0999,4.4414,38.5617,18.0,60.0,4,4,2,52,0.75,0.8723,1.5057
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,none,3,evaluacion,530003,88.272,0.0,0.0,11.728,3.4004,39.2623,20.0,50.0,4,4,2,52,0.7885,0.8817,1.5046
+deichmann,Reglas 500/1800,niño 4,deichmann,none,3,evaluacion,540003,75.2255,2.3595,0.0,22.415,12.2831,53.7145,17.0,45.0,4,3,2,52,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 4,deichmann,none,3,evaluacion,540003,75.2255,2.3595,0.0,22.415,12.2831,53.7145,17.0,45.0,4,3,2,52,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,none,3,evaluacion,530003,88.272,0.0,0.0,11.728,3.4004,39.2623,20.0,50.0,4,4,2,52,0.7885,0.9246,1.7615
+deichmann,Calculadora inteligente,niño 4,deichmann,none,3,evaluacion,540003,71.6169,5.4823,0.0,22.9008,13.3241,58.039,15.0,15.0,3,1,1,51,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,3,evaluacion,540003,73.9764,13.2547,0.8328,12.7689,8.9521,54.1718,30.0,105.0,3,7,7,55,nan,0.0003,0.0007
+deichmann,MPC mejor,niño 4,deichmann,none,3,evaluacion,540003,71.9639,2.4289,0.0,25.6072,15.7529,54.912,16.0,55.0,6,3,1,51,0.8431,0.8755,1.3731
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,3,evaluacion,540003,74.948,1.0409,0.0,24.0111,13.0465,53.5323,17.0,65.0,6,4,2,51,0.8627,0.9018,1.7946
+deichmann,Reglas 500/1800,niño 5,deichmann,none,3,evaluacion,550003,71.8251,1.3185,0.0,26.8563,13.6711,53.3007,12.0,120.0,4,8,7,56,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,none,3,evaluacion,540003,71.27,2.0125,0.0,26.7176,14.365,54.7679,20.0,95.0,6,4,2,51,0.902,0.8715,1.4168
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,none,3,evaluacion,540003,71.2006,1.8043,0.0,26.9951,14.6426,51.2572,19.0,100.0,6,3,1,51,0.8824,0.8799,1.4611
+deichmann,Reglas 500/1500,niño 5,deichmann,none,3,evaluacion,550003,71.8251,1.3185,0.0,26.8563,13.6711,53.3007,12.0,120.0,4,8,7,56,nan,0.0003,0.0016
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,3,evaluacion,550003,68.0777,1.3185,0.0,30.6037,13.6711,52.1725,11.0,105.0,4,7,7,56,nan,0.0003,0.0084
+deichmann,Calculadora inteligente,niño 5,deichmann,none,3,evaluacion,550003,69.535,2.7759,0.0,27.6891,15.1978,61.9084,8.0,30.0,4,2,1,51,nan,0.0003,0.0004
+deichmann,MPC mejor,niño 5,deichmann,none,3,evaluacion,550003,67.245,2.0819,0.0,30.6731,21.374,56.3233,6.0,50.0,3,4,2,51,0.8627,0.8793,1.5079
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,3,evaluacion,560003,59.0562,0.0,0.0,40.9438,6.3845,22.7138,7.0,0.0,4,0,0,50,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,3,evaluacion,550003,70.7148,2.1513,0.0,27.1339,16.7939,56.0049,7.0,45.0,4,4,2,51,0.8235,0.9007,1.5845
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,none,3,evaluacion,550003,70.7148,1.3185,0.0,27.9667,16.1693,57.4984,8.0,50.0,4,4,2,51,0.8235,0.8767,1.6942
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,none,3,evaluacion,550003,69.9514,0.694,0.0,29.3546,12.4219,54.6515,8.0,90.0,3,4,2,52,0.9038,0.9146,1.6324
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,3,evaluacion,560003,62.3178,0.0,0.0,37.6822,6.3845,23.1769,8.0,0.0,4,0,0,50,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,3,evaluacion,560003,91.8806,0.0,0.0,8.1194,0.0,20.1561,30.0,60.0,3,4,4,53,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,3,evaluacion,560003,87.0229,0.0,0.0,12.9771,0.0,26.4656,24.0,30.0,3,2,2,52,nan,0.0003,0.0006
+deichmann,MPC mejor,HUPA-0027,deichmann,none,3,evaluacion,560003,69.8126,0.0,0.0,30.1874,4.5802,33.1209,37.0,115.0,6,5,3,52,0.7308,0.9081,1.4668
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,none,3,evaluacion,560003,84.1777,0.0,0.0,15.8223,0.0,27.2408,44.0,115.0,6,4,2,52,0.6346,0.9139,1.6055
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,3,evaluacion,510103,48.508,0.0,0.0,51.492,36.2248,59.5062,21.0,35.0,4,2,1,51,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,3,evaluacion,560003,71.7557,0.0,0.0,28.2443,1.3185,28.0138,37.0,130.0,6,5,3,53,0.6792,0.9123,1.5792
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,none,3,evaluacion,560003,82.3734,0.0,0.0,17.6266,0.0,23.0858,34.0,100.0,6,5,3,53,0.6981,0.9152,1.9834
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,3,evaluacion,510103,50.1735,0.0,0.0,49.8265,35.0451,60.0002,22.0,35.0,4,2,1,51,nan,0.0003,0.0124
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,3,evaluacion,510103,51.492,0.0,0.0,48.508,33.5184,61.3995,17.0,25.0,3,2,1,51,nan,0.0003,0.0053
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,3,evaluacion,510103,50.3123,0.0,0.0,49.6877,36.3636,60.4106,19.0,40.0,4,3,2,51,nan,0.0003,0.0006
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,3,evaluacion,510103,55.3088,1.5267,0.0,43.1645,31.5753,70.1868,24.0,50.0,4,3,1,52,0.4808,0.9238,2.3475
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,3,evaluacion,510103,57.2519,2.1513,0.0,40.5968,30.0486,72.0232,26.0,50.0,4,3,1,52,0.5577,0.9268,2.2563
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,aerobic_low,3,evaluacion,510103,60.1666,0.0,0.0,39.8334,26.093,58.6947,28.0,40.0,3,3,1,51,0.6667,0.9322,2.503
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,aerobic_low,3,evaluacion,510103,60.8605,0.0,0.0,39.1395,28.9382,70.0099,26.0,40.0,3,3,1,52,0.5385,0.9382,2.2597
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,3,evaluacion,520103,76.6135,17.9042,7.703,5.4823,3.6086,47.201,23.0,210.0,3,14,13,62,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,3,evaluacion,520103,77.7932,16.7245,7.703,5.4823,3.6086,46.086,22.0,210.0,3,14,13,62,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,3,evaluacion,520103,72.7967,20.8189,5.4129,6.3845,4.5108,49.0746,19.0,180.0,3,12,12,61,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,3,evaluacion,520103,80.1527,13.4629,1.3879,6.3845,4.5108,46.7983,10.0,90.0,3,6,5,53,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,3,evaluacion,520103,78.2096,2.9146,0.0,18.8758,10.2706,61.3978,3.0,150.0,2,4,2,51,0.5294,0.8917,2.812
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,3,evaluacion,520103,78.2096,2.9146,0.0,18.8758,10.2706,61.3978,3.0,150.0,2,4,2,51,0.4314,0.9191,2.7758
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,aerobic_low,3,evaluacion,520103,78.2096,2.9146,0.0,18.8758,10.2706,61.3978,3.0,150.0,2,4,2,51,0.549,0.933,2.7749
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,3,evaluacion,530103,70.923,5.6211,1.4573,23.4559,12.7689,48.0539,20.0,65.0,3,4,3,53,nan,0.0003,0.0012
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,aerobic_low,3,evaluacion,520103,78.2096,2.9146,0.0,18.8758,10.2706,61.3978,3.0,150.0,2,4,2,51,0.549,0.9475,2.8084
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,3,evaluacion,530103,70.923,5.6211,1.4573,23.4559,12.7689,48.0539,20.0,65.0,3,4,3,53,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,3,evaluacion,530103,72.5885,0.0,0.0,27.4115,17.9042,56.7432,14.0,50.0,3,3,2,52,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,3,evaluacion,530103,68.7023,0.0,0.0,31.2977,20.1249,51.9847,10.0,30.0,3,2,2,52,nan,0.0003,0.0044
