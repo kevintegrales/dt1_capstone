@@ -274,3 +274,9 @@ deichmann,Calculadora inteligente,niño 1,deichmann,strength,1,ajuste,310401,55.
 deichmann,Reglas 500/1800,niño 2,deichmann,strength,1,ajuste,320401,67.6613,0.0,0.0,32.3387,15.7529,49.5244,18.0,60.0,4,4,4,54,nan,0.0003,0.0009
 deichmann,MPC mejor,niño 5,deichmann,intervals,1,ajuste,350301,66.0652,0.0,0.0,33.9348,25.8154,53.9191,6.0,75.0,3,4,2,52,0.6346,0.9556,1.929
 deichmann,Reglas 500/1500,niño 2,deichmann,strength,1,ajuste,320401,66.3428,0.7634,0.0,32.8938,13.6017,49.098,18.0,60.0,4,4,4,54,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,1,ajuste,320401,67.6613,0.0,0.0,32.3387,15.7529,49.5244,18.0,60.0,4,4,4,54,nan,0.0004,0.0008
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,1,ajuste,320401,63.0118,0.0,0.0,36.9882,21.1659,53.5038,10.0,25.0,4,2,1,52,nan,0.0004,0.0005
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,1,ajuste,330401,71.4781,4.025,0.0,24.4969,14.2262,47.0874,23.0,105.0,3,7,7,55,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,1,ajuste,330401,71.6169,4.2332,1.1797,24.1499,13.8793,47.564,24.0,120.0,3,8,8,54,nan,0.0003,0.0012
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,1,ajuste,360301,78.4178,0.0,0.0,21.5822,4.372,35.1926,32.0,110.0,6,5,3,53,0.6415,0.923,1.8839
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,1,ajuste,330401,71.4781,4.025,0.0,24.4969,14.2262,48.9384,23.0,105.0,3,7,7,54,nan,0.0004,0.0005
