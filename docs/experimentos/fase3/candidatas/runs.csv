@@ -693,3 +693,9 @@ deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,2,evaluacion,
 deichmann,Calculadora inteligente,niño 3,deichmann,strength,2,evaluacion,530402,65.0937,2.8452,0.0,32.0611,15.6142,44.4524,15.0,15.0,4,1,1,51,nan,0.0003,0.0005
 deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,2,evaluacion,530402,74.3234,0.0,0.0,25.6766,10.8258,42.4549,21.0,55.0,6,3,1,52,0.8269,0.9109,1.9799
 deichmann,MPC mejor,niño 3,deichmann,strength,2,evaluacion,530402,73.213,0.0,0.0,26.787,11.8668,42.2109,18.0,45.0,5,3,1,52,0.8269,0.9225,2.114
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,strength,2,evaluacion,530402,76.4747,0.0,0.0,23.5253,9.5073,39.697,23.0,60.0,5,4,2,53,0.8113,0.8969,2.009
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,2,evaluacion,540402,62.526,0.0,0.0,37.474,21.5128,59.2344,10.0,60.0,4,4,4,54,nan,0.0004,0.0005
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,strength,2,evaluacion,530402,73.9764,0.0,0.0,26.0236,11.5198,41.5854,19.0,55.0,6,3,1,52,0.8462,0.9338,2.3068
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,2,evaluacion,540402,63.4976,0.0,0.0,36.5024,21.5128,59.5695,11.0,60.0,4,4,4,54,nan,0.0003,0.0009
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,2,evaluacion,540402,67.1756,11.2422,0.0,21.5822,14.1568,55.3097,20.0,105.0,3,7,7,57,nan,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,2,evaluacion,540402,63.567,0.0,0.0,36.433,20.6801,57.2909,10.0,45.0,4,3,3,53,nan,0.0003,0.0007
