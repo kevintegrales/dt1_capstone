@@ -102,6 +102,13 @@ def bold_block():
     ]
 
 
+def candidate_block():
+    """Candidatas a versión final, para confirmar en días de evaluación."""
+    keep = (MPC, f"{MPC} · TBR ≤ 6 % por decisión", f"{MPC} · TBR ≤ 6 %, confianza 80 % y escudo suelto",
+            f"{MPC} · TBR ≤ 8 % por decisión")
+    return calcs() + [v for v in bold_block() if v.name in keep]
+
+
 BLOCKS = {
     "base": lambda: calcs() + [variant(MPC)],
     "sensor_tau5": lambda: sensor_block({"tau_s": 5.0}),
@@ -115,6 +122,7 @@ BLOCKS = {
     "horizonte": horizon_block,
     "comidas": meal_block,
     "agresividad": bold_block,
+    "candidatas": candidate_block,
     "comidas_irregulares": lambda: meal_block(IRREGULAR),
 }
 TITLES = {
@@ -125,6 +133,7 @@ TITLES = {
     "rescates": "Tipos de rescate", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",
+    "candidatas": "Candidatas a versión final",
     "comidas_irregulares": "Comidas anticipadas, comidas corridas (±40 min) u omitidas (12 %)",
 }
 
