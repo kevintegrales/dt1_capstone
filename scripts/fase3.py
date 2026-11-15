@@ -93,6 +93,12 @@ def bold_block():
         variant(f"{MPC} · TBR ≤ 6 %, confianza 80 % y escudo suelto", MPC,
                 cfg={"tbr70_max": 0.06, "confidence": 0.80}, safety=LOOSE_SHIELD),
         variant("MPC R1 realista"),
+        variant(f"{MPC} · TBR ≤ 7 % por decisión", MPC, cfg={"tbr70_max": 0.07}),
+        variant(f"{MPC} · TBR ≤ 10 % por decisión", MPC, cfg={"tbr70_max": 0.10}),
+        variant(f"{MPC} · TBR ≤ 8 % y escudo suelto", MPC, cfg={"tbr70_max": 0.08}, safety=LOOSE_SHIELD),
+        variant(f"{MPC} · TBR ≤ 6 % y horizonte 4 h", MPC,
+                cfg={"tbr70_max": 0.06, "horizon_meal": 240, "horizon_review": 240}),
+        variant(f"{MPC} · TBR ≤ 7 % y escudo suelto", MPC, cfg={"tbr70_max": 0.07}, safety=LOOSE_SHIELD),
     ]
 
 

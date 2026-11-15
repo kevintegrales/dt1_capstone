@@ -5,3 +5,7 @@ deichmann,Reglas 500/1500,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0
 deichmann,Reglas 500/1800,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0,42.0541,28.4525,54.1982,15.0,0.0,4,0,0,50,nan,0.0003,0.0006
 deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,none,0,ajuste,310000,66.7592,0.0,0.0,33.2408,21.5822,51.8371,23.0,10.0,4,1,1,51,nan,0.0003,0.0007
 deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,none,0,ajuste,310000,48.2304,0.0,0.0,51.7696,29.7016,45.2677,18.0,20.0,6,1,1,50,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,none,0,ajuste,310000,61.8321,0.0,0.0,38.1679,26.9257,62.5236,24.0,75.0,5,4,2,52,0.6538,0.8746,1.9547
+deichmann,MPC mejor,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6538,0.9096,1.5339
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,none,0,ajuste,310000,54.6149,0.0,0.0,45.3851,27.4115,61.5656,25.0,85.0,5,4,2,52,0.7115,0.8977,1.751
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,none,0,ajuste,310000,66.7592,0.0,0.0,33.2408,21.5822,51.8371,23.0,10.0,4,1,1,51,nan,0.0003,0.0004
