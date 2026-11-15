@@ -649,3 +649,29 @@ deichmann,MPC mejor,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,
 deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,intervals,2,evaluacion,530302,77.0298,0.0,0.0,22.9702,12.3525,50.6494,26.0,20.0,6,2,0,51,0.8235,0.9515,2.4943
 deichmann,Reglas 500/1800,niño 4,deichmann,intervals,2,evaluacion,540302,71.9639,0.9715,0.0,27.0645,15.7529,52.1864,13.0,50.0,4,3,2,52,nan,0.0003,0.0005
 deichmann,Reglas 500/1500,niño 4,deichmann,intervals,2,evaluacion,540302,69.4656,2.1513,0.0,28.3831,14.5038,55.7828,14.0,50.0,4,3,2,51,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,2,evaluacion,540302,69.6738,12.1443,0.0,18.1818,8.2582,51.868,23.0,80.0,3,5,4,53,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,2,evaluacion,540302,67.7307,0.9022,0.0,31.3671,17.2103,59.3159,12.0,35.0,4,2,1,52,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,2,evaluacion,540302,75.5031,0.0,0.0,24.4969,16.5857,61.071,14.0,65.0,6,3,1,52,0.9038,0.9153,1.5777
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,intervals,2,evaluacion,540302,71.0618,7.4254,0.0,21.5128,11.034,61.3184,15.0,40.0,5,3,1,51,0.8824,0.9304,1.6911
+deichmann,MPC mejor,niño 4,deichmann,intervals,2,evaluacion,540302,73.56,0.0,0.0,26.44,11.5892,57.8022,11.0,30.0,6,3,1,52,0.9615,0.9181,1.666
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,intervals,2,evaluacion,540302,75.6419,0.0,0.0,24.3581,16.4469,59.5148,14.0,65.0,6,3,1,52,0.9231,0.9308,1.6156
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,2,evaluacion,550302,73.56,0.5552,0.0,25.8848,10.6176,50.5184,10.0,95.0,4,6,5,54,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,2,evaluacion,550302,73.56,0.5552,0.0,25.8848,10.6176,50.5184,10.0,95.0,4,6,5,54,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,2,evaluacion,550302,69.2575,1.7349,0.0,29.0076,14.2956,57.6863,8.0,75.0,4,5,5,54,nan,0.0004,0.0009
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,2,evaluacion,550302,68.0083,4.9965,0.0,26.9951,15.6836,50.6561,5.0,30.0,3,2,2,51,nan,0.0003,0.001
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,intervals,2,evaluacion,550302,73.0049,0.2776,0.0,26.7176,16.0305,51.5021,6.0,55.0,4,4,2,52,0.7115,0.9253,1.7001
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,2,evaluacion,550302,70.4372,0.0,0.0,29.5628,19.9167,60.6912,5.0,55.0,4,4,2,52,0.6731,0.9332,1.6948
+deichmann,MPC mejor,niño 5,deichmann,intervals,2,evaluacion,550302,70.1596,0.0,0.0,29.8404,19.2228,53.2848,4.0,35.0,4,3,1,51,0.7843,0.9437,1.8305
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,intervals,2,evaluacion,550302,70.7148,0.0,0.0,29.2852,19.7085,59.2351,5.0,50.0,4,4,2,52,0.6731,0.9282,2.1971
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,2,evaluacion,560302,57.5989,0.0,0.0,42.4011,13.5323,41.1335,11.0,15.0,4,1,1,52,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,2,evaluacion,560302,57.5989,0.0,0.0,42.4011,13.5323,41.1335,11.0,15.0,4,1,1,52,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,2,evaluacion,560302,89.3824,1.3185,0.0,9.2991,0.0,28.0739,37.0,75.0,3,5,5,56,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,2,evaluacion,560302,73.4212,5.1353,0.0,21.4434,0.0,37.6506,29.0,45.0,3,3,3,54,nan,0.0003,0.0006
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,2,evaluacion,560302,62.8036,8.8133,0.0694,28.3831,10.5482,44.864,35.0,130.0,6,5,3,54,0.6852,0.9231,1.5787
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,2,evaluacion,560302,65.4407,8.2582,0.694,26.3012,10.8258,45.9702,36.0,130.0,6,5,3,53,0.6792,0.9312,1.584
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,intervals,2,evaluacion,560302,69.3269,5.6905,0.4164,24.9827,9.2297,41.1273,36.0,110.0,6,5,3,53,0.7358,0.8918,1.8675
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,intervals,2,evaluacion,560302,66.1346,7.009,0.0,26.8563,12.7689,42.7917,36.0,130.0,6,5,3,54,0.7222,0.9296,1.7373
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,2,evaluacion,510402,56.7661,3.6086,0.0,39.6253,26.093,64.7788,20.0,30.0,3,2,2,52,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,2,evaluacion,510402,55.4476,3.6086,0.0,40.9438,27.2033,64.1807,19.0,30.0,3,2,2,52,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,2,evaluacion,510402,58.9868,6.2457,1.3879,34.7675,19.6391,62.9919,34.0,60.0,4,4,4,54,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,2,evaluacion,510402,58.2929,7.703,1.7349,34.0042,19.7779,63.9798,34.0,60.0,4,4,4,54,nan,0.0003,0.0005
