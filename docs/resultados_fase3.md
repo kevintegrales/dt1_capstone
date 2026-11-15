@@ -46,6 +46,10 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Calculadora calibrada + stock | 72.3 % | 5.2 % (6.8) | 0.75 % | 22.5 % | 5.5 | 0.1 | 3.4 | +5.5 [+0.3; +13.4] | no | no |
 | Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.5] | no | no |
 | MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.1] | sí | sí |
+| MPC mejor · horizonte 3 h | 68.1 % | 3.0 % (4.5) | 0.27 % | 29.0 % | 2.6 | 2.0 | 4.2 | +1.3 [-4.3; +8.1] | promedio | no |
+| MPC mejor · horizonte 4 h | 68.2 % | 1.7 % (3.0) | 0.09 % | 30.1 % | 1.9 | 2.0 | 4.0 | +1.5 [-4.3; +8.5] | sí | sí |
+| MPC mejor · horizonte 7 h | 67.2 % | 1.3 % (1.6) | 0.02 % | 31.5 % | 1.7 | 2.0 | 4.2 | +0.5 [-5.2; +7.5] | sí | sí |
+| MPC mejor · horizonte 3 h + cola | 62.3 % | 0.9 % (1.4) | 0.02 % | 36.8 % | 1.3 | 2.0 | 3.8 | -4.4 [-10.1; +3.1] | sí | sí |
 
 ## Comidas anticipadas, comidas de siempre
 
