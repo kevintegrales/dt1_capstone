@@ -683,3 +683,13 @@ deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,dei
 deichmann,Reglas 500/1500,niño 2,deichmann,strength,2,evaluacion,520402,82.9285,6.4539,0.0,10.6176,4.025,38.5201,22.0,120.0,4,8,7,55,nan,0.0003,0.0004
 deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,2,evaluacion,520402,72.7967,13.3935,0.0,13.8099,4.3026,40.5229,17.0,75.0,3,5,5,55,nan,0.0003,0.0006
 deichmann,Calculadora inteligente,niño 2,deichmann,strength,2,evaluacion,520402,81.957,0.0,0.0,18.043,4.9965,42.332,10.0,30.0,4,2,2,51,nan,0.0004,0.0006
+deichmann,MPC mejor,niño 2,deichmann,strength,2,evaluacion,520402,56.0028,9.2991,0.0,34.6981,9.4379,52.7881,11.0,130.0,6,4,2,52,0.75,0.9366,1.4927
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,2,evaluacion,520402,60.4441,9.3685,0.0,30.1874,6.8008,40.0117,11.0,110.0,6,4,2,51,0.8039,0.9237,2.0287
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,strength,2,evaluacion,520402,60.4441,9.3685,0.0,30.1874,6.8008,40.0117,11.0,110.0,6,4,2,51,0.8431,0.9102,2.2347
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,strength,2,evaluacion,520402,59.6114,11.034,0.0,29.3546,6.1763,40.8928,12.0,110.0,6,4,2,51,0.7451,0.9036,2.1151
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,2,evaluacion,530402,72.6579,0.0,0.0,27.3421,9.5767,42.9381,20.0,35.0,4,2,1,52,nan,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,2,evaluacion,530402,73.1437,0.0,0.0,26.8563,8.8827,42.5254,21.0,35.0,4,2,1,52,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,2,evaluacion,530402,73.1437,0.0,0.0,26.8563,8.8827,42.5254,21.0,35.0,4,2,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,2,evaluacion,530402,65.0937,2.8452,0.0,32.0611,15.6142,44.4524,15.0,15.0,4,1,1,51,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,2,evaluacion,530402,74.3234,0.0,0.0,25.6766,10.8258,42.4549,21.0,55.0,6,3,1,52,0.8269,0.9109,1.9799
+deichmann,MPC mejor,niño 3,deichmann,strength,2,evaluacion,530402,73.213,0.0,0.0,26.787,11.8668,42.2109,18.0,45.0,5,3,1,52,0.8269,0.9225,2.114
