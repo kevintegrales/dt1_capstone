@@ -449,3 +449,594 @@ deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,ajuste,360402,7
 deichmann,MPC mejor,niño 4,deichmann,strength,2,ajuste,340402,66.9674,0.0,0.0,33.0326,18.2512,51.6977,12.0,45.0,5,4,2,53,0.9811,0.9448,1.7029
 deichmann,MPC mejor,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,51,0.9216,0.9073,1.9377
 deichmann,MPC mejor,HUPA-0027,deichmann,strength,2,ajuste,360402,64.8855,0.694,0.0,34.4205,5.5517,39.8615,34.0,95.0,5,4,2,53,0.7736,0.9202,1.987
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,none,0,ajuste,310000,64.8161,0.0,0.0,35.1839,21.5822,49.3793,23.0,15.0,4,1,1,51,nan,0.0003,0.0006
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,none,0,ajuste,310000,41.9847,0.0,0.0,58.0153,41.6378,47.9364,10.0,0.0,6,0,0,50,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,none,0,ajuste,310000,44.3442,0.0,0.0,55.6558,39.5559,48.5523,11.0,0.0,6,0,0,50,nan,0.0004,0.0024
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,none,0,ajuste,310000,56.7661,3.0534,0.0,40.1804,22.5538,59.9341,28.0,50.0,5,4,2,53,0.4528,0.9098,1.6544
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6538,0.914,1.517
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6154,0.9204,1.5698
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6538,0.9067,1.5052
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,50,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,50,nan,0.0003,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,50,nan,0.0003,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,none,0,ajuste,320000,76.8217,0.0,0.0,23.1783,2.5677,32.7513,15.0,65.0,6,4,2,52,0.75,0.8755,1.4622
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,none,0,ajuste,320000,70.2984,0.0,0.0,29.7016,5.3435,33.1862,15.0,95.0,6,4,2,52,0.8077,0.8849,1.5262
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,none,0,ajuste,320000,76.891,0.0,0.0,23.109,0.0,29.8634,15.0,70.0,6,4,2,51,0.7451,0.9157,1.4825
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,none,0,ajuste,330000,67.245,0.0,0.0,32.755,19.3616,54.7024,13.0,0.0,3,0,0,49,nan,0.0003,0.0004
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,none,0,ajuste,330000,67.245,0.0,0.0,32.755,19.3616,54.7024,13.0,0.0,3,0,0,49,nan,0.0003,0.0004
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,none,0,ajuste,320000,70.7148,0.0,0.0,29.2852,5.2741,34.4499,16.0,95.0,6,4,2,52,0.7885,0.8802,1.5747
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,none,0,ajuste,330000,79.0423,0.0,0.0,20.9577,15.1284,55.7555,20.0,15.0,3,1,0,49,nan,0.0004,0.0012
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,none,0,ajuste,330000,74.8092,0.0,0.0,25.1908,16.5857,56.8407,20.0,20.0,4,2,0,49,0.7755,0.9171,1.6785
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,50,0.82,0.8805,1.7
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,none,0,ajuste,330000,73.213,0.0,0.0,26.787,15.406,50.5362,21.0,35.0,4,3,1,50,0.84,0.9119,1.551
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,50,0.82,0.876,1.7489
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,49,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,49,nan,0.0003,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,none,0,ajuste,340000,64.6079,0.0,0.0,35.3921,22.9702,53.0224,12.0,15.0,3,1,1,50,nan,0.0004,0.0009
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,none,0,ajuste,340000,61.6933,0.0,0.0,38.3067,22.9008,53.3427,14.0,35.0,5,3,1,50,0.94,0.8886,1.4846
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,none,0,ajuste,340000,63.2894,0.0,0.0,36.7106,21.721,54.144,15.0,35.0,5,3,1,50,0.88,0.8713,1.33
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,none,0,ajuste,340000,63.4976,0.0,0.0,36.5024,21.721,55.9612,16.0,35.0,5,3,1,50,0.88,0.8629,1.4592
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,none,0,ajuste,340000,63.4976,0.0,0.0,36.5024,21.721,55.9612,16.0,35.0,5,3,1,50,0.88,0.8805,1.5182
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,none,0,ajuste,350000,60.9993,0.0,0.0,39.0007,18.2512,42.2795,4.0,0.0,3,0,0,49,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,none,0,ajuste,350000,60.9993,0.0,0.0,39.0007,18.2512,42.2795,4.0,0.0,3,0,0,49,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,none,0,ajuste,350000,60.9993,0.0,0.0,39.0007,18.2512,42.2795,4.0,0.0,3,0,0,49,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,none,0,ajuste,350000,66.0652,0.0,0.0,33.9348,17.9736,46.6108,6.0,20.0,4,2,0,49,0.8571,0.8954,1.6413
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.72,0.8739,2.5041
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.68,0.907,2.2125
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.72,0.8932,2.1267
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,76.891,0.0,0.0,23.109,0.0,31.9147,20.0,0.0,4,0,0,48,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,84.3858,0.0,0.0,15.6142,0.0,31.2681,27.0,15.0,4,1,1,49,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,71.8945,19.084,0.0,9.0215,0.0,34.916,40.0,15.0,4,1,1,49,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,73.6988,10.8258,0.0,15.4754,5.6211,43.2269,41.0,70.0,5,4,2,50,0.64,0.8976,1.685
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,70.7148,8.5357,0.0,20.7495,6.1763,42.7003,37.0,80.0,6,4,2,50,0.68,0.8935,1.4463
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,69.7432,12.7689,0.0,17.4879,5.6211,43.3709,42.0,80.0,6,4,2,50,0.7,0.8851,1.6315
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,54.5455,0.0,0.0,45.4545,31.1589,54.6408,5.0,0.0,3,0,0,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,54.5455,0.0,0.0,45.4545,31.1589,54.6408,5.0,0.0,3,0,0,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,none,0,ajuste,360000,69.7432,12.7689,0.0,17.4879,5.6211,43.3793,43.0,80.0,6,4,2,50,0.7,0.9041,1.6359
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,65.9958,7.4948,0.0,26.5094,17.6266,56.6007,16.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.9584,0.0,0.0,40.0416,29.4934,65.6853,12.0,55.0,3,2,0,51,0.4314,0.8927,4.2026
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.5283,0.917,2.6544
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.434,0.9164,2.6442
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.5283,0.9076,2.7331
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.3393,0.0,0.0,28.6607,13.0465,51.3859,9.0,15.0,4,1,1,50,nan,0.0004,0.0047
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.3393,0.0,0.0,28.6607,13.0465,51.3859,9.0,15.0,4,1,1,50,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.3393,0.0,0.0,28.6607,13.0465,51.3859,9.0,15.0,4,1,1,50,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.8446,0.0,0.0,36.1554,23.8029,52.8909,11.0,70.0,5,4,2,49,0.6327,0.8981,3.3319
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.2894,0.0,0.0,36.7106,24.2193,52.3797,9.0,65.0,5,4,2,49,0.551,0.9026,3.2424
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.8446,0.0,0.0,36.1554,23.8029,52.8909,11.0,70.0,5,4,2,49,0.6327,0.9211,3.1784
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.8446,0.0,0.0,36.1554,23.8029,52.8909,11.0,70.0,5,4,2,49,0.6327,0.9219,3.2507
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,60.0972,0.0,0.0,39.9028,20.5413,55.4875,12.0,15.0,4,1,1,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,60.0972,0.0,0.0,39.9028,20.5413,55.4875,12.0,15.0,4,1,1,51,nan,0.0003,0.0009
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,65.3713,0.6246,0.0,34.0042,18.3206,59.0795,15.0,15.0,3,1,1,51,nan,0.0004,0.0019
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,68.9105,0.0,0.0,31.0895,18.4594,58.2289,23.0,65.0,6,3,1,51,0.6275,0.9289,1.7633
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.5066,2.0125,0.0,27.4809,16.3081,62.1152,27.0,65.0,5,3,1,51,0.5882,0.9437,1.8005
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.5066,2.0125,0.0,27.4809,16.3081,62.1152,27.0,65.0,5,3,1,51,0.5294,0.8914,1.7697
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.1381,0.0,0.0,38.8619,22.6232,45.5943,10.0,0.0,3,0,0,51,nan,0.0003,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.5066,2.0125,0.0,27.4809,16.3081,62.1152,27.0,65.0,5,3,1,51,0.5882,0.9441,1.8318
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.1381,0.0,0.0,38.8619,22.6232,45.5943,10.0,0.0,3,0,0,51,nan,0.0004,0.0028
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,70.3678,0.0,0.0,29.6322,16.1693,48.2107,14.0,0.0,3,0,0,51,nan,0.0004,0.0025
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,54.9618,0.0,0.0,45.0382,29.771,67.8783,11.0,60.0,6,2,0,51,0.8235,0.8792,2.1029
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,71.4087,0.0,0.0,28.5913,16.6551,50.7864,5.0,15.0,3,1,1,50,nan,0.0004,0.0163
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,55.3088,0.0,0.0,44.6912,29.2852,64.5628,11.0,55.0,6,2,0,51,0.8824,0.9022,2.0973
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,55.3088,0.0,0.0,44.6912,29.2852,64.5628,11.0,55.0,6,2,0,51,0.8824,0.8954,1.883
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_low,0,ajuste,340100,55.3088,0.0,0.0,44.6912,29.2852,64.5628,11.0,55.0,6,2,0,51,0.8824,0.904,1.92
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,71.4087,0.0,0.0,28.5913,16.6551,50.7864,5.0,15.0,3,1,1,50,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,71.4087,0.0,0.0,28.5913,16.6551,50.7864,5.0,15.0,3,1,1,50,nan,0.0003,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9188,2.4392
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9665,2.5822
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,46.2873,0.0,0.0,53.7127,37.6128,53.5741,2.0,60.0,1,2,0,50,0.6,0.9316,3.2456
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9282,2.5917
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,63.6364,0.0,0.0,36.3636,6.2457,31.4248,17.0,0.0,4,0,0,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,71.2006,0.0,0.0,28.7994,5.3435,30.1821,19.0,0.0,4,0,0,51,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,81.61,0.0,0.0,18.39,3.9556,33.2967,30.0,15.0,4,1,1,52,nan,0.0003,0.0027
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,78.0014,0.0,0.0,21.9986,3.7474,37.3029,43.0,60.0,6,3,1,52,0.5577,0.9171,1.9573
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,76.9604,0.0,0.0,23.0396,9.5767,38.4927,37.0,40.0,6,3,1,52,0.5577,0.9121,3.3426
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,78.0014,0.0,0.0,21.9986,3.7474,37.3029,43.0,60.0,6,3,1,52,0.5577,0.9034,1.7462
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,78.0014,0.0,0.0,21.9986,3.7474,37.3029,43.0,60.0,6,3,1,52,0.5577,0.894,1.9832
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.8459,3.678,1.5961,54.4761,37.7516,62.4031,12.0,75.0,4,5,5,54,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,60.5829,6.1763,2.7065,33.2408,17.5573,56.9545,29.0,120.0,3,8,8,59,nan,0.0004,0.0124
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.152,3.2616,1.5961,55.5864,30.6731,53.5584,16.0,90.0,6,6,6,55,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,40.8744,3.331,1.5267,55.7946,37.1964,58.7399,12.0,100.0,2,3,1,51,0.4706,0.9551,2.5669
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,35.6003,2.0125,0.5552,62.3872,45.177,56.9146,16.0,150.0,3,5,3,54,0.5926,0.9494,2.5235
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.7765,3.331,0.0,54.8924,39.3477,56.846,15.0,95.0,3,4,2,53,0.5283,0.9764,2.5707
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_high,0,ajuste,310200,35.6003,2.0125,0.5552,62.3872,45.177,56.9146,16.0,150.0,3,5,3,54,0.5926,0.9419,2.5049
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,90.0069,9.9931,2.0125,0.0,0.0,29.6686,8.0,105.0,3,7,6,56,nan,0.0004,0.001
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,90.0069,9.9931,2.0125,0.0,0.0,29.6686,8.0,105.0,3,7,6,56,nan,0.0004,0.0125
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,90.0069,9.9931,2.0125,0.0,0.0,29.6686,8.0,105.0,3,7,6,56,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,77.7238,2.2901,0.0,19.9861,7.4254,51.9851,3.0,165.0,2,5,3,54,0.3148,0.8959,2.4907
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,77.7238,2.2901,0.0,19.9861,7.4254,51.9851,3.0,165.0,2,5,3,54,0.3148,0.8841,2.6286
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,78.626,4.5802,0.0,16.7939,7.4254,53.6907,4.0,165.0,2,5,3,53,0.3396,0.8709,2.4108
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_high,0,ajuste,320200,78.626,4.5802,0.0,16.7939,7.4254,53.6907,4.0,165.0,2,5,3,53,0.4717,0.8845,2.3664
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,68.7023,3.8168,0.8328,27.4809,18.9452,60.5634,21.0,80.0,4,5,4,55,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,72.2415,3.8862,1.8043,23.8723,16.0305,56.2645,28.0,125.0,3,8,7,58,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,68.7023,3.8168,0.8328,27.4809,18.9452,60.5634,21.0,80.0,4,5,4,55,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,67.6613,0.0,0.0,32.3387,19.7085,57.6207,17.0,70.0,5,4,2,52,0.7115,0.9128,2.3929
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,70.9924,0.0,0.0,29.0076,19.6391,55.6863,17.0,65.0,4,4,2,52,0.7308,0.9166,1.8084
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.8251,0.0,0.0,28.1749,19.2228,54.834,17.0,65.0,4,4,2,53,0.7358,0.8959,1.7011
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.8251,0.0,0.0,28.1749,19.2228,54.834,17.0,65.0,4,4,2,53,0.7358,0.9208,1.6418
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,68.8411,4.4414,0.0,26.7176,20.4719,62.4353,11.0,45.0,4,3,3,53,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,68.8411,4.4414,0.0,26.7176,20.4719,62.4353,11.0,45.0,4,3,3,53,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,64.2609,9.8543,2.7759,25.8848,17.2797,63.3053,16.0,60.0,4,4,4,53,nan,0.0004,0.0125
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,67.3838,0.0,0.0,32.6162,26.0236,71.1258,10.0,65.0,6,4,2,52,0.8269,0.8774,4.3742
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.882,0.0,0.0,30.118,22.9702,72.6911,11.0,65.0,5,5,3,53,0.6604,0.8719,2.0605
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.882,0.0,0.0,30.118,22.9702,72.6911,11.0,65.0,5,5,3,53,0.6792,0.9078,2.1947
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,78.5566,4.7883,2.6371,16.6551,5.6211,46.6789,7.0,95.0,3,6,5,53,nan,0.0003,0.0007
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.882,0.0,0.0,30.118,22.9702,72.6911,11.0,65.0,5,5,3,53,0.6792,0.9093,2.2307
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,78.5566,4.7883,2.6371,16.6551,5.6211,46.6789,7.0,95.0,3,6,5,53,nan,0.0003,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,78.5566,4.7883,2.6371,16.6551,5.6211,46.6789,7.0,95.0,3,6,5,53,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.42,0.9401,1.8364
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.42,0.9629,1.766
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.42,0.9626,1.8327
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.48,0.9684,1.8922
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,58.9174,0.0,0.0,41.0826,15.406,34.9529,17.0,15.0,4,1,1,52,nan,0.0004,0.001
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,61.3463,0.0,0.0,38.6537,9.0215,31.2278,23.0,30.0,3,2,2,52,nan,0.0004,0.0016
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,69.8126,2.4983,0.0,27.6891,9.6461,37.1626,31.0,45.0,3,3,3,54,nan,0.0003,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,58.501,0.0,0.0,41.499,17.696,44.943,36.0,85.0,6,4,2,53,0.8113,0.8959,1.5185
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,56.4192,0.0,0.0,43.5808,22.9008,44.391,35.0,90.0,6,4,2,53,0.7547,0.9367,1.7927
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,57.8765,0.0,0.0,42.1235,15.3366,40.3662,35.0,85.0,6,4,2,53,0.8868,0.9362,1.599
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,58.9868,0.0,0.0,41.0132,14.9896,40.7097,36.0,85.0,6,4,2,53,0.8679,0.9,1.7179
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,intervals,0,ajuste,310300,54.8924,0.9715,0.0,44.136,32.8938,66.1193,13.0,15.0,3,1,1,52,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,intervals,0,ajuste,310300,58.0153,0.0,0.0,41.9847,33.5184,65.7173,14.0,15.0,5,1,1,52,nan,0.0003,0.0088
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,intervals,0,ajuste,310300,62.526,9.1603,0.0,28.3137,21.9292,67.6473,33.0,60.0,3,4,4,55,nan,0.0004,0.0014
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,intervals,0,ajuste,310300,55.7946,1.7349,0.0,42.4705,30.465,65.49,25.0,75.0,4,4,2,53,0.5283,0.8914,2.2748
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,intervals,0,ajuste,310300,55.7946,1.7349,0.0,42.4705,30.465,65.49,25.0,75.0,4,4,2,53,0.5283,0.8723,2.2599
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,intervals,0,ajuste,310300,55.7946,1.7349,0.0,42.4705,30.465,65.49,25.0,75.0,4,4,2,53,0.5283,0.882,2.2928
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,intervals,0,ajuste,320300,76.7523,1.0409,0.0,22.2068,12.9077,50.0476,12.0,60.0,3,4,4,53,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,intervals,0,ajuste,310300,57.5295,1.7349,0.0,40.7356,29.7016,65.5941,26.0,85.0,5,5,3,54,0.4815,0.8977,2.4156
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,intervals,0,ajuste,320300,76.7523,1.0409,0.0,22.2068,12.9077,50.0476,12.0,60.0,3,4,4,53,nan,0.0004,0.0126
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,intervals,0,ajuste,320300,76.7523,1.0409,0.0,22.2068,12.9077,50.0476,12.0,60.0,3,4,4,53,nan,0.0003,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,intervals,0,ajuste,320300,62.8036,0.0,0.0,37.1964,18.043,54.9812,11.0,130.0,4,4,2,51,0.6667,0.9138,1.8691
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,intervals,0,ajuste,320300,68.2165,0.0,0.0,31.7835,16.5163,56.7538,11.0,120.0,5,4,2,51,0.7255,0.8958,2.105
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,intervals,0,ajuste,320300,68.2165,0.0,0.0,31.7835,16.5163,55.6037,10.0,120.0,5,4,2,51,0.7451,0.9043,2.0699
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,intervals,0,ajuste,320300,64.6773,0.0,0.0,35.3227,18.043,56.7052,10.0,115.0,5,4,2,51,0.5882,0.9196,2.5085
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,intervals,0,ajuste,330300,74.8786,1.5267,0.0,23.5947,9.7849,40.0751,21.0,65.0,3,4,3,53,nan,0.0003,0.0006
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,intervals,0,ajuste,330300,71.6169,0.0,0.0,28.3831,14.2262,45.6479,14.0,20.0,3,1,0,51,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,intervals,0,ajuste,330300,71.6169,0.0,0.0,28.3831,14.2262,45.6479,14.0,20.0,3,1,0,51,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,intervals,0,ajuste,330300,63.6364,0.0,0.0,36.3636,17.4185,43.6518,17.0,100.0,4,3,1,52,0.7115,0.8998,1.7226
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,intervals,0,ajuste,340300,77.932,3.4698,0.0,18.5982,9.5073,52.149,13.0,65.0,3,4,3,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,intervals,0,ajuste,330300,66.6204,0.0,0.0,33.3796,14.9896,40.4102,18.0,75.0,4,4,2,53,0.6981,0.8949,1.7857
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,intervals,0,ajuste,330300,68.7023,0.0,0.0,31.2977,12.8383,39.9757,17.0,75.0,3,4,2,53,0.717,0.8933,1.8204
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,intervals,0,ajuste,330300,68.7023,0.0,0.0,31.2977,12.8383,39.9757,17.0,75.0,3,4,2,53,0.717,0.9445,1.7361
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,intervals,0,ajuste,340300,77.932,3.4698,0.0,18.5982,9.5073,52.149,13.0,65.0,3,4,3,52,nan,0.0003,0.0004
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,intervals,0,ajuste,340300,74.601,9.7849,1.3185,15.6142,6.2457,50.6691,21.0,125.0,3,8,7,57,nan,0.0003,0.0009
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,intervals,0,ajuste,340300,76.1971,1.3879,0.0,22.415,14.7814,55.8566,10.0,60.0,3,5,3,53,0.7736,0.9004,1.7621
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,intervals,0,ajuste,340300,76.8217,0.8328,0.0,22.3456,15.8917,61.0617,10.0,60.0,3,5,3,52,0.8077,0.9181,1.61
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,53,0.7925,0.8965,1.7454
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,intervals,0,ajuste,350300,70.1596,5.7599,3.331,24.0805,11.8668,70.6831,8.0,105.0,3,7,7,55,nan,0.0004,0.0086
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,53,0.7547,0.9401,1.702
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,intervals,0,ajuste,350300,70.1596,5.7599,3.331,24.0805,11.8668,70.6831,8.0,105.0,3,7,7,55,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,intervals,0,ajuste,350300,70.1596,5.7599,3.331,24.0805,11.8668,70.6831,8.0,105.0,3,7,7,55,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,intervals,0,ajuste,350300,57.3213,7.8418,2.1513,34.8369,21.9986,75.8608,5.0,125.0,3,6,4,55,0.5818,0.8805,1.6213
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,intervals,0,ajuste,350300,53.7821,7.4254,0.0,38.7925,23.5253,68.7227,4.0,120.0,2,7,5,54,0.5556,0.8983,1.8303
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,intervals,0,ajuste,350300,53.7821,7.4254,0.0,38.7925,23.5253,68.7227,4.0,120.0,2,7,5,54,0.5741,0.9029,1.8519
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,75.7807,0.0,0.0,24.2193,10.1319,44.3669,18.0,0.0,4,0,0,50,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,intervals,0,ajuste,350300,53.7821,7.4254,0.0,38.7925,23.5253,68.7227,4.0,120.0,2,7,5,54,0.6111,0.8927,1.8488
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,84.7328,0.0,0.0,15.2672,7.4948,38.5541,24.0,15.0,3,1,1,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,89.7988,0.0,0.0,10.2012,6.1069,39.3832,31.0,15.0,3,1,1,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.5281,0.0,0.0,20.4719,9.0215,48.1718,35.0,50.0,5,3,1,51,0.7451,0.9042,2.8314
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,74.948,0.0,0.0,25.052,8.2582,43.1498,23.0,20.0,6,2,0,50,0.72,0.8977,2.9662
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.5281,0.0,0.0,20.4719,9.0215,48.1711,36.0,50.0,5,3,1,51,0.7451,0.8987,2.8169
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.5281,0.0,0.0,20.4719,9.0215,48.1711,36.0,50.0,5,3,1,51,0.7451,0.8877,2.9881
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,strength,0,ajuste,310400,53.5045,0.0,0.0,46.4955,32.408,61.9211,7.0,0.0,4,0,0,49,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,strength,0,ajuste,310400,55.517,0.0,0.0,44.483,31.5753,60.3743,8.0,0.0,4,0,0,49,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,strength,0,ajuste,310400,64.3997,4.5108,0.0,31.0895,19.2922,54.54,19.0,30.0,4,2,2,51,nan,0.0004,0.0287
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,strength,0,ajuste,310400,52.1166,0.0,0.0,47.8834,31.9917,67.0009,14.0,70.0,5,3,1,51,0.5686,0.8883,2.1695
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,strength,0,ajuste,310400,56.2804,0.0,0.0,43.7196,24.2193,62.4039,15.0,50.0,5,3,1,51,0.5882,0.8764,2.1214
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,strength,0,ajuste,310400,56.2804,0.0,0.0,43.7196,24.2193,62.4039,15.0,50.0,5,3,1,51,0.5882,0.9098,1.9104
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,strength,0,ajuste,310400,56.2804,0.0,0.0,43.7196,24.2193,62.4039,15.0,50.0,5,3,1,51,0.5882,0.8883,1.9057
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,strength,0,ajuste,320400,77.4462,4.025,0.0,18.5288,0.0,37.0071,10.0,30.0,3,2,2,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,strength,0,ajuste,320400,77.4462,4.025,0.0,18.5288,0.0,37.0071,10.0,30.0,3,2,2,51,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,strength,0,ajuste,320400,77.4462,4.025,0.0,18.5288,0.0,37.0071,10.0,30.0,3,2,2,51,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,strength,0,ajuste,320400,76.891,0.0,0.0,23.109,0.8328,42.1288,10.0,40.0,4,3,1,50,0.58,0.9104,1.7087
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,strength,0,ajuste,320400,77.5156,0.0,0.0,22.4844,2.4983,42.2812,11.0,55.0,4,4,2,50,0.54,0.8935,1.7324
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,strength,0,ajuste,320400,78.0014,0.0,0.0,21.9986,1.6655,38.8898,12.0,75.0,4,5,3,51,0.6078,0.8847,1.6303
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,strength,0,ajuste,330400,64.6079,0.0,0.0,35.3921,16.8633,49.2907,14.0,15.0,4,1,1,50,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,strength,0,ajuste,320400,77.5156,0.0,0.0,22.4844,2.4983,42.2812,11.0,55.0,4,4,2,50,0.54,0.9165,1.663
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,strength,0,ajuste,330400,64.6079,0.0,0.0,35.3921,16.8633,49.2907,14.0,15.0,4,1,1,50,nan,0.0004,0.0079
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,strength,0,ajuste,330400,74.5316,0.9715,0.0,24.4969,12.2137,47.3488,19.0,30.0,3,2,2,51,nan,0.0004,0.0317
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,strength,0,ajuste,330400,61.4157,1.5267,0.0,37.0576,16.4469,44.604,22.0,125.0,6,5,3,53,0.6792,0.9122,1.8671
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,strength,0,ajuste,330400,66.0652,0.0,0.0,33.9348,17.2797,44.1655,22.0,80.0,5,5,3,53,0.7736,0.8718,1.5952
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,strength,0,ajuste,330400,66.0652,0.0,0.0,33.9348,17.2797,44.1655,22.0,80.0,5,5,3,53,0.7547,0.9337,1.9172
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,strength,0,ajuste,340400,65.3019,8.1888,0.0,26.5094,20.6107,72.042,10.0,30.0,3,2,2,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,strength,0,ajuste,340400,65.3713,7.2172,0.0,27.4115,21.3046,69.2804,9.0,30.0,3,2,2,51,nan,0.0004,0.0019
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,strength,0,ajuste,330400,66.2734,0.0,0.0,33.7266,17.9736,45.4748,23.0,90.0,5,5,3,53,0.7547,0.912,1.798
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,strength,0,ajuste,340400,57.5295,19.6391,0.0,22.8314,17.4879,68.8242,14.0,45.0,3,3,3,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,strength,0,ajuste,340400,67.1062,3.8862,0.0,29.0076,22.1374,68.7916,9.0,50.0,3,4,2,51,0.8824,0.9069,1.6982
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,strength,0,ajuste,340400,67.3838,5.4823,0.0,27.1339,20.4719,62.1046,10.0,45.0,4,4,2,51,0.8627,0.8831,1.8307
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,strength,0,ajuste,340400,67.3838,5.4823,0.0,27.1339,20.4719,62.1046,10.0,45.0,4,4,2,51,0.8627,0.9119,1.911
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,strength,0,ajuste,340400,67.3838,5.4823,0.0,27.1339,20.4719,62.1046,10.0,45.0,4,4,2,51,0.8627,0.9079,1.906
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,strength,0,ajuste,350400,62.4566,4.8577,0.0,32.6856,22.4844,59.5805,7.0,60.0,3,4,4,54,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,strength,0,ajuste,350400,62.4566,4.8577,0.0,32.6856,22.4844,59.5805,7.0,60.0,3,4,4,54,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,strength,0,ajuste,350400,62.4566,4.8577,0.0,32.6856,22.4844,59.5805,7.0,60.0,3,4,4,54,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,strength,0,ajuste,350400,55.3088,0.0,0.0,44.6912,35.3227,68.8139,4.0,85.0,3,4,2,53,0.6792,0.8902,2.0542
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,strength,0,ajuste,350400,55.3088,0.0,0.0,44.6912,35.3227,68.8139,4.0,85.0,3,4,2,53,0.6792,0.8683,2.0167
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,strength,0,ajuste,350400,58.848,0.0,0.0,41.152,30.3262,74.0816,4.0,85.0,3,4,2,53,0.6604,0.8759,2.8445
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,71.5475,8.2582,0.0,20.1943,0.7634,35.1511,15.0,15.0,3,1,1,51,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,83.6919,4.9271,0.0,11.381,0.0,35.135,22.0,15.0,3,1,1,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,strength,0,ajuste,350400,58.848,0.0,0.0,41.152,30.3262,74.0816,4.0,85.0,3,4,2,53,0.6604,0.9084,2.9104
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,85.0104,5.2047,0.0,9.7849,0.0,34.4089,31.0,45.0,3,3,3,53,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,82.7203,0.0,0.0,17.2797,0.0,39.094,26.0,45.0,5,3,1,52,0.5,0.8718,3.6685
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,73.4212,4.2332,0.0,22.3456,0.9022,39.9504,31.0,75.0,6,4,2,53,0.6226,0.9039,3.592
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,73.4212,4.2332,0.0,22.3456,0.9022,39.9504,31.0,75.0,6,4,2,53,0.6226,0.8961,3.5441
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,strength,0,ajuste,360400,82.0958,0.0,0.0,17.9042,1.3879,37.0706,28.0,65.0,6,4,2,53,0.6226,0.9027,3.6192
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,none,1,ajuste,310001,39.8334,8.2582,0.0,51.9084,35.6697,62.7999,13.0,15.0,4,1,1,50,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,none,1,ajuste,310001,41.7765,8.5357,0.0,49.6877,34.0042,63.1957,14.0,15.0,4,1,1,50,nan,0.0005,0.0053
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,none,1,ajuste,310001,51.492,11.9362,0.4164,36.5718,20.4719,60.1003,34.0,60.0,4,4,4,53,nan,0.0004,0.0036
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,none,1,ajuste,310001,55.17,1.0409,0.0,43.789,28.3137,60.0044,26.0,85.0,5,5,3,52,0.4231,0.8831,1.595
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,none,1,ajuste,310001,55.17,1.0409,0.0,43.789,28.3137,60.0044,26.0,85.0,5,5,3,52,0.4231,0.8558,1.5851
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,none,1,ajuste,310001,52.0472,0.9715,0.0,46.9813,30.3956,60.2147,27.0,120.0,6,5,3,51,0.6078,0.8917,1.5103
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,none,1,ajuste,310001,52.0472,0.9715,0.0,46.9813,30.3956,60.2147,27.0,120.0,6,5,3,51,0.5098,0.9142,1.5645
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,none,1,ajuste,320001,73.7682,0.0,0.0,26.2318,3.5392,32.2845,9.0,60.0,3,4,4,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,none,1,ajuste,320001,73.7682,0.0,0.0,26.2318,3.5392,32.2845,9.0,60.0,3,4,4,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,none,1,ajuste,320001,73.7682,0.0,0.0,26.2318,3.5392,32.2845,9.0,60.0,3,4,4,52,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,none,1,ajuste,320001,59.4032,0.0,0.0,40.5968,10.8258,39.675,20.0,200.0,6,6,4,53,0.6038,0.8739,1.5358
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,none,1,ajuste,320001,71.3393,0.0,0.0,28.6607,0.0,30.4966,18.0,135.0,6,5,3,52,0.6346,0.8818,1.9662
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,none,1,ajuste,320001,59.4032,0.0,0.0,40.5968,10.8258,39.675,20.0,200.0,6,6,4,53,0.5849,0.8963,1.6726
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,none,1,ajuste,320001,67.8695,0.0,0.0,32.1305,8.9521,39.8429,20.0,175.0,6,6,4,53,0.6038,0.8801,1.6333
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,none,1,ajuste,330001,63.9833,0.0,0.0,36.0167,22.2068,46.6164,16.0,15.0,5,1,1,50,nan,0.0004,0.0011
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,none,1,ajuste,330001,63.9833,0.0,0.0,36.0167,22.2068,46.6164,16.0,15.0,5,1,1,50,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,none,1,ajuste,330001,68.4247,1.4573,0.0,30.118,17.4185,48.3562,19.0,15.0,3,1,1,49,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,none,1,ajuste,330001,67.3144,2.4289,0.0,30.2568,13.3935,45.4185,21.0,40.0,6,3,1,49,0.898,0.8873,2.0929
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,none,1,ajuste,330001,64.7467,4.3026,0.0,30.9507,17.9736,52.5985,23.0,50.0,6,3,1,51,0.902,0.8889,1.593
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,none,1,ajuste,340001,70.4372,0.0,0.0,29.5628,12.3525,42.5284,12.0,15.0,3,1,0,50,nan,0.0003,0.0124
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,none,1,ajuste,330001,64.7467,4.3026,0.0,30.9507,17.9736,52.5985,23.0,50.0,6,3,1,51,0.902,0.8846,1.5411
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,none,1,ajuste,330001,64.7467,4.3026,0.0,30.9507,17.9736,52.5985,23.0,50.0,6,3,1,51,0.8824,0.8933,1.6401
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,none,1,ajuste,340001,70.4372,0.0,0.0,29.5628,12.3525,42.5284,12.0,15.0,3,1,0,50,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,none,1,ajuste,340001,75.4337,0.0,0.0,24.5663,12.6995,45.0064,17.0,45.0,3,3,2,52,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,none,1,ajuste,340001,68.1471,0.0,0.0,31.8529,13.9486,43.5452,14.0,50.0,4,3,1,50,0.86,0.8691,1.7439
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.7547,0.8846,1.4344
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,48.9622,15.0,45.0,4,3,1,53,0.7547,0.8916,1.5145
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.7547,0.8683,1.5381
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,none,1,ajuste,350001,57.9459,0.0,0.0,42.0541,25.2602,52.8031,5.0,30.0,4,2,2,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,none,1,ajuste,350001,57.9459,0.0,0.0,42.0541,25.2602,52.8031,5.0,30.0,4,2,2,51,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,none,1,ajuste,350001,57.9459,0.0,0.0,42.0541,25.2602,52.8031,5.0,30.0,4,2,2,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,none,1,ajuste,350001,66.1346,0.0,0.0,33.8654,23.3865,52.7126,5.0,30.0,3,3,1,50,0.88,0.9014,2.1013
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,none,1,ajuste,350001,65.7876,0.0,0.0,34.2124,23.9417,52.2413,5.0,30.0,3,3,1,51,0.8627,0.9339,1.6537
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,none,1,ajuste,350001,66.1346,0.0,0.0,33.8654,23.3865,52.7126,5.0,30.0,3,3,1,50,0.9,0.9123,1.735
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,none,1,ajuste,350001,66.1346,0.0,0.0,33.8654,23.3865,52.7126,5.0,30.0,3,3,1,50,0.9,0.9095,2.1509
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,65.7183,0.0,0.0,34.2817,6.3151,29.7185,18.0,0.0,3,0,0,50,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,75.1561,0.0,0.0,24.8439,3.678,32.0938,24.0,0.0,3,0,0,50,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,88.2026,0.0,0.0,11.7974,0.0,29.11,35.0,15.0,3,1,0,50,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,88.4802,0.0,0.0,11.5198,1.5961,31.2064,38.0,40.0,5,3,1,51,0.6275,0.8985,1.5149
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8167,43.0,50.0,5,3,1,51,0.6078,0.8882,1.4855
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8167,43.0,50.0,5,3,1,51,0.6078,0.8873,1.4986
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,58.9174,0.0,0.0,41.0826,23.9417,56.6815,8.0,15.0,3,1,1,52,nan,0.0004,0.0014
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8167,43.0,50.0,5,3,1,51,0.6078,0.8882,1.4787
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,58.9868,0.0,0.0,41.0132,23.9417,58.4693,9.0,15.0,4,1,1,52,nan,0.0005,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,70.2984,1.8043,0.0,27.8973,9.7155,50.2711,21.0,45.0,3,3,3,54,nan,0.0005,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,54.4067,0.0,0.0,45.5933,33.0326,67.9392,11.0,55.0,4,2,0,51,0.5686,0.8846,2.2246
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.1416,0.0,0.0,43.8584,30.8813,61.2536,12.0,60.0,4,3,1,52,0.5769,0.9036,2.5715
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.1416,0.0,0.0,43.8584,30.8813,61.2536,12.0,60.0,4,3,1,52,0.6538,0.8879,2.6341
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,82.6509,6.5232,0.0,10.8258,4.3026,41.031,9.0,25.0,3,2,0,50,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,82.6509,6.5232,0.0,10.8258,4.3026,41.031,9.0,25.0,3,2,0,50,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.1416,0.0,0.0,43.8584,30.8813,61.2536,12.0,60.0,4,3,1,52,0.6538,0.9082,2.8546
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,82.6509,6.5232,0.0,10.8258,4.3026,41.031,9.0,25.0,3,2,0,50,nan,0.0004,0.0004
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,63.4002,6.0,75.0,4,3,1,51,0.6275,0.8923,2.4304
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.9445,0.0,0.0,20.0555,10.2012,62.5227,5.0,60.0,3,2,0,50,0.6,0.8869,2.5261
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.9183,2.5082
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.8967,2.6261
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,69.1187,0.0,0.0,30.8813,16.0305,43.829,11.0,30.0,3,2,2,52,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,69.1187,0.0,0.0,30.8813,16.0305,43.829,11.0,30.0,3,2,2,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,73.0049,0.0,0.0,26.9951,10.6176,43.4919,14.0,30.0,3,2,2,52,nan,0.0004,0.0011
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.4747,0.0,0.0,23.5253,5.8293,38.4695,18.0,65.0,6,5,3,53,0.717,0.8936,1.572
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,75.2949,0.0,0.0,24.7051,5.6905,39.1856,16.0,55.0,6,3,1,52,0.75,0.9722,1.7176
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.4747,0.0,0.0,23.5253,5.8293,38.4695,18.0,65.0,6,5,3,53,0.717,0.928,1.7351
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.4747,0.0,0.0,23.5253,5.8293,38.4695,18.0,65.0,6,5,3,53,0.8302,0.9088,1.8866
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,60.6523,11.381,1.1103,27.9667,15.7529,68.4684,14.0,45.0,4,3,3,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,60.6523,11.381,1.1103,27.9667,15.7529,68.4684,14.0,45.0,4,3,3,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,63.0118,11.8668,1.9431,25.1214,13.9486,68.0222,18.0,75.0,4,5,5,56,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,63.1506,0.0,0.0,36.8494,28.8688,78.1768,7.0,50.0,4,3,1,51,0.7647,0.8894,1.7996
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,69.0493,0.0,0.0,30.9507,22.6232,77.1141,7.0,30.0,4,3,1,51,0.8824,0.9063,2.3305
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,69.0493,0.0,0.0,30.9507,22.6232,77.1141,7.0,30.0,4,3,1,51,0.8627,0.9317,2.1232
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_low,1,ajuste,340101,69.0493,0.0,0.0,30.9507,22.6232,77.1141,7.0,30.0,4,3,1,51,0.8824,0.9035,2.1813
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,64.8161,8.1888,0.0,26.9951,12.9771,61.1518,4.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,64.8161,8.1888,0.0,26.9951,12.9771,61.1518,4.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,64.8161,8.1888,0.0,26.9951,12.9771,61.1518,4.0,15.0,3,1,1,52,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,51,0.5686,0.9157,2.8982
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,51,0.6078,0.9382,2.7138
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,51,0.6078,0.9043,2.7347
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,51,0.6078,0.9321,2.9633
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,86.4677,0.0,0.0,13.5323,0.0,27.5907,16.0,0.0,3,0,0,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,88.4108,0.0,0.0,11.5892,0.0,31.944,23.0,10.0,3,1,0,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,87.8557,3.331,0.0,8.8133,0.0,26.6708,32.0,50.0,3,3,2,53,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,89.7294,0.0,0.0,10.2706,0.0,27.3066,23.0,20.0,3,2,0,51,0.4902,0.8956,3.2353
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.6078,0.9395,3.6687
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.6078,0.9693,3.5479
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.6078,0.919,3.5847
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,64.1221,1.0409,0.0,34.8369,26.2318,60.498,10.0,30.0,4,2,2,51,nan,0.0004,0.0125
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,65.7876,0.8328,0.0,33.3796,26.0236,61.3327,11.0,40.0,4,3,2,52,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,66.3428,9.1603,0.2082,24.4969,16.2387,60.9891,23.0,75.0,3,5,3,53,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,63.567,0.2082,0.0,36.2248,20.9577,61.8889,15.0,65.0,4,4,2,52,0.3846,0.9049,1.7547
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,62.3872,0.5552,0.0,37.0576,19.2922,60.4368,16.0,60.0,4,4,2,52,0.3846,0.917,1.9121
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,62.3872,0.5552,0.0,37.0576,19.2922,60.4368,16.0,60.0,4,4,2,52,0.4038,0.9279,2.1284
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_high,1,ajuste,310201,62.4566,0.5552,0.0,36.9882,19.2922,61.0433,16.0,60.0,4,4,2,52,0.4423,0.9111,2.0219
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,72.5191,4.372,2.0819,23.109,9.4379,49.4423,12.0,35.0,3,2,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,72.5191,4.372,2.0819,23.109,9.4379,49.4423,12.0,35.0,3,2,1,52,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,72.5191,4.372,2.0819,23.109,9.4379,49.4423,12.0,35.0,3,2,1,52,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,73.213,0.0,0.0,26.787,14.0874,49.0929,9.0,65.0,3,3,1,52,0.5192,0.9365,1.5948
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,73.2824,0.0,0.0,26.7176,14.0874,51.6702,10.0,65.0,4,3,1,52,0.5769,0.924,1.5458
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,73.213,0.0,0.0,26.787,14.0874,49.0929,9.0,65.0,3,3,1,52,0.5385,0.9172,1.6388
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_high,1,ajuste,320201,73.2824,0.0,0.0,26.7176,14.0874,51.6702,10.0,65.0,4,3,1,52,0.5769,0.918,1.7093
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,72.8661,1.3879,0.0,25.746,8.05,42.4204,15.0,75.0,3,5,5,55,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,73.907,4.3026,0.0,21.7904,3.6086,43.6223,21.0,95.0,3,6,5,56,nan,0.0004,0.0024
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,72.8661,1.3879,0.0,25.746,8.05,42.4204,15.0,75.0,3,5,5,55,nan,0.0003,0.0004
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,75.9195,0.0,0.0,24.0805,8.1888,41.3,14.0,65.0,4,5,3,54,0.7037,0.8907,1.832
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,76.0583,0.0,0.0,23.9417,8.1888,41.5285,14.0,65.0,4,5,3,54,0.6667,0.8959,1.8499
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,75.9195,0.0,0.0,24.0805,8.1888,41.3,14.0,65.0,4,5,3,54,0.7593,0.907,1.8131
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,77.7932,9.0215,1.4573,13.1853,8.2582,46.6533,7.0,45.0,3,3,3,52,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,82.3734,5.3435,1.4573,12.2831,7.356,48.3946,9.0,60.0,3,4,3,52,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_high,1,ajuste,330201,75.9195,0.0,0.0,24.0805,8.1888,41.3,14.0,65.0,4,5,3,54,0.7593,0.9409,1.7522
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,79.2505,8.9521,1.8737,11.7974,6.4539,47.4351,10.0,60.0,3,4,3,53,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,79.7363,0.0,0.0,20.2637,16.1693,88.2991,4.0,75.0,3,4,2,51,0.8824,0.8799,1.9075
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.0833,1.8737,0.0,18.043,14.0874,84.7685,6.0,85.0,4,5,3,53,0.7358,0.8615,1.7188
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.0833,1.8737,0.0,18.043,14.0874,84.7685,6.0,85.0,4,5,3,53,0.7358,0.8941,1.5838
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,74.4622,7.009,1.8043,18.5288,7.2172,53.0741,7.0,45.0,3,3,1,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.0833,1.8737,0.0,18.043,14.0874,84.7685,6.0,85.0,4,5,3,53,0.7736,0.8598,1.6748
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,74.4622,7.009,1.8043,18.5288,7.2172,53.0741,7.0,45.0,3,3,1,51,nan,0.0004,0.0015
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,74.4622,7.009,1.8043,18.5288,7.2172,53.0741,7.0,45.0,3,3,1,51,nan,0.0004,0.0017
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,63.4282,4.5802,0.0,31.9917,19.0146,49.3002,5.0,95.0,2,4,2,53,0.3585,0.9188,1.6156
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,63.0812,4.5802,0.0,32.3387,18.3206,47.1238,5.0,90.0,2,4,2,53,0.3774,0.8914,1.747
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,63.0812,4.5802,0.0,32.3387,18.3206,47.1238,5.0,90.0,2,4,2,53,0.3774,0.9185,1.7342
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,65.5101,2.7759,0.0,31.7141,4.5108,38.1809,21.0,0.0,4,0,0,50,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,79.9445,0.0,0.0,20.0555,0.0,33.5528,29.0,15.0,3,1,1,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_high,1,ajuste,350201,63.0812,4.5802,0.0,32.3387,18.3206,47.1238,5.0,90.0,2,4,2,53,0.434,0.9262,1.6599
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,79.4587,3.6086,1.7349,16.9327,0.0,35.399,40.0,45.0,3,3,3,53,nan,0.0004,0.0103
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,68.9799,0.0,0.0,31.0201,18.1124,47.5558,31.0,65.0,6,3,1,51,0.6275,0.8993,1.8185
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,72.8661,0.0,0.0,27.1339,9.8543,41.0673,34.0,50.0,6,3,1,51,0.6275,0.924,1.8219
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,73.6988,0.0,0.0,26.3012,9.1603,41.3193,35.0,50.0,6,3,1,51,0.6863,0.9192,1.8867
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,73.6988,0.0,0.0,26.3012,9.1603,41.3193,35.0,50.0,6,3,1,51,0.6863,0.92,1.8679
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,intervals,1,ajuste,310301,63.0812,0.0,0.0,36.9188,22.415,55.5384,6.0,15.0,4,1,1,52,nan,0.0004,0.0124
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,intervals,1,ajuste,310301,57.8071,0.0,0.0,42.1929,18.9452,49.4809,8.0,15.0,5,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,intervals,1,ajuste,310301,64.9549,12.6301,0.0,22.415,7.356,49.1337,18.0,30.0,4,2,2,53,nan,0.0004,0.0009
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,intervals,1,ajuste,310301,71.0618,3.0534,0.0,25.8848,11.381,54.5911,12.0,30.0,4,3,1,52,0.5769,0.9213,2.8899
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,intervals,1,ajuste,310301,71.0618,3.0534,0.0,25.8848,11.381,54.5911,12.0,30.0,4,3,1,52,0.5769,0.8956,2.9367
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,intervals,1,ajuste,310301,68.7023,0.0,0.0,31.2977,12.4913,54.6187,11.0,30.0,4,3,1,52,0.5,0.8967,3.1146
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,intervals,1,ajuste,310301,71.0618,3.0534,0.0,25.8848,11.381,54.5911,12.0,30.0,4,3,1,52,0.5769,0.906,3.0162
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,intervals,1,ajuste,320301,73.9764,3.1228,0.0,22.9008,10.2012,46.3164,11.0,30.0,3,2,2,52,nan,0.0004,0.0029
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,intervals,1,ajuste,320301,73.9764,3.1228,0.0,22.9008,10.2012,46.3164,11.0,30.0,3,2,2,52,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,intervals,1,ajuste,320301,73.9764,3.1228,0.0,22.9008,10.2012,46.3164,11.0,30.0,3,2,2,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,intervals,1,ajuste,320301,74.7398,0.0,0.0,25.2602,15.1978,50.4178,8.0,40.0,2,3,1,52,0.6538,0.8721,1.5586
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,intervals,1,ajuste,320301,77.4462,0.0,0.0,22.5538,10.6176,44.3514,9.0,35.0,3,3,1,52,0.7115,0.901,1.6507
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,intervals,1,ajuste,320301,77.4462,0.0,0.0,22.5538,10.6176,44.3514,9.0,35.0,3,3,1,52,0.75,0.9008,1.5859
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,intervals,1,ajuste,320301,77.4462,0.0,0.0,22.5538,10.6176,44.3514,9.0,35.0,3,3,1,52,0.75,0.8859,1.6592
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,intervals,1,ajuste,330301,73.3518,3.1922,0.0,23.4559,14.4344,52.3256,16.0,45.0,3,3,3,54,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,intervals,1,ajuste,330301,73.3518,3.1922,0.0,23.4559,14.4344,52.3256,16.0,45.0,3,3,3,54,nan,0.0004,0.0013
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,intervals,1,ajuste,330301,69.6738,10.687,0.0,19.6391,8.7439,50.4551,23.0,75.0,3,5,5,55,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,intervals,1,ajuste,330301,75.4337,0.0,0.0,24.5663,15.8223,46.6556,13.0,40.0,4,3,1,51,0.8235,0.9046,1.9284
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,intervals,1,ajuste,330301,74.0458,0.0,0.0,25.9542,17.8348,52.7272,12.0,35.0,4,3,1,52,0.7115,0.8879,1.6266
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,intervals,1,ajuste,330301,76.8217,0.0,0.0,23.1783,14.712,47.6375,14.0,40.0,4,3,1,51,0.8039,0.9001,1.845
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,intervals,1,ajuste,340301,74.3234,2.3595,0.0,23.3171,14.9202,49.8103,12.0,30.0,3,2,2,52,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,intervals,1,ajuste,340301,74.3234,2.3595,0.0,23.3171,14.9202,49.8103,12.0,30.0,3,2,2,52,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,intervals,1,ajuste,330301,76.8217,0.0,0.0,23.1783,14.712,47.6375,14.0,40.0,4,3,1,51,0.8039,0.912,2.0252
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,intervals,1,ajuste,340301,75.7113,5.8293,0.1388,18.4594,9.0909,45.1225,18.0,65.0,3,4,3,54,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,intervals,1,ajuste,340301,72.8661,0.0,0.0,27.1339,16.7939,48.0543,12.0,45.0,6,4,2,53,0.8302,0.9078,1.7047
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,intervals,1,ajuste,340301,74.601,0.0,0.0,25.399,13.1853,42.4898,11.0,30.0,5,3,1,52,0.9423,0.9146,1.7192
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,intervals,1,ajuste,340301,74.601,0.0,0.0,25.399,13.1853,42.4898,11.0,30.0,5,3,1,52,0.9423,0.9355,2.0217
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,intervals,1,ajuste,340301,74.601,0.0,0.0,25.399,13.1853,42.4898,11.0,30.0,5,3,1,52,0.9423,0.9203,1.8869
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,intervals,1,ajuste,350301,74.1152,0.0,0.0,25.8848,15.7529,55.8796,7.0,15.0,3,1,1,52,nan,0.0004,0.0025
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,intervals,1,ajuste,350301,74.1152,0.0,0.0,25.8848,15.7529,55.8796,7.0,15.0,3,1,1,52,nan,0.0004,0.0026
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,intervals,1,ajuste,350301,74.1152,0.0,0.0,25.8848,15.7529,55.8796,7.0,15.0,3,1,1,52,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.7059,0.9137,2.6248
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.8039,0.8984,2.2239
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.8039,0.8837,2.4575
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.8039,0.9448,2.4558
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,84.7328,0.0,0.0,15.2672,7.6336,53.149,16.0,25.0,3,2,1,51,nan,0.0004,0.0027
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,84.6634,0.0,0.0,15.3366,5.1353,49.9771,26.0,45.0,3,3,3,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,87.5087,0.0,0.0,12.4913,4.372,45.5054,33.0,70.0,3,5,4,54,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,75.9195,0.0,0.0,24.0805,5.4129,43.6786,26.0,60.0,5,5,3,53,0.5472,0.8862,2.5976
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,72.6579,0.0,0.0,27.3421,5.4129,46.6209,26.0,70.0,5,5,3,53,0.5283,0.892,2.551
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,74.8092,0.0,0.0,25.1908,8.8133,43.7108,26.0,75.0,4,5,3,53,0.5849,0.9101,1.6747
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,intervals,1,ajuste,360301,76.1277,0.0,0.0,23.8723,8.8133,42.2736,30.0,70.0,5,5,3,53,0.5472,0.9042,1.7148
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,strength,1,ajuste,310401,32.6162,0.0,0.0,67.3838,48.0222,57.1813,12.0,0.0,4,0,0,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,strength,1,ajuste,310401,38.6537,0.0,0.0,61.3463,46.2873,61.1826,15.0,0.0,6,0,0,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,strength,1,ajuste,310401,60.0278,0.8328,0.0,39.1395,25.5378,62.7119,29.0,15.0,4,1,1,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,strength,1,ajuste,310401,50.4511,2.8452,0.0,46.7037,31.7141,65.3147,26.0,35.0,5,3,1,52,0.5385,0.8795,2.0992
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,strength,1,ajuste,310401,47.6752,0.9715,0.0,51.3532,37.1964,73.1042,24.0,75.0,4,3,1,52,0.5962,0.8846,2.1927
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,strength,1,ajuste,310401,47.6752,0.9715,0.0,51.3532,37.1964,73.1042,24.0,75.0,4,3,1,52,0.6346,0.8755,1.9911
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,strength,1,ajuste,310401,47.6752,0.9715,0.0,51.3532,37.1964,73.1042,24.0,75.0,4,3,1,52,0.6346,0.9009,2.0285
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,strength,1,ajuste,320401,62.2484,0.0,0.0,37.7516,18.8064,47.3073,9.0,10.0,4,1,0,51,nan,0.0004,0.0016
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,strength,1,ajuste,320401,62.2484,0.0,0.0,37.7516,18.8064,47.3073,9.0,10.0,4,1,0,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,strength,1,ajuste,320401,62.2484,0.0,0.0,37.7516,18.8064,47.3073,9.0,10.0,4,1,0,51,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3359,19.0,30.0,6,3,1,51,0.549,0.9018,1.7027
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,strength,1,ajuste,320401,74.254,0.0,0.0,25.746,15.8223,52.1888,15.0,20.0,4,2,0,51,0.5686,0.9327,1.6829
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3359,19.0,30.0,6,3,1,51,0.549,0.9053,1.855
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3359,19.0,30.0,6,3,1,51,0.549,0.8873,1.7187
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,strength,1,ajuste,330401,70.0208,0.9715,0.0,29.0076,15.9611,50.1994,17.0,45.0,3,3,3,51,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,strength,1,ajuste,330401,70.0208,0.9715,0.0,29.0076,15.9611,50.1994,17.0,45.0,3,3,3,51,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,strength,1,ajuste,330401,72.1721,3.4698,0.0,24.3581,15.1978,49.579,21.0,75.0,3,5,5,54,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,strength,1,ajuste,330401,69.4656,0.0,0.0,30.5344,18.5982,44.8389,15.0,60.0,4,4,2,51,0.902,0.8991,2.0692
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,strength,1,ajuste,330401,70.9924,0.0,0.0,29.0076,14.6426,44.2636,17.0,65.0,4,4,2,51,0.902,0.8972,1.802
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,strength,1,ajuste,330401,70.9924,0.0,0.0,29.0076,14.6426,44.2636,17.0,65.0,4,4,2,51,0.902,0.9044,1.651
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,strength,1,ajuste,330401,68.6329,0.0,0.0,31.3671,16.3081,43.8627,16.0,65.0,4,4,2,51,0.8824,0.9258,1.7264
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,strength,1,ajuste,340401,67.592,3.8168,0.0,28.5913,19.9861,59.5176,14.0,30.0,3,2,2,52,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,strength,1,ajuste,340401,67.592,3.8168,0.0,28.5913,19.9861,59.5176,14.0,30.0,3,2,2,52,nan,0.0004,0.0085
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,strength,1,ajuste,340401,73.2824,2.8452,0.0,23.8723,16.5857,60.0166,18.0,40.0,3,3,2,52,nan,0.0004,0.0024
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,strength,1,ajuste,340401,58.1541,0.9715,0.0,40.8744,29.7016,59.577,15.0,110.0,6,4,2,52,0.6923,0.9067,1.8485
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,strength,1,ajuste,340401,56.9049,2.9146,0.0,40.1804,29.4934,56.5197,15.0,95.0,6,4,2,52,0.8077,0.8986,1.6058
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,strength,1,ajuste,340401,56.9049,2.9146,0.0,40.1804,29.4934,56.5197,15.0,95.0,6,4,2,52,0.75,0.9199,1.6981
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,strength,1,ajuste,340401,56.9049,2.9146,0.0,40.1804,29.4934,56.5197,15.0,95.0,6,4,2,52,0.8077,0.9116,1.6541
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,strength,1,ajuste,350401,72.4497,5.8293,0.6246,21.721,12.6301,55.9668,7.0,65.0,3,4,3,54,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,strength,1,ajuste,350401,72.4497,5.8293,0.6246,21.721,12.6301,55.9668,7.0,65.0,3,4,3,54,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,strength,1,ajuste,350401,72.4497,5.8293,0.6246,21.721,12.6301,55.9668,7.0,65.0,3,4,3,54,nan,0.0003,0.0009
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,52,0.6923,0.884,1.9309
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,strength,1,ajuste,350401,71.3393,0.0,0.0,28.6607,18.5288,62.6934,3.0,20.0,2,2,0,51,0.6275,0.8916,2.7302
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,48.7856,0.0,0.0,51.2144,16.2387,34.831,23.0,0.0,4,0,0,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,52,0.7692,0.9052,1.945
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,52,0.7692,0.9258,1.7855
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,61.6933,0.0,0.0,38.3067,11.1034,37.3909,31.0,0.0,3,0,0,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,51,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,65.0243,0.0,0.0,34.9757,14.712,38.8145,44.0,20.0,4,2,0,51,0.6667,0.9166,1.8563
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,51,0.7843,0.9071,1.8438
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,51,0.7843,0.9062,1.8408
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,51,0.7843,0.9504,1.9413
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,none,2,ajuste,310002,38.9313,0.0,0.0,61.0687,46.5649,55.2994,9.0,0.0,5,0,0,50,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,none,2,ajuste,310002,40.458,0.0,0.0,59.542,46.0791,58.2481,13.0,0.0,6,0,0,50,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,none,2,ajuste,310002,51.4226,0.7634,0.0,47.814,33.6572,67.8624,21.0,45.0,6,3,3,52,nan,0.0004,0.0045
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,56.9682,26.0,75.0,6,4,2,51,0.6275,0.877,1.5654
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,56.9682,26.0,75.0,6,4,2,51,0.6275,0.9076,1.5503
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,none,2,ajuste,320002,84.5246,0.0,0.0,15.4754,0.0,37.3736,9.0,60.0,3,4,3,52,nan,0.0003,0.0123
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,56.9682,26.0,75.0,6,4,2,51,0.7059,0.9011,1.594
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,56.9682,26.0,75.0,6,4,2,51,0.7647,0.9098,1.6814
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,none,2,ajuste,320002,84.5246,0.0,0.0,15.4754,0.0,37.3736,9.0,60.0,3,4,3,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,none,2,ajuste,320002,84.5246,0.0,0.0,15.4754,0.0,37.3736,9.0,60.0,3,4,3,52,nan,0.0004,0.0125
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,none,2,ajuste,320002,79.5281,4.7883,0.0,15.6836,4.8577,41.6821,12.0,130.0,4,6,4,53,0.6792,0.8978,1.5134
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,none,2,ajuste,320002,81.1936,3.4698,0.0,15.3366,2.3595,36.2531,11.0,105.0,4,6,4,53,0.6792,0.9025,1.6747
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,none,2,ajuste,320002,79.5281,4.7883,0.0,15.6836,4.8577,41.6821,12.0,130.0,4,6,4,53,0.7358,0.8876,1.4668
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,none,2,ajuste,320002,80.2221,4.7883,0.0,14.9896,4.8577,41.9054,13.0,140.0,4,6,4,52,0.7692,0.9019,1.6267
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,49,nan,0.0004,0.0024
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,49,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,none,2,ajuste,330002,72.6579,4.9965,0.0,22.3456,13.8793,59.5367,26.0,30.0,3,2,2,51,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,none,2,ajuste,330002,72.5191,0.0,0.0,27.4809,18.1124,53.4326,17.0,25.0,4,2,0,49,0.9388,0.8721,1.4992
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,49,0.9592,0.8796,1.5098
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,49,0.9592,0.8889,1.6984
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,49,0.9592,0.8987,1.3878
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,49,nan,0.0004,0.0035
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,49,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,none,2,ajuste,340002,77.4462,0.0,0.0,22.5538,6.3151,39.8563,14.0,15.0,3,1,1,50,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,49,0.8776,0.9066,1.8737
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,none,2,ajuste,340002,75.6419,0.0,0.0,24.3581,8.7439,44.9146,15.0,25.0,5,2,0,49,0.8367,0.8805,2.105
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,49,0.8776,0.9006,1.9072
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,49,0.8776,0.8876,1.8385
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,none,2,ajuste,350002,61.9709,0.0,0.0,38.0291,25.399,50.6606,5.0,15.0,4,1,1,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,none,2,ajuste,350002,61.9709,0.0,0.0,38.0291,25.399,50.6606,5.0,15.0,4,1,1,51,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,none,2,ajuste,350002,61.9709,0.0,0.0,38.0291,25.399,50.6606,5.0,15.0,4,1,1,51,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,none,2,ajuste,350002,63.6364,0.0,0.0,36.3636,24.4275,51.7572,6.0,30.0,4,3,1,51,0.8627,0.8765,1.7684
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,48.1648,7.0,35.0,5,3,1,51,0.8431,0.8996,1.5903
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,48.1648,7.0,35.0,5,3,1,51,0.8431,0.9121,1.6374
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,64.4691,0.0,0.0,35.5309,6.4539,26.6666,28.0,0.0,3,0,0,49,nan,0.0004,0.0085
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,77.932,0.0,0.0,22.068,4.9965,31.45,39.0,0.0,3,0,0,49,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,48.1648,7.0,35.0,5,3,1,51,0.8431,0.9361,1.6749
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,82.4427,0.0,0.0,17.5573,3.5392,35.3635,53.0,15.0,3,1,1,50,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,78.8341,0.0,0.0,21.1659,9.6461,40.2222,44.0,25.0,4,2,0,49,0.6122,0.8841,2.4701
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,49,0.6735,0.8758,2.0772
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,49,0.6735,0.8998,1.8274
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,49,0.6735,0.8913,1.9649
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,56.9743,1.3185,0.0,41.7071,26.8563,68.2156,12.0,90.0,5,6,6,56,nan,0.0004,0.0125
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,52.9493,1.9431,0.0,45.1076,30.0486,66.2821,9.0,90.0,5,6,6,56,nan,0.0004,0.0015
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,66.2734,8.3969,0.0,25.3296,15.6836,70.0178,19.0,90.0,3,6,6,56,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,58.501,1.5961,0.0,39.9028,31.9223,75.028,10.0,125.0,3,6,4,54,0.463,0.88,1.7754
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.4983,0.0,16.9327,2.0819,37.3304,10.0,80.0,3,5,4,54,nan,0.0004,0.0023
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,58.501,1.5961,0.0,39.9028,31.9223,75.028,10.0,125.0,3,6,4,54,0.463,0.9012,1.7931
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,66.4122,1.0409,0.0,32.5468,23.109,67.183,10.0,70.0,4,5,3,54,0.463,0.896,1.9806
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_low,2,ajuste,310102,66.4122,1.0409,0.0,32.5468,23.109,67.183,10.0,70.0,4,5,3,54,0.3889,0.92,2.0172
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.4983,0.0,16.9327,2.0819,37.3304,10.0,80.0,3,5,4,54,nan,0.0003,0.0123
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.4983,0.0,16.9327,2.0819,37.3304,10.0,80.0,3,5,4,54,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,72.0333,0.0,0.0,27.9667,6.662,38.978,5.0,85.0,2,4,2,52,0.4423,0.8826,2.3867
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,73.4906,0.0,0.0,26.5094,5.9681,40.2015,6.0,85.0,2,4,2,52,0.3846,0.9003,2.7116
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,53,0.3585,0.9097,2.6673
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,66.0652,1.7349,0.0,32.1999,13.5323,43.1478,13.0,60.0,5,4,4,54,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,66.0652,1.7349,0.0,32.1999,13.5323,43.1478,13.0,60.0,5,4,4,54,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,53,0.4151,0.9387,2.5543
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,73.56,0.9022,0.0,25.5378,10.4094,40.6552,14.0,65.0,3,4,3,54,nan,0.0004,0.0102
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,78.0014,0.0,0.0,21.9986,8.4663,36.7558,13.0,70.0,6,4,2,54,0.7593,0.9273,1.8294
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,54,0.8889,0.9115,1.7601
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,54,0.9259,0.9565,1.8053
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,54,0.9259,0.9522,1.9028
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,66.898,2.0125,0.0,31.0895,19.5697,60.0969,8.0,15.0,3,1,1,52,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,66.898,2.0125,0.0,31.0895,19.5697,60.0969,8.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,68.4247,1.5961,0.0,29.9792,13.7405,54.3818,12.0,45.0,3,3,3,54,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,63.9833,0.2776,0.0,35.7391,21.0965,59.6865,10.0,55.0,3,4,2,52,0.8462,0.9042,1.7507
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,67.6613,0.4858,0.0,31.8529,16.0305,58.0726,11.0,55.0,3,4,2,53,0.8113,0.9027,1.6747
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,53,0.7547,0.9225,1.7428
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.6169,3.4004,0.0,24.9827,13.6711,62.5831,8.0,45.0,4,3,3,52,nan,0.0004,0.0025
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.6169,3.4004,0.0,24.9827,13.6711,62.5831,8.0,45.0,4,3,3,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,53,0.7547,0.9276,1.8428
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.6169,3.4004,0.0,24.9827,13.6711,62.5831,8.0,45.0,4,3,3,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.6508,4.0,90.0,3,3,1,51,0.6078,0.8754,2.0689
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.6508,4.0,90.0,3,3,1,51,0.6078,0.904,1.9723
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.6508,4.0,90.0,3,3,1,51,0.5882,0.9197,2.1012
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.6508,4.0,90.0,3,3,1,51,0.6078,0.9041,2.0623
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,88.4108,0.0,0.0,11.5892,3.4698,25.7927,14.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,90.4233,0.0,0.0,9.5767,0.0,26.8304,19.0,15.0,3,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,89.313,2.9146,0.0,7.7724,0.0,28.3458,25.0,30.0,3,2,2,53,nan,0.0004,0.0004
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,81.7488,0.0,0.0,18.2512,0.0,28.9196,26.0,55.0,6,3,1,52,0.7308,0.9058,1.8606
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,84.3858,0.0,0.0,15.6142,0.0,24.6813,22.0,50.0,6,3,1,52,0.7692,0.9057,1.7083
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,82.0264,0.0,0.0,17.9736,0.0,29.2122,24.0,55.0,5,3,1,52,0.7692,0.9042,1.8632
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,82.0264,0.0,0.0,17.9736,0.0,29.2122,24.0,55.0,5,3,1,52,0.7692,0.9092,1.9376
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,26.093,0.0,0.0,73.907,59.8196,55.172,13.0,15.0,6,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,27.1339,0.0,0.0,72.8661,52.0472,57.1702,17.0,15.0,6,1,1,52,nan,0.0004,0.0013
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.177,3.7474,0.0,51.0756,36.7106,63.1931,29.0,15.0,5,1,1,52,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,39.6253,6.3151,0.0,54.0597,40.2498,68.2422,28.0,65.0,5,3,1,52,0.5577,0.9477,2.5496
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,73.3518,7.1478,0.8328,19.5003,4.9271,44.0561,12.0,60.0,3,4,4,54,nan,0.0003,0.0124
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.7336,30.0,35.0,6,3,1,52,0.5962,0.9493,2.5891
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.7336,30.0,35.0,6,3,1,52,0.5962,0.9239,2.635
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.7336,30.0,35.0,6,3,1,52,0.5962,0.9008,2.4593
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,73.3518,7.1478,0.8328,19.5003,4.9271,44.0561,12.0,60.0,3,4,4,54,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,73.3518,7.1478,0.8328,19.5003,4.9271,44.0561,12.0,60.0,3,4,4,54,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,53,0.4717,0.8921,2.5341
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,53,0.4528,0.9055,2.5811
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,53,0.4906,0.9002,2.5731
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,53,0.5283,0.9426,2.6698
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,73.6294,5.2047,2.984,21.1659,12.3525,50.2981,19.0,65.0,3,4,3,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,73.6294,5.2047,2.984,21.1659,12.3525,50.2981,19.0,65.0,3,4,3,53,nan,0.0004,0.0025
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,71.1312,11.5198,5.0659,17.3491,7.8418,49.8128,28.0,95.0,3,6,5,55,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,52,0.6346,0.9295,1.7555
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,66.9674,0.0,0.0,33.0326,20.4025,56.1813,13.0,85.0,3,3,1,52,0.6731,0.9261,2.1648
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,66.6898,0.0,0.0,33.3102,21.1659,55.7744,14.0,115.0,4,4,2,53,0.6792,0.9153,1.8073
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,63.3588,8.7439,2.2207,27.8973,16.4469,64.4611,13.0,90.0,4,6,6,56,nan,0.0004,0.001
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,aerobic_high,2,ajuste,330202,59.889,7.5642,0.0,32.5468,17.8348,51.7911,16.0,135.0,5,5,3,53,0.6415,0.9421,1.9017
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,70.6454,8.7439,2.2207,20.6107,15.406,64.7999,13.0,90.0,3,6,6,57,nan,0.0003,0.0011
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,60.8605,20.0555,5.1353,19.084,13.5323,66.1666,17.0,90.0,3,6,6,57,nan,0.0003,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.9674,3.5392,0.0,29.4934,20.8883,68.4464,7.0,45.0,4,4,2,52,0.8462,0.9003,2.8975
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,72.6793,8.0,55.0,4,5,3,53,0.8113,0.892,1.9585
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,72.6793,8.0,55.0,4,5,3,53,0.8113,0.8739,2.092
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,72.6793,8.0,55.0,4,5,3,53,0.7547,0.9074,2.0706
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.0777,7.4254,1.2491,24.4969,16.1693,56.3496,10.0,80.0,3,5,4,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.0777,7.4254,1.2491,24.4969,16.1693,56.3496,10.0,80.0,3,5,4,53,nan,0.0004,0.0137
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.0777,7.4254,1.2491,24.4969,16.1693,56.3496,10.0,80.0,3,5,4,53,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,51,0.6471,0.9198,3.4337
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,51,0.8431,0.9078,3.1252
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,51,0.7647,0.9047,3.3047
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,51,0.8431,0.9117,3.2435
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,85.7738,0.0,0.0,14.2262,2.2207,34.2481,18.0,30.0,3,2,2,52,nan,0.0004,0.0035
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,88.8272,2.3595,0.0,8.8133,0.0,28.5407,27.0,75.0,3,5,4,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,93.2686,3.8168,0.0,2.9146,0.0,28.3903,32.0,75.0,3,5,4,53,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,71.27,0.0,0.0,28.73,10.687,42.2452,22.0,85.0,5,4,2,51,0.5882,0.8843,2.828
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.6988,0.0,0.0,26.3012,9.9931,42.6216,24.0,95.0,5,4,2,51,0.6471,0.8875,2.5542
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.6988,0.0,0.0,26.3012,9.9931,42.6216,24.0,95.0,5,4,2,51,0.5882,0.8923,3.025
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,intervals,2,ajuste,310302,67.0368,0.0,0.0,32.9632,25.746,70.4588,7.0,35.0,3,2,1,50,nan,0.0004,0.0165
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.6988,0.0,0.0,26.3012,9.9931,42.6216,24.0,95.0,5,4,2,51,0.6471,0.9195,3.1117
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,intervals,2,ajuste,310302,67.0368,0.0,0.0,32.9632,25.746,70.4588,7.0,35.0,3,2,1,50,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,intervals,2,ajuste,310302,59.8196,15.4754,5.8987,24.7051,16.7245,62.267,22.0,110.0,3,7,6,55,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 1,deichmann,intervals,2,ajuste,310302,66.0652,3.6086,0.0,30.3262,23.3865,60.6646,12.0,70.0,2,4,2,51,0.5294,0.908,1.7233
+deichmann,MPC mejor · ≤ 1 rescates,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,51,0.549,0.907,1.666
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 2,deichmann,intervals,2,ajuste,320302,73.56,16.7939,0.0,9.6461,1.5267,40.2535,13.0,45.0,3,3,3,53,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 2 rescates,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,51,0.549,0.9139,1.8585
+deichmann,MPC mejor · ≤ 3 rescates,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,51,0.549,0.921,1.7393
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 2,deichmann,intervals,2,ajuste,320302,73.56,16.7939,0.0,9.6461,1.5267,40.2535,13.0,45.0,3,3,3,53,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 2,deichmann,intervals,2,ajuste,320302,73.56,16.7939,0.0,9.6461,1.5267,40.2535,13.0,45.0,3,3,3,53,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 1 rescates,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,53,0.717,0.8918,3.3304
+deichmann,MPC mejor · ≤ 2 rescates,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,53,0.7358,0.8934,3.08
+deichmann,MPC mejor · ≤ 3 rescates,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,53,0.7547,0.8806,3.8665
+deichmann,MPC mejor · ≤ 0 rescates,niño 2,deichmann,intervals,2,ajuste,320302,81.8876,0.0,0.0,18.1124,8.8827,58.4889,8.0,110.0,4,4,2,53,0.5094,0.9002,4.305
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 3,deichmann,intervals,2,ajuste,330302,59.3338,12.9077,4.3026,27.7585,16.0305,52.7997,15.0,60.0,3,4,4,55,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 3,deichmann,intervals,2,ajuste,330302,59.3338,12.9077,4.3026,27.7585,16.0305,52.7997,15.0,60.0,3,4,4,55,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 3,deichmann,intervals,2,ajuste,330302,60.5135,15.9611,5.3435,23.5253,12.2137,51.6174,20.0,80.0,3,5,4,54,nan,0.0004,0.0005
+deichmann,MPC mejor · ≤ 0 rescates,niño 3,deichmann,intervals,2,ajuste,330302,67.4532,7.1478,0.694,25.399,15.9611,51.9361,16.0,95.0,4,5,3,54,0.6481,0.904,2.5967
+deichmann,MPC mejor · ≤ 2 rescates,niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,53,0.6415,0.9002,1.6997
+deichmann,MPC mejor · ≤ 1 rescates,niño 3,deichmann,intervals,2,ajuste,330302,70.229,6.2457,1.1103,23.5253,12.5607,45.6967,16.0,80.0,4,4,2,53,0.6226,0.9241,1.7495
+deichmann,MPC mejor · ≤ 3 rescates,niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,53,0.6604,0.9161,1.7519
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 4,deichmann,intervals,2,ajuste,340302,61.6933,0.8328,0.0,37.474,26.3012,60.9852,13.0,30.0,3,2,2,52,nan,0.0004,0.0126
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 4,deichmann,intervals,2,ajuste,340302,61.6933,0.8328,0.0,37.474,26.3012,60.9852,13.0,30.0,3,2,2,52,nan,0.0004,0.0205
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 4,deichmann,intervals,2,ajuste,340302,59.542,6.5232,0.9715,33.9348,21.374,66.0937,21.0,60.0,3,4,4,54,nan,0.0004,0.0035
+deichmann,MPC mejor · ≤ 0 rescates,niño 4,deichmann,intervals,2,ajuste,340302,58.501,2.0125,0.0,39.4865,29.6322,63.8028,15.0,65.0,5,3,1,51,0.7647,0.9006,1.7022
+deichmann,MPC mejor · ≤ 1 rescates,niño 4,deichmann,intervals,2,ajuste,340302,56.3498,2.2207,0.0,41.4296,25.8154,62.9762,14.0,50.0,4,3,1,51,0.8235,0.8862,1.8002
+deichmann,MPC mejor · ≤ 3 rescates,niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,51,0.8039,0.8795,1.6978
+deichmann,MPC mejor · ≤ 2 rescates,niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,51,0.8039,0.9415,1.8679
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 5,deichmann,intervals,2,ajuste,350302,77.0298,1.9431,0.0,21.0271,5.9681,47.7164,7.0,55.0,4,4,3,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 5,deichmann,intervals,2,ajuste,350302,77.0298,1.9431,0.0,21.0271,5.9681,47.7164,7.0,55.0,4,4,3,52,nan,0.0004,0.0124
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 5,deichmann,intervals,2,ajuste,350302,77.0298,1.9431,0.0,21.0271,5.9681,47.7164,7.0,55.0,4,4,3,52,nan,0.0004,0.0007
+deichmann,MPC mejor · ≤ 0 rescates,niño 5,deichmann,intervals,2,ajuste,350302,67.592,0.0,0.0,32.408,19.6391,52.739,3.0,120.0,2,4,2,51,0.7451,0.9071,1.6605
+deichmann,MPC mejor · ≤ 2 rescates,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.8431,0.9058,1.683
+deichmann,MPC mejor · ≤ 1 rescates,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.8235,0.9243,1.6183
+deichmann,MPC mejor · ≤ 3 rescates,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.8627,0.9062,1.7185
+deichmann,Calculadora inteligente · ≤ 0 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,57.5295,0.0,0.0,42.4705,13.3241,29.8581,20.0,0.0,4,0,0,50,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 1 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,71.8945,0.0,0.0,28.1055,6.2457,33.3986,26.0,0.0,3,0,0,50,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · ≤ 3 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,76.5441,0.0,0.0,23.4559,3.2616,34.8042,36.0,15.0,3,1,1,50,nan,0.0004,0.0006
+deichmann,MPC mejor · ≤ 0 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.7876,0.0,0.0,34.2124,11.1034,33.7299,26.0,20.0,6,2,0,50,0.92,0.9001,3.4579
+deichmann,MPC mejor · ≤ 1 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,50,0.88,0.901,5.3761
+deichmann,MPC mejor · ≤ 2 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,50,0.88,0.9086,5.025
+deichmann,Calculadora inteligente · ≤ 0 rescates,niño 1,deichmann,strength,2,ajuste,310402,39.9028,0.0,0.0,60.0972,49.9653,64.4447,11.0,15.0,5,1,1,52,nan,0.0004,0.0008
+deichmann,MPC mejor · ≤ 3 rescates,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,50,0.88,0.9178,5.041
+deichmann,Calculadora inteligente · ≤ 1 rescates,niño 1,deichmann,strength,2,ajuste,310402,42.8869,3.0534,0.0,54.0597,45.0382,66.9924,14.0,15.0,4,1,1,52,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · ≤ 3 rescates,niño 1,deichmann,strength,2,ajuste,310402,41.9847,2.9146,0.0694,55.1006,34.6981,60.1794,26.0,45.0,5,3,3,54,nan,0.0004,0.0007
