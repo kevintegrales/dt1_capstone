@@ -10,8 +10,8 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 
 | Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Reglas 500/1800 | 66.8 % | 3.1 % (5.7) | 0.38 % | 30.0 % | 3.9 | 0.3 | 3.7 | -3.8 [-12.4; +2.5] | promedio | no |
-| Reglas 500/1500 | 66.9 % | 3.2 % (5.8) | 0.40 % | 29.9 % | 3.9 | 0.3 | 3.7 | -3.7 [-12.0; +2.4] | promedio | no |
+| Reglas 500/1800 | 66.8 % | 3.1 % (5.7) | 0.38 % | 30.0 % | 3.9 | 0.3 | 3.7 | -3.8 [-12.9; +2.7] | promedio | no |
+| Reglas 500/1500 | 66.9 % | 3.2 % (5.8) | 0.40 % | 29.9 % | 3.9 | 0.3 | 3.7 | -3.7 [-12.5; +2.4] | promedio | no |
 | Calculadora calibrada + stock | 72.1 % | 4.7 % (7.0) | 0.55 % | 23.2 % | 5.3 | 0.1 | 3.4 | +1.5 [+0.3; +2.7] | no | no |
 | Calculadora inteligente ★ | 70.6 % | 3.5 % (4.7) | 0.38 % | 25.9 % | 2.4 | 0.3 | 3.3 | — | promedio | no |
 | MPC mejor | 67.2 % | 1.0 % (1.4) | 0.02 % | 31.8 % | 1.6 | 2.0 | 4.4 | -3.4 [-6.2; -0.5] | sí | sí |
@@ -22,11 +22,18 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 
 | Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Reglas 500/1800 ★ | 66.8 % | 3.6 % (5.5) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.7 | — | promedio | no |
-| Reglas 500/1500 | 66.7 % | 3.8 % (5.7) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.8 | -0.1 [-0.6; +0.4] | promedio | no |
-| Calculadora calibrada + stock | 72.3 % | 5.2 % (6.8) | 0.75 % | 22.5 % | 5.5 | 0.1 | 3.4 | +5.5 [+0.3; +13.4] | no | no |
-| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.4] | no | no |
-| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.0] | sí | sí |
+| Reglas 500/1800 | 66.8 % | 3.6 % (5.5) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.7 | -2.0 [-9.8; +2.8] | promedio | no |
+| Reglas 500/1500 | 66.7 % | 3.8 % (5.7) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.8 | -2.1 [-9.6; +2.6] | promedio | no |
+| Calculadora calibrada + stock | 72.3 % | 5.2 % (6.8) | 0.75 % | 22.5 % | 5.5 | 0.1 | 3.4 | +3.5 [+2.1; +5.3] | no | no |
+| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +2.0 [-0.1; +5.2] | no | no |
+| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | -1.3 [-4.3; +2.0] | sí | sí |
+| Calculadora inteligente · ≤ 0 rescates | 67.1 % | 2.7 % (4.1) | 0.35 % | 30.3 % | 1.8 | 0.3 | 3.5 | -1.6 [-3.8; -0.1] | promedio | sí |
+| Calculadora inteligente · ≤ 1 rescates ★ | 68.7 % | 2.7 % (4.1) | 0.35 % | 28.6 % | 1.9 | 0.3 | 3.5 | — | promedio | sí |
+| Calculadora inteligente · ≤ 3 rescates | 71.3 % | 4.9 % (6.6) | 0.62 % | 23.8 % | 2.8 | 0.4 | 3.3 | +2.6 [+0.5; +5.7] | no | no |
+| MPC mejor · ≤ 0 rescates | 66.8 % | 1.0 % (1.6) | 0.05 % | 32.3 % | 1.5 | 2.0 | 4.1 | -2.0 [-5.1; +1.4] | sí | sí |
+| MPC mejor · ≤ 1 rescates | 67.6 % | 1.1 % (1.7) | 0.01 % | 31.3 % | 1.7 | 2.0 | 4.2 | -1.1 [-4.2; +2.1] | sí | sí |
+| MPC mejor · ≤ 2 rescates | 67.6 % | 1.2 % (1.6) | 0.02 % | 31.2 % | 1.7 | 2.0 | 4.2 | -1.2 [-4.3; +2.1] | sí | sí |
+| MPC mejor · ≤ 3 rescates | 67.6 % | 1.3 % (1.6) | 0.02 % | 31.0 % | 1.7 | 2.0 | 4.3 | -1.1 [-4.1; +2.2] | sí | sí |
 
 ## Ventana de futuro del MPC
 
@@ -37,8 +44,8 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Reglas 500/1800 ★ | 66.8 % | 3.6 % (5.5) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.7 | — | promedio | no |
 | Reglas 500/1500 | 66.7 % | 3.8 % (5.7) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.8 | -0.1 [-0.6; +0.4] | promedio | no |
 | Calculadora calibrada + stock | 72.3 % | 5.2 % (6.8) | 0.75 % | 22.5 % | 5.5 | 0.1 | 3.4 | +5.5 [+0.3; +13.4] | no | no |
-| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.4] | no | no |
-| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.0] | sí | sí |
+| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.5] | no | no |
+| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.1] | sí | sí |
 
 ## Comidas anticipadas, comidas de siempre
 
@@ -49,9 +56,9 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Reglas 500/1800 ★ | 66.8 % | 3.6 % (5.5) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.7 | — | promedio | no |
 | Reglas 500/1500 | 66.7 % | 3.8 % (5.7) | 0.49 % | 29.6 % | 4.0 | 0.3 | 3.8 | -0.1 [-0.6; +0.4] | promedio | no |
 | Calculadora calibrada + stock | 72.3 % | 5.2 % (6.8) | 0.75 % | 22.5 % | 5.5 | 0.1 | 3.4 | +5.5 [+0.3; +13.4] | no | no |
-| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.4] | no | no |
-| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.0] | sí | sí |
-| MPC mejor · comidas anticipadas | 66.9 % | 1.6 % (1.9) | 0.03 % | 31.4 % | 1.8 | 2.0 | 4.4 | +0.2 [-5.0; +6.3] | sí | sí |
+| Calculadora inteligente | 70.8 % | 4.0 % (6.3) | 0.46 % | 25.2 % | 2.4 | 0.3 | 3.3 | +4.0 [-2.4; +12.5] | no | no |
+| MPC mejor | 67.5 % | 1.2 % (1.6) | 0.02 % | 31.3 % | 1.7 | 2.0 | 4.2 | +0.7 [-5.3; +8.1] | sí | sí |
+| MPC mejor · comidas anticipadas | 66.9 % | 1.6 % (1.9) | 0.03 % | 31.4 % | 1.8 | 2.0 | 4.4 | +0.2 [-5.0; +6.7] | sí | sí |
 
 ## Comidas anticipadas, comidas corridas (±40 min) u omitidas (12 %)
 
@@ -60,8 +67,8 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Reglas 500/1800 | 70.9 % | 3.1 % (5.6) | 0.43 % | 25.9 % | 3.6 | 0.4 | 3.3 | -2.3 [-9.2; +2.4] | promedio | no |
-| Reglas 500/1500 | 70.7 % | 3.2 % (5.3) | 0.45 % | 26.1 % | 3.7 | 0.4 | 3.4 | -2.5 [-9.0; +2.1] | promedio | no |
+| Reglas 500/1500 | 70.7 % | 3.2 % (5.3) | 0.45 % | 26.1 % | 3.7 | 0.4 | 3.4 | -2.5 [-9.1; +2.1] | promedio | no |
 | Calculadora calibrada + stock | 75.0 % | 4.4 % (5.7) | 0.61 % | 20.6 % | 5.1 | 0.3 | 3.1 | +1.8 [+0.6; +2.8] | no | no |
 | Calculadora inteligente ★ | 73.2 % | 3.6 % (5.4) | 0.42 % | 23.2 % | 2.3 | 0.6 | 2.9 | — | promedio | no |
-| MPC mejor | 69.8 % | 1.6 % (2.5) | 0.00 % | 28.6 % | 1.6 | 2.0 | 4.1 | -3.4 [-6.0; -0.5] | sí | sí |
+| MPC mejor | 69.8 % | 1.6 % (2.5) | 0.00 % | 28.6 % | 1.6 | 2.0 | 4.1 | -3.4 [-6.1; -0.4] | sí | sí |
 | MPC mejor · comidas anticipadas | 68.4 % | 1.2 % (1.8) | 0.00 % | 30.3 % | 1.7 | 2.0 | 4.1 | -4.8 [-6.9; -2.0] | sí | sí |
