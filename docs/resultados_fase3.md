@@ -1,0 +1,17 @@
+# Fase 3: variantes del MPC y del mundo de prueba
+
+Generado por `scripts/fase3.py`. Resultados **simulados** en el mundo de Deichmann (6 pacientes, 5 tipos de día), días de **ajuste**. Cada estrategia vive los mismos días; la diferencia de tiempo en rango es pareada y su intervalo remuestrea pacientes completos. ★ es la mejor calculadora del bloque: la de más tiempo en rango entre las que cumplen bajo 70 ≤ 4 % y bajo 54 ≤ 1 % en esos mismos días.
+
+Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo el promedio cumple. Carga realista: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día en promedio.
+
+## Mundo de prueba de siempre (τs = 10 min, ruido × 1,25)
+
+300 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 | 66.8 % | 3.1 % (5.7) | 0.38 % | 30.0 % | 3.9 | 0.3 | 3.7 | -3.8 [-12.6; +2.5] | promedio | no |
+| Reglas 500/1500 | 66.9 % | 3.2 % (5.8) | 0.40 % | 29.9 % | 3.9 | 0.3 | 3.7 | -3.7 [-12.2; +2.4] | promedio | no |
+| Calculadora calibrada + stock | 72.1 % | 4.7 % (7.0) | 0.55 % | 23.2 % | 5.3 | 0.1 | 3.4 | +1.5 [+0.3; +2.7] | no | no |
+| Calculadora inteligente ★ | 70.6 % | 3.5 % (4.7) | 0.38 % | 25.9 % | 2.4 | 0.3 | 3.3 | — | promedio | no |
+| MPC mejor | 67.2 % | 1.0 % (1.4) | 0.02 % | 31.8 % | 1.6 | 2.0 | 4.4 | -3.4 [-6.3; -0.4] | sí | sí |
