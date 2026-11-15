@@ -57,6 +57,7 @@ class FitSettings:
     meal_f_ref: float = 1.0
     meal_tau_ref: float = 45.0
     sigma_cgm: float = 12.0              # mg/dL: escala del error del sensor para pesar el resorte
+    fit_imputed_meals: bool = True       # False: las comidas imputadas quedan con f y tau_m de referencia (no se ajustan)
 
 
 # Transformaciones al «espacio de ajuste» (números de orden 1 para el optimizador)
@@ -179,8 +180,11 @@ class DayProblem:
 
         # Parámetros a ajustar
         self.names = [k for k, on in (("p1", settings.fit_p1), ("p3", settings.fit_p3), ("Gb", settings.fit_Gb)) if on]
+        # Comidas imputadas (t1dsim/imputation.py): no se usan para aprender la absorción, quedan con f y tau_m fijos
+        fixed_meals = set() if settings.fit_imputed_meals else set(day.info.get("comidas_imputadas", ()))
+        self.free_meals = [j for j in range(n_meals) if j not in fixed_meals]
         if settings.fit_meals:
-            self.names += [f"f_{j}" for j in range(n_meals)] + [f"tau_{j}" for j in range(n_meals)]
+            self.names += [f"f_{j}" for j in self.free_meals] + [f"tau_{j}" for j in self.free_meals]
         bounds = {"p1": settings.p1_bounds, "p3": settings.p3_bounds, "Gb": settings.Gb_bounds}
         for j in range(n_meals):
             bounds[f"f_{j}"] = settings.f_bounds
@@ -256,11 +260,11 @@ class DayProblem:
     def prior_residuals(self, thetas):
         """Términos del resorte sobre las comidas, en las mismas unidades que el error del CGM."""
         sd = self.settings.meal_prior_sd
-        if sd is None or not self.settings.fit_meals or len(self.t_meal) == 0:
+        if sd is None or not self.settings.fit_meals or len(self.free_meals) == 0:
             return None
         s = self.settings
-        cols_f = [self.names.index(f"f_{j}") for j in range(len(self.t_meal))]
-        cols_t = [self.names.index(f"tau_{j}") for j in range(len(self.t_meal))]
+        cols_f = [self.names.index(f"f_{j}") for j in self.free_meals]
+        cols_t = [self.names.index(f"tau_{j}") for j in self.free_meals]
         f = thetas[:, cols_f]
         log_tau = np.log(thetas[:, cols_t] * _SCALE["tau"])
         return s.sigma_cgm * np.hstack([(f - s.meal_f_ref) / sd[0], (log_tau - np.log(s.meal_tau_ref)) / sd[1]])
