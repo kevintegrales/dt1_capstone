@@ -40,7 +40,7 @@ DOC = ROOT / "docs" / "resultados_fase4.md"
 CASES = ("normal", "sin_bolo", "con_bolo")
 CASE_LABEL = {"normal": "día normal", "sin_bolo": "comida sin registrar y sin bolo",
               "con_bolo": "comida y su bolo sin registrar"}
-THRESHOLDS = (0.3, 0.5, 0.75, 1.0, 1.5, 2.0)
+THRESHOLDS = (0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0)
 CONFIRMS = (2, 3, 4, 6)
 AFTER_MEAL = (60, 90, 120)
 CGM_MIN = (0.0, 140.0, 180.0)
