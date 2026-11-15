@@ -676,3 +676,4 @@ deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,aerobic_low,1
 deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.8756,2.5954
 deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,aerobic_low,1,ajuste,320101,84.2471,0.0,0.0,15.7529,6.8008,50.6361,8.0,40.0,4,2,0,50,0.76,0.9084,1.6803
 deichmann,MPC mejor · escudo suelto,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.9035,2.4742
+deichmann,MPC R1 realista,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5281,10.2012,0.0,10.2706,4.2332,45.0239,14.0,40.0,4,3,0,50,0.8,0.9456,1.7618
