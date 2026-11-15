@@ -483,3 +483,16 @@ deichmann,MPC mejor · horizonte 3 h + cola,niño 2,deichmann,aerobic_low,0,ajus
 deichmann,MPC mejor · horizonte 3 h,niño 3,deichmann,aerobic_low,0,ajuste,330100,68.5635,4.372,0.0,27.0645,16.0999,64.3774,31.0,70.0,5,3,1,52,0.5385,0.5347,1.4956
 deichmann,MPC mejor · horizonte 4 h,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.9924,2.0819,0.0,26.9257,16.2387,63.0745,28.0,65.0,5,3,1,51,0.5294,0.7356,1.5666
 deichmann,MPC mejor · horizonte 7 h,niño 2,deichmann,aerobic_low,0,ajuste,320100,57.3213,0.0,0.0,42.6787,24.4969,52.3993,11.0,105.0,5,4,2,51,0.5686,1.2467,3.1474
+deichmann,MPC mejor · horizonte 3 h + cola,niño 3,deichmann,aerobic_low,0,ajuste,330100,47.0507,0.0,0.0,52.9493,32.1305,55.8358,10.0,50.0,5,3,1,51,0.7255,0.5744,1.5571
+deichmann,MPC mejor · horizonte 3 h,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.0687,0.0,0.0,38.9313,19.084,69.4025,19.0,70.0,5,3,1,52,0.5769,0.5369,2.2107
+deichmann,MPC mejor · horizonte 4 h,niño 4,deichmann,aerobic_low,0,ajuste,340100,59.8196,0.0,0.0,40.1804,24.9827,67.4468,13.0,55.0,5,2,0,51,0.7647,0.7232,2.3499
+deichmann,MPC mejor · horizonte 7 h,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.9924,2.0819,0.0,26.9257,16.2387,63.0745,28.0,65.0,5,3,1,51,0.5882,1.2976,3.9287
+deichmann,MPC mejor · horizonte 3 h + cola,niño 4,deichmann,aerobic_low,0,ajuste,340100,49.4795,0.0,0.0,50.5205,35.9473,65.4693,8.0,55.0,4,2,0,51,0.7255,0.5472,2.0245
+deichmann,MPC mejor · horizonte 3 h,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.2484,1.6655,0.0,36.0861,19.9861,61.8955,9.0,120.0,3,4,2,51,0.451,0.5507,1.491
+deichmann,MPC mejor · horizonte 7 h,niño 4,deichmann,aerobic_low,0,ajuste,340100,58.2235,0.0,0.0,41.7765,26.2318,63.1448,12.0,50.0,5,2,0,51,0.9216,1.2164,2.4501
+deichmann,MPC mejor · horizonte 4 h,niño 5,deichmann,aerobic_low,0,ajuste,350100,60.5829,0.0,0.0,39.4171,25.746,61.9336,4.0,60.0,2,2,0,50,0.6,0.7465,1.7288
+deichmann,MPC mejor · horizonte 3 h + cola,niño 5,deichmann,aerobic_low,0,ajuste,350100,57.7377,0.0,0.0,42.2623,28.1749,64.0761,3.0,50.0,2,2,0,50,0.5,0.5339,2.1486
+deichmann,MPC mejor · horizonte 3 h,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.7772,5.0659,0.0,14.1568,0.8328,38.8244,54.0,35.0,5,3,1,52,0.4615,0.539,1.4526
+deichmann,MPC mejor · horizonte 7 h,niño 5,deichmann,aerobic_low,0,ajuste,350100,56.2804,0.0,0.0,43.7196,29.1464,65.1353,3.0,60.0,2,2,0,50,0.52,1.2735,3.0316
+deichmann,MPC mejor · horizonte 4 h,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,83.2061,1.1797,0.0,15.6142,1.6655,36.3653,47.0,45.0,5,3,1,52,0.5192,0.7018,2.6095
+deichmann,MPC mejor · horizonte 3 h + cola,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,68.1471,0.0,0.0,31.8529,10.6176,34.6256,23.0,25.0,6,2,0,51,0.7843,0.5728,1.4768

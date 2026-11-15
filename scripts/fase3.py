@@ -79,6 +79,23 @@ def meal_block(world=None):
                            variant(f"{MPC} · comidas anticipadas", MPC, cfg={"anticipate_meals": True}, world=world)]
 
 
+LOOSE_SHIELD = {"min_correction_glucose": 130.0, "min_gap_correction": 90, "max_iob_fraction_of_basal": 1.0}
+
+
+def bold_block():
+    """Versiones menos conservadoras: el MPC mejor deja margen bajo 70 (≈ 1 % de un 4 % permitido)."""
+    return calcs() + [
+        variant(MPC),
+        variant(f"{MPC} · TBR ≤ 6 % por decisión", MPC, cfg={"tbr70_max": 0.06}),
+        variant(f"{MPC} · TBR ≤ 8 % por decisión", MPC, cfg={"tbr70_max": 0.08}),
+        variant(f"{MPC} · confianza 80 %", MPC, cfg={"confidence": 0.80}),
+        variant(f"{MPC} · escudo suelto", MPC, safety=LOOSE_SHIELD),
+        variant(f"{MPC} · TBR ≤ 6 %, confianza 80 % y escudo suelto", MPC,
+                cfg={"tbr70_max": 0.06, "confidence": 0.80}, safety=LOOSE_SHIELD),
+        variant("MPC R1 realista"),
+    ]
+
+
 BLOCKS = {
     "base": lambda: calcs() + [variant(MPC)],
     "sensor_tau5": lambda: sensor_block({"tau_s": 5.0}),
@@ -91,6 +108,7 @@ BLOCKS = {
     "topes": cap_block,
     "horizonte": horizon_block,
     "comidas": meal_block,
+    "agresividad": bold_block,
     "comidas_irregulares": lambda: meal_block(IRREGULAR),
 }
 TITLES = {
@@ -100,6 +118,7 @@ TITLES = {
     "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
     "rescates": "Tipos de rescate", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
+    "agresividad": "Versiones menos conservadoras del MPC",
     "comidas_irregulares": "Comidas anticipadas, comidas corridas (±40 min) u omitidas (12 %)",
 }
 
