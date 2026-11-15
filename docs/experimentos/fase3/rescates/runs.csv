@@ -15,3 +15,6 @@ deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,none,0,ajuste,310000,56.41
 deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,none,0,ajuste,310000,54.6149,0.0,0.0,45.3851,27.4115,61.5656,25.0,85.0,5,4,2,52,0.7115,0.8861,1.6487
 deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,none,0,ajuste,310000,66.9674,0.0,0.0,33.0326,21.4434,53.9163,24.0,30.0,4,2,2,52,nan,0.0003,0.0005
 deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,none,0,ajuste,310000,67.1062,0.0,0.0,32.8938,21.4434,54.2144,24.0,30.0,4,2,2,51,nan,0.0003,0.0015
+deichmann,Reglas 500/1800,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,nan,0.0003,0.0007
+deichmann,Reglas 500/1500,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,nan,0.0003,0.0124
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,nan,0.0003,0.0004
