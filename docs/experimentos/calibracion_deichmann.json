@@ -203,11 +203,23 @@
   "cf": 112.8,
   "icr": 31.3
  },
+ "4|inteligente|2ac5601322": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
  "4|inteligente|314e83093a": {
   "cf": 161.1,
   "icr": 31.3
  },
  "4|inteligente|4bd1d0d8c9": {
+  "cf": 112.8,
+  "icr": 31.3
+ },
+ "4|inteligente|56d688adeb": {
+  "cf": 161.1,
+  "icr": 44.7
+ },
+ "4|inteligente|83a7e626b8": {
   "cf": 112.8,
   "icr": 31.3
  },
@@ -239,9 +251,25 @@
   "cf": 94.7,
   "icr": 3.3
  },
+ "5|inteligente|2ac5601322": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
  "5|inteligente|314e83093a": {
   "cf": 47.4,
   "icr": 6.6
+ },
+ "5|inteligente|4bd1d0d8c9": {
+  "cf": 94.7,
+  "icr": 3.3
+ },
+ "5|inteligente|56d688adeb": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|83a7e626b8": {
+  "cf": 16.6,
+  "icr": 3.3
  },
  "5|inteligente|943b6b12b5": {
   "cf": 16.6,
@@ -250,6 +278,10 @@
  "5|inteligente|af8d280818": {
   "cf": 66.3,
   "icr": 4.6
+ },
+ "5|inteligente|c4b812d8a7": {
+  "cf": 16.6,
+  "icr": 3.3
  },
  "5|inteligente|f9817053d5": {
   "cf": 16.6,
