@@ -107,6 +107,30 @@ def make_day_plan(rng, patient, session_type, seed=0, photo_sd=0.25, intensity_s
                    seed=seed)
 
 
+def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
+    """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
+
+    Los días del mundo de prueba tienen 3 comidas siempre y a horas casi fijas; en los datos reales la comida cae
+    en su ventana habitual (de 2 a 3 h de ancho) solo el 65–80 % de los días (``docs/resultados_ventanas.md``).
+    El ejercicio no se mueve.
+    """
+    meals = []
+    for m in plan.meals:
+        shift = float(np.clip(rng.normal(0.0, shift_sd), -max_shift, max_shift)) if shift_sd > 0 else 0.0
+        gone = rng.random() < skip
+        if not gone:
+            t = int(np.clip(TICK * round((m.t + shift) / TICK), TICK, plan.n_minutes - 120))
+            meals.append(MealPlan(t=t, grams_true=m.grams_true, grams_announced=m.grams_announced, f=m.f, tau=m.tau))
+    taken = set()
+    for m in sorted(meals, key=lambda m: m.t):   # dos comidas no se anuncian en el mismo minuto
+        while m.t in taken:
+            m.t += TICK
+        taken.add(m.t)
+    return DayPlan(session_type=plan.session_type, meals=sorted(meals, key=lambda m: m.t), planned=plan.planned,
+                   actual=plan.actual, anaerobic=plan.anaerobic, seed=plan.seed, hidden_snacks=plan.hidden_snacks,
+                   n_minutes=plan.n_minutes, tod0=plan.tod0, bedtime=plan.bedtime)
+
+
 @dataclass
 class DayOutcome:
     strategy: str

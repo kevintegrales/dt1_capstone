@@ -195,6 +195,11 @@ class MPCConfig:
     rescue_limit: float | None = None   # tope de rescates esperados en el horizonte (lo fija la estrategia)
     alarm_cgm_max: float | None = None  # alarma predictiva solo si el CGM está bajo esto y bajando (None = siempre)
     alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
+    alarm_fixed_rescue: bool = False    # en la alarma, el MPC solo elige entre esperar y el rescate de la regla
+                                        # (``CalculatorSettings.rescue_grams``), no la cantidad
+    # --- comidas anticipadas (fase 3 del plan final; por defecto, apagado)
+    anticipate_meals: bool = False      # contar con las comidas habituales de la persona que aún no se anuncian
+                                        # (horas, gramos y probabilidad aprendidos de su historial: mpc/meal_pattern.py)
     seed: int = 0
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
 

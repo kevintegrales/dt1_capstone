@@ -1,0 +1,154 @@
+"""Fase 3 del plan final: variantes del MPC y del mundo de prueba, siempre contra la mejor calculadora.
+
+Cada **bloque** es un experimento del corredor común (``mpc/bench.py``) en el mundo de Deichmann:
+
+* ``base``: el mundo de prueba de siempre.
+* ``sensor_*``: otro sensor («otra marca»): retardo (τs de 5 a 20 min) y ruido (×0,6 a ×1,4 del de prueba).
+* ``rescates``: tipo de rescate (10, 15 o 20 g fijos, o 0,3 g/kg) y lecturas de confirmación (1, 2 o 3).
+* ``topes``: a lo más 0, 1, 2 o 3 rescates al día (presupuesto del MPC; tope al calibrar la calculadora).
+* ``horizonte``: ventana de futuro del MPC (3 a 7 h).
+* ``comidas`` y ``comidas_irregulares``: habilidad de comidas anticipadas, con las comidas de siempre y con
+  comidas corridas u omitidas como en los datos reales.
+
+En cada bloque están todas las calculadoras: la referencia es la mejor de ellas en esos mismos días, y se muestra
+además la calculadora inteligente (los mismos topes de suministros que el MPC). Primero se corre en los días de
+ajuste; lo elegido se confirma después en los de evaluación (``--semillas evaluacion``).
+
+Uso:  python scripts/fase3.py [--bloques base,sensor_tau5] [--dias 10] [--semillas ajuste] [--procesos 4]
+      python scripts/fase3.py --reporte
+"""
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from mpc import bench  # noqa: E402
+from mpc.bench import EVAL, TUNE, variant  # noqa: E402
+
+MPC, SMART = "MPC mejor", "Calculadora inteligente"
+IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}
+DOC = ROOT / "docs" / "resultados_fase3.md"
+
+
+def calcs(world=None, **kw):
+    return [variant(n, world=world, **kw) for n in bench.CALCULATORS if n != "Habitual (titulada)"]
+
+
+def sensor_block(world):
+    return calcs(world) + [variant(MPC, world=world)]
+
+
+def rescue_block():
+    out = calcs()                                   # incluye la inteligente con 15 g y 3 lecturas (la de siempre)
+    out.append(variant(MPC))
+    for label, calc in (("10 g", {"rescue_grams": 10.0}), ("20 g", {"rescue_grams": 20.0}),
+                        ("0,3 g/kg", {"rescue_g_per_kg": 0.3}), ("15 g, 1 lectura", {"rescue_confirm": 1}),
+                        ("15 g, 2 lecturas", {"rescue_confirm": 2})):
+        out.append(variant(f"{SMART} · rescate {label}", SMART, calc=calc))
+        out.append(variant(f"{MPC} · rescate {label}", MPC, calc=calc))
+        if "lectura" not in label:
+            out.append(variant(f"{MPC} · rescate fijo {label}", MPC, calc=calc, cfg={"alarm_fixed_rescue": True}))
+    out.append(variant(f"{MPC} · rescate fijo 15 g", MPC, cfg={"alarm_fixed_rescue": True}))
+    return out
+
+
+def cap_block():
+    out = calcs() + [variant(MPC)]
+    for n in (0, 1, 3):                              # 2 es la calculadora inteligente de siempre
+        out.append(variant(f"{SMART} · ≤ {n} rescates", SMART, rescue_max=float(n)))
+    for n in (0, 1, 2, 3):                           # 1,5 es el MPC mejor
+        out.append(variant(f"{MPC} · ≤ {n} rescates", MPC, cfg={"rescue_budget": float(n)}))
+    return out
+
+
+def horizon_block():
+    out = calcs() + [variant(MPC)]
+    for h in (180, 240, 420):                        # 300 (5 h) es el MPC mejor
+        out.append(variant(f"{MPC} · horizonte {h // 60} h", MPC, cfg={"horizon_meal": h, "horizon_review": h}))
+    out.append(variant(f"{MPC} · horizonte 3 h + cola", MPC,
+                       cfg={"horizon_meal": 180, "horizon_review": 180, "terminal_minutes": 120}))
+    return out
+
+
+def meal_block(world=None):
+    return calcs(world) + [variant(MPC, world=world),
+                           variant(f"{MPC} · comidas anticipadas", MPC, cfg={"anticipate_meals": True}, world=world)]
+
+
+BLOCKS = {
+    "base": lambda: calcs() + [variant(MPC)],
+    "sensor_tau5": lambda: sensor_block({"tau_s": 5.0}),
+    "sensor_tau15": lambda: sensor_block({"tau_s": 15.0}),
+    "sensor_tau20": lambda: sensor_block({"tau_s": 20.0}),
+    "sensor_ruido_bajo": lambda: sensor_block({"sensor": {"noise_scale": 0.75}}),
+    "sensor_ruido_alto": lambda: sensor_block({"sensor": {"noise_scale": 1.75}}),
+    "sensor_peor": lambda: sensor_block({"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}),
+    "rescates": rescue_block,
+    "topes": cap_block,
+    "horizonte": horizon_block,
+    "comidas": meal_block,
+    "comidas_irregulares": lambda: meal_block(IRREGULAR),
+}
+TITLES = {
+    "base": "Mundo de prueba de siempre (τs = 10 min, ruido × 1,25)",
+    "sensor_tau5": "Sensor con retardo de 5 min", "sensor_tau15": "Sensor con retardo de 15 min",
+    "sensor_tau20": "Sensor con retardo de 20 min", "sensor_ruido_bajo": "Sensor con menos ruido (× 0,75)",
+    "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
+    "rescates": "Tipos de rescate", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
+    "comidas": "Comidas anticipadas, comidas de siempre",
+    "comidas_irregulares": "Comidas anticipadas, comidas corridas (±40 min) u omitidas (12 %)",
+}
+
+
+def experiment(block):
+    return f"fase3/{block}"
+
+
+def report(seeds):
+    lines = ["# Fase 3: variantes del MPC y del mundo de prueba", "",
+             f"Generado por `scripts/fase3.py`. Resultados **simulados** en el mundo de Deichmann (6 pacientes, 5 tipos "
+             f"de día), días de **{seeds}**. Cada estrategia vive los mismos días; la diferencia de tiempo en rango es "
+             "pareada y su intervalo remuestrea pacientes completos. ★ es la mejor calculadora del bloque: la de más "
+             "tiempo en rango entre las que cumplen bajo 70 ≤ 4 % y bajo 54 ≤ 1 % en esos mismos días.", "",
+             "Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo el promedio cumple. Carga "
+             "realista: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día en promedio.", ""]
+    for block in BLOCKS:
+        rows = bench.load_runs(experiment(block))
+        table, n = bench.select(rows, "deichmann", seeds)
+        if not table:
+            continue
+        order = [v.name for v in BLOCKS[block]() if v.name in table]
+        table = {name: table[name] for name in order}
+        calculators = [v.name for v in BLOCKS[block]() if v.kind == "calc" and v.name in table]
+        lines += [f"## {TITLES[block]}", "", f"{n} días por estrategia.", ""]
+        lines += bench.markdown_table(table, calculators)[0] + [""]
+    path = DOC if seeds == TUNE else DOC.with_name("resultados_fase3_evaluacion.md")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"→ {path.relative_to(ROOT)}")
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--bloques", default=",".join(BLOCKS))
+    ap.add_argument("--dias", type=int, default=10, help="días por paciente y por tipo de sesión")
+    ap.add_argument("--semillas", choices=[TUNE, EVAL], default=TUNE)
+    ap.add_argument("--procesos", type=int, default=os.cpu_count())
+    ap.add_argument("--reporte", action="store_true")
+    args = ap.parse_args()
+    if not args.reporte:
+        for block in args.bloques.split(","):
+            bench.run_experiment(experiment(block), "deichmann", BLOCKS[block](), args.dias, seeds=args.semillas,
+                                 processes=args.procesos, log=lambda m: print(m, flush=True))
+            report(args.semillas)
+    report(args.semillas)
+
+
+if __name__ == "__main__":
+    main()

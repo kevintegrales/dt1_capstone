@@ -26,7 +26,7 @@ from .controller import Decision, MPCController
 from .estimation import StateEstimator
 from .events import horizon_for
 from .record import PatientRecord
-from .scenarios import PlanningProblem
+from .scenarios import ExpectedMeal, PlanningProblem
 from .rollout import BasePlan
 from .shield import apply_shield, closest_allowed, iob_cap, snack_room
 
@@ -128,7 +128,7 @@ class MPCStrategy(BaseStrategy):
     name = "MPC"
 
     def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None,
-                 model_config=None):
+                 model_config=None, meal_slots=()):
         """``model_config``: módulos del modelo con que planifica el gemelo (por defecto, el del
         artículo, ``VANILLA``); el oráculo usa los del mundo de prueba."""
         super().__init__(patient, safety)
@@ -138,6 +138,7 @@ class MPCStrategy(BaseStrategy):
         self.anaerobic = anaerobic
         self.fit = fit
         self.model_config = model_config or VANILLA
+        self.meal_slots = list(meal_slots)   # MealSlot del historial (comidas anticipadas)
         self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
         self.base_cfg = self.cfg
         self.estimator = None
@@ -210,7 +211,29 @@ class MPCStrategy(BaseStrategy):
                                base_inputs=base, meals=meals,
                                sessions=[s for s in sessions if s.t_start < t + H], boluses=list(rec.boluses),
                                fit=self.fit, anaerobic=self.anaerobic, tau_d=self.cfg.tau_d,
-                               base_plan=self.base_plan(event, H))
+                               base_plan=self.base_plan(event, H), expected_meals=self.expected_meals(t, H))
+
+    def expected_meals(self, t, H):
+        """Comidas habituales que aún no se anuncian y caen en el horizonte (``MPCConfig.anticipate_meals``)."""
+        if not (self.cfg.anticipate_meals and self.meal_slots):
+            return []
+        rec, out = self.record, []
+        now = rec.tod(t)
+        for s in self.meal_slots:
+            if any(kind == "meal" and t - 600 <= tm and s.contains(rec.tod(tm)) for tm, _, kind in rec.carbs):
+                continue                                   # la comida de esta ventana ya se anunció
+            width = max(s.tod_hi - s.tod_lo, 30.0)
+            delta, left = (s.tod_median - now) % 1440, (s.tod_hi - now) % 1440
+            if s.contains(now) and delta > 720:            # dentro de la ventana y pasada la hora típica
+                mid, sd, prob = left / 2, left / 4, s.prob * min(1.0, left / width)
+            elif delta < H:
+                mid, sd, prob = delta, width / 2.56, s.prob
+            else:
+                continue
+            out.append(ExpectedMeal(t=float(mid), t_sd=float(sd), t_max=float(left if left >= mid else mid + width / 2),
+                                    grams=s.grams, grams_log_sd=s.grams_log_sd, prob=float(prob),
+                                    f=self.patient.meal_f, tau=self.patient.meal_tau))
+        return out
 
     def base_plan(self, event, H):
         """Cuándo vuelve a decidir la política base (la calculadora) dentro del horizonte."""

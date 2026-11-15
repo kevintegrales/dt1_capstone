@@ -39,7 +39,7 @@ from t1dsim.sensor import SensorModel
 from t1dsim.test_world import TEST_SENSOR
 
 from .calibration import calibrate_calculator
-from .closed_loop import SESSION_TYPES, make_day_plan, run_day
+from .closed_loop import SESSION_TYPES, irregular_meals, make_day_plan, run_day
 from .config import MPCConfig, SafetyConfig
 from .presets import CALCULATORS, get_preset
 from .strategies import CalculatorStrategy, MPCStrategy
@@ -96,6 +96,15 @@ def resolve(v):
     return p.kind, cfg, safety, calc_over, ("calibrada" if p.kind == "mpc" else p.calc_source)
 
 
+def patient_calc(calc, calc_over, weight):
+    """La calculadora con los cambios de la variante. ``rescue_g_per_kg``: rescate según el peso (múltiplos de 5 g)."""
+    over = dict(calc_over)
+    per_kg = over.pop("rescue_g_per_kg", None)
+    if per_kg:
+        over["rescue_grams"] = float(max(5.0, 5.0 * round(per_kg * weight / 5.0)))
+    return replace(calc, **over)
+
+
 def sensor_of(v, default=TEST_SENSOR):
     over = dict(v.world).get("sensor")
     return replace(default, **dict(over)) if over else default
@@ -122,6 +131,7 @@ class DeichmannWorld:
         self.patients = cohort()
         self.calib_path = OUT / "calibracion_deichmann.json"
         self._calib = None
+        self._slots = {}
 
     def subjects(self):
         return list(range(len(self.patients)))
@@ -177,7 +187,7 @@ class DeichmannWorld:
         elif source == "calibrada_stock":
             calc, _ = calibrate_calculator(p, safety=safety)
         else:   # inteligente: con su regla de rescate, su stock, el sensor ruidoso y el tope de rescates
-            p = p.with_calc(replace(p.calc, **calc_over))
+            p = p.with_calc(patient_calc(p.calc, calc_over, p.weight))
             calc, _ = calibrate_calculator(p, safety=safety, sensor=sensor_of(v), rescue_max=v.rescue_max)
         return {"icr": calc.icr, "cf": calc.cf}
 
@@ -204,10 +214,25 @@ class DeichmannWorld:
             raise ValueError("la calculadora habitual (titulada) solo existe en el mundo UVA/Padova")
         else:
             base = CalculatorSettings(**self.calib[self.calc_key(k, v)])
-        p = p.with_calc(replace(base, **calc_over))
+        p = p.with_calc(patient_calc(base, calc_over, p.weight))
         if kind == "calc":
             return p, CalculatorStrategy(p, safety=safety)
-        return p, MPCStrategy(p, cfg=cfg, safety=safety, anaerobic=_anaerobic_library(1000 + k))
+        slots = self.meal_slots(k, dict(v.world).get("meals")) if cfg.anticipate_meals else ()
+        return p, MPCStrategy(p, cfg=cfg, safety=safety, anaerobic=_anaerobic_library(1000 + k), meal_slots=slots)
+
+    def meal_slots(self, k, meals=None, history_days=28):
+        """Patrón de comidas del paciente, aprendido de un historial de 28 días generado como los días de prueba."""
+        from .meal_pattern import learn_meal_pattern
+        key = (k, meals)
+        if key not in self._slots:
+            p, days = self.patients[k], []
+            for i in range(history_days):
+                plan = make_day_plan(np.random.default_rng([7000 + k, i, 2]), p, "none")
+                if meals:
+                    plan = irregular_meals(plan, np.random.default_rng([7000 + k, i, 3]), **dict(meals))
+                days.append([(plan.tod0 + m.t, m.grams_announced) for m in plan.meals])
+            self._slots[key] = learn_meal_pattern(days)
+        return self._slots[key]
 
     def run(self, k, v, session, seed):
         from .virtual_patients import real_patient
@@ -218,6 +243,9 @@ class DeichmannWorld:
         if tau_s is not None:
             real = update(real, tau_s=float(tau_s))
         plan = make_day_plan(np.random.default_rng([seed, 2]), p, session, seed=seed)
+        meals = dict(v.world).get("meals")
+        if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
+            plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
         return run_day(p, real, strat, plan, sensor=sensor_of(v))
 
 

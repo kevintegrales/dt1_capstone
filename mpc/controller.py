@@ -30,7 +30,7 @@ se elige si baja el tiempo sobre 180 más que lo que «cuesta» gastar una inyec
 """
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 from scipy.stats import beta, t as student_t
@@ -98,7 +98,10 @@ class MPCController:
             calc_dose = float(bolus_units(event.meal_grams, record.cgm_now(event.t), record.iob(event.t), self.calc,
                                           reduction))
             max_dose = max(max_dose, calc_dose + self.cfg.meal_dose_margin)
-        return enumerate_actions(event.kind, self.cfg, max_dose)
+        cfg = self.cfg
+        if event.kind == "alarm" and cfg.alarm_fixed_rescue:
+            cfg = replace(cfg, carb_options=(0.0, float(self.calc.rescue_grams)))
+        return enumerate_actions(event.kind, cfg, max_dose)
 
     def prices(self, actions, event, record):
         """Precio sombra [min de J] de cada acción por gastar stock (decisión M29)."""
