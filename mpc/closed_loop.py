@@ -204,13 +204,14 @@ class SimWorld:
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, world=None, oracle_info=False):
+            announce_lead=0, world=None, oracle_info=False, quiet_night=False):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
     ``world``: otro paciente «real» con la interfaz de :class:`SimWorld` (si se da, ``real_params``,
     ``config`` y ``sensor`` no se usan).
     ``oracle_info``: la estrategia conoce las comidas reales (gramos, f, τm) y la sesión real.
+    ``quiet_night``: después de la hora de dormir no hay revisiones (la persona duerme); solo la despierta una alarma.
     """
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
@@ -263,6 +264,8 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
             event = Event("review", t)
         if event is None and t % 30 == 0 and t > 0 and t != plan.bedtime and t not in meals_at and t not in pre_at:
             event = Event("review", t)      # una alarma de registro sin confirmar no quita la revisión
+        if quiet_night and event is not None and event.kind == "review" and t > plan.bedtime:
+            event = None                    # la persona duerme: nadie le pide corregir ni comer
         if event is None:
             continue
         dec = strategy.decide(event)

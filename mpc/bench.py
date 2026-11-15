@@ -246,7 +246,7 @@ class DeichmannWorld:
         meals = dict(v.world).get("meals")
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
-        return run_day(p, real, strat, plan, sensor=sensor_of(v))
+        return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")))
 
 
 def _anaerobic_library(seed):

@@ -109,6 +109,20 @@ def candidate_block():
     return calcs() + [v for v in bold_block() if v.name in keep]
 
 
+QUIET = {"quiet_night": True}
+
+
+def night_block():
+    """Sin revisiones mientras la persona duerme (22:30 a 6:00): de noche solo actúa la alarma."""
+    six = f"{MPC} · TBR ≤ 6 % por decisión"
+    return calcs() + [
+        variant(MPC), variant(six, MPC, cfg={"tbr70_max": 0.06}),
+        variant(f"{SMART} · noche tranquila", SMART, world=QUIET),
+        variant(f"{MPC} · noche tranquila", MPC, world=QUIET),
+        variant(f"{six} · noche tranquila", MPC, cfg={"tbr70_max": 0.06}, world=QUIET),
+    ]
+
+
 BLOCKS = {
     "base": lambda: calcs() + [variant(MPC)],
     "sensor_tau5": lambda: sensor_block({"tau_s": 5.0}),
@@ -123,6 +137,7 @@ BLOCKS = {
     "comidas": meal_block,
     "agresividad": bold_block,
     "candidatas": candidate_block,
+    "noche": night_block,
     "comidas_irregulares": lambda: meal_block(IRREGULAR),
 }
 TITLES = {
@@ -134,6 +149,7 @@ TITLES = {
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",
     "candidatas": "Candidatas a versión final",
+    "noche": "Sin revisiones mientras la persona duerme",
     "comidas_irregulares": "Comidas anticipadas, comidas corridas (±40 min) u omitidas (12 %)",
 }
 
