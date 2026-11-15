@@ -16,6 +16,30 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Calculadora inteligente ★ | 70.6 % | 3.5 % (4.7) | 0.38 % | 25.9 % | 2.4 | 0.3 | 3.3 | — | promedio | no |
 | MPC mejor | 67.2 % | 1.0 % (1.4) | 0.02 % | 31.8 % | 1.6 | 2.0 | 4.4 | -3.4 [-6.2; -0.5] | sí | sí |
 
+## Sensor con retardo de 20 min
+
+90 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 ★ | 64.2 % | 4.9 % (7.7) | 0.90 % | 31.0 % | 4.3 | 0.2 | 3.9 | — | no | no |
+| Reglas 500/1500 | 64.3 % | 4.9 % (7.9) | 0.89 % | 30.8 % | 4.3 | 0.2 | 3.9 | +0.1 [-0.2; +0.4] | no | no |
+| Calculadora calibrada + stock | 69.0 % | 6.9 % (9.0) | 1.36 % | 24.0 % | 5.6 | 0.2 | 3.5 | +4.8 [+0.4; +11.6] | no | no |
+| Calculadora inteligente | 68.8 % | 5.2 % (8.6) | 1.00 % | 26.0 % | 2.5 | 0.3 | 3.3 | +4.6 [-0.4; +12.1] | no | no |
+| MPC mejor | 66.3 % | 2.6 % (3.5) | 0.27 % | 31.1 % | 1.9 | 2.0 | 4.5 | +2.1 [-2.8; +8.8] | sí | sí |
+
+## Sensor con más ruido (× 1,75)
+
+90 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 ★ | 64.8 % | 3.9 % (6.0) | 0.68 % | 31.3 % | 4.8 | 0.3 | 4.1 | — | promedio | no |
+| Reglas 500/1500 | 65.1 % | 4.1 % (6.2) | 0.63 % | 30.8 % | 4.9 | 0.3 | 4.1 | +0.3 [-0.3; +1.0] | no | no |
+| Calculadora calibrada + stock | 69.7 % | 5.6 % (7.9) | 1.14 % | 24.7 % | 6.5 | 0.1 | 3.8 | +5.0 [-0.1; +12.3] | no | no |
+| Calculadora inteligente | 68.2 % | 4.1 % (6.9) | 0.72 % | 27.7 % | 2.8 | 0.3 | 3.5 | +3.4 [-2.4; +11.7] | no | no |
+| MPC mejor | 64.8 % | 1.4 % (2.1) | 0.08 % | 33.8 % | 2.1 | 2.0 | 4.7 | +0.0 [-4.7; +5.6] | sí | no |
+
 ## Sensor con retardo de 20 min y ruido × 1,75
 
 90 días por estrategia.

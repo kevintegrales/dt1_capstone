@@ -449,3 +449,230 @@ deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,ajuste,360402,7
 deichmann,MPC mejor,niño 4,deichmann,strength,2,ajuste,340402,66.9674,0.0,0.0,33.0326,18.2512,51.6977,12.0,45.0,5,4,2,53,0.9811,0.9448,1.7029
 deichmann,MPC mejor,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,51,0.9216,0.9073,1.9377
 deichmann,MPC mejor,HUPA-0027,deichmann,strength,2,ajuste,360402,64.8855,0.694,0.0,34.4205,5.5517,39.8615,34.0,95.0,5,4,2,53,0.7736,0.9202,1.987
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,0,ajuste,310000,53.0881,0.0,0.0,46.9119,30.9507,58.2198,28.0,100.0,5,4,2,52,0.6923,0.895,1.4562
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,none,0,ajuste,310000,51.6308,0.0,0.0,48.3692,31.7141,56.6088,30.0,115.0,6,4,2,52,0.7308,0.9302,1.4435
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6731,0.901,1.5571
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,none,0,ajuste,310000,56.5579,0.0,0.0,43.4421,26.0236,62.7067,27.0,85.0,6,4,2,52,0.6538,0.8939,1.5636
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,none,0,ajuste,320000,75.4337,0.0,0.0,24.5663,2.0819,33.8436,16.0,90.0,5,5,3,51,0.7843,0.8434,1.5704
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,0,ajuste,320000,75.3643,0.0,0.0,24.6357,0.0,29.8556,16.0,90.0,5,4,2,51,0.902,0.8874,1.4542
+deichmann,MPC R1 realista,niño 1,deichmann,none,0,ajuste,310000,53.9209,0.0,0.0,46.0791,28.3137,52.3962,31.0,95.0,6,5,2,51,0.8431,0.8967,1.4703
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,none,0,ajuste,310000,53.0881,0.0,0.0,46.9119,30.9507,58.2441,30.0,100.0,6,4,2,52,0.6731,0.8774,1.4847
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,none,0,ajuste,320000,73.7682,0.0,0.0,26.2318,2.5677,31.5024,15.0,80.0,6,4,2,52,0.8077,0.8717,1.6358
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,none,0,ajuste,320000,71.4087,0.0,0.0,28.5913,2.5677,31.9214,15.0,95.0,6,4,2,52,0.7692,0.8661,1.4488
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,none,0,ajuste,320000,75.3643,0.0,0.0,24.6357,0.0,29.8556,16.0,90.0,5,4,2,51,0.902,0.8923,1.3141
+deichmann,MPC R1 realista,niño 2,deichmann,none,0,ajuste,320000,80.1527,0.0,0.0,19.8473,5.6905,35.5255,18.0,100.0,4,6,3,51,0.7255,0.88,1.4292
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,0,ajuste,330000,69.882,2.1513,0.0,27.9667,14.0874,49.3293,27.0,70.0,6,4,2,51,0.7843,0.8801,1.5037
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,50,0.84,0.8917,1.4661
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,none,0,ajuste,330000,69.882,2.1513,0.0,27.9667,14.0874,49.3293,27.0,70.0,6,4,2,51,0.8431,0.8978,1.6997
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,none,0,ajuste,330000,72.9355,0.1388,0.0,26.9257,15.8917,56.3366,23.0,35.0,6,3,1,50,0.78,0.8924,1.4918
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,none,0,ajuste,330000,65.6489,2.7759,0.0,31.5753,13.6711,53.8248,26.0,50.0,6,3,1,50,0.78,0.8936,1.4545
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,0,ajuste,340000,68.9799,2.6371,0.0,28.3831,20.2637,57.6489,16.0,40.0,3,3,1,50,0.96,0.9043,1.6468
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,none,0,ajuste,340000,67.8001,5.2741,0.0,26.9257,19.0146,54.4589,17.0,40.0,4,4,2,51,0.902,0.8993,1.6939
+deichmann,MPC R1 realista,niño 3,deichmann,none,0,ajuste,330000,80.2915,2.0819,0.0,17.6266,12.0749,49.1643,32.0,85.0,5,6,3,52,0.8269,0.9076,1.5746
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,none,0,ajuste,340000,63.4976,0.0,0.0,36.5024,21.721,55.9612,16.0,35.0,5,3,1,50,0.88,0.8876,1.5342
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,none,0,ajuste,340000,66.1346,0.0,0.0,33.8654,22.068,54.3724,16.0,35.0,6,3,1,50,0.94,0.9103,1.5335
+deichmann,MPC R1 realista,niño 4,deichmann,none,0,ajuste,340000,69.8126,5.7599,0.0,24.4275,16.5163,52.4615,21.0,55.0,5,5,2,51,0.8627,0.8841,1.3698
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,none,0,ajuste,340000,69.3963,2.5677,0.0,28.0361,18.043,53.2791,17.0,30.0,6,3,1,50,0.94,0.8959,1.5136
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,0,ajuste,350000,73.907,0.0,0.0,26.093,12.7689,45.4104,8.0,20.0,4,2,0,49,0.898,0.9156,1.573
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,none,0,ajuste,350000,78.5566,0.0,0.0,21.4434,12.7689,47.7983,9.0,20.0,4,2,0,49,0.8776,0.9036,1.5342
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.74,0.8874,2.3408
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.72,0.911,2.2196
+deichmann,MPC R1 realista,niño 5,deichmann,none,0,ajuste,350000,80.7772,0.0,0.0,19.2228,10.6176,43.1547,10.0,35.0,4,3,0,49,0.9592,0.9081,1.6048
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,none,0,ajuste,350000,79.1117,0.0,0.0,20.8883,12.6301,47.5326,9.0,20.0,4,2,0,49,0.8776,0.93,2.3355
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,0,ajuste,360000,88.5496,6.9396,0.0,4.5108,0.0,25.6743,42.0,60.0,6,4,2,50,0.72,0.8881,1.581
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,none,0,ajuste,360000,87.7863,9.2297,0.0,2.984,0.0,26.1271,47.0,60.0,5,4,2,49,0.7755,0.884,1.5552
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,none,0,ajuste,360000,69.7432,12.7689,0.0,17.4879,5.6211,43.3793,43.0,80.0,6,4,2,50,0.7,0.8853,1.5753
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,none,0,ajuste,360000,87.3699,5.5517,0.0,7.0784,0.0,29.7932,40.0,60.0,6,4,2,50,0.62,0.9022,1.8876
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,none,0,ajuste,360000,88.6884,1.1103,0.0,10.2012,0.0,29.0154,39.0,70.0,6,5,3,51,0.6667,0.8642,1.8174
+deichmann,MPC R1 realista,HUPA-0027,deichmann,none,0,ajuste,360000,83.2755,5.5517,0.0,11.1728,4.7189,35.2476,52.0,135.0,6,6,3,51,0.6863,0.8765,1.5089
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,0,ajuste,310100,66.1346,0.5552,0.0,33.3102,23.109,62.6064,19.0,85.0,4,4,2,53,0.4151,0.9495,2.4547
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,aerobic_low,0,ajuste,310100,66.4816,0.0,0.0,33.5184,21.721,62.4264,21.0,95.0,4,4,2,53,0.3774,0.9246,2.663
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.5283,0.9239,2.6366
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.5472,0.9482,2.7066
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,aerobic_low,0,ajuste,320100,64.1221,0.0,0.0,35.8779,23.3865,53.9181,11.0,85.0,5,5,3,50,0.64,0.9151,2.5576
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,aerobic_low,0,ajuste,310100,66.1346,0.5552,0.0,33.3102,23.109,62.6064,19.0,85.0,4,4,2,53,0.4528,0.949,2.7452
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,0,ajuste,320100,67.4532,0.0,0.0,32.5468,19.5697,53.0152,12.0,55.0,5,4,2,51,0.6667,0.9343,2.8145
+deichmann,MPC R1 realista,niño 1,deichmann,aerobic_low,0,ajuste,310100,58.9174,2.2207,0.0,38.8619,25.4684,56.9837,29.0,160.0,6,5,2,53,0.6981,0.9773,2.0049
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.9139,0.0,0.0,36.0861,23.5253,52.4546,10.0,65.0,4,4,2,49,0.7143,0.9045,2.7694
+deichmann,MPC R1 realista,niño 2,deichmann,aerobic_low,0,ajuste,320100,67.3838,1.5267,0.0,31.0895,13.2547,47.1569,19.0,135.0,6,6,3,51,0.6863,0.9493,1.8473
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,aerobic_low,0,ajuste,320100,59.8196,0.0,0.0,40.1804,23.6641,53.7017,11.0,85.0,6,4,2,50,0.64,0.9344,3.2843
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,aerobic_low,0,ajuste,320100,66.898,0.0,0.0,33.102,19.5697,52.1211,12.0,60.0,6,4,2,51,0.7059,0.902,2.7476
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,aerobic_low,0,ajuste,330100,73.4212,2.6371,0.0,23.9417,15.059,62.6906,32.0,65.0,5,3,1,51,0.6667,0.9029,1.5947
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.5066,2.0125,0.0,27.4809,16.3081,62.1152,27.0,65.0,5,3,1,51,0.5882,0.8918,1.7353
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.9924,2.0819,0.0,26.9257,16.2387,63.0745,28.0,65.0,5,3,1,51,0.6275,0.9033,1.925
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,aerobic_low,0,ajuste,330100,67.9389,1.9431,0.0,30.118,14.8508,52.4194,24.0,65.0,6,3,1,51,0.6275,0.9028,2.0398
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,aerobic_low,0,ajuste,330100,73.213,1.9431,0.0,24.8439,14.8508,52.9075,26.0,65.0,6,3,1,51,0.6863,0.9276,1.786
+deichmann,MPC R1 realista,niño 3,deichmann,aerobic_low,0,ajuste,330100,75.9889,2.9146,0.694,21.0965,14.8508,64.4765,31.0,75.0,5,4,1,50,0.8,0.9265,2.0632
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.3463,0.0,0.0,38.6537,24.3581,68.2436,13.0,60.0,5,2,0,51,0.7843,0.9166,2.0218
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,aerobic_low,0,ajuste,340100,54.7536,0.0,0.0,45.2464,27.2033,64.2326,18.0,90.0,6,3,1,52,0.7115,0.8965,2.121
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,aerobic_low,0,ajuste,340100,57.5295,0.0,0.0,42.4705,27.2033,66.7391,12.0,55.0,6,2,0,51,0.902,0.9194,1.8724
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,aerobic_low,0,ajuste,340100,55.3088,0.0,0.0,44.6912,29.2852,64.5628,11.0,55.0,6,2,0,51,0.8824,0.9236,2.0726
+deichmann,MPC R1 realista,niño 4,deichmann,aerobic_low,0,ajuste,340100,67.245,1.3879,0.0,31.3671,18.5982,71.2115,20.0,65.0,4,3,0,51,0.7647,0.8924,1.9817
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,aerobic_low,0,ajuste,340100,60.2359,0.0,0.0,39.7641,24.3581,65.4189,15.0,70.0,6,3,1,52,0.7885,0.9256,1.929
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9296,2.7101
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,0,ajuste,350100,61.4851,0.0,0.0,38.5149,25.3296,62.5477,4.0,55.0,2,2,0,50,0.68,0.9082,2.3574
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,aerobic_low,0,ajuste,350100,61.6239,0.0,0.0,38.3761,22.1374,57.4931,5.0,65.0,2,3,1,50,0.74,0.914,1.9918
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9154,2.5201
+deichmann,MPC R1 realista,niño 5,deichmann,aerobic_low,0,ajuste,350100,71.7557,0.0694,0.0,28.1749,16.0999,59.1241,8.0,55.0,4,4,1,51,0.6667,0.9363,1.8883
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.0833,0.0,0.0,19.9167,4.9965,39.7507,46.0,45.0,6,3,1,52,0.7692,0.9042,2.0423
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,aerobic_low,0,ajuste,350100,61.4851,0.0,0.0,38.5149,25.3296,62.5477,4.0,55.0,2,2,0,50,0.68,0.895,2.3104
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,77.7238,2.3595,0.0,19.9167,4.9965,39.7178,47.0,50.0,5,3,1,52,0.7115,0.9183,1.8884
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.1527,0.0,0.0,19.8473,4.7883,39.1327,38.0,30.0,6,2,0,51,0.7647,0.9054,2.1514
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,83.1367,0.0,0.0,16.8633,3.7474,36.6116,43.0,50.0,6,3,1,52,0.6154,0.9241,2.0463
+deichmann,MPC R1 realista,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.4997,5.4129,0.0,14.0874,3.6086,40.2442,59.0,60.0,6,4,1,52,0.8269,0.8946,1.9853
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,79.6669,0.0,0.0,20.3331,5.2047,37.42,39.0,50.0,6,3,1,52,0.7115,0.9323,2.1406
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.3602,2.0819,0.5552,56.5579,40.0416,57.7439,16.0,125.0,3,5,3,54,0.5926,0.9291,2.432
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.3602,2.0819,0.5552,56.5579,40.0416,57.7439,16.0,125.0,3,5,3,54,0.5926,0.9103,2.1155
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,aerobic_high,0,ajuste,310200,44.483,2.0125,1.0409,53.5045,40.0416,62.8473,17.0,165.0,4,5,3,54,0.4444,0.8898,2.2896
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,aerobic_high,0,ajuste,310200,39.4865,2.0819,0.5552,58.4316,42.0541,60.2039,16.0,140.0,3,5,3,54,0.5926,0.9159,2.3518
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,aerobic_high,0,ajuste,310200,42.9563,1.8043,1.1797,55.2394,39.8334,59.9438,18.0,170.0,4,5,3,52,0.3846,0.9279,1.9465
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,aerobic_high,0,ajuste,320200,84.8022,3.1922,0.0,12.0056,7.2172,49.8291,3.0,155.0,3,5,3,52,0.5769,0.8858,2.4037
+deichmann,MPC R1 realista,niño 1,deichmann,aerobic_high,0,ajuste,310200,40.7356,1.8737,1.1797,57.3907,41.499,53.5162,20.0,160.0,4,6,3,52,0.3269,0.9282,2.6698
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,0,ajuste,320200,83.0673,2.2901,0.0,14.6426,7.4254,52.1272,3.0,150.0,2,5,3,54,0.4444,0.906,2.5194
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,aerobic_high,0,ajuste,320200,85.0104,2.3595,0.0,12.6301,7.4254,53.1212,3.0,135.0,2,5,3,54,0.4815,0.8818,2.4653
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,aerobic_high,0,ajuste,320200,85.0104,2.3595,0.0,12.6301,7.4254,53.1212,3.0,135.0,2,5,3,54,0.4444,0.8941,2.4225
+deichmann,MPC R1 realista,niño 2,deichmann,aerobic_high,0,ajuste,320200,75.0867,5.6211,0.0,19.2922,7.2172,49.2816,4.0,230.0,3,7,4,52,0.6154,0.9269,1.8164
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,aerobic_high,0,ajuste,320200,78.626,4.5802,0.0,16.7939,7.4254,53.6907,4.0,165.0,2,5,3,53,0.3208,0.9225,2.5064
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,aerobic_high,0,ajuste,330200,70.229,0.0,0.0,29.771,18.6676,62.9229,22.0,135.0,4,5,3,54,0.6296,0.9184,1.681
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,0,ajuste,330200,68.4941,1.5267,0.0,29.9792,16.9327,52.0028,23.0,125.0,6,5,3,53,0.6792,0.9159,2.1825
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.8251,0.0,0.0,28.1749,19.2228,54.834,17.0,65.0,4,4,2,53,0.7547,0.8763,1.7438
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,aerobic_high,0,ajuste,330200,66.7592,0.0,0.0,33.2408,19.5697,57.0499,18.0,85.0,6,4,2,53,0.6981,0.9045,1.6251
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.6044,1.2491,0.0,29.1464,22.068,67.3,13.0,65.0,6,5,3,52,0.7885,0.89,2.2371
+deichmann,MPC R1 realista,niño 3,deichmann,aerobic_high,0,ajuste,330200,69.7432,0.2082,0.0,30.0486,19.0146,59.8838,23.0,135.0,3,6,3,54,0.6667,0.8984,1.6574
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,aerobic_high,0,ajuste,340200,70.9924,0.4858,0.0,28.5219,21.6516,67.7588,12.0,55.0,4,5,3,53,0.8302,0.8822,2.1941
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,aerobic_high,0,ajuste,330200,69.1881,1.2491,0.0,29.5628,18.5982,64.2866,24.0,145.0,6,5,3,54,0.537,0.9239,1.7716
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.9514,0.0,0.0,30.0486,22.8314,70.9063,11.0,60.0,5,5,3,53,0.6792,0.9193,2.0306
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,aerobic_high,0,ajuste,340200,57.9459,2.2901,0.0,39.7641,29.2158,66.2774,13.0,110.0,6,5,3,53,0.6604,0.8875,1.9496
+deichmann,MPC R1 realista,niño 4,deichmann,aerobic_high,0,ajuste,340200,64.2609,2.2901,0.0,33.449,23.6641,71.3122,15.0,115.0,4,5,2,51,0.8235,0.9075,1.9561
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,aerobic_high,0,ajuste,340200,69.6044,1.2491,0.0,29.1464,22.068,67.3,13.0,65.0,6,5,3,52,0.8077,0.9223,1.9477
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,0,ajuste,350200,63.4282,3.6086,0.0,32.9632,13.7405,43.3558,4.0,110.0,2,4,2,50,0.46,0.928,1.8563
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.48,0.9385,1.9104
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,aerobic_high,0,ajuste,350200,68.1471,3.6086,0.0,28.2443,11.3116,49.7126,5.0,115.0,2,5,3,51,0.3725,0.9226,1.97
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,aerobic_high,0,ajuste,350200,59.6808,3.6086,0.0,36.7106,18.737,44.6263,4.0,150.0,3,4,2,50,0.44,0.9543,1.8409
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,aerobic_high,0,ajuste,350200,62.2484,3.6086,0.0,34.143,13.3241,41.9344,4.0,115.0,4,4,2,50,0.56,0.9219,1.8987
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,64.3303,0.0,0.0,35.6697,12.6995,39.5288,39.0,65.0,6,4,2,53,0.8679,0.9224,1.6977
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,59.8196,2.2207,0.0,37.9598,17.3491,41.6323,39.0,85.0,6,4,2,52,0.8462,0.9608,1.6851
+deichmann,MPC R1 realista,niño 5,deichmann,aerobic_high,0,ajuste,350200,70.7842,3.9556,0.347,25.2602,7.6336,41.1965,7.0,140.0,2,6,3,52,0.3654,0.9405,1.7346
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,58.9868,0.0,0.0,41.0132,14.9896,40.7097,36.0,85.0,6,4,2,53,0.8679,0.9091,1.7019
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,58.1541,0.0,0.0,41.8459,20.4719,47.4458,34.0,95.0,6,4,2,53,0.8302,0.919,1.7543
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,63.7058,0.0,0.0,36.2942,8.7439,36.7011,35.0,65.0,6,4,2,53,0.9434,0.9145,1.7052
+deichmann,MPC R1 realista,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,64.3303,0.7634,0.0,34.9063,9.2297,37.2607,43.0,90.0,6,5,2,53,0.8113,0.9237,1.8126
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,0,ajuste,310300,55.4476,2.4983,0.8328,42.0541,29.9792,68.6771,28.0,110.0,4,4,2,53,0.5283,0.917,2.3173
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,intervals,0,ajuste,310300,56.4885,1.9431,0.2776,41.5684,29.5628,69.301,27.0,95.0,4,4,2,53,0.5472,0.9161,2.2195
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,intervals,0,ajuste,310300,56.4885,1.6655,0.0,41.8459,30.118,68.5233,25.0,75.0,4,4,2,53,0.5094,0.9127,2.4706
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,intervals,0,ajuste,310300,55.7946,1.7349,0.0,42.4705,30.465,65.49,25.0,75.0,4,4,2,53,0.5283,0.926,2.2208
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,intervals,0,ajuste,320300,74.1846,0.4858,0.0,25.3296,9.2991,43.432,12.0,85.0,6,4,2,51,0.8039,0.9081,2.0442
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,0,ajuste,320300,77.4462,0.0,0.0,22.5538,11.1034,45.6513,10.0,70.0,5,4,2,51,0.8039,0.908,1.9537
+deichmann,MPC R1 realista,niño 1,deichmann,intervals,0,ajuste,310300,56.9049,2.0125,0.4164,41.0826,29.6322,66.8597,28.0,105.0,5,5,2,53,0.6038,0.9163,2.483
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,intervals,0,ajuste,310300,55.4476,2.4983,0.8328,42.0541,29.9792,68.6771,28.0,110.0,4,4,2,53,0.5472,0.9204,2.6435
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,intervals,0,ajuste,320300,68.2165,0.0,0.0,31.7835,16.5163,55.6037,10.0,120.0,5,4,2,51,0.7843,0.9163,2.0535
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,intervals,0,ajuste,320300,68.2165,0.0,0.0,31.7835,16.5163,55.6037,10.0,120.0,5,4,2,51,0.7451,0.9441,2.0296
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,intervals,0,ajuste,320300,76.7523,0.0,0.0,23.2477,13.3241,46.2513,10.0,65.0,5,4,2,51,0.7647,0.9002,2.2144
+deichmann,MPC R1 realista,niño 2,deichmann,intervals,0,ajuste,320300,73.3518,0.2776,0.0,26.3706,14.5038,44.6295,12.0,110.0,4,6,3,53,0.8491,0.9152,2.3826
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,0,ajuste,330300,66.7592,0.0,0.0,33.2408,14.9202,43.4431,17.0,100.0,3,3,1,52,0.8654,0.8901,1.676
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,intervals,0,ajuste,330300,73.3518,0.0,0.0,26.6482,6.662,35.7389,21.0,80.0,4,4,2,53,0.8302,0.9195,1.6969
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,intervals,0,ajuste,330300,68.7023,0.0,0.0,31.2977,12.8383,39.9757,17.0,75.0,3,4,2,53,0.7358,0.8998,1.7924
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,intervals,0,ajuste,330300,67.3838,0.0,0.0,32.6162,13.1853,40.4174,18.0,65.0,6,3,1,52,0.7692,0.9177,1.6085
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,0,ajuste,340300,76.8217,1.5961,0.0,21.5822,13.7405,55.2153,11.0,60.0,3,5,3,52,0.8077,0.8816,1.7001
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,intervals,0,ajuste,330300,70.7148,0.0,0.0,29.2852,10.1319,38.7035,21.0,80.0,6,4,2,53,0.7736,0.9377,1.7505
+deichmann,MPC R1 realista,niño 3,deichmann,intervals,0,ajuste,330300,80.1527,0.0,0.0,19.8473,7.2172,39.0416,26.0,85.0,5,6,3,54,0.7963,0.9226,1.6621
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,intervals,0,ajuste,340300,76.6829,1.3879,0.0,21.9292,15.6142,57.3702,12.0,95.0,3,5,3,52,0.75,0.8835,1.7876
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,intervals,0,ajuste,340300,75.2949,1.3879,0.0,23.3171,16.1693,58.5621,11.0,95.0,3,5,3,53,0.8113,0.8798,1.7267
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,intervals,0,ajuste,340300,77.7238,1.5961,0.0,20.6801,11.1034,55.1683,11.0,55.0,4,5,3,52,0.8654,0.9018,1.6146
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,intervals,0,ajuste,340300,76.1277,1.3185,0.0,22.5538,14.4344,57.7345,11.0,85.0,4,5,3,53,0.7925,0.9381,1.7346
+deichmann,MPC R1 realista,niño 4,deichmann,intervals,0,ajuste,340300,69.1881,1.5267,0.0,29.2852,16.9327,48.7806,14.0,150.0,3,5,2,52,0.8654,0.9,1.6215
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,0,ajuste,350300,60.9299,2.6371,1.1103,36.433,21.0965,65.1642,5.0,130.0,3,7,5,55,0.4727,0.9084,1.6946
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,intervals,0,ajuste,350300,60.1666,2.5677,1.1103,37.2658,21.5822,63.9201,5.0,130.0,3,7,5,56,0.5536,0.8759,1.8612
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,intervals,0,ajuste,350300,59.6808,3.8168,0.5552,36.5024,21.5822,67.73,5.0,135.0,3,7,5,55,0.4909,0.9125,1.7223
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,intervals,0,ajuste,350300,60.8605,3.8168,0.5552,35.3227,21.5128,67.737,5.0,130.0,4,6,4,55,0.4909,0.9046,1.8447
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.9445,0.0,0.0,20.0555,8.2582,45.441,37.0,70.0,6,4,2,52,0.6731,0.8955,2.8231
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,intervals,0,ajuste,350300,55.5864,3.7474,0.5552,40.6662,20.4719,66.8062,5.0,130.0,4,7,5,55,0.5091,0.8923,1.806
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,intervals,0,ajuste,360300,73.7682,0.0,0.0,26.2318,12.0749,46.1759,40.0,85.0,5,4,2,51,0.7255,0.9009,2.7615
+deichmann,MPC R1 realista,niño 5,deichmann,intervals,0,ajuste,350300,60.1666,2.8452,1.3185,36.9882,23.3865,62.9684,6.0,165.0,3,7,4,55,0.4364,0.9115,1.7274
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,intervals,0,ajuste,360300,78.0014,0.0,0.0,21.9986,9.0215,45.6725,28.0,50.0,6,3,1,51,0.8039,0.9017,2.8697
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,intervals,0,ajuste,360300,85.0798,0.0,0.0,14.9202,8.2582,44.7323,26.0,20.0,6,2,0,50,0.78,0.9024,1.9825
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,intervals,0,ajuste,360300,68.9105,0.0,0.0,31.0895,18.5288,41.2221,31.0,65.0,6,3,1,51,0.8431,0.8967,1.8111
+deichmann,MPC R1 realista,HUPA-0027,deichmann,intervals,0,ajuste,360300,68.5635,0.0,0.0,31.4365,10.0625,40.0882,37.0,90.0,6,5,2,52,0.8846,0.9258,3.449
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,0,ajuste,310400,62.4566,6.0375,0.0,31.5059,20.4719,63.9261,16.0,30.0,3,3,1,50,0.6,0.8941,2.2786
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,strength,0,ajuste,310400,56.2804,0.0,0.0,43.7196,24.2193,62.4039,15.0,50.0,5,3,1,51,0.5882,0.9009,2.2463
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,strength,0,ajuste,310400,68.2165,2.2207,0.0,29.5628,16.8633,51.1221,23.0,60.0,5,5,3,52,0.4808,0.9393,2.2441
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,strength,0,ajuste,310400,61.1381,0.0,0.0,38.8619,22.2762,62.8222,14.0,35.0,5,3,1,51,0.6471,0.9043,2.0612
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,strength,0,ajuste,310400,62.0402,7.009,0.0,30.9507,19.9861,64.8117,17.0,35.0,4,3,1,50,0.6,0.9144,2.1134
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,0,ajuste,320400,78.0014,0.0,0.0,21.9986,5.8293,41.4008,12.0,85.0,3,4,2,52,0.6346,0.94,1.7438
+deichmann,MPC R1 realista,niño 1,deichmann,strength,0,ajuste,310400,62.0402,2.7759,0.0,35.1839,23.4559,53.2841,31.0,115.0,6,6,3,52,0.5385,0.9035,2.0629
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,strength,0,ajuste,320400,79.4587,0.0,0.0,20.5413,0.8328,41.0009,12.0,50.0,4,4,2,51,0.5686,0.8984,1.6585
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,strength,0,ajuste,320400,78.279,0.0,0.0,21.721,0.8328,41.3115,11.0,50.0,4,4,2,51,0.5686,0.8964,1.6184
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,strength,0,ajuste,320400,77.7238,0.0,0.0,22.2762,2.0125,41.7718,11.0,55.0,6,4,2,50,0.56,0.8826,1.5868
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,strength,0,ajuste,320400,78.9035,0.0,0.0,21.0965,3.4004,39.1239,12.0,75.0,4,4,2,52,0.6538,0.8882,2.7585
+deichmann,MPC R1 realista,niño 2,deichmann,strength,0,ajuste,320400,78.5566,0.4858,0.0,20.9577,5.4129,42.7461,14.0,95.0,3,5,2,52,0.5385,0.902,3.3325
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,0,ajuste,330400,64.3303,0.7634,0.0,34.9063,15.2672,43.9302,25.0,105.0,6,5,3,53,0.7358,0.8947,1.8549
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,strength,0,ajuste,330400,67.245,0.0,0.0,32.755,15.9611,42.5138,25.0,105.0,5,5,3,53,0.7358,0.9376,1.7156
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,strength,0,ajuste,330400,65.5795,0.0,0.0,34.4205,17.1409,43.657,23.0,95.0,5,5,3,53,0.7925,0.9168,1.7632
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,strength,0,ajuste,330400,68.5635,0.9715,0.0,30.465,15.6142,43.7996,21.0,70.0,6,4,2,52,0.75,0.9352,1.8013
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,strength,0,ajuste,330400,70.8536,0.6246,0.0,28.5219,7.0784,41.6743,24.0,85.0,6,4,2,53,0.8113,0.9156,1.5921
+deichmann,MPC R1 realista,niño 3,deichmann,strength,0,ajuste,330400,64.8855,0.4858,0.0,34.6287,18.5982,48.0685,27.0,145.0,6,6,3,53,0.6981,0.9114,1.6056
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,strength,0,ajuste,340400,61.4851,7.6336,0.0,30.8813,22.5538,61.4431,14.0,85.0,5,4,2,51,0.8039,0.8953,1.9468
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,0,ajuste,340400,61.7627,5.6905,0.0,32.5468,24.3581,65.0315,12.0,80.0,5,4,2,51,0.7843,0.9244,2.1257
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,strength,0,ajuste,340400,67.3838,5.4823,0.0,27.1339,20.4719,62.1046,10.0,45.0,4,4,2,51,0.8824,0.9114,1.9776
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,strength,0,ajuste,340400,68.1471,4.9965,0.0,26.8563,20.2637,63.7906,11.0,45.0,6,4,2,51,0.8431,0.9077,1.9862
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,strength,0,ajuste,340400,61.3463,7.009,0.0,31.6447,22.4844,56.9696,13.0,85.0,6,4,2,51,0.902,0.9108,2.0423
+deichmann,MPC R1 realista,niño 4,deichmann,strength,0,ajuste,340400,68.0083,2.9146,0.0,29.077,20.4025,59.8367,15.0,100.0,4,5,2,51,0.9412,0.9356,1.9388
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,0,ajuste,350400,58.0153,0.0,0.0,41.9847,30.5344,73.2848,4.0,80.0,3,4,2,53,0.7736,0.8996,2.4409
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,strength,0,ajuste,350400,58.0153,0.0,0.0,41.9847,30.5344,73.2848,4.0,80.0,3,4,2,53,0.8113,0.9061,2.1919
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,strength,0,ajuste,350400,58.2235,0.0,0.0,41.7765,30.2568,74.0109,4.0,80.0,3,4,2,53,0.7358,0.87,2.2958
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,strength,0,ajuste,350400,52.533,0.6246,0.0,46.8425,30.6731,69.7729,5.0,110.0,4,5,3,54,0.6667,0.889,2.1264
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,strength,0,ajuste,350400,60.5829,0.0,0.0,39.4171,28.4525,75.691,5.0,90.0,3,5,3,54,0.7037,0.8659,2.0541
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,0,ajuste,360400,62.7342,14.1568,0.0,23.109,0.0,38.6273,34.0,90.0,5,4,2,50,0.76,0.8995,2.0638
+deichmann,MPC R1 realista,niño 5,deichmann,strength,0,ajuste,350400,65.3019,0.0694,0.0,34.6287,24.4275,61.5389,6.0,60.0,3,5,2,53,0.9057,0.9266,2.3188
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,strength,0,ajuste,360400,61.4157,11.1034,0.0,27.4809,0.9022,43.5758,35.0,95.0,6,4,2,52,0.7115,0.9161,1.6912
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,strength,0,ajuste,360400,73.4212,4.2332,0.0,22.3456,0.9022,39.9504,31.0,75.0,6,4,2,53,0.6226,0.9159,3.596
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,strength,0,ajuste,360400,83.3449,0.0,0.0,16.6551,0.0,36.1576,27.0,55.0,6,3,1,52,0.75,0.9151,3.7819
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,strength,0,ajuste,360400,89.3824,0.0,0.0,10.6176,0.347,32.2034,25.0,50.0,6,3,1,51,0.8824,0.9101,3.7168
+deichmann,MPC R1 realista,HUPA-0027,deichmann,strength,0,ajuste,360400,77.8626,5.6211,0.0,16.5163,3.1922,36.2585,45.0,150.0,6,6,3,54,0.6852,0.922,1.969
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,1,ajuste,310001,53.0881,1.3185,0.0,45.5933,29.9098,62.615,27.0,120.0,5,5,3,51,0.5294,0.9031,1.4862
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,none,1,ajuste,310001,53.0881,1.3185,0.0,45.5933,29.9098,62.615,27.0,120.0,5,5,3,51,0.5294,0.8768,1.5783
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,none,1,ajuste,310001,55.7252,1.3185,0.0,42.9563,27.3421,58.0844,27.0,85.0,5,5,3,51,0.4706,0.8915,1.6826
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,none,1,ajuste,310001,55.17,1.0409,0.0,43.789,28.3137,60.0044,26.0,85.0,5,5,3,52,0.4231,0.9297,1.6148
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,none,1,ajuste,310001,53.0881,1.3185,0.0,45.5933,29.9098,62.615,27.0,120.0,5,5,3,51,0.5294,0.8967,1.5264
+deichmann,MPC R1 realista,niño 1,deichmann,none,1,ajuste,310001,50.8675,4.3026,0.0694,44.83,27.4115,60.8508,30.0,120.0,6,5,2,51,0.6863,0.8924,1.6095
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,1,ajuste,320001,66.204,0.0,0.0,33.796,5.3435,37.0592,21.0,175.0,6,6,4,52,0.5962,0.8846,1.6077
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,none,1,ajuste,320001,68.0777,0.0,0.0,31.9223,2.4289,34.5116,21.0,155.0,6,6,4,52,0.6154,0.9074,1.3949
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,none,1,ajuste,320001,65.3713,0.0,0.0,34.6287,3.2616,35.3375,20.0,160.0,6,6,4,52,0.5769,0.883,1.6475
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,none,1,ajuste,320001,64.6079,0.0,0.0,35.3921,0.0,32.9882,17.0,155.0,6,6,4,52,0.6154,0.8926,1.7181
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,none,1,ajuste,320001,68.0777,0.0,0.0,31.9223,0.0,33.4252,19.0,155.0,6,6,4,52,0.6154,0.9085,1.5024
+deichmann,MPC R1 realista,niño 2,deichmann,none,1,ajuste,320001,60.6523,0.0,0.0,39.3477,7.9806,34.1059,19.0,190.0,5,7,4,52,0.6731,0.9006,1.8453
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,1,ajuste,330001,71.7557,0.8328,0.0,27.4115,12.5607,44.9354,26.0,65.0,6,3,1,50,0.8,0.9034,1.6935
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 3,deichmann,none,1,ajuste,330001,72.6579,0.9022,0.0,26.44,12.2137,48.1254,28.0,85.0,6,3,1,50,0.8,0.8828,1.5465
+deichmann,MPC mejor · confianza 80 %,niño 3,deichmann,none,1,ajuste,330001,64.7467,4.3026,0.0,30.9507,17.9736,52.5985,23.0,50.0,6,3,1,51,0.902,0.9045,1.4901
+deichmann,MPC mejor · escudo suelto,niño 3,deichmann,none,1,ajuste,330001,66.3428,3.8168,0.0,29.8404,16.7939,52.3676,23.0,60.0,6,3,1,50,0.9,0.9023,1.5575
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 3,deichmann,none,1,ajuste,330001,71.4781,0.4858,0.0,28.0361,13.8793,42.8675,26.0,65.0,6,3,1,50,0.84,0.8813,1.4542
+deichmann,MPC R1 realista,niño 3,deichmann,none,1,ajuste,330001,74.7398,1.3185,0.0,23.9417,12.0749,49.7239,33.0,115.0,6,4,1,50,0.88,0.8968,1.7406
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,1,ajuste,340001,73.3518,0.0,0.0,26.6482,14.712,47.7573,16.0,70.0,4,4,2,52,0.8462,0.8723,1.4785
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 4,deichmann,none,1,ajuste,340001,76.6135,0.0,0.0,23.3865,14.2262,56.7357,18.0,90.0,4,4,2,55,0.7818,0.8824,1.6107
+deichmann,MPC mejor · confianza 80 %,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.7736,0.8915,1.4938
+deichmann,MPC mejor · escudo suelto,niño 4,deichmann,none,1,ajuste,340001,73.8376,0.0,0.0,26.1624,12.6995,49.5633,16.0,40.0,5,3,1,52,0.75,0.927,1.437
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 4,deichmann,none,1,ajuste,340001,78.6954,0.0,0.0,21.3046,11.6586,42.5266,19.0,70.0,6,4,2,54,0.7778,0.899,1.5329
+deichmann,MPC R1 realista,niño 4,deichmann,none,1,ajuste,340001,58.5704,0.0,0.0,41.4296,26.6482,48.9428,18.0,145.0,6,4,2,55,0.7455,0.8962,1.5551
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,1,ajuste,350001,69.0493,0.0,0.0,30.9507,21.1659,53.7024,6.0,30.0,3,3,1,50,0.88,0.9185,1.6201
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 5,deichmann,none,1,ajuste,350001,69.2575,0.0,0.0,30.7425,18.8758,50.8214,7.0,30.0,4,3,1,50,0.88,0.8947,1.5002
+deichmann,MPC mejor · confianza 80 %,niño 5,deichmann,none,1,ajuste,350001,67.592,0.0,0.0,32.408,23.2477,62.4801,6.0,65.0,3,3,1,50,0.8,0.8937,1.6153
+deichmann,MPC mejor · escudo suelto,niño 5,deichmann,none,1,ajuste,350001,66.1346,0.0,0.0,33.8654,23.3865,52.7126,5.0,30.0,3,3,1,50,0.9,0.9302,1.9967
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 5,deichmann,none,1,ajuste,350001,67.8001,0.0,0.0,32.1999,21.374,50.8175,6.0,30.0,4,3,1,51,0.9216,0.8875,1.6016
+deichmann,MPC R1 realista,niño 5,deichmann,none,1,ajuste,350001,70.7148,0.0,0.0,29.2852,18.8758,53.4291,8.0,40.0,4,4,1,51,0.9412,0.8803,1.4187
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,1,ajuste,360001,92.644,0.0,0.0,7.356,0.0,29.9742,47.0,55.0,5,4,2,52,0.6346,0.8758,1.5547
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,HUPA-0027,deichmann,none,1,ajuste,360001,93.2686,0.0,0.0,6.7314,0.0,26.203,49.0,55.0,5,4,2,51,0.5882,0.8822,1.4858
+deichmann,MPC mejor · confianza 80 %,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,33.2063,44.0,50.0,5,3,1,51,0.6078,0.8664,1.3858
+deichmann,MPC mejor · escudo suelto,HUPA-0027,deichmann,none,1,ajuste,360001,93.7543,0.0,0.0,6.2457,0.0,26.1123,38.0,25.0,6,2,0,50,0.66,0.8786,1.7885
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",HUPA-0027,deichmann,none,1,ajuste,360001,96.4608,0.0,0.0,3.5392,0.0,28.0198,41.0,25.0,6,2,0,50,0.68,0.8721,1.734
+deichmann,MPC R1 realista,HUPA-0027,deichmann,none,1,ajuste,360001,90.3539,0.0,0.0,9.6461,1.8737,31.1096,58.0,115.0,6,6,3,52,0.6346,0.8744,1.7662
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.7661,0.0,0.0,43.2339,30.0486,54.4659,16.0,75.0,3,4,2,52,0.5192,0.8877,4.5246
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 1,deichmann,aerobic_low,1,ajuste,310101,58.2929,0.0,0.0,41.7071,28.3137,65.6565,15.0,80.0,4,4,2,52,0.6154,0.9125,3.0821
+deichmann,MPC mejor · confianza 80 %,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.1416,0.0,0.0,43.8584,30.8813,61.2536,12.0,60.0,4,3,1,52,0.6538,0.8919,2.6257
+deichmann,MPC mejor · escudo suelto,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.5579,0.0,0.0,43.4421,30.5344,61.3714,12.0,60.0,4,3,1,52,0.6538,0.9076,2.477
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 1,deichmann,aerobic_low,1,ajuste,310101,58.9174,0.0,0.0,41.0826,27.5503,63.3032,17.0,90.0,5,5,3,52,0.5577,0.9252,2.7251
+deichmann,MPC R1 realista,niño 1,deichmann,aerobic_low,1,ajuste,310101,55.1006,1.7349,0.0,43.1645,28.0361,59.9238,20.0,105.0,4,5,2,53,0.5472,0.8674,2.6194
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,1,ajuste,320101,83.2061,0.0,0.0,16.7939,8.9521,57.7219,8.0,55.0,4,2,0,50,0.74,0.8777,2.1818
+deichmann,MPC mejor · TBR ≤ 8 % por decisión,niño 2,deichmann,aerobic_low,1,ajuste,320101,87.6475,0.0,0.0,12.3525,4.5802,41.4867,8.0,20.0,4,2,0,50,0.82,0.8741,1.7347
+deichmann,MPC mejor · confianza 80 %,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.8756,2.5954
+deichmann,"MPC mejor · TBR ≤ 6 %, confianza 80 % y escudo suelto",niño 2,deichmann,aerobic_low,1,ajuste,320101,84.2471,0.0,0.0,15.7529,6.8008,50.6361,8.0,40.0,4,2,0,50,0.76,0.9084,1.6803
+deichmann,MPC mejor · escudo suelto,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.9035,2.4742
