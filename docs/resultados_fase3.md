@@ -16,6 +16,18 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Calculadora inteligente ★ | 70.6 % | 3.5 % (4.7) | 0.38 % | 25.9 % | 2.4 | 0.3 | 3.3 | — | promedio | no |
 | MPC mejor | 67.2 % | 1.0 % (1.4) | 0.02 % | 31.8 % | 1.6 | 2.0 | 4.4 | -3.4 [-6.2; -0.5] | sí | sí |
 
+## Sensor con retardo de 20 min y ruido × 1,75
+
+90 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 | 62.6 % | 5.2 % (8.4) | 1.00 % | 32.3 % | 5.1 | 0.2 | 4.2 | -4.2 [-11.6; +1.2] | no | no |
+| Reglas 500/1500 | 62.5 % | 5.3 % (8.2) | 1.01 % | 32.1 % | 5.1 | 0.2 | 4.2 | -4.2 [-11.0; +1.2] | no | no |
+| Calculadora calibrada + stock | 67.4 % | 6.9 % (9.0) | 1.65 % | 25.7 % | 6.5 | 0.1 | 3.8 | +0.6 [-0.7; +2.5] | no | no |
+| Calculadora inteligente ★ | 66.8 % | 4.7 % (7.6) | 0.94 % | 28.5 % | 2.9 | 0.2 | 3.6 | — | no | no |
+| MPC mejor | 63.8 % | 2.4 % (3.1) | 0.32 % | 33.7 % | 2.2 | 2.0 | 4.9 | -3.0 [-6.8; +1.1] | sí | no |
+
 ## Tope de rescates al día
 
 90 días por estrategia.
