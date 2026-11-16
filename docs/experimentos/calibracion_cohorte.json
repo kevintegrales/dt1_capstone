@@ -167,6 +167,14 @@
   "cf": 222.3,
   "icr": 30.9
  },
+ "29|calibrada": {
+  "cf": 132.4,
+  "icr": 2.6
+ },
+ "29|inteligente|943b6b12b5": {
+  "cf": 132.4,
+  "icr": 3.3
+ },
  "2|calibrada": {
   "cf": 69.9,
   "icr": 9.7
@@ -175,6 +183,86 @@
   "cf": 69.9,
   "icr": 13.6
  },
+ "30|calibrada": {
+  "cf": 121.6,
+  "icr": 6.0
+ },
+ "30|inteligente|943b6b12b5": {
+  "cf": 86.9,
+  "icr": 8.4
+ },
+ "31|calibrada": {
+  "cf": 42.2,
+  "icr": 11.7
+ },
+ "31|inteligente|943b6b12b5": {
+  "cf": 30.1,
+  "icr": 16.7
+ },
+ "32|calibrada": {
+  "cf": 61.2,
+  "icr": 11.9
+ },
+ "32|inteligente|943b6b12b5": {
+  "cf": 171.3,
+  "icr": 23.8
+ },
+ "33|calibrada": {
+  "cf": 160.2,
+  "icr": 7.8
+ },
+ "33|inteligente|943b6b12b5": {
+  "cf": 160.2,
+  "icr": 15.6
+ },
+ "34|calibrada": {
+  "cf": 92.7,
+  "icr": 25.7
+ },
+ "34|inteligente|943b6b12b5": {
+  "cf": 259.5,
+  "icr": 51.5
+ },
+ "35|calibrada": {
+  "cf": 15.0,
+  "icr": 3.0
+ },
+ "35|inteligente|943b6b12b5": {
+  "cf": 15.0,
+  "icr": 3.0
+ },
+ "36|calibrada": {
+  "cf": 120.9,
+  "icr": 16.8
+ },
+ "36|inteligente|943b6b12b5": {
+  "cf": 60.5,
+  "icr": 16.8
+ },
+ "37|calibrada": {
+  "cf": 40.6,
+  "icr": 8.0
+ },
+ "37|inteligente|943b6b12b5": {
+  "cf": 81.1,
+  "icr": 11.3
+ },
+ "38|calibrada": {
+  "cf": 96.1,
+  "icr": 6.7
+ },
+ "38|inteligente|943b6b12b5": {
+  "cf": 48.1,
+  "icr": 9.5
+ },
+ "39|calibrada": {
+  "cf": 27.2,
+  "icr": 7.6
+ },
+ "39|inteligente|943b6b12b5": {
+  "cf": 27.2,
+  "icr": 15.1
+ },
  "3|calibrada": {
   "cf": 147.5,
   "icr": 10.2
@@ -182,6 +270,38 @@
  "3|inteligente|943b6b12b5": {
   "cf": 103.3,
   "icr": 14.3
+ },
+ "40|calibrada": {
+  "cf": 44.3,
+  "icr": 34.5
+ },
+ "40|inteligente|943b6b12b5": {
+  "cf": 88.7,
+  "icr": 34.5
+ },
+ "41|calibrada": {
+  "cf": 78.1,
+  "icr": 2.2
+ },
+ "41|inteligente|943b6b12b5": {
+  "cf": 19.5,
+  "icr": 3.8
+ },
+ "42|calibrada": {
+  "cf": 104.9,
+  "icr": 7.3
+ },
+ "42|inteligente|943b6b12b5": {
+  "cf": 104.9,
+  "icr": 10.4
+ },
+ "43|calibrada": {
+  "cf": 58.7,
+  "icr": 11.4
+ },
+ "43|inteligente|943b6b12b5": {
+  "cf": 58.7,
+  "icr": 16.3
  },
  "4|calibrada": {
   "cf": 170.6,
