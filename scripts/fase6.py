@@ -5,9 +5,11 @@ carbohidratos) y se reparten en tres perfiles: sedentario (sin ejercicio), moder
 y activo (ejercicio casi todos los días). Cada día tiene los efectos ocultos del mundo de prueba y no hay revisiones
 mientras la persona duerme. Resultados **simulados**.
 
-Uso:  python scripts/fase6.py [--pacientes 300] [--dias 3] [--procesos 4] [--reporte]
+Uso:  python scripts/fase6.py [--pacientes 96] [--dias 3] [--procesos 4] [--reporte]
 
-Costo: cada día de MPC toma cerca de 90 s de un núcleo. 300 pacientes × 3 días son unas 5,5 h con 4 núcleos. Se puede
+Costo: calibrar las calculadoras toma unos 13 min de un núcleo por paciente y cada día de MPC, cerca de 90 s. Con
+4 núcleos, 96 pacientes × 3 días son unas 7 h; 300 pacientes, unas 22 h. Los pacientes son los mismos al agrandar la
+cohorte (el paciente i no depende del total), así que se puede partir chico y seguir después. Se puede
 cortar y retomar: lo ya simulado queda en docs/experimentos/fase6/cohorte/runs.csv.
 """
 import argparse
@@ -64,7 +66,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pacientes", type=int, default=300)
+    ap.add_argument("--pacientes", type=int, default=96)
     ap.add_argument("--dias", type=int, default=3, help="días por paciente")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--reporte", action="store_true")
