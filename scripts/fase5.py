@@ -24,15 +24,24 @@ NAMES = ("Reglas 500/1800", "Reglas 500/1500", "Habitual (titulada)", "Calculado
          "Calculadora inteligente", "MPC mejor", "MPC final")
 
 
+EXTRA = {   # los dos cambios del MPC final por separado, para ver cuál pesa en este simulador
+    "MPC mejor · TBR ≤ 6 % por decisión": dict(cfg={"tbr70_max": 0.06}),
+    "MPC mejor · rescate fijo 15 g": dict(cfg={"alarm_fixed_rescue": True}),
+    "MPC mejor · rescate fijo 10 g": dict(cfg={"alarm_fixed_rescue": True}, calc={"rescue_grams": 10.0}),
+}
+ORDER = NAMES + tuple(EXTRA)
+
+
 def variants():
-    return [variant(n, world=QUIET) for n in NAMES]
+    return ([variant(n, world=QUIET) for n in NAMES]
+            + [variant(n, "MPC mejor", world=QUIET, **kw) for n, kw in EXTRA.items()])
 
 
 def report():
     table, n = bench.select(bench.load_runs(EXPERIMENT), "uva", EVAL)
     if not table:
         return
-    table = {name: table[name] for name in NAMES if name in table}
+    table = {name: table[name] for name in ORDER if name in table}
     calculators = [v.name for v in variants() if v.kind == "calc" and v.name in table]
     lines = ["# Fase 5: la versión final en UVA/Padova", "",
              "Generado por `scripts/fase5.py`. Resultados **simulados** en el simulador UVA/Padova (niños, adolescentes "
