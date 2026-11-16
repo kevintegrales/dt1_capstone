@@ -419,3 +419,7 @@ uva,MPC mejor,adulto 4 (UVA/Padova),adult,none,3,evaluacion,833003,94.3789,0.0,0
 uva,MPC final,adulto 4 (UVA/Padova),adult,none,3,evaluacion,833003,94.3095,0.0,0.0,5.6905,0.0,24.924,18.0,45.0,4,3,1,36,0.8889,0.8686,1.0586
 uva,MPC mejor,adulto 5 (UVA/Padova),adult,none,3,evaluacion,834003,91.8112,0.0,0.0,8.1888,0.0,17.3851,48.0,35.0,6,2,0,36,1.0,0.8738,1.537
 uva,MPC final,adulto 5 (UVA/Padova),adult,none,3,evaluacion,834003,91.8806,0.0,0.0,8.1194,0.0,18.7551,50.0,40.0,6,2,0,36,1.0,0.8674,1.4524
+uva,MPC mejor · rescate fijo 10 g,niño 1 (UVA/Padova),child,none,0,evaluacion,870000,86.3289,2.7065,0.2082,10.9646,2.2207,37.0446,7.0,40.0,4,3,1,37,0.9189,0.8698,1.4539
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 1 (UVA/Padova),child,none,0,evaluacion,870000,86.2595,2.5677,0.0,11.1728,2.2901,31.5048,7.0,55.0,5,3,1,37,0.8919,0.8995,1.3845
+uva,MPC mejor · rescate fijo 15 g,niño 1 (UVA/Padova),child,none,0,evaluacion,870000,87.6475,2.6371,0.2082,9.7155,0.0,30.2795,7.0,45.0,5,3,1,37,0.9189,0.8995,1.504
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 2 (UVA/Padova),child,none,0,evaluacion,871000,77.1686,0.0,0.0,22.8314,15.059,43.1608,13.0,75.0,6,5,3,39,0.6154,0.9204,1.4617
