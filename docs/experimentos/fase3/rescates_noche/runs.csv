@@ -979,3 +979,5 @@ deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,intervals,1,ajuste,340301,
 deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,intervals,1,ajuste,340301,74.7398,2.6371,0.0,22.6232,11.9362,49.4968,12.0,20.0,3,2,2,39,nan,0.0004,0.0008
 deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,1,ajuste,340301,76.1971,0.0,0.0,23.8029,11.1728,44.8966,10.0,30.0,4,3,1,38,0.8421,0.93,1.7513
 deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,intervals,1,ajuste,340301,75.9889,0.0,0.0,24.0111,13.1159,45.3154,10.0,30.0,4,3,1,38,0.8421,0.9656,1.838
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,intervals,1,ajuste,340301,75.1561,1.6655,0.0,23.1783,13.4629,48.4686,12.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,intervals,1,ajuste,340301,74.0458,0.0,0.0,25.9542,14.0874,44.2577,10.0,40.0,4,3,1,38,0.8421,0.9713,1.8273
