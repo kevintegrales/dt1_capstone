@@ -623,6 +623,26 @@
   "cf": 30.7,
   "icr": 17.1
  },
+ "80|calibrada": {
+  "cf": 88.7,
+  "icr": 8.8
+ },
+ "80|inteligente|943b6b12b5": {
+  "cf": 22.2,
+  "icr": 17.6
+ },
+ "81|calibrada": {
+  "cf": 82.5,
+  "icr": 8.2
+ },
+ "81|inteligente|943b6b12b5": {
+  "cf": 58.9,
+  "icr": 11.5
+ },
+ "82|inteligente|943b6b12b5": {
+  "cf": 256.0,
+  "icr": 35.6
+ },
  "8|calibrada": {
   "cf": 28.9,
   "icr": 11.5
