@@ -193,6 +193,11 @@ class MPCConfig:
     rescue_budget_gain: float = 2.0     # tope del horizonte = ganancia × rescates restantes × H / minutos restantes
     rescue_budget_bounds: tuple = (0.2, 2.0)  # límites del tope de rescates esperados por horizonte
     rescue_limit: float | None = None   # tope de rescates esperados en el horizonte (lo fija la estrategia)
+    # --- noche (fase 3: la persona duerme y nadie revisa entre la hora de dormir y la de despertar)
+    rescue_limit_night: float | None = None  # tope de rescates esperados en la decisión de la hora de dormir
+                                        # (despertar a la persona cuesta más que un rescate de día); None = el de día
+    bedtime_safety: tuple = ()          # cambios al escudo solo en la decisión de la hora de dormir, la última
+                                        # oportunidad de corregir: ((campo, valor), ...), p. ej. corregir desde 130
     alarm_cgm_max: float | None = None  # alarma predictiva solo si el CGM está bajo esto y bajando (None = siempre)
     alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
     alarm_fixed_rescue: bool = False    # en la alarma, el MPC solo elige entre esperar y el rescate de la regla

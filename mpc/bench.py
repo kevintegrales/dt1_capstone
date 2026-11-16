@@ -39,7 +39,7 @@ from t1dsim.sensor import SensorModel
 from t1dsim.test_world import TEST_SENSOR
 
 from .calibration import calibrate_calculator
-from .closed_loop import SESSION_TYPES, irregular_meals, make_day_plan, run_day
+from .closed_loop import BEDTIME_TOD, DAY_START_TOD, SESSION_TYPES, irregular_meals, make_day_plan, run_day
 from .config import MPCConfig, SafetyConfig
 from .presets import CALCULATORS, get_preset
 from .strategies import CalculatorStrategy, MPCStrategy
@@ -58,7 +58,7 @@ LOAD = {"rescates": 2.0, "inyecciones": 6.0, "colaciones": 3.0}
 KEYS = ("mundo", "variante", "paciente", "seed")
 FIELDS = ["mundo", "variante", "paciente", "grupo", "sesion", "dia", "semillas", "seed", "tir", "tbr70", "tbr54",
           "tar180", "tar250", "cv", "insulina", "carbs", "inyecciones", "ingestas", "rescates", "decisiones",
-          "certificadas", "seg_mediana", "seg_max"]
+          "certificadas", "seg_mediana", "seg_max", "rescates_noche"]   # rescates_noche: CSV nuevos (fase 3, noche)
 TEXT = ("mundo", "variante", "paciente", "grupo", "sesion", "semillas")
 
 
@@ -484,6 +484,8 @@ def _day_task(task):
             "tar180": m["tar180_pct"], "tar250": m["tar250_pct"], "cv": m["cv_pct"], "insulina": out.insulin_bolus,
             "carbs": out.carbs_extra, "inyecciones": out.injections, "ingestas": out.intakes,
             "rescates": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0),
+            "rescates_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0
+                                  and d["t"] > BEDTIME_TOD - DAY_START_TOD),
             "decisiones": len(out.decisions), "certificadas": float(np.mean(cert)) if cert else float("nan"),
             "seg_mediana": float(np.median(secs)), "seg_max": float(np.max(secs))}
 
@@ -502,7 +504,7 @@ def load_runs(experiment):
     for r in rows:
         for k in FIELDS:
             if k not in TEXT:
-                r[k] = float(r[k]) if r[k] != "" else float("nan")
+                r[k] = float(r[k]) if r.get(k) not in ("", None) else float("nan")   # columnas nuevas: nan
         r["seed"], r["dia"] = int(r["seed"]), int(r["dia"])
     return rows
 
@@ -511,8 +513,12 @@ def _append(experiment, row):
     path = runs_path(experiment)
     path.parent.mkdir(parents=True, exist_ok=True)
     new = not path.exists()
+    fields = FIELDS
+    if not new:   # un CSV anterior conserva sus columnas
+        with open(path, newline="", encoding="utf-8") as fh:
+            fields = next(csv.reader(fh), FIELDS)
     with open(path, "a", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
         if new:
             w.writeheader()
         w.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()})

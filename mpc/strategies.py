@@ -328,5 +328,12 @@ class MPCStrategy(BaseStrategy):
             changes["tbr70_max"] = self.tbr_limit(event.t)
         if cfg.rescue_budget is not None:
             changes["rescue_limit"] = self.rescue_limit(event.t, problem.horizon)
+        bedtime = event.kind == "bedtime"
+        if bedtime and cfg.rescue_limit_night is not None:   # un rescate de noche despierta a la persona
+            current = changes.get("rescue_limit", cfg.rescue_limit)
+            changes["rescue_limit"] = min(cfg.rescue_limit_night, current if current is not None else np.inf)
         self.controller.cfg = replace(cfg, **changes) if changes else cfg
+        # la hora de dormir es la última decisión hasta la mañana: su escudo puede ser otro
+        self.controller.safety = (replace(self.safety, **dict(cfg.bedtime_safety)) if bedtime and cfg.bedtime_safety
+                                  else self.safety)
         return self.controller.decide(event, problem, self.record)

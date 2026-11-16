@@ -70,6 +70,20 @@ def fixed_block():
     ]
 
 
+def night_mpc_block():
+    """El MPC final sabiendo que la hora de dormir es su última decisión hasta la mañana."""
+    final = "MPC final"
+    loose = {"min_correction_glucose": 130.0, "min_gap_correction": 90}
+    return calcs() + [
+        variant(final),
+        variant(f"{final} · última decisión con escudo suelto", final, cfg={"bedtime_safety": loose}),
+        variant(f"{final} · ≤ 0,3 rescates nocturnos esperados", final, cfg={"rescue_limit_night": 0.3}),
+        variant(f"{final} · ≤ 0,1 rescates nocturnos esperados", final, cfg={"rescue_limit_night": 0.1}),
+        variant(f"{final} · escudo suelto y ≤ 0,3 rescates nocturnos", final,
+                cfg={"bedtime_safety": loose, "rescue_limit_night": 0.3}),
+    ]
+
+
 def cap_block():
     out = calcs() + [variant(MPC)]
     for n in (0, 1, 3):                              # 2 es la calculadora inteligente de siempre
@@ -147,6 +161,7 @@ BLOCKS = {
     "sensor_peor": lambda: sensor_block({"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}),
     "rescates": rescue_block,
     "rescate_fijo": fixed_block,
+    "noche_mpc": night_mpc_block,
     "topes": cap_block,
     "horizonte": horizon_block,
     "comidas": meal_block,
@@ -160,7 +175,8 @@ TITLES = {
     "sensor_tau5": "Sensor con retardo de 5 min", "sensor_tau15": "Sensor con retardo de 15 min",
     "sensor_tau20": "Sensor con retardo de 20 min", "sensor_ruido_bajo": "Sensor con menos ruido (× 0,75)",
     "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
-    "rescates": "Tipos de rescate", "rescate_fijo": "Rescate de cantidad fija con límite de 6 %", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
+    "rescates": "Tipos de rescate", "rescate_fijo": "Rescate de cantidad fija con límite de 6 %",
+    "noche_mpc": "El MPC sabe que la hora de dormir es su última decisión", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",
     "candidatas": "Candidatas a versión final",
@@ -200,6 +216,13 @@ def report(seeds):
         title = TITLES[block] + (" · noche tranquila" if suffix else "")
         lines += [f"## {title}", "", f"{n} días por estrategia.", ""]
         lines += bench.markdown_table(table, calculators)[0] + [""]
+        night = {name: rs for name, rs in table.items() if any(r["rescates_noche"] == r["rescates_noche"] for r in rs)}
+        if night:   # rescates después de la hora de dormir: despiertan a la persona
+            lines += ["| Estrategia | Rescates nocturnos/día | Días con algún rescate nocturno |", "|---|---|---|"]
+            for name, rs in night.items():
+                vals = [r["rescates_noche"] for r in rs]
+                lines.append(f"| {name} | {sum(vals) / len(vals):.2f} | {100 * sum(v > 0 for v in vals) / len(vals):.0f} % |")
+            lines.append("")
     path = DOC if seeds == TUNE else DOC.with_name("resultados_fase3_evaluacion.md")
     path.write_text("\n".join(lines), encoding="utf-8")
     print(f"→ {path.relative_to(ROOT)}")
