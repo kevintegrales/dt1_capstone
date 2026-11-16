@@ -13,3 +13,9 @@ deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,0,ajuste,320000,8
 deichmann,Calculadora inteligente,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,36,nan,0.0004,0.0013,0
 deichmann,"MPC final · escudo suelto y ≤ 0,3 rescates nocturnos",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,0.9169,1.5192,1
 deichmann,MPC final,niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,0.933,1.4732,1
+deichmann,MPC final · última decisión con escudo suelto,niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,0.9061,1.5211,1
+deichmann,"MPC final · ≤ 0,3 rescates nocturnos esperados",niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,0.9208,1.6501,1
+deichmann,Reglas 500/1800,niño 3,deichmann,none,0,ajuste,330000,79.0423,0.0,0.0,20.9577,15.1284,58.2426,19.0,0.0,3,0,0,35,nan,0.0004,0.0008,0
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,0,ajuste,330000,79.0423,0.0,0.0,20.9577,15.1284,55.7555,20.0,15.0,3,1,0,35,nan,0.0003,0.0007,0
+deichmann,Reglas 500/1500,niño 3,deichmann,none,0,ajuste,330000,78.0708,0.0,0.0,21.9292,15.8223,60.1039,19.0,0.0,3,0,0,35,nan,0.0004,0.0006,0
+deichmann,Calculadora inteligente,niño 3,deichmann,none,0,ajuste,330000,67.245,0.0,0.0,32.755,19.3616,54.7024,13.0,0.0,3,0,0,35,nan,0.0003,0.0006,0
