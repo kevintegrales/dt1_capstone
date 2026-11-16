@@ -705,3 +705,7 @@ cohorte,Reglas 500/1800,v0043,moderado,aerobic_high,2,evaluacion,50043002,91.533
 cohorte,Calculadora inteligente,v0043,moderado,aerobic_high,2,evaluacion,50043002,88.4108,3.8168,1.8737,7.7724,0.0,28.1911,10.0,95.0,3,6,5,42,nan,0.0004,0.0006
 cohorte,MPC final,v0040,sedentario,none,2,evaluacion,50040002,45.8015,0.0,0.0,54.1985,31.5059,57.9618,14.0,75.0,6,5,3,39,0.7436,0.9496,1.6185
 cohorte,Reglas 500/1800,v0044,moderado,none,2,evaluacion,50044002,39.0701,0.0,0.0,60.9299,20.5413,38.2426,6.0,15.0,3,1,1,37,nan,0.0004,0.0007
+cohorte,Calculadora inteligente,v0044,moderado,none,2,evaluacion,50044002,63.4976,5.1353,0.0,31.3671,11.034,37.0038,10.0,15.0,3,1,1,37,nan,0.0004,0.0004
+cohorte,MPC final,v0041,sedentario,none,2,evaluacion,50041002,70.0902,0.0,0.0,29.9098,9.4379,40.6089,41.0,50.0,6,4,2,38,0.8421,0.9347,1.6395
+cohorte,Reglas 500/1800,v0045,moderado,aerobic_high,2,evaluacion,50045002,75.8501,2.4983,1.5267,21.6516,10.4788,53.8885,18.0,155.0,3,10,9,45,nan,0.0004,0.0123
+cohorte,Calculadora inteligente,v0045,moderado,aerobic_high,2,evaluacion,50045002,70.5066,2.0125,1.1103,27.4809,16.0999,56.5834,12.0,80.0,3,5,4,40,nan,0.0004,0.0005
