@@ -30,5 +30,21 @@
  "3|inteligente|943b6b12b5": {
   "cf": 103.3,
   "icr": 14.3
+ },
+ "4|calibrada": {
+  "cf": 170.6,
+  "icr": 47.4
+ },
+ "4|inteligente|943b6b12b5": {
+  "cf": 170.6,
+  "icr": 47.4
+ },
+ "5|calibrada": {
+  "cf": 10.9,
+  "icr": 4.3
+ },
+ "5|inteligente|943b6b12b5": {
+  "cf": 87.0,
+  "icr": 6.0
  }
 }
