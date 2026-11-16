@@ -37,3 +37,7 @@ deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.4976,
 deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,0,ajuste,320100,69.535,0.0,0.0,30.465,17.8348,56.6801,17.0,105.0,3,7,7,42,nan,0.0004,0.0017
 deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.3393,0.0,0.0,28.6607,13.3241,51.5806,9.0,15.0,4,1,1,36,nan,0.0004,0.0005
 deichmann,MPC mejor,HUPA-0027,deichmann,none,0,ajuste,360000,84.941,7.009,0.0,8.05,0.0,29.9086,39.0,60.0,5,4,2,36,0.6667,0.897,1.6321
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,0,ajuste,330100,64.1915,3.8862,2.7065,31.9223,16.0305,57.9187,25.0,80.0,3,5,4,40,nan,0.0004,0.0035
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,0,ajuste,330100,65.1631,4.1638,2.7759,30.6731,15.8223,59.1016,26.0,80.0,3,5,4,40,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,0,ajuste,330100,65.7876,0.2082,0.0,34.0042,18.3206,54.7503,15.0,30.0,3,2,2,38,nan,0.0004,0.0039
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,0,ajuste,330100,60.0278,0.0,0.0,39.9722,20.4025,55.5274,12.0,15.0,4,1,1,37,nan,0.0004,0.0006
