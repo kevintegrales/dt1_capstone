@@ -601,3 +601,8 @@ deichmann,MPC mejor · TBR ≤ 6 % por decisión · noche tranquila,niño 1,deic
 deichmann,MPC mejor · TBR ≤ 6 % por decisión · noche tranquila,niño 2,deichmann,intervals,0,ajuste,320300,77.4462,0.0,0.0,22.5538,11.1034,44.4352,9.0,70.0,4,4,2,38,0.8421,0.8856,2.0471
 deichmann,Calculadora inteligente · noche tranquila,niño 3,deichmann,intervals,0,ajuste,330300,71.6169,0.0,0.0,28.3831,14.2262,45.6479,14.0,20.0,3,1,0,37,nan,0.0004,0.0007
 deichmann,Calculadora inteligente · noche tranquila,niño 4,deichmann,intervals,0,ajuste,340300,77.932,3.4698,0.0,18.5982,9.5073,52.149,13.0,65.0,3,4,3,38,nan,0.0004,0.0139
+deichmann,MPC mejor · noche tranquila,niño 3,deichmann,intervals,0,ajuste,330300,68.7023,0.0,0.0,31.2977,12.8383,39.9757,17.0,75.0,3,4,2,39,0.6667,0.9519,1.6596
+deichmann,MPC mejor · TBR ≤ 6 % por decisión · noche tranquila,niño 3,deichmann,intervals,0,ajuste,330300,66.7592,0.0,0.0,33.2408,14.9202,43.4431,17.0,100.0,3,3,1,38,0.8421,0.9599,1.6206
+deichmann,MPC mejor · noche tranquila,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,39,0.6667,0.9565,1.7372
+deichmann,Calculadora inteligente · noche tranquila,niño 5,deichmann,intervals,0,ajuste,350300,70.1596,5.7599,3.331,24.0805,11.8668,70.6831,8.0,105.0,3,7,7,42,nan,0.0004,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % por decisión · noche tranquila,niño 4,deichmann,intervals,0,ajuste,340300,76.8217,1.5961,0.0,21.5822,13.7405,55.2153,11.0,60.0,3,5,3,38,0.7368,0.9173,1.7021
