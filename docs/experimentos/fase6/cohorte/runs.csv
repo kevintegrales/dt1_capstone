@@ -1,0 +1,13 @@
+mundo,variante,paciente,grupo,sesion,dia,semillas,seed,tir,tbr70,tbr54,tar180,tar250,cv,insulina,carbs,inyecciones,ingestas,rescates,decisiones,certificadas,seg_mediana,seg_max
+cohorte,Calculadora inteligente,v0000,sedentario,none,0,evaluacion,50000000,66.4816,0.0,0.0,33.5184,10.5482,32.6225,21.0,15.0,3,1,1,36,nan,0.0004,0.0084
+cohorte,Reglas 500/1800,v0001,sedentario,none,0,evaluacion,50001000,74.601,2.2207,0.0,23.1783,6.3845,43.0752,38.0,90.0,4,6,6,42,nan,0.0004,0.0024
+cohorte,Reglas 500/1800,v0000,sedentario,none,0,evaluacion,50000000,27.1339,0.0,0.0,72.8661,48.7856,33.1541,9.0,0.0,4,0,0,35,nan,0.0004,0.0007
+cohorte,Calculadora inteligente,v0001,sedentario,none,0,evaluacion,50001000,69.3963,0.0,0.0,30.6037,7.7724,37.5782,17.0,30.0,3,2,2,38,nan,0.0004,0.0025
+cohorte,Reglas 500/1800,v0002,sedentario,none,0,evaluacion,50002000,74.254,7.4254,4.5108,18.3206,9.5767,45.1298,36.0,135.0,3,9,8,38,nan,0.0004,0.0004
+cohorte,Calculadora inteligente,v0002,sedentario,none,0,evaluacion,50002000,64.6773,13.8099,0.0,21.5128,11.9362,50.099,24.0,30.0,3,2,2,35,nan,0.0004,0.0006
+cohorte,Reglas 500/1800,v0003,sedentario,none,0,evaluacion,50003000,67.8695,0.0,0.0,32.1305,22.415,59.2098,7.0,15.0,3,1,1,37,nan,0.0004,0.0124
+cohorte,Calculadora inteligente,v0003,sedentario,none,0,evaluacion,50003000,68.4941,2.1513,0.0,29.3546,17.5573,52.389,11.0,45.0,3,3,3,39,nan,0.0004,0.0005
+cohorte,MPC final,v0000,sedentario,none,0,evaluacion,50000000,67.6613,0.0,0.0,32.3387,13.5323,42.2625,24.0,35.0,5,3,1,37,0.5135,0.8584,1.6452
+cohorte,MPC final,v0001,sedentario,none,0,evaluacion,50001000,73.8376,0.0,0.0,26.1624,7.7724,41.4149,25.0,50.0,4,4,2,38,0.8947,0.9207,1.7717
+cohorte,MPC final,v0002,sedentario,none,0,evaluacion,50002000,78.1402,0.0,0.0,21.8598,13.0465,48.189,22.0,55.0,3,3,1,33,0.9394,0.8944,1.588
+cohorte,MPC final,v0003,sedentario,none,0,evaluacion,50003000,68.9799,0.0,0.0,31.0201,17.1409,49.0797,12.0,65.0,3,5,3,39,0.8974,0.6357,1.5569

@@ -1,0 +1,34 @@
+{
+ "0|calibrada": {
+  "cf": 48.2,
+  "icr": 4.8
+ },
+ "0|inteligente|943b6b12b5": {
+  "cf": 137.7,
+  "icr": 6.7
+ },
+ "1|calibrada": {
+  "cf": 11.5,
+  "icr": 8.9
+ },
+ "1|inteligente|943b6b12b5": {
+  "cf": 23.0,
+  "icr": 12.8
+ },
+ "2|calibrada": {
+  "cf": 69.9,
+  "icr": 9.7
+ },
+ "2|inteligente|943b6b12b5": {
+  "cf": 69.9,
+  "icr": 13.6
+ },
+ "3|calibrada": {
+  "cf": 147.5,
+  "icr": 10.2
+ },
+ "3|inteligente|943b6b12b5": {
+  "cf": 103.3,
+  "icr": 14.3
+ }
+}
