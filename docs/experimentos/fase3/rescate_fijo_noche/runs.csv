@@ -1983,3 +1983,891 @@ deichmann,Reglas 500/1800,niño 1,deichmann,none,0,evaluacion,510000,52.2554,0.0
 deichmann,Reglas 500/1500,niño 1,deichmann,none,0,evaluacion,510000,52.2554,0.0,0.0,47.7446,28.6607,62.0897,22.0,30.0,3,2,2,36,nan,0.0003,0.0004
 deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,0,evaluacion,510000,61.4157,0.0,0.0,38.5843,21.7904,56.6541,31.0,45.0,3,3,2,36,nan,0.0004,0.0005
 deichmann,Calculadora inteligente,niño 1,deichmann,none,0,evaluacion,510000,61.0687,0.0,0.0,38.9313,21.8598,57.6336,31.0,45.0,3,3,2,37,nan,0.0004,0.0007
+deichmann,MPC mejor,niño 1,deichmann,none,0,evaluacion,510000,63.6364,0.0,0.0,36.3636,27.6891,68.6973,27.0,75.0,3,4,2,37,0.5135,0.8878,1.3931
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,none,0,evaluacion,510000,54.5455,0.0,0.0,45.4545,27.9667,66.8217,27.0,85.0,3,4,2,37,0.5405,0.8961,1.4131
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,none,0,evaluacion,510000,59.9584,0.0,0.0,40.0416,29.7016,69.2811,25.0,80.0,4,4,2,37,0.5135,0.9075,1.546
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,0,evaluacion,510000,64.1221,0.0,0.0,35.8779,27.5503,70.3823,28.0,80.0,3,4,2,37,0.5135,0.9024,1.3834
+deichmann,Reglas 500/1800,niño 2,deichmann,none,0,evaluacion,520000,81.3324,3.6086,0.0,15.059,2.5677,36.8874,25.0,120.0,3,8,8,42,nan,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 2,deichmann,none,0,evaluacion,520000,81.6794,3.6086,0.0,14.712,2.5677,37.7724,26.0,120.0,3,8,8,42,nan,0.0004,0.0011
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,0,evaluacion,520000,85.8432,3.6086,0.0,10.5482,2.5677,35.9852,23.0,75.0,3,5,5,40,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,none,0,evaluacion,520000,75.3643,2.7759,0.0,21.8598,4.1638,38.7055,12.0,30.0,3,2,2,36,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,0,evaluacion,510000,62.2484,0.0,0.0,37.7516,28.2443,69.5162,27.0,80.0,3,4,2,37,0.5135,0.8799,1.5045
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,0,evaluacion,510000,54.4761,0.0,0.0,45.5239,27.8279,69.5782,28.0,90.0,3,4,2,37,0.5135,0.8916,1.5168
+deichmann,MPC mejor,niño 2,deichmann,none,0,evaluacion,520000,75.4337,1.8043,0.0,22.762,5.5517,40.6905,16.0,65.0,5,3,1,36,0.6389,0.8726,1.6003
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,none,0,evaluacion,520000,76.1277,2.2207,0.0,21.6516,4.372,38.0858,13.0,45.0,4,4,2,37,0.6486,0.8965,1.5884
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,0,evaluacion,520000,78.4872,0.0,0.0,21.5128,5.2741,35.0692,15.0,95.0,3,4,2,37,0.8108,0.9016,1.5697
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,none,0,evaluacion,520000,75.9889,2.0819,0.0,21.9292,5.5517,39.9764,14.0,50.0,3,4,2,37,0.6216,0.9129,1.6105
+deichmann,Reglas 500/1800,niño 3,deichmann,none,0,evaluacion,530000,81.6794,0.0,0.0,18.3206,4.5802,37.9273,25.0,30.0,3,2,2,38,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,none,0,evaluacion,530000,81.6794,0.0,0.0,18.3206,4.5802,37.9273,25.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,0,evaluacion,530000,81.6794,0.0,0.0,18.3206,4.5802,37.9273,25.0,30.0,3,2,2,38,nan,0.0002,0.0123
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,0,evaluacion,520000,79.8751,1.1797,0.0,18.9452,3.9556,35.6784,15.0,60.0,3,5,3,38,0.6316,0.8999,1.5859
+deichmann,Calculadora inteligente,niño 3,deichmann,none,0,evaluacion,530000,75.5725,0.0,0.0,24.4275,8.6745,41.8999,18.0,0.0,3,0,0,36,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,0,evaluacion,520000,77.0298,0.9715,0.0,21.9986,5.2741,38.6205,15.0,60.0,4,4,2,38,0.7105,0.8887,1.6081
+deichmann,MPC mejor,niño 3,deichmann,none,0,evaluacion,530000,71.6863,0.0,0.0,28.3137,11.9362,43.645,19.0,40.0,4,2,0,36,0.8056,0.8994,1.4847
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,none,0,evaluacion,530000,71.27,0.0,0.0,28.73,12.2831,41.102,19.0,40.0,5,2,0,36,0.8056,0.8889,1.5475
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,none,0,evaluacion,530000,71.6863,0.0,0.0,28.3137,11.9362,43.645,19.0,40.0,4,2,0,36,0.8056,0.874,1.5697
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,0,evaluacion,530000,76.4053,0.0,0.0,23.5947,7.8418,44.2032,21.0,25.0,4,2,0,36,0.7222,0.8932,1.466
+deichmann,Reglas 500/1800,niño 4,deichmann,none,0,evaluacion,540000,63.6364,0.0694,0.0,36.2942,25.2602,58.0932,9.0,30.0,3,2,2,37,nan,0.0004,0.0008
+deichmann,Reglas 500/1500,niño 4,deichmann,none,0,evaluacion,540000,63.6364,0.0694,0.0,36.2942,25.2602,58.0932,9.0,30.0,3,2,2,37,nan,0.0003,0.0009
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,0,evaluacion,540000,68.9105,0.694,0.0,30.3956,16.3775,52.77,15.0,45.0,3,3,3,39,nan,0.0004,0.0008
+deichmann,Calculadora inteligente,niño 4,deichmann,none,0,evaluacion,540000,63.4282,0.0,0.0,36.5718,26.0236,55.3221,8.0,30.0,3,2,2,38,nan,0.0004,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,0,evaluacion,530000,76.4053,0.0,0.0,23.5947,7.8418,44.2032,21.0,25.0,4,2,0,36,0.6944,0.9079,1.5532
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,0,evaluacion,530000,76.4053,0.0,0.0,23.5947,7.8418,44.2032,21.0,25.0,4,2,0,36,0.7222,0.9026,1.4811
+deichmann,MPC mejor,niño 4,deichmann,none,0,evaluacion,540000,64.1221,2.1513,0.0,33.7266,20.4025,52.9483,14.0,65.0,4,4,2,38,0.8421,0.8795,1.5905
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,none,0,evaluacion,540000,69.0493,2.4289,0.0,28.5219,20.1249,59.4068,14.0,40.0,4,4,2,38,0.7895,0.8755,1.4884
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,none,0,evaluacion,540000,69.1187,2.2207,0.0,28.6607,20.4025,56.5914,14.0,50.0,4,4,2,38,0.8158,0.8698,1.4718
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,0,evaluacion,540000,71.8251,0.9022,0.0,27.2727,18.5288,53.9812,15.0,45.0,5,4,2,37,0.8649,0.8954,1.5224
+deichmann,Reglas 500/1800,niño 5,deichmann,none,0,evaluacion,550000,82.7203,0.0,0.0,17.2797,4.372,36.6343,9.0,60.0,3,4,4,39,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 5,deichmann,none,0,evaluacion,550000,82.7203,0.0,0.0,17.2797,4.372,36.6343,9.0,60.0,3,4,4,39,nan,0.0003,0.0009
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,0,evaluacion,550000,82.7203,0.0,0.0,17.2797,4.372,36.6343,9.0,60.0,3,4,4,39,nan,0.0003,0.0012
+deichmann,Calculadora inteligente,niño 5,deichmann,none,0,evaluacion,550000,74.3928,0.0,0.0,25.6072,5.6211,41.8545,6.0,30.0,3,2,2,37,nan,0.0003,0.0055
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,0,evaluacion,540000,71.5475,0.9715,0.0,27.4809,18.39,50.6644,15.0,50.0,5,5,3,39,0.8205,0.9119,1.498
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,0,evaluacion,540000,71.6169,0.8328,0.0,27.5503,18.737,53.305,15.0,50.0,5,4,2,37,0.8649,0.9094,1.608
+deichmann,MPC mejor,niño 5,deichmann,none,0,evaluacion,550000,72.9355,0.0,0.0,27.0645,3.4698,36.8323,5.0,30.0,4,3,1,36,0.8333,0.8628,2.8584
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,0,evaluacion,550000,74.1152,0.6246,0.0,25.2602,6.4539,44.2285,7.0,55.0,5,3,1,36,0.8611,0.8532,1.495
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,none,0,evaluacion,550000,72.9355,0.0,0.0,27.0645,3.4698,36.8323,5.0,30.0,4,3,1,36,0.8333,0.8867,2.7943
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,none,0,evaluacion,550000,67.245,0.0,0.0,32.755,3.4698,37.0367,5.0,35.0,4,3,1,36,0.8333,0.8676,2.7821
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,0,evaluacion,560000,52.6024,0.0,0.0,47.3976,12.0749,31.3269,15.0,0.0,5,0,0,35,nan,0.0004,0.0004
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,0,evaluacion,560000,54.1291,0.0,0.0,45.8709,10.9646,30.4137,16.0,0.0,5,0,0,35,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,0,evaluacion,560000,85.4962,1.8737,0.0,12.6301,0.0,30.0581,58.0,60.0,3,4,4,38,nan,0.0004,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,0,evaluacion,560000,76.5441,5.1353,0.0,18.3206,0.0,32.5997,44.0,30.0,3,2,2,37,nan,0.0003,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,0,evaluacion,550000,74.0458,0.694,0.0,25.2602,6.4539,43.5601,7.0,60.0,5,4,2,37,0.8649,0.8684,1.5761
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,0,evaluacion,550000,74.1152,0.6246,0.0,25.2602,6.4539,44.2285,7.0,55.0,5,3,1,36,0.8611,0.8937,1.4256
+deichmann,MPC mejor,HUPA-0027,deichmann,none,0,evaluacion,560000,61.6933,2.6371,0.0,35.6697,7.356,33.6666,46.0,85.0,5,4,2,37,0.6757,0.8713,2.1699
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,none,0,evaluacion,560000,75.9889,2.6371,0.0,21.374,5.4823,33.964,45.0,50.0,5,5,3,38,0.6316,0.8994,2.2798
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,none,0,evaluacion,560000,70.229,2.7065,0.0,27.0645,5.7599,33.1985,46.0,65.0,5,5,3,38,0.6579,0.8922,2.2945
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,0,evaluacion,560000,66.3428,2.0125,0.0,31.6447,1.5267,30.4261,49.0,80.0,6,4,2,37,0.7568,0.872,1.849
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,0,evaluacion,510100,52.533,1.0409,0.0,46.4261,33.8654,65.0915,15.0,45.0,4,3,3,40,nan,0.0003,0.0124
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,0,evaluacion,510100,52.3248,1.0409,0.0,46.6343,34.4205,67.4345,16.0,60.0,4,4,4,41,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,0,evaluacion,510100,57.2519,0.0,0.0,42.7481,31.2283,63.7583,13.0,30.0,3,2,2,39,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,0,evaluacion,510100,55.9334,0.0,0.0,44.0666,31.2977,63.9998,13.0,30.0,3,2,2,39,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,0,evaluacion,560000,77.6544,3.1922,0.0,19.1534,0.0,29.1891,48.0,50.0,6,5,3,38,0.6579,0.941,1.6766
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,0,evaluacion,560000,73.56,2.0125,0.0,24.4275,0.0,28.5123,49.0,65.0,6,5,3,38,0.7632,0.8787,1.7376
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,0,evaluacion,510100,47.814,0.0,0.0,52.186,37.1964,54.873,17.0,65.0,4,3,1,38,0.7632,0.9959,1.9407
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_low,0,evaluacion,510100,65.1631,0.0,0.0,34.8369,26.5788,66.2441,17.0,30.0,4,3,1,38,0.7632,0.9547,1.7146
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_low,0,evaluacion,510100,65.4407,0.0,0.0,34.5593,26.5788,63.64,17.0,35.0,4,3,1,38,0.7632,0.9481,1.8913
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,0,evaluacion,510100,51.839,0.4164,0.0,47.7446,33.796,57.4823,19.0,65.0,4,3,1,38,0.7368,0.9087,1.791
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,0,evaluacion,520100,76.1971,13.1159,3.9556,10.687,1.5961,40.6923,24.0,255.0,3,17,17,53,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,0,evaluacion,520100,75.3643,14.5038,4.0944,10.1319,1.0409,40.6505,25.0,255.0,3,17,17,51,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,0,evaluacion,520100,75.6419,11.9362,1.2491,12.4219,3.2616,42.1318,18.0,225.0,3,15,15,52,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,0,evaluacion,520100,73.6988,10.687,0.0,15.6142,4.8577,54.8405,8.0,105.0,3,7,5,42,nan,0.0003,0.0025
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,0,evaluacion,510100,66.4122,0.5552,0.0,33.0326,25.399,68.3949,19.0,30.0,4,3,1,38,0.7105,0.9627,2.2026
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,0,evaluacion,510100,65.0937,0.4858,0.0,34.4205,25.9542,67.3612,19.0,35.0,4,3,1,38,0.7368,0.9616,2.0044
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,0,evaluacion,520100,63.8446,12.3525,0.0,23.8029,8.7439,56.2456,6.0,140.0,2,5,3,40,0.275,0.9613,2.5386
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_low,0,evaluacion,520100,73.907,7.4254,0.0,18.6676,4.1638,47.8389,5.0,90.0,2,9,7,44,0.2727,0.8983,2.3269
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_low,0,evaluacion,520100,68.5635,12.3525,0.0,19.084,6.7314,51.8019,6.0,95.0,2,7,5,41,0.2439,0.926,2.2134
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,0,evaluacion,520100,71.4087,6.1763,0.0,22.415,6.4539,54.2233,6.0,150.0,2,6,4,41,0.3659,0.911,2.2573
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,0,evaluacion,530100,74.948,1.8737,0.0,23.1783,14.5038,57.1044,14.0,45.0,3,3,3,39,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,0,evaluacion,530100,75.3643,1.9431,0.0,22.6926,14.018,55.7995,15.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,0,evaluacion,530100,74.601,0.0,0.0,25.399,16.6551,61.131,11.0,30.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,0,evaluacion,530100,72.5885,0.0,0.0,27.4115,18.4594,59.6452,9.0,30.0,3,2,2,38,nan,0.0004,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,0,evaluacion,520100,68.9105,12.2137,0.0,18.8758,3.8862,48.947,6.0,90.0,2,9,7,44,0.2955,0.8704,2.1801
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,0,evaluacion,520100,75.1561,6.5926,0.0,18.2512,4.4414,48.1531,6.0,105.0,2,7,5,41,0.3171,0.9278,2.2326
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,0,evaluacion,530100,75.3643,0.0,0.0,24.6357,13.1159,59.0395,12.0,40.0,6,3,1,37,0.8378,0.9279,1.4602
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_low,0,evaluacion,530100,75.3643,0.0,0.0,24.6357,13.1159,61.6539,12.0,30.0,6,3,1,37,0.8108,0.9875,1.7441
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_low,0,evaluacion,530100,75.3643,0.0,0.0,24.6357,13.1159,60.2442,12.0,35.0,6,3,1,37,0.8108,0.9383,1.7824
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,0,evaluacion,540100,63.7058,3.6086,0.0,32.6856,18.1818,56.1113,15.0,80.0,3,5,4,40,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,0,evaluacion,530100,76.2665,0.694,0.0,23.0396,12.9077,60.0023,14.0,40.0,5,3,1,37,0.8649,0.9565,1.7288
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,0,evaluacion,540100,63.7058,3.6086,0.0,32.6856,18.1818,56.1113,15.0,80.0,3,5,4,40,nan,0.0004,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,0,evaluacion,540100,70.7842,4.7883,0.4858,24.4275,13.7405,52.0839,27.0,150.0,3,10,10,45,nan,0.0004,0.0014
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,0,evaluacion,540100,69.7432,3.8168,0.0,26.44,19.2922,60.136,13.0,35.0,3,2,1,37,nan,0.0004,0.0035
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,0,evaluacion,530100,76.2665,0.694,0.0,23.0396,12.9077,61.4051,14.0,35.0,5,3,1,37,0.8108,0.9881,1.8561
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,0,evaluacion,530100,76.2665,0.694,0.0,23.0396,12.9077,60.0023,14.0,40.0,5,3,1,37,0.8649,0.9659,1.6674
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,0,evaluacion,540100,69.6044,4.2332,0.0,26.1624,19.3616,61.4898,12.0,20.0,3,2,0,36,0.6944,0.974,1.8451
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_low,0,evaluacion,540100,69.6044,4.2332,0.0,26.1624,19.3616,61.4898,12.0,20.0,3,2,0,36,0.6944,0.9715,1.5436
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_low,0,evaluacion,540100,69.6044,4.2332,0.0,26.1624,19.3616,61.4898,12.0,20.0,3,2,0,36,0.6944,0.955,1.8462
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,0,evaluacion,540100,71.6169,2.8452,0.0,25.5378,18.8064,59.8248,13.0,30.0,3,3,1,36,0.7222,0.9035,1.9229
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,0,evaluacion,550100,79.2505,1.5267,0.0,19.2228,9.6461,48.4908,9.0,60.0,3,4,3,39,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,0,evaluacion,550100,79.2505,1.5267,0.0,19.2228,9.6461,48.4908,9.0,60.0,3,4,3,39,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,0,evaluacion,550100,67.7307,11.381,0.0,20.8883,9.4379,55.0348,9.0,45.0,4,3,3,40,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,0,evaluacion,550100,75.0867,1.8043,0.0,23.109,11.5198,58.6174,6.0,15.0,3,1,1,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,0,evaluacion,540100,67.1062,6.8702,0.0,26.0236,19.5003,68.6641,14.0,55.0,3,2,0,36,0.6111,0.9468,2.3669
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,0,evaluacion,540100,71.6169,2.7759,0.0,25.6072,18.8758,58.9505,13.0,35.0,3,3,1,36,0.7222,0.9627,2.0696
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.4595,0.8883,2.0934
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.4595,0.8978,2.2139
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.6486,0.8977,2.1245
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.4595,0.9121,2.1422
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,72.3803,0.0,0.0,27.6197,8.05,29.0076,8.0,20.0,4,1,0,36,nan,0.0003,0.0013
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,72.3803,0.0,0.0,27.6197,8.05,29.0076,8.0,20.0,4,1,0,36,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,83.9001,5.4129,0.0,10.687,1.8737,28.3533,27.0,50.0,3,3,2,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,85.982,0.0,0.0,14.018,1.7349,33.8134,18.0,25.0,3,2,1,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.6486,0.9302,2.0666
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,0,evaluacion,550100,58.9868,0.0,0.0,41.0132,28.2443,78.3448,2.0,60.0,2,2,0,37,0.6486,0.9052,2.2182
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,87.2311,0.0,0.0,12.7689,1.3185,33.3499,22.0,35.0,4,3,1,37,0.6486,0.9235,1.7192
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,87.2311,0.0,0.0,12.7689,1.3185,33.2344,22.0,30.0,4,3,1,37,0.5405,0.9319,1.7358
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,87.2311,0.0,0.0,12.7689,1.3185,33.3499,22.0,35.0,4,3,1,37,0.6486,0.9589,1.8072
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,89.5906,0.0,0.0,10.4094,0.0,33.8309,24.0,30.0,3,3,1,38,0.6842,0.9385,1.7897
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,0,evaluacion,510200,41.152,2.9146,1.8043,55.9334,41.6378,58.4295,18.0,30.0,3,2,2,38,nan,0.0004,0.0004
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,0,evaluacion,510200,41.152,2.9146,1.8043,55.9334,41.6378,58.4295,18.0,30.0,3,2,2,38,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,0,evaluacion,510200,39.3477,7.8418,1.8043,52.8105,43.6502,60.6703,26.0,75.0,3,5,5,41,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,0,evaluacion,510200,55.2394,9.4379,2.7065,35.3227,27.2033,71.0941,26.0,45.0,3,3,3,39,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,89.2436,0.0,0.0,10.7564,0.0,33.6273,24.0,30.0,4,3,1,37,0.6486,0.9682,1.7214
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,0,evaluacion,560100,89.5906,0.0,0.0,10.4094,0.0,34.3499,24.0,35.0,3,3,1,37,0.6757,0.9558,1.582
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,0,evaluacion,510200,41.0132,6.8702,0.0,52.1166,40.6662,66.1938,24.0,95.0,5,5,3,39,0.5897,0.9115,2.224
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_high,0,evaluacion,510200,55.4476,1.5267,0.0,43.0257,30.0486,69.5223,20.0,45.0,4,4,2,38,0.5789,0.8964,1.6241
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,0,evaluacion,510200,45.3158,2.3595,0.0,52.3248,41.9153,79.7542,26.0,120.0,5,6,4,40,0.65,0.872,1.6283
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_high,0,evaluacion,510200,55.517,4.8577,1.5961,39.6253,28.5219,68.231,24.0,65.0,5,5,3,40,0.55,0.9223,2.0946
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,0,evaluacion,520200,74.5316,18.1124,6.8008,7.356,1.1103,43.3707,23.0,225.0,3,15,14,47,nan,0.0004,0.0004
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,0,evaluacion,520200,74.5316,18.1124,6.8008,7.356,1.1103,43.3707,23.0,225.0,3,15,14,47,nan,0.0004,0.0124
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,0,evaluacion,520200,72.5191,20.8189,7.1478,6.662,0.0,40.9576,23.0,210.0,3,14,14,47,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,0,evaluacion,520200,69.882,16.7939,7.1478,13.3241,1.0409,43.9779,12.0,120.0,3,8,8,41,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,0,evaluacion,510200,43.0951,5.5517,0.0,51.3532,37.8904,65.3685,23.0,60.0,5,6,4,39,0.5897,0.878,1.5876
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,0,evaluacion,510200,41.499,5.8987,0.0,52.6024,41.499,63.7535,23.0,65.0,5,5,3,38,0.6316,0.906,2.0383
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,0,evaluacion,520200,65.6489,5.2047,0.9022,29.1464,15.9611,58.5855,0.0,135.0,0,4,2,38,0.2368,0.9202,2.5431
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_high,0,evaluacion,520200,65.1631,7.1478,1.5961,27.6891,16.3081,64.2734,1.0,110.0,1,7,5,40,0.2,0.9148,2.5392
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_high,0,evaluacion,520200,66.2734,6.1069,1.2491,27.6197,15.8917,61.5494,0.0,105.0,0,5,3,39,0.2051,0.9286,2.4647
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,0,evaluacion,520200,66.6204,5.2047,0.9022,28.1749,15.9611,59.5437,0.0,125.0,0,4,2,38,0.2632,0.9204,2.7083
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,0,evaluacion,530200,65.7183,8.2582,2.0819,26.0236,8.6745,45.1983,21.0,75.0,5,5,5,42,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,0,evaluacion,530200,65.1631,9.1603,2.3595,25.6766,8.4663,45.4627,22.0,75.0,5,5,5,42,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,0,evaluacion,530200,64.8161,4.8577,2.0819,30.3262,8.6745,42.9705,22.0,90.0,5,6,6,43,nan,0.0005,0.0008
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,0,evaluacion,530200,62.5954,6.8702,1.8737,30.5344,14.5038,51.2355,16.0,45.0,6,3,3,40,nan,0.0005,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,0,evaluacion,520200,65.1631,7.1478,1.5961,27.6891,16.3081,64.2734,1.0,110.0,1,7,5,40,0.2,0.9044,2.4999
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,0,evaluacion,520200,66.2734,6.1069,1.2491,27.6197,15.8917,61.5494,0.0,105.0,0,5,3,39,0.2051,0.9443,2.6679
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,0,evaluacion,530200,63.6364,0.0,0.0,36.3636,16.7939,43.2644,14.0,80.0,6,4,2,39,0.6667,0.9363,2.7342
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_high,0,evaluacion,530200,64.2609,6.2457,0.0,29.4934,17.2103,55.4405,14.0,30.0,5,3,1,37,0.5135,0.905,2.7702
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_high,0,evaluacion,530200,68.2859,0.0,0.0,31.7141,17.8348,53.105,13.0,35.0,5,3,1,38,0.5789,0.9164,2.4143
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,0,evaluacion,530200,65.3019,0.9715,0.0,33.7266,17.2797,46.4537,16.0,85.0,6,4,2,38,0.6053,0.9489,2.4737
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,0,evaluacion,540200,59.1256,0.0,0.0,40.8744,30.3262,61.1361,10.0,15.0,4,1,1,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,0,evaluacion,540200,59.1256,0.0,0.0,40.8744,30.2568,60.7354,10.0,15.0,4,1,1,38,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,0,evaluacion,540200,64.3997,0.8328,0.0,34.7675,20.6107,48.5193,17.0,50.0,3,3,2,39,nan,0.0003,0.0007
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,0,evaluacion,540200,58.4316,0.0,0.0,41.5684,30.7425,60.6076,9.0,15.0,4,1,1,38,nan,0.0003,0.0023
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,0,evaluacion,530200,66.7592,1.9431,0.0,31.2977,19.7085,55.3437,16.0,60.0,5,4,2,38,0.5,0.9019,2.7851
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,0,evaluacion,530200,66.1346,2.9146,0.0,30.9507,18.39,54.6934,15.0,45.0,5,3,1,37,0.5135,0.9324,2.4234
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,0,evaluacion,540200,68.5635,0.0,0.0,31.4365,23.5253,59.7734,12.0,20.0,4,2,0,37,0.7027,0.9438,1.6351
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_high,0,evaluacion,540200,68.5635,0.0,0.0,31.4365,23.5253,59.7734,12.0,20.0,4,2,0,37,0.7027,0.9328,1.6656
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,0,evaluacion,540200,65.0243,2.3595,0.0,32.6162,24.7745,62.0722,13.0,55.0,4,2,0,37,0.7297,0.9789,1.629
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_high,0,evaluacion,540200,68.5635,0.0,0.0,31.4365,23.5253,59.7734,12.0,20.0,4,2,0,37,0.7027,0.9601,1.8607
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,0,evaluacion,550200,73.1437,6.1069,2.7759,20.7495,6.4539,44.5518,8.0,120.0,3,8,8,42,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,0,evaluacion,550200,77.932,4.2332,2.7759,17.8348,7.9806,44.3281,7.0,105.0,3,7,7,41,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,0,evaluacion,550200,68.4941,5.8293,2.7759,25.6766,8.6051,45.6885,8.0,135.0,3,9,9,42,nan,0.0003,0.0125
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,0,evaluacion,550200,76.1971,4.8577,3.2616,18.9452,10.687,53.5363,5.0,60.0,3,4,4,38,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,0,evaluacion,540200,64.4691,0.0,0.0,35.5309,25.6766,66.3021,12.0,60.0,4,3,1,38,0.7368,0.9328,1.6708
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,0,evaluacion,540200,65.0243,2.3595,0.0,32.6162,24.7745,62.0722,13.0,55.0,4,2,0,37,0.7297,0.9509,1.6498
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,0,evaluacion,550200,61.1381,0.4858,0.0,38.3761,21.5128,72.7122,3.0,130.0,3,5,3,38,0.3947,0.918,1.9891
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_high,0,evaluacion,550200,59.8196,2.5677,0.0,37.6128,24.2887,80.4261,2.0,70.0,2,3,1,39,0.5897,0.8754,1.9974
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_high,0,evaluacion,550200,60.7911,1.5267,0.0,37.6822,24.3581,79.2666,2.0,75.0,2,3,1,38,0.6053,0.8975,2.0177
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,0,evaluacion,550200,66.898,0.0,0.0,33.102,18.737,64.8579,3.0,100.0,3,5,3,38,0.5,0.9312,1.9964
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,66.8286,0.0,0.0,33.1714,16.2387,57.6937,16.0,0.0,4,0,0,37,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,67.1756,0.0,0.0,32.8244,16.0999,57.6952,16.0,0.0,4,0,0,37,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,80.569,1.1103,0.0,18.3206,2.5677,31.7004,52.0,80.0,3,5,4,41,nan,0.0003,0.0007
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,84.3858,0.7634,0.0,14.8508,6.5926,36.4604,41.0,50.0,3,3,2,39,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,0,evaluacion,550200,66.898,0.0,0.0,33.102,18.737,63.1799,3.0,105.0,3,5,3,38,0.5,0.8675,2.1451
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,0,evaluacion,550200,65.3019,1.6655,0.0,33.0326,21.3046,72.2767,3.0,95.0,3,6,4,38,0.3947,0.8928,2.314
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,64.2609,0.0,0.0,35.7391,11.381,47.3576,30.0,40.0,5,3,1,38,0.8684,0.8899,2.5873
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,71.4087,0.0,0.0,28.5913,11.381,48.6164,30.0,30.0,5,3,1,38,0.7895,0.9045,2.6565
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,78.0708,0.0,0.0,21.9292,9.4379,44.9281,35.0,40.0,6,3,1,38,0.7368,0.9172,1.9305
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,71.4087,0.0,0.0,28.5913,11.381,47.8166,30.0,35.0,5,3,1,38,0.8421,0.9465,2.7175
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,0,evaluacion,510300,32.408,0.0,0.0,67.592,49.7571,51.2131,19.0,15.0,5,1,1,37,nan,0.0004,0.0005
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,0,evaluacion,510300,34.2817,0.0,0.0,65.7183,48.9244,53.2451,19.0,15.0,5,1,1,37,nan,0.0004,0.0011
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,0,evaluacion,510300,43.6502,0.0,0.0,56.3498,40.805,54.636,21.0,0.0,4,0,0,36,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,0,evaluacion,510300,43.3033,0.0,0.0,56.6967,43.0951,57.089,23.0,15.0,4,1,1,37,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,78.0708,0.0,0.0,21.9292,9.4379,45.8256,35.0,35.0,6,3,1,38,0.7105,0.9597,2.0905
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,0,evaluacion,560200,78.0708,0.0,0.0,21.9292,9.4379,44.9281,35.0,40.0,6,3,1,38,0.7368,0.9578,1.7409
+deichmann,MPC mejor,niño 1,deichmann,intervals,0,evaluacion,510300,39.4865,0.0,0.0,60.5135,36.8494,54.095,28.0,45.0,5,3,1,37,0.5946,0.9598,3.1175
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,intervals,0,evaluacion,510300,48.6468,0.0,0.0,51.3532,37.3352,55.0117,29.0,30.0,4,3,1,37,0.6757,0.971,2.1642
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,intervals,0,evaluacion,510300,44.9688,0.0,0.0,55.0312,36.8494,56.8184,28.0,40.0,5,3,1,37,0.5676,0.9805,3.2302
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,0,evaluacion,510300,35.0451,0.0,0.0,64.9549,42.9563,49.7783,30.0,50.0,4,3,1,37,0.8108,0.9407,2.0719
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,0,evaluacion,520300,84.3164,0.0,0.0,15.6836,3.6086,32.6059,16.0,45.0,3,3,3,39,nan,0.0003,0.0007
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,0,evaluacion,520300,84.3164,0.0,0.0,15.6836,3.6086,34.7091,15.0,30.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,0,evaluacion,520300,84.3164,0.0,0.0,15.6836,3.6086,32.6059,16.0,45.0,3,3,3,39,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,0,evaluacion,520300,73.0049,0.0,0.0,26.9951,7.8418,37.5522,8.0,0.0,3,0,0,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,0,evaluacion,510300,48.9244,0.0,0.0,51.0756,33.3796,55.6969,30.0,35.0,4,3,1,37,0.7838,0.9213,1.7495
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,0,evaluacion,510300,47.467,0.0,0.0,52.533,40.111,62.9021,30.0,65.0,6,3,1,37,0.7838,0.9301,2.1177
+deichmann,MPC mejor,niño 2,deichmann,intervals,0,evaluacion,520300,77.932,0.0,0.0,22.068,8.1888,39.1493,10.0,35.0,4,2,0,37,0.8649,0.931,3.0903
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,intervals,0,evaluacion,520300,77.6544,0.0,0.0,22.3456,8.5357,42.2821,11.0,45.0,4,2,0,37,0.8649,0.9422,3.1969
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,0,evaluacion,520300,78.0014,0.0,0.0,21.9986,5.8293,32.635,11.0,35.0,4,3,1,38,0.8421,0.9299,1.7005
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,intervals,0,evaluacion,520300,77.932,0.0,0.0,22.068,8.1888,39.1493,10.0,35.0,4,2,0,37,0.8649,0.906,3.2929
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,0,evaluacion,530300,73.9764,5.6211,0.0,20.4025,11.5198,53.8355,18.0,75.0,3,5,5,40,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,0,evaluacion,530300,73.9764,5.6211,0.0,20.4025,11.5198,53.8355,18.0,75.0,3,5,5,40,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,0,evaluacion,530300,74.3234,5.6211,0.0,20.0555,11.2422,55.1578,19.0,75.0,3,5,5,40,nan,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,0,evaluacion,530300,65.7183,6.0375,0.0,28.2443,14.2262,58.6921,14.0,60.0,3,4,4,40,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,0,evaluacion,520300,78.0014,0.0,0.0,21.9986,5.8293,33.6516,11.0,30.0,4,3,1,38,0.8158,0.8955,1.7194
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,0,evaluacion,520300,78.0014,0.0,0.0,21.9986,5.8293,32.635,11.0,35.0,4,3,1,38,0.8421,0.9279,1.7902
+deichmann,MPC mejor,niño 3,deichmann,intervals,0,evaluacion,530300,64.6773,7.7724,0.0,27.5503,11.7974,47.1983,15.0,90.0,4,5,3,38,0.8421,0.9139,2.1402
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,intervals,0,evaluacion,530300,71.1312,8.1194,0.0,20.7495,11.4504,52.1009,15.0,50.0,4,5,3,38,0.8158,0.9557,2.0172
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,0,evaluacion,530300,69.535,2.0819,0.0,28.3831,13.0465,50.144,15.0,100.0,3,5,3,39,0.8974,0.8805,1.863
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,intervals,0,evaluacion,530300,66.7592,7.8418,0.0,25.399,11.9362,51.3317,15.0,65.0,4,5,3,38,0.8158,0.9082,2.0151
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,0,evaluacion,540300,72.8661,0.0,0.0,27.1339,17.2797,56.8924,5.0,0.0,3,0,0,37,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,0,evaluacion,540300,75.7113,0.0,0.0,24.2887,14.712,51.6441,7.0,30.0,3,2,2,37,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,0,evaluacion,540300,71.2006,4.4414,0.0,24.3581,5.8293,48.5372,14.0,90.0,4,6,6,42,nan,0.0004,0.0025
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,0,evaluacion,540300,69.882,0.0,0.0,30.118,15.1978,53.909,6.0,15.0,3,1,1,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,0,evaluacion,530300,75.7113,2.4289,0.0,21.8598,13.0465,55.0927,15.0,65.0,3,5,3,39,0.8718,0.8683,2.2226
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,0,evaluacion,530300,75.1561,2.8452,0.0,21.9986,13.6017,55.5628,15.0,60.0,3,6,4,40,0.825,0.8843,1.9877
+deichmann,MPC mejor,niño 4,deichmann,intervals,0,evaluacion,540300,77.5156,0.0,0.0,22.4844,10.4094,49.5757,9.0,40.0,4,4,2,39,0.9744,0.9416,1.4828
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,0,evaluacion,540300,77.5156,0.0,0.0,22.4844,10.4094,49.5757,9.0,40.0,4,4,2,39,0.9487,0.9085,1.5181
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,intervals,0,evaluacion,540300,78.0708,0.0,0.0,21.9292,8.2582,50.6578,9.0,35.0,5,3,1,38,1.0,0.9021,1.6867
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,0,evaluacion,550300,70.7842,7.8418,1.3879,21.374,6.8008,50.2729,16.0,120.0,3,8,7,42,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,0,evaluacion,540300,78.9035,0.0,0.0,21.0965,6.9396,51.6394,10.0,40.0,4,4,2,40,0.875,1.0026,1.6622
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,0,evaluacion,550300,70.7842,7.8418,1.3879,21.374,6.8008,50.2729,16.0,120.0,3,8,7,42,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,0,evaluacion,550300,69.1881,8.8827,1.3879,21.9292,6.8008,50.3071,16.0,120.0,3,8,8,43,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,0,evaluacion,550300,71.8945,9.1603,1.5267,18.9452,12.0056,53.2567,12.0,90.0,3,6,6,42,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,0,evaluacion,540300,78.9035,0.0,0.0,21.0965,6.9396,51.6394,10.0,40.0,4,4,2,40,0.875,0.9269,1.5421
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,0,evaluacion,540300,75.3643,0.0,0.0,24.6357,6.9396,49.7569,10.0,50.0,4,4,2,40,0.875,0.9183,1.7186
+deichmann,MPC mejor,niño 5,deichmann,intervals,0,evaluacion,550300,70.0902,0.9715,0.0,28.9382,16.9327,54.5664,6.0,95.0,3,5,3,40,0.625,0.8883,2.0664
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,intervals,0,evaluacion,550300,68.6329,5.7599,0.0,25.6072,18.2512,62.1003,6.0,60.0,3,6,4,40,0.475,0.8939,1.9162
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,intervals,0,evaluacion,550300,68.0083,4.025,0.0,27.9667,19.084,59.1564,6.0,80.0,3,6,4,41,0.561,0.8985,2.0199
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,0,evaluacion,550300,70.923,1.1103,0.0,27.9667,16.5857,62.9925,6.0,85.0,3,5,3,40,0.725,0.9044,2.1383
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,0,evaluacion,560300,81.3324,0.0,0.0,18.6676,2.6371,23.534,6.0,0.0,4,0,0,36,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,0,evaluacion,560300,81.3324,0.0,0.0,18.6676,2.6371,23.534,6.0,0.0,4,0,0,36,nan,0.0006,0.0007
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,0,evaluacion,560300,93.338,1.8043,0.0,4.8577,0.0,25.9763,24.0,45.0,3,3,1,37,nan,0.0006,0.0008
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,0,evaluacion,560300,89.4518,3.2616,0.0,7.2866,0.7634,27.5185,21.0,45.0,3,3,1,37,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,0,evaluacion,550300,67.8001,6.8702,0.0,25.3296,18.2512,68.0083,6.0,60.0,3,6,4,40,0.65,0.9035,1.6656
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,0,evaluacion,550300,73.0049,3.1922,0.0,23.8029,16.3081,58.6069,7.0,80.0,3,6,4,41,0.6829,0.9063,2.018
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,0,evaluacion,560300,88.1332,1.2491,0.0,10.6176,0.0,28.9764,21.0,35.0,4,3,1,37,0.7838,0.9249,1.6844
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,intervals,0,evaluacion,560300,88.0638,1.3185,0.0,10.6176,0.0,29.1271,21.0,30.0,4,3,1,37,0.7568,0.9147,1.7026
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,intervals,0,evaluacion,560300,88.1332,1.2491,0.0,10.6176,0.0,28.9764,21.0,35.0,4,3,1,37,0.7838,0.9038,1.7656
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,0,evaluacion,560300,97.0854,1.3879,0.0,1.5267,0.0,22.697,25.0,50.0,5,3,1,37,0.7568,0.8906,1.7147
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,0,evaluacion,510400,57.0437,2.4983,0.0,40.458,24.8439,65.9528,17.0,30.0,4,2,2,37,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,0,evaluacion,510400,57.0437,2.4983,0.0,40.458,24.8439,65.9528,17.0,30.0,4,2,2,37,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,0,evaluacion,510400,56.5579,8.6051,0.0,34.8369,19.9861,69.0896,22.0,30.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,0,evaluacion,510400,61.9709,9.3685,0.0,28.6607,19.9861,73.6202,22.0,15.0,3,1,1,36,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,0,evaluacion,560300,98.3345,0.6246,0.0,1.0409,0.0,23.9762,25.0,40.0,5,3,1,37,0.7297,0.9187,1.6821
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,0,evaluacion,560300,97.016,1.4573,0.0,1.5267,0.0,23.1003,25.0,45.0,5,3,1,37,0.7568,0.88,1.8305
+deichmann,MPC mejor,niño 1,deichmann,strength,0,evaluacion,510400,60.5135,0.0,0.0,39.4865,26.2318,75.3205,18.0,45.0,4,3,1,37,0.4324,0.9004,1.6434
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,strength,0,evaluacion,510400,66.2734,0.0,0.0,33.7266,25.399,77.885,18.0,35.0,4,3,1,37,0.3784,0.9386,1.7207
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,strength,0,evaluacion,510400,65.7876,0.0,0.0,34.2124,25.8848,76.473,18.0,40.0,4,3,1,37,0.4054,0.9807,1.7013
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,0,evaluacion,510400,66.0652,0.0,0.0,33.9348,25.746,79.386,19.0,50.0,4,4,2,38,0.3947,0.9672,2.0883
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,0,evaluacion,520400,82.1652,0.0,0.0,17.8348,2.2207,39.6924,20.0,45.0,3,3,3,39,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,0,evaluacion,520400,82.1652,0.0,0.0,17.8348,2.2207,39.6924,20.0,45.0,3,3,3,39,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,0,evaluacion,520400,82.1652,0.0,0.0,17.8348,2.2207,39.6924,20.0,45.0,3,3,3,39,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,0,evaluacion,520400,77.7238,0.0,0.0,22.2762,2.7759,32.6329,10.0,15.0,3,1,1,38,nan,0.0003,0.0009
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,0,evaluacion,510400,61.9015,6.5232,0.0,31.5753,23.7335,79.6597,21.0,40.0,4,3,1,37,0.3514,0.9168,1.7187
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,0,evaluacion,510400,65.6489,0.0,0.0,34.3511,26.093,80.8752,19.0,55.0,4,4,2,38,0.3947,0.959,2.1395
+deichmann,MPC mejor,niño 2,deichmann,strength,0,evaluacion,520400,76.5441,2.9146,0.0,20.5413,6.5232,44.1163,16.0,45.0,5,3,1,39,0.641,0.9123,1.9788
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,strength,0,evaluacion,520400,74.254,3.331,0.0,22.415,6.5926,43.0669,16.0,60.0,5,4,2,38,0.6316,0.9153,1.9664
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,strength,0,evaluacion,520400,76.5441,2.9146,0.0,20.5413,6.5232,44.1163,16.0,45.0,5,3,1,39,0.641,0.8803,2.2859
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,0,evaluacion,530400,87.0229,2.2207,0.0,10.7564,4.4414,41.619,15.0,90.0,3,6,6,43,nan,0.0004,0.0015
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,0,evaluacion,520400,72.6579,0.0,0.0,27.3421,1.1797,33.1669,17.0,85.0,5,4,2,39,0.6923,0.9212,2.1549
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,0,evaluacion,530400,87.0229,2.2207,0.0,10.7564,4.4414,41.619,15.0,90.0,3,6,6,43,nan,0.0004,0.0013
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,0,evaluacion,530400,85.7738,4.0944,0.0,10.1319,4.0944,41.4409,16.0,90.0,3,6,6,43,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,0,evaluacion,530400,80.7078,4.1638,0.0,15.1284,5.3435,44.3908,11.0,60.0,3,4,4,40,nan,0.0004,0.0009
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,0,evaluacion,520400,77.3768,0.0,0.0,22.6232,1.1797,35.7999,17.0,50.0,5,4,2,38,0.6579,0.9285,1.9008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,0,evaluacion,520400,77.0992,4.0944,0.0,18.8064,4.8577,38.7263,16.0,60.0,3,4,2,38,0.6842,0.9169,3.2388
+deichmann,MPC mejor,niño 3,deichmann,strength,0,evaluacion,530400,74.8092,6.1069,0.0,19.084,6.3845,42.2134,12.0,95.0,4,5,3,39,0.8462,0.9036,1.6756
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,strength,0,evaluacion,530400,79.8751,6.1763,0.0,13.9486,6.3845,44.1691,12.0,65.0,4,6,4,40,0.775,0.882,1.6988
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,strength,0,evaluacion,530400,79.8057,6.1069,0.0,14.0874,6.3845,43.4861,12.0,70.0,4,5,3,40,0.825,0.8859,1.6942
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,0,evaluacion,530400,81.5406,0.9022,0.0,17.5573,5.0659,40.8652,13.0,105.0,4,5,3,40,0.9,0.9097,1.9028
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,0,evaluacion,540400,68.4941,4.6495,1.5267,26.8563,12.8383,43.3106,13.0,50.0,4,3,2,37,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,0,evaluacion,540400,68.4941,4.6495,1.5267,26.8563,12.8383,43.3106,13.0,50.0,4,3,2,37,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,0,evaluacion,540400,65.4407,12.9771,3.4004,21.5822,5.8293,44.2054,25.0,105.0,3,7,7,41,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,0,evaluacion,540400,69.535,5.4823,3.1922,24.9827,13.1159,46.1096,13.0,35.0,3,2,1,36,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,0,evaluacion,530400,83.6919,1.1797,0.0,15.1284,5.0659,39.1796,12.0,85.0,4,6,4,41,0.878,0.9083,1.626
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,0,evaluacion,530400,83.4837,1.5267,0.0,14.9896,5.0659,41.3899,12.0,65.0,4,6,4,41,0.8293,0.9285,1.7145
+deichmann,MPC mejor,niño 4,deichmann,strength,0,evaluacion,540400,73.56,0.0,0.0,26.44,15.059,46.9666,11.0,40.0,5,4,2,37,0.7297,0.9143,1.8973
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,strength,0,evaluacion,540400,70.229,4.5108,0.0,25.2602,13.5323,45.8558,12.0,40.0,6,4,2,37,0.5946,0.9247,1.7662
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,strength,0,evaluacion,540400,66.7592,0.0,0.0,33.2408,15.8917,45.7025,11.0,50.0,5,4,2,37,0.7297,0.9201,1.8394
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,0,evaluacion,540400,73.4906,3.8862,0.0,22.6232,7.2172,39.9875,13.0,40.0,5,4,2,36,0.7778,0.9297,1.8966
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,0,evaluacion,550400,68.4941,2.7065,0.0,28.7994,21.9986,63.0254,9.0,90.0,3,6,6,43,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,0,evaluacion,550400,68.4941,2.7065,0.0,28.7994,21.9986,63.0254,9.0,90.0,3,6,6,43,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,0,evaluacion,550400,63.4976,5.2047,0.0,31.2977,20.9577,60.9765,10.0,105.0,3,7,7,44,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,0,evaluacion,550400,68.0083,1.0409,0.0,30.9507,23.3865,62.034,6.0,45.0,3,3,3,40,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,0,evaluacion,540400,73.4212,4.025,0.0,22.5538,7.2172,39.7401,13.0,40.0,6,4,2,36,0.75,0.9759,1.8344
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,0,evaluacion,540400,67.3838,3.7474,0.0,28.8688,7.2172,38.5454,13.0,50.0,5,4,2,36,0.7778,0.9317,1.9791
+deichmann,MPC mejor,niño 5,deichmann,strength,0,evaluacion,550400,65.0243,0.0,0.0,34.9757,27.0645,67.197,5.0,70.0,2,3,1,38,0.6842,0.9772,1.6593
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,strength,0,evaluacion,550400,64.4691,0.0,0.0,35.5309,27.7585,69.1348,5.0,75.0,2,4,2,39,0.5897,0.9473,1.9722
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,strength,0,evaluacion,550400,65.0243,0.0,0.0,34.9757,27.0645,67.197,5.0,70.0,2,3,1,38,0.6842,0.9681,1.7428
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,0,evaluacion,560400,57.4601,0.0,0.0,42.5399,2.0125,21.0414,8.0,0.0,4,0,0,37,nan,0.0003,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,0,evaluacion,550400,51.145,0.0,0.0,48.855,32.1305,54.5564,6.0,130.0,3,4,2,38,0.8158,0.93,1.6551
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,0,evaluacion,560400,53.1575,0.0,0.0,46.8425,2.0125,20.6844,7.0,0.0,4,0,0,37,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,0,evaluacion,560400,87.7863,0.0,0.0,12.2137,0.0,31.7837,30.0,15.0,3,1,1,37,nan,0.0003,0.001
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,0,evaluacion,560400,76.3359,0.0,0.0,23.6641,0.0,29.1635,21.0,15.0,3,1,1,38,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,0,evaluacion,550400,64.3303,0.0,0.0,35.6697,27.3421,64.1948,5.0,65.0,2,3,1,37,0.8108,0.9295,1.5468
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,0,evaluacion,550400,64.0527,0.0,0.0,35.9473,27.4809,63.2654,5.0,70.0,2,3,1,37,0.8378,0.9594,1.8161
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,0,evaluacion,560400,86.2595,0.0,0.0,13.7405,0.0,26.9737,27.0,20.0,5,2,0,37,0.8108,0.9416,2.1442
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,strength,0,evaluacion,560400,88.2026,0.0,0.0,11.7974,0.0,22.6545,26.0,20.0,4,2,0,37,0.8649,0.935,2.2478
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,strength,0,evaluacion,560400,86.2595,0.0,0.0,13.7405,0.0,26.9737,27.0,20.0,5,2,0,37,0.8108,0.922,2.1244
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,0,evaluacion,560400,89.0354,0.0,0.0,10.9646,0.0,23.3337,29.0,25.0,4,2,0,37,0.8919,0.9654,2.1404
+deichmann,Reglas 500/1800,niño 1,deichmann,none,1,evaluacion,510001,51.0756,0.0,0.0,48.9244,27.7585,57.6381,21.0,15.0,3,1,1,36,nan,0.0003,0.0012
+deichmann,Reglas 500/1500,niño 1,deichmann,none,1,evaluacion,510001,51.0756,0.0,0.0,48.9244,27.7585,57.6381,21.0,15.0,3,1,1,36,nan,0.0003,0.0133
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,1,evaluacion,510001,62.8036,5.1353,0.0,32.0611,23.109,66.9061,32.0,45.0,3,3,3,38,nan,0.0003,0.0014
+deichmann,Calculadora inteligente,niño 1,deichmann,none,1,evaluacion,510001,62.2484,5.4823,0.0,32.2693,23.5253,67.5636,31.0,45.0,3,3,3,38,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,0,evaluacion,560400,88.272,0.0,0.0,11.728,0.0,24.9762,28.0,20.0,4,2,0,37,0.8649,0.9779,2.3006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,0,evaluacion,560400,89.0354,0.0,0.0,10.9646,0.0,23.3337,29.0,25.0,4,2,0,37,0.8919,0.993,2.0636
+deichmann,MPC mejor,niño 1,deichmann,none,1,evaluacion,510001,56.4885,0.0,0.0,43.5115,32.4774,68.9141,25.0,70.0,4,3,1,36,0.6111,0.8936,1.5678
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,none,1,evaluacion,510001,56.4192,0.0,0.0,43.5808,32.2693,68.8509,25.0,70.0,5,3,1,36,0.6111,0.9119,1.4414
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,none,1,evaluacion,510001,46.2873,0.0,0.0,53.7127,32.4774,66.8448,25.0,75.0,4,3,1,36,0.6111,0.9017,1.6125
+deichmann,Reglas 500/1800,niño 2,deichmann,none,1,evaluacion,520001,85.4268,2.4983,0.0,12.0749,3.2616,39.1353,30.0,150.0,3,10,9,44,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,1,evaluacion,510001,55.7946,2.3595,0.0,41.8459,31.2977,77.0021,27.0,70.0,3,3,1,36,0.6667,0.895,1.5535
+deichmann,Reglas 500/1500,niño 2,deichmann,none,1,evaluacion,520001,85.4268,2.4983,0.0,12.0749,3.2616,39.1353,30.0,150.0,3,10,9,44,nan,0.0003,0.0014
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,1,evaluacion,520001,80.2221,2.4983,0.0,17.2797,3.2616,41.254,30.0,150.0,3,10,10,45,nan,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,none,1,evaluacion,520001,79.5975,2.4289,0.0,17.9736,7.4948,44.1067,15.0,45.0,3,3,2,37,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,1,evaluacion,510001,54.5455,3.331,0.0,42.1235,31.0895,74.8598,26.0,60.0,4,2,0,35,0.6,0.9043,1.7336
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,1,evaluacion,510001,48.2304,2.3595,0.0,49.4101,31.7141,69.9824,28.0,90.0,4,4,2,37,0.6757,0.9074,1.5719
+deichmann,MPC mejor,niño 2,deichmann,none,1,evaluacion,520001,74.0458,2.4289,0.0,23.5253,9.2991,43.55,14.0,75.0,4,5,3,37,0.7838,0.9362,1.6181
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,none,1,evaluacion,520001,74.948,1.3879,0.0,23.6641,9.4379,46.5933,13.0,50.0,4,5,3,38,0.6579,0.9406,1.552
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,none,1,evaluacion,520001,74.1846,2.4983,0.0,23.3171,9.0909,44.8718,14.0,65.0,4,5,3,37,0.6757,0.934,1.67
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,1,evaluacion,520001,71.9639,4.6495,0.0,23.3865,9.4379,43.502,15.0,85.0,4,6,4,38,0.7632,0.9122,1.5377
+deichmann,Reglas 500/1800,niño 3,deichmann,none,1,evaluacion,530001,76.891,7.6336,1.5267,15.4754,6.8008,42.7722,29.0,150.0,3,10,9,44,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,none,1,evaluacion,530001,76.891,7.6336,1.5267,15.4754,6.8008,42.7722,29.0,150.0,3,10,9,44,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,1,evaluacion,530001,79.8057,8.1888,3.1228,12.0056,6.8008,44.8182,29.0,120.0,3,8,8,43,nan,0.0004,0.0008
+deichmann,Calculadora inteligente,niño 3,deichmann,none,1,evaluacion,530001,80.0833,3.4004,0.0,16.5163,8.5357,47.5395,21.0,60.0,3,4,3,39,nan,0.0004,0.0025
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,1,evaluacion,520001,72.3109,4.7189,0.0,22.9702,8.9521,45.6703,15.0,65.0,4,6,4,38,0.6842,0.8695,1.5314
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,1,evaluacion,520001,72.5885,4.5108,0.0,22.9008,8.8133,44.5309,15.0,70.0,4,5,3,37,0.7297,0.9079,1.6327
+deichmann,MPC mejor,niño 3,deichmann,none,1,evaluacion,530001,78.6954,1.1797,0.0,20.1249,10.34,46.1237,18.0,85.0,3,4,2,37,0.6757,0.8617,2.1629
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,none,1,evaluacion,530001,78.5566,1.3185,0.0,20.1249,10.34,48.2864,18.0,65.0,3,6,4,38,0.6316,0.8748,2.2476
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,none,1,evaluacion,530001,77.7238,1.1797,0.0,21.0965,10.34,46.6433,18.0,85.0,3,6,4,39,0.6154,0.896,2.0278
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,1,evaluacion,530001,75.7113,3.9556,0.0,20.3331,9.2991,41.5822,21.0,130.0,3,5,3,39,0.7692,0.8746,1.7797
+deichmann,Reglas 500/1800,niño 4,deichmann,none,1,evaluacion,540001,72.1027,0.0,0.0,27.8973,16.0999,41.8991,8.0,15.0,3,1,1,37,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 4,deichmann,none,1,evaluacion,540001,70.5066,0.0,0.0,29.4934,17.2797,43.5282,7.0,0.0,3,0,0,36,nan,0.0004,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,1,evaluacion,540001,80.7078,0.4164,0.0,18.8758,7.7724,42.3125,14.0,30.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,none,1,evaluacion,540001,72.5885,0.0,0.0,27.4115,15.5448,44.6128,8.0,0.0,3,0,0,36,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,1,evaluacion,530001,77.5156,1.3185,0.0,21.1659,9.7155,45.182,19.0,80.0,3,6,4,38,0.7105,0.8979,1.7903
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,1,evaluacion,530001,76.891,2.6371,0.0,20.4719,9.2991,43.3171,20.0,100.0,3,6,4,40,0.725,0.8743,1.7375
+deichmann,MPC mejor,niño 4,deichmann,none,1,evaluacion,540001,76.2665,0.0,0.0,23.7335,12.6995,41.8382,10.0,20.0,3,2,0,36,0.8889,0.9082,1.4501
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,none,1,evaluacion,540001,75.9889,0.0,0.0,24.0111,12.6995,42.6238,10.0,20.0,3,2,0,36,0.9444,0.9147,1.6877
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,none,1,evaluacion,540001,76.2665,0.0,0.0,23.7335,12.6995,41.8382,10.0,20.0,3,2,0,36,0.8889,0.904,1.5359
+deichmann,Reglas 500/1800,niño 5,deichmann,none,1,evaluacion,550001,64.8161,0.0,0.0,35.1839,20.7495,54.3932,7.0,15.0,3,1,1,37,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,1,evaluacion,540001,80.3609,0.0,0.0,19.6391,7.6336,40.1281,13.0,35.0,3,3,1,37,0.9189,0.8923,1.4433
+deichmann,Reglas 500/1500,niño 5,deichmann,none,1,evaluacion,550001,61.9709,0.0,0.0,38.0291,22.068,53.0737,6.0,15.0,3,1,1,37,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,1,evaluacion,550001,66.2734,0.0,0.0,33.7266,19.5697,51.3341,8.0,30.0,3,2,2,37,nan,0.0003,0.0173
+deichmann,Calculadora inteligente,niño 5,deichmann,none,1,evaluacion,550001,63.2894,0.0,0.0,36.7106,25.746,59.365,5.0,0.0,3,0,0,36,nan,0.0003,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,1,evaluacion,540001,80.0833,0.0,0.0,19.9167,8.4663,40.8744,13.0,35.0,3,3,1,37,0.9189,0.8686,1.535
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,1,evaluacion,540001,81.1936,0.0,0.0,18.8064,4.025,36.123,13.0,40.0,4,3,1,37,0.9189,0.89,1.4863
+deichmann,MPC mejor,niño 5,deichmann,none,1,evaluacion,550001,66.8286,0.0,0.0,33.1714,22.1374,56.8831,7.0,20.0,3,2,0,36,0.8611,0.9109,1.5215
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,none,1,evaluacion,550001,66.8286,0.0,0.0,33.1714,22.1374,56.8831,7.0,20.0,3,2,0,36,0.8611,0.945,1.5687
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,none,1,evaluacion,550001,66.8286,0.0,0.0,33.1714,22.1374,56.8831,7.0,20.0,3,2,0,36,0.8611,0.915,1.4455
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,1,evaluacion,550001,68.4247,0.0,0.0,31.5753,20.6107,55.1386,7.0,20.0,3,2,0,36,1.0,0.8952,1.5427
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,1,evaluacion,560001,30.8813,0.0,0.0,69.1187,24.5663,20.9591,14.0,0.0,5,0,0,36,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,1,evaluacion,560001,83.5531,0.0,0.0,16.4469,0.0,28.4328,48.0,15.0,3,1,1,37,nan,0.0004,0.0008
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,1,evaluacion,560001,32.9632,0.0,0.0,67.0368,20.1249,20.6388,15.0,0.0,5,0,0,36,nan,0.0003,0.001
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,1,evaluacion,560001,70.5066,0.0,0.0,29.4934,2.2901,25.6858,35.0,15.0,3,1,1,37,nan,0.0004,0.0124
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,1,evaluacion,550001,68.4247,0.0,0.0,31.5753,20.6107,55.1386,7.0,20.0,3,2,0,36,1.0,0.8802,1.5842
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,1,evaluacion,550001,68.4247,0.0,0.0,31.5753,20.6107,55.1386,7.0,20.0,3,2,0,36,1.0,0.9208,1.5872
+deichmann,MPC mejor,HUPA-0027,deichmann,none,1,evaluacion,560001,68.8411,2.1513,0.0,29.0076,15.6142,49.0334,59.0,80.0,5,3,1,37,0.6216,0.8753,2.515
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,none,1,evaluacion,560001,77.3074,0.0,0.0,22.6926,8.1194,40.5576,51.0,40.0,5,4,2,38,0.5526,0.8736,3.0335
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,none,1,evaluacion,560001,76.1277,2.3595,0.0,21.5128,9.7849,46.3986,54.0,50.0,4,3,1,37,0.5946,0.89,2.4895
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,1,evaluacion,510101,61.4851,0.0,0.0,38.5149,25.3296,56.0632,20.0,30.0,4,2,2,39,nan,0.0003,0.0024
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,1,evaluacion,560001,69.535,2.0819,0.0,28.3831,15.6142,50.4532,61.0,85.0,5,3,1,37,0.7027,0.9031,2.7685
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,1,evaluacion,510101,56.0722,1.6655,0.0,42.2623,27.7585,56.9915,24.0,60.0,5,4,4,41,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,1,evaluacion,510101,60.7217,0.0,0.0,39.2783,20.1249,46.9903,20.0,30.0,3,2,2,39,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,1,evaluacion,510101,67.8695,0.5552,0.0,31.5753,20.1943,55.0066,20.0,15.0,3,1,1,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,1,evaluacion,560001,74.601,2.3595,0.0,23.0396,8.5357,41.9844,53.0,50.0,4,4,2,38,0.6579,0.8947,3.0101
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,1,evaluacion,560001,76.6135,2.2901,0.0,21.0965,9.8543,47.2584,55.0,55.0,4,3,1,37,0.7297,0.8873,2.4289
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,1,evaluacion,510101,59.8196,0.0,0.0,40.1804,26.0236,61.346,21.0,75.0,3,3,1,38,0.3158,0.938,2.4248
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_low,1,evaluacion,510101,62.4566,0.0,0.0,37.5434,25.6072,64.425,21.0,65.0,3,3,1,38,0.3158,1.0019,1.7625
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,1,evaluacion,510101,57.0437,0.347,0.0,42.6093,25.3296,59.3669,23.0,90.0,3,3,1,37,0.3784,0.9278,2.4044
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_low,1,evaluacion,510101,62.179,0.0,0.0,37.821,25.8154,62.7285,21.0,70.0,3,3,1,38,0.2895,0.9514,2.1889
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,1,evaluacion,520101,72.4497,19.0146,8.8133,8.5357,2.3595,43.7311,30.0,170.0,3,11,10,47,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,1,evaluacion,520101,73.1437,18.3206,8.8133,8.5357,2.3595,44.1383,29.0,155.0,3,10,9,46,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,1,evaluacion,520101,71.9639,13.8793,2.9146,14.1568,4.4414,51.6864,19.0,130.0,3,9,8,45,nan,0.0004,0.0124
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,1,evaluacion,520101,66.551,16.3081,10.2706,17.1409,4.9965,52.8985,9.0,45.0,3,3,3,40,nan,0.0004,0.0127
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,1,evaluacion,510101,56.9049,0.4858,0.0,42.6093,28.6607,61.7282,22.0,80.0,2,4,2,38,0.3421,1.019,1.8096
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,1,evaluacion,510101,63.3588,0.4164,0.0,36.2248,24.7745,62.4616,23.0,75.0,3,3,1,37,0.3243,0.9647,2.1891
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,1,evaluacion,520101,60.2359,11.3116,0.0,28.4525,13.4629,56.3964,5.0,65.0,1,3,1,38,0.4211,0.92,1.8277
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_low,1,evaluacion,520101,64.8855,11.4504,0.0,23.6641,5.4823,51.2669,4.0,30.0,1,3,1,38,0.4211,0.9338,2.6924
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,1,evaluacion,520101,61.6239,14.018,0.0,24.3581,11.6586,56.9317,7.0,70.0,3,3,1,38,0.4211,0.9204,2.7419
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_low,1,evaluacion,520101,63.3588,11.5892,0.0,25.052,5.2047,52.573,5.0,35.0,1,3,1,38,0.4211,1.0164,1.9541
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,1,evaluacion,530101,75.2255,6.1069,0.0,18.6676,9.5073,44.6717,21.0,105.0,3,7,6,40,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,1,evaluacion,530101,75.2255,6.1069,0.0,18.6676,9.5073,44.6717,21.0,105.0,3,7,6,40,nan,0.0004,0.0004
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,1,evaluacion,530101,69.3963,8.1194,2.984,22.4844,13.6017,53.8564,19.0,90.0,3,6,6,40,nan,0.0004,0.004
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,1,evaluacion,530101,70.7842,5.8293,0.0,23.3865,13.0465,52.0347,12.0,30.0,3,2,2,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,1,evaluacion,520101,63.3588,14.4344,0.0,22.2068,5.0659,51.1602,6.0,40.0,2,3,1,38,0.4211,0.923,2.4263
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,1,evaluacion,520101,62.873,14.2956,0.0,22.8314,4.9965,51.818,6.0,40.0,2,3,1,38,0.4211,0.9374,2.5428
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,1,evaluacion,530101,75.7113,0.9022,0.0,23.3865,14.9202,53.5821,13.0,80.0,3,4,2,38,0.5,0.8562,1.8999
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_low,1,evaluacion,530101,75.7807,0.347,0.0,23.8723,15.4754,58.1004,13.0,65.0,3,6,4,40,0.4,0.9193,2.0056
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,1,evaluacion,530101,76.5441,0.9715,0.0,22.4844,13.2547,47.0848,14.0,90.0,3,4,2,38,0.6579,0.8941,2.0347
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_low,1,evaluacion,530101,74.7398,1.8043,0.0,23.4559,14.9896,55.0684,13.0,65.0,3,5,3,41,0.439,0.9018,2.1438
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,1,evaluacion,540101,65.9264,0.0,0.0,34.0736,18.8758,52.9919,8.0,0.0,4,0,0,37,nan,0.0004,0.0008
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,1,evaluacion,540101,60.6523,0.0,0.0,39.3477,23.8029,49.8905,7.0,0.0,4,0,0,37,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,1,evaluacion,540101,64.9549,0.0,0.0,35.0451,14.8508,47.8047,10.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,1,evaluacion,540101,55.3782,0.0,0.0,44.6218,25.6766,50.8914,5.0,0.0,3,0,0,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,1,evaluacion,530101,76.8217,0.4858,0.0,22.6926,13.2547,50.3844,13.0,50.0,3,5,3,38,0.6053,0.9304,2.1623
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,1,evaluacion,530101,75.7113,1.3185,0.0,22.9702,13.8793,50.11,14.0,70.0,3,5,3,38,0.5789,0.9352,2.3051
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_low,1,evaluacion,540101,68.3553,0.0,0.0,31.6447,16.4469,50.5641,10.0,20.0,6,2,0,37,0.9189,0.9555,2.1769
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,1,evaluacion,540101,68.3553,0.0,0.0,31.6447,16.4469,50.5641,10.0,20.0,6,2,0,37,0.9459,0.9172,2.5181
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_low,1,evaluacion,540101,68.3553,0.0,0.0,31.6447,16.4469,50.5641,10.0,20.0,6,2,0,37,0.9459,0.9372,2.4149
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,1,evaluacion,540101,68.8411,0.0,0.0,31.1589,16.3775,53.8763,10.0,20.0,5,2,0,37,0.9189,0.9282,2.057
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,1,evaluacion,550101,64.4691,3.331,1.1103,32.1999,20.9577,58.7086,10.0,95.0,4,6,5,40,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,1,evaluacion,550101,64.4691,3.331,1.1103,32.1999,20.9577,58.7086,10.0,95.0,4,6,5,40,nan,0.0004,0.0013
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,1,evaluacion,550101,63.0118,3.1922,0.5552,33.796,22.4844,64.1387,7.0,45.0,4,3,3,38,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,1,evaluacion,550101,58.0153,6.8702,4.3026,35.1145,22.9702,61.8683,6.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,1,evaluacion,540101,70.923,0.0,0.0,29.077,16.2387,50.4165,11.0,30.0,5,3,1,38,0.8421,0.8949,2.0624
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,1,evaluacion,540101,68.8411,0.0,0.0,31.1589,16.3775,53.8763,10.0,20.0,5,2,0,37,0.9189,0.893,2.2299
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,1,evaluacion,550101,54.7536,4.9271,0.0,40.3192,24.2193,58.2656,10.0,125.0,3,5,3,38,0.5,0.9233,2.3426
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_low,1,evaluacion,550101,60.7217,5.9681,0.2082,33.3102,23.8029,63.975,9.0,70.0,3,6,4,44,0.4091,0.9284,2.3542
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_low,1,evaluacion,550101,63.3588,3.8168,0.0,32.8244,23.4559,63.8015,10.0,90.0,3,6,4,40,0.425,0.9618,2.1689
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,1,evaluacion,550101,60.4441,4.4414,0.0,35.1145,20.6107,51.0194,12.0,130.0,3,5,3,39,0.4359,0.9212,2.2682
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,55.5864,0.0,0.0,44.4136,15.1284,39.4802,12.0,45.0,4,3,3,40,nan,0.0004,0.0004
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,55.9334,0.0,0.0,44.0666,14.4344,39.7146,13.0,45.0,4,3,3,40,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,77.4462,0.0,0.0,22.5538,5.1353,43.3115,35.0,80.0,3,5,4,41,nan,0.0003,0.0124
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,80.2915,0.0,0.0,19.7085,3.4004,36.7558,26.0,45.0,3,3,3,40,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,1,evaluacion,550101,64.1221,5.9681,0.0,29.9098,21.5128,61.8014,11.0,70.0,3,7,5,43,0.3721,0.9052,2.5008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,1,evaluacion,550101,65.857,5.0659,0.0,29.077,20.5413,57.6058,12.0,80.0,3,6,4,40,0.4,0.9245,1.8005
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,69.3963,0.0,0.0,30.6037,13.4629,44.4901,26.0,95.0,6,4,2,39,0.8462,0.9109,2.0377
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,70.229,0.0,0.0,29.771,14.0874,49.0321,27.0,75.0,6,4,2,39,0.641,0.8728,2.0884
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,76.6829,0.0,0.0,23.3171,6.3151,40.5213,25.0,50.0,5,4,2,39,0.7949,0.9121,1.9248
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,1,evaluacion,510201,68.8411,3.6086,0.0,27.5503,16.4469,70.1283,11.0,30.0,3,2,2,39,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,70.0208,0.0,0.0,29.9792,3.4004,36.5725,31.0,95.0,6,4,2,39,0.7436,0.9061,1.9174
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,1,evaluacion,510201,70.1596,3.6086,0.0,26.2318,15.4754,72.1728,12.0,30.0,3,2,2,39,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,1,evaluacion,510201,69.7432,6.1763,0.0,24.0805,13.6017,60.7857,17.0,45.0,3,3,3,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,1,evaluacion,510201,68.3553,7.5642,0.4164,24.0805,13.8793,62.699,17.0,45.0,3,3,3,39,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,77.0298,0.0,0.0,22.9702,2.0819,39.1268,27.0,40.0,5,4,2,39,0.7179,0.9396,2.1957
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,1,evaluacion,560101,82.9979,0.0,0.0,17.0021,0.0,32.6892,30.0,50.0,6,4,2,39,0.6667,0.965,2.0868
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,1,evaluacion,510201,61.3463,5.1353,0.0,33.5184,24.7051,68.6624,13.0,50.0,3,3,1,38,0.4211,0.8941,1.7761
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_high,1,evaluacion,510201,50.2429,16.2387,0.0,33.5184,24.7051,70.5422,14.0,50.0,4,3,1,38,0.4211,0.9039,1.7777
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_high,1,evaluacion,510201,60.5829,4.9965,0.0,34.4205,25.6072,67.9439,13.0,55.0,3,3,1,38,0.4474,0.8739,1.7424
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,1,evaluacion,510201,64.6773,6.0375,1.2491,29.2852,19.7085,65.7636,14.0,40.0,3,3,1,38,0.6579,0.8906,1.9086
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,1,evaluacion,520201,86.5371,5.1353,0.4164,8.3276,0.0,33.3242,27.0,180.0,3,12,12,46,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,1,evaluacion,520201,85.635,6.0375,1.1103,8.3276,0.0,32.8891,28.0,180.0,3,12,12,46,nan,0.0003,0.0125
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,1,evaluacion,520201,86.5371,5.1353,0.4164,8.3276,0.0,33.3242,27.0,180.0,3,12,12,46,nan,0.0004,0.0085
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,1,evaluacion,520201,83.8307,0.6246,0.0,15.5448,1.4573,38.3212,14.0,70.0,3,5,4,39,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,1,evaluacion,510201,53.5045,16.0305,0.0,30.465,20.8189,67.7626,14.0,40.0,4,3,1,38,0.7105,0.8604,1.7768
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,1,evaluacion,510201,64.1221,5.8293,1.1797,30.0486,20.5413,65.1279,14.0,45.0,3,3,1,38,0.6579,0.8762,1.8186
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,1,evaluacion,520201,80.2915,0.0,0.0,19.7085,1.5267,33.5363,9.0,75.0,2,4,2,37,0.5676,0.9249,2.3258
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_high,1,evaluacion,520201,80.4997,0.0,0.0,19.5003,0.9715,36.6398,9.0,45.0,2,4,2,37,0.5135,0.9528,2.4982
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_high,1,evaluacion,520201,80.4303,0.0,0.0,19.5697,0.9715,35.2006,9.0,55.0,2,4,2,37,0.5135,0.9382,2.4386
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,1,evaluacion,520201,79.8057,0.0,0.0,20.1943,0.4164,33.7744,10.0,90.0,2,4,2,38,0.6316,0.9343,2.5103
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,1,evaluacion,530201,58.0847,18.1124,7.2172,23.8029,15.406,61.7455,36.0,165.0,3,11,11,43,nan,0.0004,0.0125
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,1,evaluacion,530201,58.0847,18.1124,7.2172,23.8029,15.406,61.7455,36.0,165.0,3,11,11,43,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,1,evaluacion,530201,57.7377,18.4594,6.2457,23.8029,15.406,61.5467,36.0,165.0,3,11,11,44,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,1,evaluacion,530201,59.7502,13.1159,4.9965,27.1339,17.9042,64.6494,26.0,105.0,3,7,7,42,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,1,evaluacion,520201,80.7772,0.0,0.0,19.2228,4.4414,38.9577,10.0,60.0,2,5,3,39,0.4359,0.9286,2.3318
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,1,evaluacion,520201,79.9445,0.0,0.0,20.0555,0.0,35.5431,10.0,70.0,2,4,2,38,0.6053,0.94,2.1518
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,1,evaluacion,530201,60.7911,0.0,0.0,39.2089,17.6266,48.0777,16.0,110.0,4,4,2,36,0.4722,0.9413,2.6784
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_high,1,evaluacion,530201,69.882,0.0,0.0,30.118,19.0146,55.9148,15.0,60.0,4,6,4,38,0.4211,0.9454,2.6687
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_high,1,evaluacion,530201,65.5795,2.7065,0.0,31.7141,20.2637,59.3092,14.0,50.0,4,4,2,36,0.5278,0.9604,2.9616
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,1,evaluacion,540201,77.0992,0.0,0.0,22.9008,10.34,42.6944,12.0,15.0,3,1,1,38,nan,0.0005,0.0009
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,1,evaluacion,530201,52.186,2.4983,0.0,45.3158,27.8973,51.4984,16.0,175.0,3,5,3,38,0.4211,0.9732,3.5502
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,1,evaluacion,540201,73.1437,0.0,0.0,26.8563,10.34,41.7169,11.0,15.0,3,1,1,38,nan,0.0004,0.0009
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,1,evaluacion,540201,72.3803,8.1888,0.0,19.431,7.1478,42.9573,23.0,60.0,3,4,4,40,nan,0.0005,0.0007
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,1,evaluacion,540201,65.5795,8.3276,0.0,26.093,10.8952,45.695,12.0,15.0,3,1,1,37,nan,0.0005,0.0009
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,1,evaluacion,530201,57.8071,2.9146,0.0,39.2783,28.2443,60.6525,13.0,85.0,3,5,3,38,0.5,0.9123,3.6823
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,1,evaluacion,530201,55.2394,5.8987,0.0,38.8619,27.8973,61.4825,14.0,85.0,3,4,2,37,0.5676,0.9397,3.5409
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_high,1,evaluacion,540201,65.5795,0.0,0.0,34.4205,16.5163,44.5901,10.0,35.0,5,3,1,38,0.8684,0.8893,2.1835
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,1,evaluacion,540201,62.9424,0.0,0.0,37.0576,18.3206,46.9244,9.0,35.0,5,3,1,38,0.8421,0.8988,2.1048
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_high,1,evaluacion,540201,61.6933,0.0,0.0,38.3067,21.1659,46.3926,9.0,40.0,5,3,1,38,0.8684,0.8832,2.0263
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,1,evaluacion,540201,65.7183,0.0,0.0,34.2817,14.4344,48.7631,10.0,20.0,5,2,0,37,0.9459,0.8873,2.0139
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,1,evaluacion,550201,60.7911,7.9806,2.3595,31.2283,19.084,61.7096,9.0,105.0,3,7,7,44,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,1,evaluacion,550201,60.7911,7.9806,2.3595,31.2283,19.084,61.7096,9.0,105.0,3,7,7,44,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,1,evaluacion,550201,60.7911,7.9806,2.3595,31.2283,19.084,61.7096,9.0,105.0,3,7,7,44,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,1,evaluacion,550201,63.4976,7.4948,1.1103,29.0076,19.7779,57.7989,6.0,45.0,3,3,3,40,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,1,evaluacion,540201,66.6204,0.0,0.0,33.3796,13.7405,44.5741,11.0,30.0,6,3,1,38,0.9211,0.8645,1.9777
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,1,evaluacion,540201,65.7183,0.0,0.0,34.2817,14.4344,48.7631,10.0,20.0,5,2,0,37,0.9459,0.8964,1.8734
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_high,1,evaluacion,550201,62.1096,0.0,0.0,37.8904,24.9133,59.3937,3.0,50.0,2,3,1,38,0.7105,0.8819,1.4827
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,1,evaluacion,550201,66.6204,0.0,0.0,33.3796,22.762,61.0858,4.0,50.0,2,3,1,38,0.6053,0.9268,1.6707
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_high,1,evaluacion,550201,65.7876,0.0,0.0,34.2124,22.762,59.1895,4.0,55.0,2,3,1,38,0.6053,0.9007,1.607
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,1,evaluacion,550201,64.8855,0.0,0.0,35.1145,23.3865,60.9156,4.0,65.0,2,3,1,38,0.7105,0.9018,1.6987
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,60.6523,0.0,0.0,39.3477,13.3241,34.1121,10.0,0.0,5,0,0,36,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,62.5954,0.0,0.0,37.4046,11.6586,32.699,11.0,0.0,5,0,0,36,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,88.6884,0.0,0.0,11.3116,6.3845,38.0454,32.0,45.0,3,3,3,39,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,84.4552,0.0,0.0,15.5448,3.9556,35.785,25.0,15.0,3,1,1,37,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,1,evaluacion,550201,64.8855,0.0,0.0,35.1145,23.3865,60.9156,4.0,65.0,2,3,1,38,0.7105,0.8801,1.6656
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,1,evaluacion,550201,64.0527,0.0,0.0,35.9473,23.3865,59.0092,4.0,70.0,2,3,1,38,0.7105,0.9502,1.6352
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,78.0708,3.7474,0.0,18.1818,0.0,34.7918,36.0,45.0,6,4,2,38,0.6316,0.9149,1.8032
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,81.4712,0.0,0.0,18.5288,0.0,34.6763,35.0,45.0,6,3,1,37,0.6757,0.982,1.7473
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,82.7897,0.0,0.0,17.2103,0.0,34.4792,35.0,40.0,6,3,1,37,0.6486,0.9291,1.7316
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,81.1936,2.7759,0.0,16.0305,0.0,32.8145,37.0,40.0,5,3,1,37,0.7297,0.9088,1.8612
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,1,evaluacion,510301,37.7516,0.0,0.0,62.2484,44.6218,50.3951,20.0,0.0,4,0,0,36,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,1,evaluacion,510301,32.8938,0.0,0.0,67.1062,46.4261,48.3407,20.0,0.0,5,0,0,36,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,1,evaluacion,510301,45.2464,0.0,0.0,54.7536,38.5843,58.2953,26.0,15.0,4,1,1,37,nan,0.0005,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,1,evaluacion,510301,45.3851,0.0,0.0,54.6149,38.7925,55.2999,24.0,0.0,4,0,0,36,nan,0.0005,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,78.9729,5.2741,0.0,15.7529,0.0,32.3898,38.0,35.0,6,3,1,37,0.6486,0.9425,1.7736
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,1,evaluacion,560201,81.1936,2.7759,0.0,16.0305,0.0,32.8145,37.0,40.0,5,3,1,37,0.7297,0.9129,1.8228
+deichmann,MPC mejor,niño 1,deichmann,intervals,1,evaluacion,510301,44.9688,0.0,0.0,55.0312,38.6537,63.5942,25.0,20.0,4,2,0,36,0.6944,0.9237,3.2988
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,intervals,1,evaluacion,510301,44.9688,0.0,0.0,55.0312,38.6537,63.5942,25.0,20.0,4,2,0,36,0.6944,0.9017,3.6427
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,1,evaluacion,510301,53.3657,0.0,0.0,46.6343,34.0042,65.4242,29.0,20.0,4,2,0,36,0.6944,0.9182,1.7651
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,intervals,1,evaluacion,510301,44.9688,0.0,0.0,55.0312,38.6537,63.5942,25.0,20.0,4,2,0,36,0.6944,0.9523,3.7875
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,1,evaluacion,520301,86.0514,4.1638,0.0,9.7849,0.0,34.0075,14.0,95.0,3,6,5,40,nan,0.0004,0.0124
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,1,evaluacion,520301,86.0514,4.1638,0.0,9.7849,0.0,35.5355,14.0,75.0,3,5,5,40,nan,0.0003,0.0125
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,1,evaluacion,520301,86.0514,4.1638,0.0,9.7849,0.0,34.0075,14.0,95.0,3,6,5,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,1,evaluacion,520301,88.5496,0.0,0.0,11.4504,0.9715,36.163,6.0,30.0,3,2,0,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,1,evaluacion,510301,53.3657,0.0,0.0,46.6343,34.0042,65.4242,29.0,20.0,4,2,0,36,0.6667,0.9261,1.7828
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,1,evaluacion,510301,53.3657,0.0,0.0,46.6343,34.0042,65.4242,29.0,20.0,4,2,0,36,0.6944,0.921,1.8313
+deichmann,MPC mejor,niño 2,deichmann,intervals,1,evaluacion,520301,89.4518,0.0,0.0,10.5482,2.4289,38.884,7.0,25.0,3,2,0,37,0.5946,0.9401,2.949
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,intervals,1,evaluacion,520301,83.6225,0.0,0.0,16.3775,6.8008,45.7752,6.0,55.0,3,2,0,37,0.4865,0.9146,8.2211
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,1,evaluacion,520301,89.9375,0.0,0.0,10.0625,3.8168,43.2515,8.0,20.0,3,2,0,37,0.6486,0.9478,1.772
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,intervals,1,evaluacion,520301,89.4518,0.0,0.0,10.5482,2.4289,38.884,7.0,25.0,3,2,0,37,0.5946,0.9408,2.7695
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,1,evaluacion,530301,76.5441,3.6086,0.0,19.8473,13.2547,51.2592,25.0,135.0,3,9,8,44,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,1,evaluacion,530301,76.5441,3.6086,0.0,19.8473,13.2547,51.2592,25.0,135.0,3,9,8,44,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,1,evaluacion,530301,78.9035,2.7065,0.0,18.39,10.2706,52.5229,23.0,90.0,3,6,6,43,nan,0.0004,0.0027
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,1,evaluacion,530301,75.8501,1.8043,0.0,22.3456,15.3366,52.9416,16.0,60.0,3,4,3,40,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,1,evaluacion,520301,89.9375,0.0,0.0,10.0625,3.8168,43.2515,8.0,20.0,3,2,0,37,0.6216,0.8743,1.7678
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,1,evaluacion,520301,89.9375,0.0,0.0,10.0625,3.8168,43.2515,8.0,20.0,3,2,0,37,0.6486,0.92,1.606
+deichmann,MPC mejor,niño 3,deichmann,intervals,1,evaluacion,530301,74.3928,1.5961,0.0,24.0111,16.7245,49.1115,15.0,85.0,5,4,2,39,0.8205,0.9326,2.2981
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,intervals,1,evaluacion,530301,74.3928,2.4983,0.0,23.109,15.5448,56.0482,15.0,50.0,4,5,3,40,0.625,0.8917,2.2191
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,intervals,1,evaluacion,530301,73.9764,2.4289,0.0,23.5947,16.1693,50.5713,15.0,65.0,4,5,3,40,0.75,0.9304,2.1535
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,1,evaluacion,540301,63.2894,0.0,0.0,36.7106,24.0805,43.3208,12.0,35.0,4,2,1,37,nan,0.0004,0.0124
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,1,evaluacion,530301,75.0867,1.6655,0.0,23.2477,15.9611,53.0415,17.0,90.0,5,4,2,38,0.7368,0.9645,2.1488
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,1,evaluacion,540301,67.9389,0.0,0.0,32.0611,20.6801,42.1156,13.0,35.0,4,2,1,38,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,1,evaluacion,540301,72.1721,2.4289,0.0,25.399,15.7529,47.6798,22.0,60.0,3,4,4,41,nan,0.0004,0.0007
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,1,evaluacion,540301,63.7752,0.0,0.0,36.2248,23.8029,45.7476,11.0,20.0,3,1,0,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,1,evaluacion,530301,74.1846,3.0534,0.0,22.762,15.3366,54.5314,17.0,70.0,4,5,3,38,0.7105,0.9046,2.1271
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,1,evaluacion,530301,75.0867,2.9146,0.2082,21.9986,13.8099,51.2412,16.0,50.0,4,5,3,40,0.625,0.9195,2.0511
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,1,evaluacion,540301,72.6579,0.0,0.0,27.3421,15.1978,43.8573,15.0,30.0,6,3,1,38,0.7895,0.9162,1.714
+deichmann,MPC mejor,niño 4,deichmann,intervals,1,evaluacion,540301,72.8661,0.0,0.0,27.1339,15.1978,41.3787,16.0,45.0,6,4,2,39,0.6154,0.9156,1.654
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,1,evaluacion,540301,74.4622,0.0,0.0,25.5378,15.5448,45.0549,17.0,35.0,5,3,1,37,0.7838,0.9298,1.5714
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,intervals,1,evaluacion,540301,70.576,0.0,0.0,29.424,15.1978,39.706,16.0,50.0,6,4,2,39,0.6154,0.9468,1.5678
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,1,evaluacion,550301,59.1256,1.3185,0.0,39.5559,23.5947,58.2206,9.0,75.0,4,5,5,42,nan,0.0004,0.0044
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,1,evaluacion,550301,59.1256,1.3185,0.0,39.5559,23.5947,58.2206,9.0,75.0,4,5,5,42,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,1,evaluacion,550301,59.1256,1.3185,0.0,39.5559,23.5947,58.2206,9.0,75.0,4,5,5,42,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,1,evaluacion,550301,65.3713,1.2491,0.0,33.3796,22.762,67.59,7.0,45.0,3,3,3,40,nan,0.0003,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,1,evaluacion,540301,74.4622,0.0,0.0,25.5378,15.5448,45.0549,17.0,35.0,5,3,1,37,0.7838,0.9241,1.603
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,1,evaluacion,540301,74.3234,0.0,0.0,25.6766,15.6142,46.3096,17.0,30.0,5,3,1,37,0.7838,0.9695,1.6223
+deichmann,MPC mejor,niño 5,deichmann,intervals,1,evaluacion,550301,51.0062,0.0,0.0,48.9938,34.6287,64.0093,5.0,85.0,2,4,2,39,0.7949,0.9513,1.752
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,intervals,1,evaluacion,550301,65.7876,0.0,0.0,34.2124,24.9133,68.5793,5.0,50.0,2,5,3,40,0.75,0.9372,1.6214
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,intervals,1,evaluacion,550301,62.873,0.0,0.0,37.127,25.3296,70.1511,5.0,50.0,2,4,2,39,0.7692,0.9565,1.5702
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,1,evaluacion,560301,53.9903,0.0,0.0,46.0097,6.5926,30.5829,10.0,0.0,5,0,0,37,nan,0.0004,0.0171
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,1,evaluacion,550301,55.864,0.0,0.0,44.136,26.093,60.4176,7.0,90.0,4,5,3,40,0.925,0.953,1.6452
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,1,evaluacion,560301,56.4885,0.0,0.0,43.5115,4.9965,30.6855,11.0,0.0,5,0,0,37,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,1,evaluacion,560301,72.3803,6.8008,0.0,20.8189,0.0,30.2164,28.0,30.0,4,2,2,39,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,1,evaluacion,560301,83.2755,0.0,0.0,16.7245,0.6246,30.0971,25.0,15.0,4,1,1,38,nan,0.0004,0.0018
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,1,evaluacion,550301,68.8411,0.0,0.0,31.1589,19.2922,64.5687,7.0,50.0,4,5,3,40,0.85,0.9348,1.6271
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,1,evaluacion,550301,64.5385,0.0,0.0,35.4615,19.7085,62.7225,7.0,65.0,4,5,3,40,0.875,0.9533,1.6808
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,1,evaluacion,560301,82.5121,0.0,0.0,17.4879,1.4573,32.0443,33.0,40.0,6,3,1,38,0.8158,0.9301,1.8445
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,intervals,1,evaluacion,560301,83.2061,0.0,0.0,16.7939,1.4573,35.0966,33.0,30.0,6,3,1,38,0.7895,0.9568,1.7712
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,intervals,1,evaluacion,560301,82.5121,0.0,0.0,17.4879,1.4573,33.2416,33.0,35.0,6,3,1,38,0.7895,0.956,1.8618
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,1,evaluacion,560301,83.0673,0.0,0.0,16.9327,0.5552,31.2461,32.0,35.0,5,3,1,38,0.8421,0.9469,1.854
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,1,evaluacion,510401,39.2089,0.0,0.0,60.7911,37.821,52.9566,22.0,30.0,4,2,2,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,1,evaluacion,510401,39.0007,0.0,0.0,60.9993,37.474,52.3574,22.0,30.0,5,2,2,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,1,evaluacion,510401,43.1645,4.372,0.0,52.4636,31.9223,53.6958,28.0,30.0,4,2,2,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,1,evaluacion,510401,43.3727,4.372,0.0,52.2554,31.9917,54.64,28.0,30.0,4,2,2,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,1,evaluacion,560301,94.1013,0.0,0.0,5.8987,1.4573,32.5657,31.0,20.0,6,2,0,37,0.973,0.9178,1.8286
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,1,evaluacion,560301,83.0673,0.0,0.0,16.9327,0.5552,31.2461,32.0,35.0,5,3,1,38,0.8421,0.943,1.8953
+deichmann,MPC mejor,niño 1,deichmann,strength,1,evaluacion,510401,40.5968,0.0,0.0,59.4032,47.814,66.5303,18.0,65.0,5,3,1,37,0.8108,0.8923,2.5412
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,strength,1,evaluacion,510401,39.0701,0.0,0.0,60.9299,47.814,65.5138,18.0,70.0,5,3,1,37,0.8108,0.92,2.6348
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,strength,1,evaluacion,510401,48.508,7.2172,0.0,44.2748,38.5843,78.1714,30.0,75.0,4,4,2,38,0.3684,0.9437,3.3894
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,1,evaluacion,510401,46.4955,0.0,0.0,53.5045,42.5399,71.424,22.0,65.0,4,3,1,37,0.8108,0.9196,1.7639
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,1,evaluacion,520401,87.8557,7.2866,0.5552,4.8577,0.7634,31.8264,29.0,125.0,3,8,7,39,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,1,evaluacion,520401,87.8557,7.2866,0.5552,4.8577,0.7634,31.8264,29.0,125.0,3,8,7,39,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,1,evaluacion,520401,87.8557,7.2866,0.5552,4.8577,0.7634,32.1982,29.0,120.0,3,8,8,40,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,1,evaluacion,520401,84.7328,4.9965,0.2082,10.2706,3.0534,36.3137,15.0,45.0,3,3,3,37,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,1,evaluacion,510401,44.2748,0.0,0.0,55.7252,43.789,70.5447,21.0,65.0,5,3,1,37,0.7297,0.9018,1.8633
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,1,evaluacion,510401,43.8584,0.0,0.0,56.1416,42.5399,70.028,22.0,70.0,4,3,1,37,0.8108,0.8967,1.9423
+deichmann,MPC mejor,niño 2,deichmann,strength,1,evaluacion,520401,75.7113,0.0,0.0,24.2887,10.0625,42.4925,10.0,90.0,4,4,2,37,0.5405,0.9384,1.9205
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,strength,1,evaluacion,520401,82.6509,0.0,0.0,17.3491,8.6745,44.8815,9.0,50.0,3,4,2,37,0.4595,0.9141,1.7297
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,strength,1,evaluacion,520401,82.6509,0.0,0.0,17.3491,8.6745,43.3387,9.0,60.0,3,4,2,37,0.4865,0.9288,1.9723
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,1,evaluacion,520401,78.7647,0.0,0.0,21.2353,10.6176,43.67,10.0,100.0,3,5,3,38,0.5526,0.8916,1.6975
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,1,evaluacion,530401,73.4212,13.5323,0.0,13.0465,0.2776,35.178,26.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,1,evaluacion,530401,73.4212,13.5323,0.0,13.0465,0.2776,35.178,26.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,1,evaluacion,530401,73.4212,13.5323,0.0,13.0465,0.2776,35.178,26.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,1,evaluacion,530401,68.2859,8.6051,0.0,23.109,3.4698,39.806,17.0,15.0,3,1,1,36,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,1,evaluacion,520401,82.7203,0.0,0.0,17.2797,10.5482,46.1684,12.0,85.0,3,5,3,37,0.5135,0.9011,1.7459
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,1,evaluacion,520401,81.7488,0.0,0.0,18.2512,10.6176,45.5403,10.0,85.0,3,5,3,38,0.5,0.9159,1.8765
+deichmann,MPC mejor,niño 3,deichmann,strength,1,evaluacion,530401,69.1881,0.0,0.0,30.8119,13.8099,46.0497,14.0,85.0,3,4,2,38,0.7105,0.886,2.4371
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,strength,1,evaluacion,530401,70.8536,0.0,0.0,29.1464,9.7155,45.1088,14.0,75.0,4,4,2,37,0.7027,0.9146,2.2347
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,strength,1,evaluacion,530401,69.2575,0.0,0.0,30.7425,13.3935,45.8518,14.0,85.0,3,4,2,38,0.6842,0.913,2.2345
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,1,evaluacion,530401,71.5475,0.0,0.0,28.4525,8.4663,38.5128,14.0,45.0,3,4,2,38,0.7632,0.9117,2.3935
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,1,evaluacion,540401,74.8786,0.0,0.0,25.1214,12.6995,58.511,10.0,0.0,3,0,0,35,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,1,evaluacion,540401,63.6364,7.9112,4.0944,28.4525,5.8987,51.6725,23.0,105.0,3,7,7,41,nan,0.0004,0.0124
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,1,evaluacion,540401,74.8786,0.0,0.0,25.1214,12.6995,58.511,10.0,0.0,3,0,0,35,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,1,evaluacion,540401,76.6135,0.0,0.0,23.3865,12.2831,60.2473,11.0,0.0,3,0,0,35,nan,0.0004,0.0077
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,1,evaluacion,530401,69.7432,0.0,0.0,30.2568,7.8418,39.8588,14.0,50.0,5,4,2,37,0.8378,0.9004,2.095
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,1,evaluacion,530401,71.0618,0.0,0.0,28.9382,10.5482,38.492,14.0,50.0,3,4,2,38,0.7368,0.88,2.2084
+deichmann,MPC mejor,niño 4,deichmann,strength,1,evaluacion,540401,72.4497,0.0,0.0,27.5503,14.9896,67.1297,9.0,25.0,4,2,0,35,0.8,0.8863,2.124
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,strength,1,evaluacion,540401,72.2415,0.0,0.0,27.7585,15.1978,68.9833,9.0,30.0,4,2,0,35,0.8,0.8845,2.1664
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,strength,1,evaluacion,540401,72.4497,0.0,0.0,27.5503,14.9896,67.1297,9.0,25.0,4,2,0,35,0.8,0.8818,2.0546
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,1,evaluacion,540401,61.7627,0.0,0.0,38.2373,24.2193,51.7974,11.0,100.0,4,3,1,36,0.7778,0.918,1.9933
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,1,evaluacion,550401,71.27,0.7634,0.0,27.9667,18.1124,59.2255,6.0,75.0,3,5,5,42,nan,0.0004,0.0099
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,1,evaluacion,550401,71.27,0.7634,0.0,27.9667,18.1124,59.2255,6.0,75.0,3,5,5,42,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,1,evaluacion,550401,73.6988,1.6655,0.0,24.6357,11.6586,54.8541,7.0,60.0,3,4,4,40,nan,0.0005,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,1,evaluacion,540401,70.8536,0.0,0.0,29.1464,19.431,56.0957,10.0,65.0,4,3,1,36,0.8611,0.8648,2.7054
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,1,evaluacion,550401,71.8945,0.6246,0.0,27.4809,17.7654,60.9445,5.0,45.0,3,3,3,40,nan,0.0004,0.0061
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,1,evaluacion,540401,72.3803,0.0,0.0,27.6197,17.5573,54.3271,11.0,70.0,4,3,1,36,0.7778,0.8872,2.0779
+deichmann,MPC mejor,niño 5,deichmann,strength,1,evaluacion,550401,65.0937,0.0,0.0,34.9063,24.8439,65.6466,3.0,55.0,3,4,2,39,0.7692,0.8961,2.002
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,strength,1,evaluacion,550401,65.6489,0.0,0.0,34.3511,24.2193,66.2784,3.0,50.0,3,4,2,39,0.7436,0.9245,2.2066
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,strength,1,evaluacion,550401,64.8855,0.0,0.0,35.1145,24.8439,65.4688,3.0,60.0,3,4,2,39,0.7692,0.9086,2.0153
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,1,evaluacion,550401,69.3269,0.0,0.0,30.6731,19.7779,59.0381,4.0,50.0,3,4,2,39,0.9231,0.908,2.1764
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,1,evaluacion,560401,44.2748,0.0,0.0,55.7252,4.8577,18.2953,9.0,0.0,4,0,0,37,nan,0.0004,0.0014
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,1,evaluacion,560401,48.855,0.0,0.0,51.145,4.8577,18.5158,10.0,0.0,4,0,0,37,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,1,evaluacion,560401,84.6634,0.0,0.0,15.3366,0.0,23.948,38.0,30.0,3,2,2,39,nan,0.0004,0.0011
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,1,evaluacion,560401,89.8681,0.0,0.0,10.1319,0.0,20.8701,26.0,0.0,3,0,0,37,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,1,evaluacion,550401,69.1881,0.0,0.0,30.8119,19.9861,59.1271,4.0,50.0,3,5,3,39,0.8718,0.8567,2.2912
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,1,evaluacion,550401,69.1881,0.0,0.0,30.8119,19.5697,59.7716,4.0,50.0,3,4,2,39,0.8974,0.8532,2.2978
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,1,evaluacion,560401,68.0083,0.0,0.0,31.9917,10.2706,34.6792,32.0,50.0,6,3,1,37,0.7838,0.8827,4.1851
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,strength,1,evaluacion,560401,75.5725,0.0,0.0,24.4275,5.2047,30.4389,29.0,30.0,6,3,1,37,0.7297,0.8957,2.6312
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,strength,1,evaluacion,560401,71.27,0.0,0.0,28.73,5.2047,31.3413,30.0,35.0,6,3,1,37,0.7568,0.9286,3.7147
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,1,evaluacion,560401,76.2665,0.0,0.0,23.7335,4.5802,32.3756,33.0,35.0,5,3,1,37,0.8108,0.9107,2.9093
+deichmann,Reglas 500/1800,niño 1,deichmann,none,2,evaluacion,510002,50.5205,0.0,0.0,49.4795,34.143,52.0182,14.0,0.0,4,0,0,36,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 1,deichmann,none,2,evaluacion,510002,50.5205,0.0,0.0,49.4795,34.143,52.0182,14.0,0.0,4,0,0,36,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,2,evaluacion,510002,48.508,10.687,0.0,40.805,29.1464,61.5018,19.0,15.0,3,1,1,37,nan,0.0004,0.0085
+deichmann,Calculadora inteligente,niño 1,deichmann,none,2,evaluacion,510002,48.3692,11.034,0.0,40.5968,29.0076,61.8025,19.0,15.0,3,1,1,36,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,1,evaluacion,560401,77.0298,0.0,0.0,22.9702,4.8577,31.5433,31.0,30.0,5,3,1,37,0.7838,0.9163,3.0864
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,1,evaluacion,560401,76.2665,0.0,0.0,23.7335,4.5802,32.3756,33.0,35.0,5,3,1,37,0.8108,0.9314,2.8203
+deichmann,MPC mejor,niño 1,deichmann,none,2,evaluacion,510002,57.1825,8.3969,0.0,34.4205,24.3581,60.6884,22.0,20.0,4,2,0,36,0.7222,0.8988,1.8835
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,none,2,evaluacion,510002,57.1825,8.3969,0.0,34.4205,24.3581,60.6884,22.0,20.0,4,2,0,36,0.6944,0.8894,2.3197
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,2,evaluacion,510002,55.6558,8.3969,0.0,35.9473,23.6641,57.2455,23.0,20.0,4,2,0,36,0.8333,0.877,1.5465
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,none,2,evaluacion,510002,57.1825,8.3969,0.0,34.4205,24.3581,60.6884,22.0,20.0,4,2,0,36,0.7222,0.9111,1.8841
+deichmann,Reglas 500/1800,niño 2,deichmann,none,2,evaluacion,520002,78.279,0.0,0.0,21.721,11.7974,39.1682,22.0,45.0,3,3,3,38,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 2,deichmann,none,2,evaluacion,520002,78.279,0.0,0.0,21.721,11.7974,39.1682,22.0,45.0,3,3,3,38,nan,0.0004,0.013
+deichmann,Calculadora inteligente,niño 2,deichmann,none,2,evaluacion,520002,66.2734,0.0,0.0,33.7266,16.4469,41.8362,11.0,0.0,3,0,0,36,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,2,evaluacion,520002,78.279,0.0,0.0,21.721,11.7974,39.1682,22.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,2,evaluacion,510002,55.1006,9.5073,0.0,35.3921,22.9702,56.3794,24.0,20.0,5,2,0,36,0.8056,0.8919,1.6502
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,2,evaluacion,510002,55.6558,8.3969,0.0,35.9473,23.6641,57.2455,23.0,20.0,4,2,0,36,0.8333,0.895,1.5472
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,none,2,evaluacion,520002,68.0777,0.0,0.0,31.9223,19.2922,47.1897,17.0,55.0,3,2,0,36,0.7222,0.9124,1.5011
+deichmann,MPC mejor,niño 2,deichmann,none,2,evaluacion,520002,68.0777,0.0,0.0,31.9223,19.2922,47.1897,17.0,55.0,3,2,0,36,0.75,0.913,1.7092
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,none,2,evaluacion,520002,68.0777,0.0,0.0,31.9223,19.2922,47.1897,17.0,55.0,3,2,0,36,0.75,0.9159,1.5176
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,2,evaluacion,520002,69.6044,0.0,0.0,30.3956,18.043,48.6045,19.0,55.0,3,2,0,36,0.75,0.9299,1.5466
+deichmann,Reglas 500/1800,niño 3,deichmann,none,2,evaluacion,530002,79.5975,6.1763,3.678,14.2262,7.8418,48.2032,27.0,45.0,3,3,2,37,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,none,2,evaluacion,530002,79.5975,6.1763,3.678,14.2262,7.8418,48.2032,27.0,45.0,3,3,2,37,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,2,evaluacion,530002,79.5975,6.1763,3.678,14.2262,7.8418,48.2032,27.0,45.0,3,3,2,37,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,none,2,evaluacion,530002,75.0173,4.5108,0.0,20.4719,10.8952,51.8048,20.0,30.0,3,2,2,37,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,2,evaluacion,520002,71.4087,0.0,0.0,28.5913,14.1568,43.7457,18.0,30.0,3,3,1,36,0.7778,0.8827,1.6185
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,2,evaluacion,520002,69.6044,0.0,0.0,30.3956,18.043,48.6045,19.0,55.0,3,2,0,36,0.75,0.9357,1.5059
+deichmann,MPC mejor,niño 3,deichmann,none,2,evaluacion,530002,75.1561,1.2491,0.0,23.5947,11.381,51.0981,21.0,70.0,4,4,2,36,0.7778,0.8781,1.6126
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,none,2,evaluacion,530002,80.2915,0.0,0.0,19.7085,12.1443,51.8919,19.0,45.0,4,4,2,36,0.8333,0.8804,1.5605
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,none,2,evaluacion,530002,74.254,1.3185,0.0,24.4275,12.6301,51.7244,20.0,60.0,3,4,2,36,0.7778,0.88,1.5629
+deichmann,Reglas 500/1800,niño 4,deichmann,none,2,evaluacion,540002,63.8446,0.0,0.0,36.1554,21.6516,61.3989,8.0,0.0,4,0,0,35,nan,0.0004,0.009
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,2,evaluacion,530002,75.0867,2.7759,0.0,22.1374,10.7564,51.4489,22.0,60.0,3,4,2,37,0.8649,0.9026,1.4997
+deichmann,Reglas 500/1500,niño 4,deichmann,none,2,evaluacion,540002,63.8446,0.0,0.0,36.1554,21.6516,61.3989,8.0,0.0,4,0,0,35,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,2,evaluacion,540002,67.0368,3.6086,0.0,29.3546,10.6176,60.7848,16.0,30.0,3,2,2,36,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,none,2,evaluacion,540002,64.9549,0.0,0.0,35.0451,20.7495,65.3,8.0,0.0,3,0,0,35,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,2,evaluacion,530002,75.1561,3.2616,0.0,21.5822,10.1319,53.2338,23.0,45.0,4,4,2,37,0.7568,0.8242,1.5362
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,2,evaluacion,530002,75.1561,2.8452,0.0,21.9986,10.5482,52.1384,22.0,55.0,3,4,2,37,0.8649,0.8873,1.6045
+deichmann,MPC mejor,niño 4,deichmann,none,2,evaluacion,540002,74.5316,0.0,0.0,25.4684,11.6586,63.1086,14.0,30.0,4,3,1,36,0.8611,0.9159,1.5023
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,none,2,evaluacion,540002,74.4622,0.0,0.0,25.5378,11.7974,65.7396,14.0,30.0,4,3,1,36,0.8611,0.8745,1.7206
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,none,2,evaluacion,540002,74.4622,0.0,0.0,25.5378,11.6586,61.4043,14.0,35.0,5,3,1,36,0.8611,0.8841,1.4466
+deichmann,Reglas 500/1800,niño 5,deichmann,none,2,evaluacion,550002,64.8855,0.0,0.0,35.1145,24.6357,53.8153,10.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,2,evaluacion,540002,72.8661,2.9146,0.0,24.2193,11.034,62.6687,15.0,30.0,4,3,1,36,0.8056,0.8928,1.5683
+deichmann,Reglas 500/1500,niño 5,deichmann,none,2,evaluacion,550002,64.8855,0.0,0.0,35.1145,24.6357,53.8153,10.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,2,evaluacion,550002,64.8855,0.0,0.0,35.1145,24.6357,53.8153,10.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,none,2,evaluacion,550002,60.4441,0.0,0.0,39.5559,23.3171,61.5263,7.0,15.0,3,1,1,36,nan,0.0004,0.0009
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,2,evaluacion,540002,73.1437,2.5677,0.0,24.2887,11.1728,65.2085,15.0,30.0,4,3,1,36,0.8056,0.8986,1.4589
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,2,evaluacion,540002,72.5191,2.9146,0.0,24.5663,11.034,61.2703,15.0,35.0,4,3,1,36,0.8056,0.9297,1.6609
+deichmann,MPC mejor,niño 5,deichmann,none,2,evaluacion,550002,41.2908,0.9715,0.0,57.7377,39.5559,49.9503,14.0,190.0,4,5,3,39,0.4359,0.8998,1.6387
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,none,2,evaluacion,550002,61.0687,0.0,0.0,38.9313,28.7994,62.8639,11.0,85.0,4,5,3,39,0.5641,0.916,1.498
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,none,2,evaluacion,550002,60.1666,0.0,0.0,39.8334,25.9542,53.0229,13.0,115.0,4,6,4,40,0.525,0.882,1.4982
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,2,evaluacion,560002,33.9348,0.0,0.0,66.0652,24.5663,26.9748,18.0,0.0,5,0,0,35,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,2,evaluacion,550002,41.2908,0.9715,0.0,57.7377,39.5559,49.9503,14.0,190.0,4,5,3,39,0.4615,0.8922,2.1015
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,2,evaluacion,560002,35.8085,0.0,0.0,64.1915,23.5947,27.0672,19.0,0.0,5,0,0,35,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,2,evaluacion,560002,73.1437,3.0534,0.0,23.8029,0.0,31.1643,63.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,2,evaluacion,560002,75.5031,0.0,0.0,24.4969,2.6371,29.9619,49.0,15.0,3,1,1,36,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,2,evaluacion,550002,61.0687,0.0,0.0,38.9313,28.7994,62.8639,11.0,85.0,4,5,3,39,0.5641,0.9069,1.5703
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,2,evaluacion,550002,61.0687,1.5961,0.0,37.3352,25.052,54.5294,14.0,115.0,4,6,4,39,0.4615,0.9113,2.0099
+deichmann,MPC mejor,HUPA-0027,deichmann,none,2,evaluacion,560002,75.0867,0.0,0.0,24.9133,0.0,32.9499,56.0,35.0,5,3,1,37,0.6757,0.8954,1.861
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,none,2,evaluacion,560002,75.8501,0.0,0.0,24.1499,6.7314,37.4164,57.0,30.0,5,3,1,37,0.5676,0.884,1.6707
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,none,2,evaluacion,560002,75.0867,0.0,0.0,24.9133,0.0,32.9499,56.0,35.0,5,3,1,37,0.6757,0.88,1.7889
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,2,evaluacion,560002,79.5975,0.0,0.0,20.4025,5.6905,34.5449,63.0,40.0,5,3,1,37,0.6757,0.8663,2.0667
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,2,evaluacion,510102,58.7786,10.9646,0.0,30.2568,21.0965,65.6414,16.0,35.0,3,2,1,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,2,evaluacion,510102,58.7786,10.9646,0.0,30.2568,21.0965,65.6414,16.0,35.0,3,2,1,38,nan,0.0004,0.0013
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,2,evaluacion,510102,71.27,2.0125,0.0,26.7176,18.2512,58.4174,20.0,50.0,3,3,2,39,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,2,evaluacion,510102,69.6738,3.5392,0.0,26.787,18.3206,58.5702,20.0,50.0,3,3,2,39,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,2,evaluacion,560002,79.3199,0.0,0.0,20.6801,5.6905,36.883,62.0,30.0,5,3,1,37,0.6486,0.8482,1.9077
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,2,evaluacion,560002,79.5975,0.0,0.0,20.4025,5.6905,35.6251,63.0,35.0,5,3,1,37,0.6486,0.8602,1.9719
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,2,evaluacion,510102,49.0632,6.8702,0.0,44.0666,33.2408,64.0437,18.0,110.0,4,4,2,39,0.2821,0.9126,1.6949
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_low,2,evaluacion,510102,65.3019,5.4823,0.0,29.2158,22.068,66.7091,17.0,50.0,3,5,3,40,0.275,0.9275,1.8357
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_low,2,evaluacion,510102,62.526,5.3435,0.0,32.1305,22.2068,66.696,17.0,65.0,3,5,3,40,0.3,0.9259,2.0789
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,2,evaluacion,510102,62.2484,2.1513,0.0,35.6003,22.6926,62.4441,18.0,75.0,3,5,3,40,0.425,0.9185,1.8126
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,2,evaluacion,520102,81.957,11.7974,0.8328,6.2457,0.0,33.5823,18.0,225.0,3,15,14,48,nan,0.0004,0.0032
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,2,evaluacion,520102,81.957,11.7974,0.8328,6.2457,0.0,33.5823,18.0,225.0,3,15,14,48,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,2,evaluacion,520102,85.7044,7.8418,0.0,6.4539,0.0,33.2904,13.0,165.0,3,11,11,47,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,2,evaluacion,520102,85.4962,8.05,0.0,6.4539,0.0,35.3242,7.0,105.0,3,7,6,41,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,2,evaluacion,510102,66.551,1.3879,0.0,32.0611,24.0111,60.9836,18.0,70.0,3,5,3,40,0.45,0.9362,1.8817
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,2,evaluacion,510102,66.8286,2.7065,0.0,30.465,22.5538,62.6474,18.0,65.0,2,5,3,40,0.4,0.9432,1.9227
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,2,evaluacion,520102,83.3449,0.0694,0.0,16.5857,9.1603,56.18,2.0,125.0,2,4,2,38,0.4737,0.8684,2.6443
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_low,2,evaluacion,520102,88.272,0.2082,0.0,11.5198,9.1603,58.7849,2.0,100.0,2,6,4,40,0.275,0.8709,2.7551
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_low,2,evaluacion,520102,83.3449,0.1388,0.0,16.5163,9.1603,56.7792,2.0,120.0,2,6,4,40,0.375,0.9246,2.7553
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,2,evaluacion,520102,85.9126,0.0694,0.0,14.018,9.1603,58.1313,3.0,125.0,2,4,2,38,0.4211,0.9029,2.7639
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,2,evaluacion,530102,73.4906,3.7474,0.4164,22.762,12.6301,56.073,17.0,75.0,3,5,5,40,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,2,evaluacion,530102,73.4906,3.7474,0.4164,22.762,12.6301,56.073,17.0,75.0,3,5,5,40,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,2,evaluacion,530102,73.56,2.3595,0.0,24.0805,13.7405,62.8864,14.0,45.0,3,3,3,38,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,2,evaluacion,530102,70.3678,3.4004,0.0,26.2318,14.712,61.3182,10.0,15.0,3,1,1,36,nan,0.0004,0.0204
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,2,evaluacion,520102,88.272,0.2082,0.0,11.5198,9.1603,58.7849,2.0,100.0,2,6,4,40,0.4,0.9024,2.5808
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,2,evaluacion,520102,83.3449,0.1388,0.0,16.5163,9.1603,56.7792,2.0,120.0,2,6,4,40,0.475,0.9078,2.7693
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,2,evaluacion,530102,74.3928,0.0,0.0,25.6072,15.6836,57.0067,11.0,50.0,3,3,1,37,0.8108,0.9181,2.1546
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_low,2,evaluacion,530102,75.1561,0.0,0.0,24.8439,13.8099,59.4247,11.0,30.0,3,2,0,36,0.9722,0.9386,2.7644
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_low,2,evaluacion,530102,74.5316,0.0,0.0,25.4684,15.1978,57.8562,11.0,45.0,3,3,1,37,0.7838,0.8926,2.2588
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,2,evaluacion,530102,75.9195,1.3879,0.0,22.6926,13.1853,61.4971,14.0,45.0,3,3,1,37,0.9189,0.8969,1.6916
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,2,evaluacion,540102,64.2609,0.0,0.0,35.7391,19.0146,48.8156,9.0,50.0,3,3,2,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,2,evaluacion,540102,64.2609,0.0,0.0,35.7391,19.0146,48.8156,9.0,50.0,3,3,2,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,2,evaluacion,540102,78.0708,1.7349,0.0,20.1943,12.3525,47.6543,16.0,60.0,3,4,4,39,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,2,evaluacion,540102,64.8161,0.0,0.0,35.1839,20.9577,53.894,9.0,40.0,3,3,2,37,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,2,evaluacion,530102,73.0743,2.7065,0.0,24.2193,13.5323,60.0817,13.0,50.0,4,4,2,38,0.8947,0.9483,2.0498
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,2,evaluacion,530102,75.9195,1.3879,0.0,22.6926,13.1853,61.4971,14.0,45.0,3,3,1,37,0.9189,0.9606,1.8514
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,2,evaluacion,540102,73.0743,0.0,0.0,26.9257,12.2137,44.1479,13.0,55.0,3,3,1,37,0.5676,0.9588,2.4578
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_low,2,evaluacion,540102,76.0583,0.0,0.0,23.9417,12.2137,45.4481,13.0,45.0,3,4,2,38,0.5526,0.9465,1.9536
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_low,2,evaluacion,540102,73.213,0.0,0.0,26.787,12.2137,43.8751,13.0,55.0,3,4,2,38,0.5526,0.945,2.5332
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,2,evaluacion,540102,72.8661,0.347,0.0,26.787,9.5073,38.0751,17.0,90.0,3,4,2,37,0.6216,0.9531,2.6715
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,2,evaluacion,550102,73.0743,1.0409,0.0,25.8848,8.1194,43.5286,7.0,110.0,3,7,6,42,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,2,evaluacion,550102,73.0743,1.0409,0.0,25.8848,8.1194,43.5286,7.0,110.0,3,7,6,42,nan,0.0004,0.0058
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,2,evaluacion,550102,73.4212,2.1513,0.0,24.4275,11.3116,42.2108,5.0,60.0,3,4,4,40,nan,0.0003,0.0007
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,2,evaluacion,550102,72.7273,2.8452,0.0,24.4275,11.3116,46.216,5.0,45.0,3,3,3,39,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,2,evaluacion,540102,75.6419,0.2082,0.0,24.1499,9.8543,40.2942,16.0,60.0,3,5,3,39,0.5897,0.8978,1.6501
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,2,evaluacion,540102,75.8501,0.0,0.0,24.1499,9.5073,38.7411,17.0,75.0,3,5,3,39,0.5641,0.9259,1.7301
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,2,evaluacion,550102,65.857,0.0,0.0,34.143,14.9202,46.6524,4.0,65.0,3,4,2,38,0.6579,0.9951,1.9479
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_low,2,evaluacion,550102,71.2006,0.0,0.0,28.7994,14.9202,50.4331,4.0,40.0,3,4,2,38,0.6053,0.9693,1.7484
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_low,2,evaluacion,550102,71.2006,0.0,0.0,28.7994,14.9202,48.7794,4.0,50.0,3,4,2,38,0.6053,0.917,1.8275
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,2,evaluacion,550102,64.0527,0.0,0.0,35.9473,21.8598,51.0063,5.0,130.0,2,5,3,39,0.5641,0.9187,2.4767
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,73.6294,0.0,0.0,26.3706,8.3969,34.0496,11.0,0.0,3,0,0,37,nan,0.0003,0.0005
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,73.6294,0.0,0.0,26.3706,8.3969,34.0496,11.0,0.0,3,0,0,37,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,91.95,0.7634,0.0,7.2866,0.0,29.2675,44.0,50.0,3,3,2,39,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,89.8681,0.0,0.0,10.1319,0.0,29.4851,36.0,50.0,3,3,2,39,nan,0.0004,0.0124
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,2,evaluacion,550102,70.4372,0.0,0.0,29.5628,19.6391,58.8752,5.0,85.0,3,5,3,40,0.5,0.8902,1.658
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,2,evaluacion,550102,71.9639,0.0,0.0,28.0361,17.2103,53.1956,5.0,100.0,2,5,3,39,0.5641,0.9292,2.4479
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,79.9445,0.0,0.0,20.0555,4.5802,36.8858,28.0,50.0,6,3,1,38,0.6579,0.9462,2.0689
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,87.4393,0.0,0.0,12.5607,3.9556,35.6697,27.0,30.0,4,3,1,38,0.4737,0.9548,2.9719
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,86.1207,0.0,0.0,13.8793,4.8577,36.8518,27.0,35.0,5,3,1,38,0.6316,0.9573,1.8951
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,87.6475,0.0,0.0,12.3525,3.8168,36.219,30.0,35.0,5,3,1,39,0.6667,0.9204,1.8306
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,2,evaluacion,510202,57.2519,3.4698,0.9715,39.2783,28.1055,61.6829,12.0,60.0,3,4,4,40,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,2,evaluacion,510202,57.2519,3.4698,0.9715,39.2783,28.1055,61.6829,12.0,60.0,3,4,4,40,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,2,evaluacion,510202,53.3657,5.3435,1.5267,41.2908,23.8723,60.0075,19.0,90.0,4,6,6,41,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,2,evaluacion,510202,61.8321,6.9396,1.8737,31.2283,23.5947,63.5938,17.0,60.0,3,4,4,40,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,86.8841,0.0,0.0,13.1159,3.9556,35.8145,30.0,40.0,5,4,2,39,0.4615,0.928,3.1089
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,87.6475,0.0,0.0,12.3525,3.8168,36.219,30.0,35.0,5,3,1,39,0.6667,0.9473,2.0127
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,2,evaluacion,510202,49.4101,3.331,0.0,47.2588,29.9792,58.7264,11.0,60.0,3,4,2,38,0.6053,0.9457,2.5872
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_high,2,evaluacion,510202,53.5739,2.7759,0.0,43.6502,30.8119,63.7906,9.0,50.0,2,5,3,39,0.5128,0.9525,2.5337
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_high,2,evaluacion,510202,57.3907,2.5677,0.0,40.0416,28.4525,61.9262,11.0,50.0,3,4,2,38,0.5789,0.9482,2.7322
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,2,evaluacion,510202,53.1575,1.8043,0.2082,45.0382,29.2852,56.8572,13.0,75.0,3,4,2,38,0.6053,0.9312,2.3167
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,2,evaluacion,520202,77.3768,3.1922,1.5267,19.431,3.7474,43.1929,26.0,135.0,4,9,8,44,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,2,evaluacion,520202,77.3768,3.1922,1.5267,19.431,3.7474,43.1929,26.0,135.0,4,9,8,44,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,2,evaluacion,520202,79.1117,2.8452,1.5267,18.043,4.7189,46.0151,25.0,120.0,4,8,8,44,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,2,evaluacion,520202,73.7682,2.4983,1.2491,23.7335,5.6211,43.1057,11.0,60.0,3,4,4,40,nan,0.0003,0.0004
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,2,evaluacion,510202,55.2394,3.0534,1.1797,41.7071,29.424,62.9751,11.0,60.0,3,6,4,41,0.5366,0.9204,2.3267
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,2,evaluacion,510202,50.7287,2.0819,0.347,47.1895,29.9098,62.5946,11.0,65.0,3,5,3,39,0.5897,0.8911,2.2544
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,2,evaluacion,520202,67.5226,0.0,0.0,32.4774,20.3331,58.6137,4.0,80.0,2,3,1,40,0.45,0.8985,1.7706
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_high,2,evaluacion,520202,67.245,0.0,0.0,32.755,20.1943,62.8004,4.0,70.0,2,3,1,40,0.425,0.8919,1.6987
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_high,2,evaluacion,520202,67.5226,0.0,0.0,32.4774,20.3331,60.5851,4.0,75.0,2,3,1,40,0.45,0.9193,1.9064
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,2,evaluacion,520202,60.2359,0.0,0.0,39.7641,22.4844,55.0842,9.0,140.0,3,5,3,40,0.45,0.9198,1.9376
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,2,evaluacion,530202,75.8501,9.9931,4.3026,14.1568,5.1353,48.9714,20.0,120.0,3,8,7,41,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,2,evaluacion,530202,75.3643,9.9931,4.3026,14.6426,5.1353,49.1521,19.0,105.0,3,7,6,40,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,2,evaluacion,530202,75.5725,7.9112,2.984,16.5163,6.0375,51.766,14.0,60.0,3,4,4,40,nan,0.0003,0.0123
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,2,evaluacion,530202,73.3518,12.4913,4.3026,14.1568,5.1353,50.2954,20.0,105.0,3,7,7,41,nan,0.0003,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,2,evaluacion,520202,69.0493,0.0,0.0,30.9507,18.4594,63.4712,7.0,90.0,4,5,3,40,0.275,0.9634,1.954
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,2,evaluacion,520202,68.2859,0.0,0.0,31.7141,19.7779,59.5124,7.0,105.0,4,5,3,40,0.4,0.9261,1.9806
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,2,evaluacion,530202,74.601,2.1513,0.0,23.2477,11.728,71.3277,8.0,90.0,5,3,1,36,0.9167,0.9372,2.201
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_high,2,evaluacion,530202,74.1846,1.3879,0.0,24.4275,12.9771,72.6967,7.0,70.0,3,3,1,37,0.8919,0.8928,2.1527
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_high,2,evaluacion,530202,73.6294,2.2901,0.0,24.0805,11.728,71.5586,8.0,90.0,4,4,2,37,0.8919,0.8872,2.1325
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,2,evaluacion,530202,75.0173,2.5677,0.0,22.415,9.7849,67.2719,9.0,90.0,5,4,2,37,0.7838,0.8959,1.7536
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,2,evaluacion,540202,69.1881,0.4164,0.0,30.3956,20.8189,54.499,10.0,30.0,4,2,2,37,nan,0.0003,0.0124
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,2,evaluacion,540202,69.1881,0.4164,0.0,30.3956,20.7495,53.5246,10.0,30.0,4,2,2,37,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,2,evaluacion,540202,68.9799,9.4379,0.0,21.5822,14.9896,57.577,19.0,90.0,4,6,6,40,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,2,evaluacion,540202,72.3803,1.8737,0.0,25.746,17.0715,54.4357,10.0,15.0,4,1,1,38,nan,0.0004,0.0008
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,2,evaluacion,530202,74.5316,2.7065,0.0,22.762,9.0909,72.9466,9.0,75.0,4,5,3,38,0.6579,0.9095,2.0895
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,2,evaluacion,530202,74.254,2.7065,0.0,23.0396,9.4379,68.5758,9.0,85.0,4,5,3,38,0.7632,0.9691,2.0416
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,2,evaluacion,540202,65.7183,0.0,0.0,34.2817,23.8723,72.0519,7.0,35.0,4,2,0,37,0.8649,0.918,1.4965
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_high,2,evaluacion,540202,65.7183,0.0,0.0,34.2817,23.8723,72.0519,7.0,35.0,4,2,0,37,0.8649,0.9036,1.43
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,2,evaluacion,540202,68.2859,0.0,0.0,31.7141,21.721,70.6517,8.0,25.0,4,2,0,37,0.9459,0.927,1.6328
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_high,2,evaluacion,540202,65.7183,0.0,0.0,34.2817,23.8723,72.0519,7.0,35.0,4,2,0,37,0.8649,0.9071,1.3613
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.0049,6.9396,3.1228,20.0555,8.4663,48.1484,6.0,90.0,3,6,6,41,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.0049,6.9396,3.1228,20.0555,8.4663,48.1484,6.0,90.0,3,6,6,41,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.9764,7.2172,3.1228,18.8064,7.356,48.5287,7.0,105.0,3,7,7,42,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,2,evaluacion,550202,66.6204,7.9112,2.4289,25.4684,12.1443,51.7831,5.0,90.0,3,6,6,40,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,2,evaluacion,540202,68.2859,0.0,0.0,31.7141,21.721,70.6517,8.0,25.0,4,2,0,37,0.8919,0.939,1.5262
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,2,evaluacion,540202,68.2859,0.0,0.0,31.7141,21.721,70.6517,8.0,25.0,4,2,0,37,0.9459,0.903,1.5481
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,2,evaluacion,550202,74.5316,0.0,0.0,25.4684,17.5573,51.337,2.0,45.0,1,4,2,37,0.5135,0.9304,1.7999
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_high,2,evaluacion,550202,74.601,0.0,0.0,25.399,17.4185,52.1819,2.0,40.0,1,4,2,37,0.4324,0.9982,1.791
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.0049,0.0,0.0,26.9951,17.5573,50.5956,2.0,50.0,1,4,2,37,0.5135,0.9176,1.9481
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,2,evaluacion,550202,69.7432,0.0,0.0,30.2568,19.9167,49.3044,3.0,95.0,2,5,3,38,0.5,0.931,2.5616
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,66.3428,0.0,0.0,33.6572,10.34,32.6286,11.0,15.0,5,1,1,37,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,66.3428,0.0,0.0,33.6572,10.34,32.6286,11.0,15.0,5,1,1,37,nan,0.0004,0.0013
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,71.4781,13.7405,0.4164,14.7814,0.0,38.2948,39.0,85.0,3,6,5,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,65.5795,17.9042,6.1069,16.5163,3.2616,40.3686,31.0,55.0,3,4,3,39,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,2,evaluacion,550202,72.5885,0.0,0.0,27.4115,16.3081,49.5979,3.0,85.0,2,6,4,39,0.5128,0.9348,2.8189
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.7682,0.0,0.0,26.2318,19.7779,64.7272,3.0,100.0,2,6,4,39,0.4615,0.9251,2.8451
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,79.1811,3.5392,0.0,17.2797,0.8328,34.2734,26.0,50.0,6,3,1,36,0.75,0.9214,1.8389
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,76.891,3.9556,0.0,19.1534,0.8328,34.0044,25.0,40.0,5,4,2,37,0.6757,0.9355,1.6958
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,77.0298,3.7474,0.0,19.2228,0.8328,33.0549,25.0,50.0,5,4,2,37,0.6486,0.9193,1.7229
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,76.4053,4.6495,0.0,18.9452,0.0,30.7169,26.0,55.0,5,4,2,38,0.8421,0.9645,2.2883
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,2,evaluacion,510302,63.22,0.0,0.0,36.78,23.9417,54.8667,15.0,0.0,4,0,0,37,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,2,evaluacion,510302,62.8036,0.0,0.0,37.1964,24.2887,53.7566,15.0,0.0,4,0,0,37,nan,0.0004,0.0029
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,2,evaluacion,510302,59.4032,0.8328,0.0,39.7641,22.2068,50.0682,22.0,30.0,4,2,2,38,nan,0.0004,0.0126
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,79.1811,5.6905,0.0,15.1284,0.0,29.369,28.0,45.0,6,4,2,38,0.5789,0.9607,1.7453
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,2,evaluacion,510302,58.9174,1.5961,0.0,39.4865,22.3456,50.9115,22.0,30.0,4,2,2,39,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,76.0583,4.7883,0.0,19.1534,0.0,30.8487,26.0,55.0,5,4,2,38,0.7895,0.963,1.8915
+deichmann,MPC mejor,niño 1,deichmann,intervals,2,evaluacion,510302,64.8855,0.0,0.0,35.1145,21.6516,54.1954,20.0,35.0,4,3,1,38,0.5263,0.9211,1.61
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,intervals,2,evaluacion,510302,65.7183,0.0,0.0,34.2817,20.6801,53.3826,20.0,30.0,4,3,1,38,0.5,0.9381,1.7386
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,intervals,2,evaluacion,510302,64.8855,0.0,0.0,35.1145,21.6516,54.1954,20.0,35.0,4,3,1,38,0.5263,0.9352,1.7667
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,2,evaluacion,510302,65.3019,4.025,0.0,30.6731,18.1124,56.8186,23.0,30.0,3,3,1,38,0.5263,0.9425,1.5985
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,2,evaluacion,520302,79.3893,0.9022,0.0,19.7085,0.2082,33.6679,23.0,90.0,3,6,6,42,nan,0.0003,0.0007
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,2,evaluacion,520302,78.0708,0.9022,0.0,21.0271,0.2082,33.41,22.0,90.0,3,6,6,42,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,2,evaluacion,520302,79.3893,0.9022,0.0,19.7085,0.2082,33.6679,23.0,90.0,3,6,6,42,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,2,evaluacion,520302,74.3928,0.0,0.0,25.6072,4.8577,34.5621,10.0,45.0,3,3,1,38,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,2,evaluacion,510302,62.5954,2.4983,0.0,34.9063,17.696,50.9115,23.0,30.0,5,3,1,38,0.4737,0.9133,1.594
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,2,evaluacion,510302,64.0527,3.9556,0.0,31.9917,19.2922,56.9189,23.0,35.0,3,3,1,38,0.5526,0.9279,1.5456
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,intervals,2,evaluacion,520302,75.1561,0.0,0.0,24.8439,4.6495,35.0611,14.0,65.0,5,6,4,41,0.6098,0.9124,3.2988
+deichmann,MPC mejor,niño 2,deichmann,intervals,2,evaluacion,520302,63.9139,0.0,0.0,36.0861,15.1978,44.8243,15.0,110.0,5,4,2,39,0.5385,0.9381,3.4923
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,intervals,2,evaluacion,520302,76.5441,0.0,0.0,23.4559,8.1888,38.9783,15.0,65.0,5,5,3,40,0.475,0.9271,3.4014
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,2,evaluacion,520302,59.0562,0.0,0.0,40.9438,4.7189,32.2619,18.0,130.0,5,5,3,40,0.625,0.9387,1.9261
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,2,evaluacion,530302,75.9889,0.0,0.0,24.0111,13.9486,50.9176,20.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,2,evaluacion,530302,76.1971,0.0,0.0,23.8029,13.9486,50.3831,20.0,15.0,4,1,1,38,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,2,evaluacion,530302,75.9889,0.0,0.0,24.0111,13.9486,50.9176,20.0,15.0,3,1,1,38,nan,0.0004,0.0007
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,2,evaluacion,530302,71.2006,0.0,0.0,28.7994,17.9736,52.7956,15.0,0.0,4,0,0,37,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,2,evaluacion,520302,80.0833,0.0,0.0,19.9167,2.5677,34.0289,18.0,70.0,5,5,3,40,0.575,0.9271,1.8366
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,2,evaluacion,520302,77.585,0.0,0.0,22.415,3.8862,34.896,15.0,60.0,5,6,4,41,0.6341,0.9546,2.0036
+deichmann,MPC mejor,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,37,0.8919,0.9179,1.7754
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,37,0.8919,0.9697,1.8574
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,37,0.8919,0.9431,1.9029
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,2,evaluacion,530302,77.0298,0.0,0.0,22.9702,12.3525,49.7249,22.0,20.0,5,2,0,37,0.8649,0.9259,1.8032
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,2,evaluacion,540302,71.9639,0.9715,0.0,27.0645,15.7529,52.1864,13.0,50.0,4,3,2,38,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,2,evaluacion,540302,69.4656,2.1513,0.0,28.3831,14.5038,55.7828,14.0,50.0,4,3,2,38,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,2,evaluacion,540302,69.6738,12.1443,0.0,18.1818,8.2582,51.868,23.0,80.0,3,5,4,40,nan,0.0004,0.0008
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,2,evaluacion,540302,67.7307,0.9022,0.0,31.3671,17.2103,59.3159,12.0,35.0,4,2,1,38,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,2,evaluacion,530302,76.3359,0.0,0.0,23.6641,12.6995,48.8675,21.0,20.0,5,2,0,37,0.8378,0.9569,1.768
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,2,evaluacion,530302,77.0298,0.0,0.0,22.9702,12.3525,49.7249,22.0,20.0,5,2,0,37,0.8649,0.9236,1.7077
+deichmann,MPC mejor,niño 4,deichmann,intervals,2,evaluacion,540302,73.56,0.0,0.0,26.44,11.5892,57.8022,11.0,30.0,6,3,1,38,0.9737,0.929,1.8069
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,2,evaluacion,540302,73.56,0.0,0.0,26.44,11.5892,57.8022,11.0,30.0,6,3,1,38,0.9737,0.9205,1.7298
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,intervals,2,evaluacion,540302,72.4497,0.0,0.0,27.5503,11.3116,56.1349,12.0,35.0,6,3,1,38,0.8421,0.9462,1.6765
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,2,evaluacion,540302,75.5031,0.0,0.0,24.4969,16.5857,61.071,14.0,65.0,6,3,1,38,0.8947,0.9548,1.8864
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,2,evaluacion,550302,73.56,0.5552,0.0,25.8848,10.6176,50.5184,10.0,95.0,4,6,5,40,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,2,evaluacion,550302,73.56,0.5552,0.0,25.8848,10.6176,50.5184,10.0,95.0,4,6,5,40,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,2,evaluacion,550302,69.2575,1.7349,0.0,29.0076,14.2956,57.6863,8.0,75.0,4,5,5,40,nan,0.0004,0.0007
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,2,evaluacion,550302,68.0083,4.9965,0.0,26.9951,15.6836,50.6561,5.0,30.0,3,2,2,37,nan,0.0004,0.0015
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,2,evaluacion,540302,75.5031,0.0,0.0,24.4969,16.5857,59.0372,14.0,70.0,6,3,1,38,0.9211,0.9191,1.479
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,2,evaluacion,540302,75.5031,0.0,0.0,24.4969,16.5857,61.071,14.0,65.0,6,3,1,38,0.8684,0.9246,1.7236
+deichmann,MPC mejor,niño 5,deichmann,intervals,2,evaluacion,550302,70.1596,0.0,0.0,29.8404,19.2228,53.2848,4.0,35.0,4,3,1,37,0.7297,0.9141,1.7955
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,intervals,2,evaluacion,550302,70.4372,0.0,0.0,29.5628,18.9452,54.246,4.0,30.0,4,3,1,37,0.7027,0.9267,1.8001
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,intervals,2,evaluacion,550302,70.1596,0.0,0.0,29.8404,19.2228,53.2848,4.0,35.0,4,3,1,37,0.7297,0.9207,1.803
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,2,evaluacion,550302,70.4372,0.0,0.0,29.5628,19.9167,60.6912,5.0,55.0,4,4,2,38,0.5789,0.9185,1.7642
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,2,evaluacion,560302,57.5989,0.0,0.0,42.4011,13.5323,41.1335,11.0,15.0,4,1,1,38,nan,0.0004,0.0012
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,2,evaluacion,560302,57.5989,0.0,0.0,42.4011,13.5323,41.1335,11.0,15.0,4,1,1,38,nan,0.0004,0.0083
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,2,evaluacion,560302,89.3824,1.3185,0.0,9.2991,0.0,28.0739,37.0,75.0,3,5,5,42,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,2,evaluacion,560302,73.4212,5.1353,0.0,21.4434,0.0,37.6506,29.0,45.0,3,3,3,40,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,2,evaluacion,550302,71.0618,0.0,0.0,28.9382,19.2922,58.9003,5.0,45.0,4,4,2,38,0.4737,0.9134,1.787
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,2,evaluacion,550302,70.576,0.0,0.0,29.424,19.9167,58.1848,5.0,55.0,4,4,2,38,0.5526,0.9371,1.8278
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,intervals,2,evaluacion,560302,70.0902,7.7724,0.2082,22.1374,2.7759,39.2932,32.0,60.0,5,6,4,41,0.5854,0.9165,1.6182
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,2,evaluacion,560302,62.8036,8.8133,0.0694,28.3831,10.5482,44.864,35.0,130.0,6,5,3,40,0.75,0.931,1.6543
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,intervals,2,evaluacion,560302,66.6898,10.687,0.1388,22.6232,2.4289,38.1031,34.0,80.0,6,6,4,41,0.6585,0.9259,1.7836
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,2,evaluacion,560302,65.4407,8.2582,0.694,26.3012,10.8258,45.9702,36.0,130.0,6,5,3,39,0.7436,0.9803,1.8075
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,2,evaluacion,510402,56.7661,3.6086,0.0,39.6253,26.093,64.7788,20.0,30.0,3,2,2,39,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,2,evaluacion,510402,55.4476,3.6086,0.0,40.9438,27.2033,64.1807,19.0,30.0,3,2,2,38,nan,0.0004,0.0008
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,2,evaluacion,510402,58.9868,6.2457,1.3879,34.7675,19.6391,62.991,32.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,2,evaluacion,510402,58.2929,7.703,1.7349,34.0042,19.7779,63.979,32.0,60.0,3,4,4,41,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,2,evaluacion,560302,67.8001,10.8258,1.1797,21.374,3.331,41.4252,36.0,70.0,5,7,5,40,0.6,0.9167,1.6797
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,2,evaluacion,560302,67.8695,10.4094,0.9022,21.721,2.6371,37.4886,35.0,80.0,5,6,4,40,0.7,0.9435,1.8215
+deichmann,MPC mejor,niño 1,deichmann,strength,2,evaluacion,510402,51.4226,4.8577,0.0,43.7196,26.5788,68.0454,20.0,40.0,4,3,1,38,0.5,0.8912,2.4258
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,strength,2,evaluacion,510402,58.501,5.0659,0.0,36.433,27.2033,74.9659,20.0,40.0,3,4,2,38,0.3684,0.8748,2.3243
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,2,evaluacion,510402,57.5989,4.5802,0.347,37.821,26.787,71.6884,23.0,60.0,4,5,3,39,0.4872,0.8903,2.2242
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,strength,2,evaluacion,510402,56.7661,4.8577,0.0,38.3761,26.5788,70.6485,20.0,35.0,4,3,1,38,0.4737,0.8912,2.416
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,2,evaluacion,520402,84.8022,4.1638,0.0,11.034,4.3026,38.3095,17.0,75.0,3,5,4,40,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,2,evaluacion,520402,80.8466,5.3435,0.0,13.8099,4.025,37.6346,19.0,105.0,3,7,6,41,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,2,evaluacion,520402,72.7967,13.3935,0.0,13.8099,4.3026,40.5229,17.0,75.0,3,5,5,41,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,2,evaluacion,520402,81.957,0.0,0.0,18.043,4.9965,40.9855,9.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,2,evaluacion,510402,56.4885,4.372,0.2776,39.1395,28.0361,70.8353,23.0,70.0,4,5,3,39,0.5128,0.8807,1.9966
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,2,evaluacion,510402,60.3747,3.4004,0.0,36.2248,27.3421,73.6447,21.0,50.0,3,5,3,40,0.575,0.8964,2.4243
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,strength,2,evaluacion,520402,70.6454,5.2741,0.0,24.0805,9.4379,57.664,9.0,70.0,5,5,3,39,0.7436,0.8803,1.6626
+deichmann,MPC mejor,niño 2,deichmann,strength,2,evaluacion,520402,55.3088,9.2991,0.0,35.3921,9.4379,51.7993,10.0,130.0,5,4,2,38,0.7632,0.9731,1.5394
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,strength,2,evaluacion,520402,67.3144,9.4379,0.0,23.2477,9.4379,58.4518,10.0,70.0,5,4,2,38,0.6842,0.9015,1.4581
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,2,evaluacion,520402,60.4441,9.3685,0.0,30.1874,6.8008,40.0117,11.0,110.0,6,4,2,37,0.7568,0.901,2.0269
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,2,evaluacion,530402,73.1437,0.0,0.0,26.8563,8.8827,42.5254,21.0,35.0,4,2,1,38,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,2,evaluacion,530402,72.6579,0.0,0.0,27.3421,9.5767,42.9381,20.0,35.0,4,2,1,38,nan,0.0004,0.0014
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,2,evaluacion,530402,73.1437,0.0,0.0,26.8563,8.8827,42.5254,21.0,35.0,4,2,1,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,2,evaluacion,530402,65.0937,2.8452,0.0,32.0611,15.6142,44.4524,15.0,15.0,4,1,1,38,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,2,evaluacion,520402,74.6704,4.1638,0.0,21.1659,6.5926,43.7215,9.0,50.0,4,5,3,39,0.7692,0.9259,2.0121
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,2,evaluacion,520402,73.8376,6.0375,0.0,20.1249,6.1763,41.2785,10.0,65.0,5,5,3,38,0.7895,0.9508,1.8102
+deichmann,MPC mejor,niño 3,deichmann,strength,2,evaluacion,530402,73.213,0.0,0.0,26.787,11.8668,42.2109,18.0,45.0,5,3,1,38,0.8158,0.9221,1.9422
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,strength,2,evaluacion,530402,73.213,0.0,0.0,26.787,11.8668,45.2441,18.0,35.0,5,3,1,38,0.7895,0.9948,1.9496
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,2,evaluacion,530402,74.3234,0.0,0.0,25.6766,10.8258,40.8186,20.0,55.0,5,3,1,38,0.8158,0.9562,1.842
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,strength,2,evaluacion,530402,73.213,0.0,0.0,26.787,11.8668,43.6038,18.0,40.0,5,3,1,38,0.7895,0.9541,1.9649
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,2,evaluacion,540402,60.0972,0.0,0.0,39.9028,21.5128,58.9301,9.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,2,evaluacion,540402,60.0972,0.0,0.0,39.9028,21.5128,58.9301,9.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,2,evaluacion,540402,67.1756,11.2422,0.0,21.5822,14.1568,55.3097,20.0,105.0,3,7,7,43,nan,0.0004,0.0165
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,2,evaluacion,540402,61.6933,0.0,0.0,38.3067,20.6801,57.0434,9.0,45.0,3,3,3,39,nan,0.0004,0.0046
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,2,evaluacion,530402,73.6988,0.0,0.0,26.3012,11.4504,46.4928,19.0,35.0,5,3,1,38,0.8158,0.9296,1.9146
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,2,evaluacion,530402,74.3234,0.0,0.0,25.6766,10.8258,44.2902,20.0,40.0,5,3,1,38,0.7895,0.9595,1.9919
+deichmann,MPC mejor,niño 4,deichmann,strength,2,evaluacion,540402,60.5135,0.0,0.0,39.4865,21.2353,56.3244,9.0,55.0,4,5,3,41,0.8049,0.9036,1.876
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,strength,2,evaluacion,540402,63.3588,0.0,0.0,36.6412,21.2353,57.0293,9.0,50.0,4,5,3,41,0.7805,0.9138,1.8537
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,strength,2,evaluacion,540402,60.4441,0.0,0.0,39.5559,21.5128,57.7789,9.0,65.0,4,5,3,40,0.775,0.9123,2.009
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,2,evaluacion,550402,62.3178,11.5892,0.0,26.093,13.5323,54.1466,8.0,45.0,3,3,3,39,nan,0.0004,0.0007
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,2,evaluacion,540402,65.2325,0.0,0.0,34.7675,18.5288,53.797,10.0,50.0,4,5,3,41,0.8537,0.9362,1.6916
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,2,evaluacion,550402,62.3178,11.5892,0.0,26.093,13.5323,54.1466,8.0,45.0,3,3,3,39,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,2,evaluacion,550402,62.3178,11.5892,0.0,26.093,13.5323,54.1466,8.0,45.0,3,3,3,39,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,2,evaluacion,550402,65.3019,7.703,0.0,26.9951,13.9486,53.1155,6.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,2,evaluacion,540402,64.7467,0.0,0.0,35.2533,20.6107,57.7406,11.0,70.0,4,5,3,41,0.7805,0.869,1.8897
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,2,evaluacion,540402,62.1096,0.0,0.0,37.8904,18.8758,55.1926,10.0,65.0,4,5,3,39,0.8462,0.9131,1.6195
+deichmann,MPC mejor,niño 5,deichmann,strength,2,evaluacion,550402,63.4282,0.0,0.0,36.5718,25.1214,57.9668,4.0,40.0,3,3,1,38,0.7632,0.9206,1.6058
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,strength,2,evaluacion,550402,64.6773,0.0,0.0,35.3227,23.3171,57.6614,4.0,30.0,3,3,1,38,0.7368,0.8798,1.4141
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,strength,2,evaluacion,550402,64.0527,0.0,0.0,35.9473,24.2887,57.7019,4.0,35.0,3,3,1,38,0.7368,0.9084,1.4981
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,2,evaluacion,550402,62.6648,7.4948,0.0,29.8404,16.1693,56.8213,6.0,30.0,4,3,1,38,0.8158,0.8801,1.4288
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,2,evaluacion,560402,78.9729,0.0,0.0,21.0271,3.4698,31.7012,9.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,2,evaluacion,560402,78.9729,0.0,0.0,21.0271,3.4698,31.7012,9.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.7578,6.3151,0.0,4.9271,0.0,30.669,48.0,120.0,3,8,8,45,nan,0.0004,0.0011
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.2026,7.6336,0.0,4.1638,0.0,29.6605,39.0,95.0,3,6,5,42,nan,0.0004,0.0005
