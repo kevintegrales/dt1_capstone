@@ -3,3 +3,13 @@ deichmann,Reglas 500/1500,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0
 deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,0,ajuste,310000,64.9549,0.0,0.0,35.0451,21.5822,49.5921,21.0,15.0,3,1,1,37,nan,0.0004,0.0006,1
 deichmann,Reglas 500/1800,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0,42.0541,28.4525,54.1982,15.0,0.0,4,0,0,36,nan,0.0003,0.0006,0
 deichmann,Calculadora inteligente,niño 1,deichmann,none,0,ajuste,310000,64.8161,0.0,0.0,35.1839,21.5822,49.3534,21.0,15.0,3,1,1,37,nan,0.0004,0.0021,1
+deichmann,"MPC final · ≤ 0,3 rescates nocturnos esperados",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.4035,2.0493,1
+deichmann,MPC final,niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.4597,1.9796,1
+deichmann,MPC final · última decisión con escudo suelto,niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.4676,2.02,1
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.5789,1.4323,2.0898,1
+deichmann,Reglas 500/1800,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,39,nan,0.0004,0.0007,1
+deichmann,Reglas 500/1500,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,39,nan,0.0004,0.0005,1
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,39,nan,0.0004,0.0006,1
+deichmann,Calculadora inteligente,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,36,nan,0.0004,0.0013,0
+deichmann,"MPC final · escudo suelto y ≤ 0,3 rescates nocturnos",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,0.9169,1.5192,1
+deichmann,MPC final,niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,0.933,1.4732,1
