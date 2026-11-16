@@ -65,9 +65,9 @@ PRESETS = {p.name: p for p in [
     # La elegida en la grilla M33 («MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2»), con nombre corto
     _mpc("MPC mejor", "TBR ≤ 4 % en cada decisión (sin presupuesto diario), 3 lecturas, ≤ 1,5 rescates, ≤ 6 bolos y "
          "≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5}, safety=replace(REAL_STOCK, max_snacks_per_day=2)),
-    # La versión final (Fase 3 y 5): MPC mejor con límite de 6 % por decisión y, en la alarma, el rescate de la regla
-    _mpc("MPC final", "TBR ≤ 6 % en cada decisión, 3 lecturas, ≤ 1,5 rescates, rescate fijo de 15 g en la alarma, "
-         "≤ 6 bolos y ≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5, "tbr70_max": 0.06, "alarm_fixed_rescue": True},
+    # La versión final (Fases 3 y 5): MPC mejor que, en la alarma, solo elige entre esperar y el rescate de la regla
+    _mpc("MPC final", "TBR ≤ 4 % en cada decisión, 3 lecturas, ≤ 1,5 rescates, rescate fijo de 15 g en la alarma, "
+         "≤ 6 bolos y ≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True},
          safety=replace(REAL_STOCK, max_snacks_per_day=2)),
     Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (solo en el "
            "mundo UVA/Padova, donde hay historial)", calc_source="habitual"),

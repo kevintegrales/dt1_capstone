@@ -24,9 +24,9 @@ NAMES = ("Reglas 500/1800", "Reglas 500/1500", "Habitual (titulada)", "Calculado
          "Calculadora inteligente", "MPC mejor", "MPC final")
 
 
-EXTRA = {   # los dos cambios del MPC final por separado, para ver cuál pesa en este simulador
+EXTRA = {   # las otras candidatas de la Fase 3, para ver cuál cambio pesa en este simulador
     "MPC mejor · TBR ≤ 6 % por decisión": dict(cfg={"tbr70_max": 0.06}),
-    "MPC mejor · rescate fijo 15 g": dict(cfg={"alarm_fixed_rescue": True}),
+    "MPC mejor · TBR ≤ 6 % y rescate fijo 15 g": dict(cfg={"tbr70_max": 0.06, "alarm_fixed_rescue": True}),
     "MPC mejor · rescate fijo 10 g": dict(cfg={"alarm_fixed_rescue": True}, calc={"rescue_grams": 10.0}),
 }
 ORDER = NAMES + tuple(EXTRA)
@@ -48,8 +48,9 @@ def report():
              "y adultos; sin ejercicio), días de evaluación, sin revisiones mientras la persona duerme. El gemelo y las "
              "calculadoras se ajustan solo con 28 días de historial de cada persona. ★ es la mejor calculadora: la de "
              "más tiempo en rango entre las que cumplen bajo 70 ≤ 4 % y bajo 54 ≤ 1 %.", "",
-             "«MPC final» es el MPC mejor con límite de 6 % de tiempo bajo 70 por decisión y rescate fijo de 15 g en "
-             "la alarma, elegido en la Fase 3.", "", f"{n} días por estrategia.", ""]
+             "«MPC final» es el MPC mejor con rescate fijo de 15 g en la alarma (el MPC solo elige entre esperar e "
+             "indicar esa cantidad). El límite de 6 % por decisión, que ayudaba en el mundo de Deichmann, aquí sube "
+             "la hipoglucemia y los rescates, así que queda fuera de la versión final.", "", f"{n} días por estrategia.", ""]
     lines += bench.markdown_table(table, calculators)[0] + [""]
     DOC.write_text("\n".join(lines), encoding="utf-8")
     print(f"→ {DOC.relative_to(ROOT)}")

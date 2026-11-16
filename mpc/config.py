@@ -210,12 +210,21 @@ class MPCConfig:
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
 
 
-# Ajuste actual del MPC (decisiones M29–M30; docs/informe_experimentos_mpc.pdf): el que se usa por ahora.
+# Ajuste R1 del MPC (decisiones M29–M30; docs/informe_experimentos_mpc.pdf): el que se usó hasta la Fase 5.
 # Restricción en el tiempo bajo 70 con presupuesto diario, alarma predictiva menos sensible, presupuesto de
 # ≈ 3 rescates al día y stock (≤ 8 bolos contando comidas; ≤ 4 ingestas extra). En 300 días del mundo de prueba:
 # TIR 73,7 % contra 71,2 % de la calculadora, 2,7 % bajo 70 contra 4,6 %, 3,6 rescates al día contra 5,0.
 # Los valores por defecto de MPCConfig, SafetyConfig y CalculatorSettings no cambian (el MPC de la Propuesta).
-CURRENT_MPC = MPCConfig(constraint="tbr", tbr_daily_budget=True, alarm_cgm_max=80.0, alarm_confirm=2,
+R1_MPC = MPCConfig(constraint="tbr", tbr_daily_budget=True, alarm_cgm_max=80.0, alarm_confirm=2,
                         rescue_budget=3.0)
-CURRENT_SAFETY = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=4)
-CURRENT_CALC = {"rescue_smart": True}   # cambios a la calculadora del paciente: regla de los 15 inteligente
+R1_SAFETY = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=4)
+R1_CALC = {"rescue_smart": True}   # cambios a la calculadora del paciente: regla de los 15 inteligente
+
+# Ajuste actual del MPC: la versión final («MPC final» en mpc/presets.py), elegida en las Fases 3 y 5
+# (docs/resultados_fase3.md, docs/resultados_fase3_evaluacion.md, docs/resultados_fase5.md). TBR ≤ 4 % en cada
+# decisión, alarma con 3 lecturas, ≤ 1,5 rescates esperados, rescate fijo de la regla en la alarma, ≤ 6 bolos y
+# ≤ 2 colaciones. Resultados simulados.
+CURRENT_MPC = MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01, alarm_cgm_max=75.0, alarm_confirm=3,
+                        rescue_budget=1.5, alarm_fixed_rescue=True)
+CURRENT_SAFETY = SafetyConfig(stock=True, max_injections_stock=6, max_snacks_per_day=2, snacks_exclude_rescues=True)
+CURRENT_CALC = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}
