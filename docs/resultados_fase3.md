@@ -28,6 +28,18 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Calculadora inteligente ★ | 71.4 % | 3.6 % (5.1) | 0.36 % | 25.0 % | 2.4 | 0.3 | 3.1 | — | promedio | no |
 | MPC mejor | 67.1 % | 0.8 % (1.1) | 0.02 % | 32.1 % | 1.5 | 2.0 | 3.8 | -4.3 [-6.8; -1.5] | sí | sí |
 
+## Sensor con retardo de 15 min · noche tranquila
+
+90 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 | 64.9 % | 4.2 % (6.2) | 0.68 % | 31.0 % | 4.1 | 0.3 | 3.5 | -0.6 [-1.7; +0.1] | no | no |
+| Reglas 500/1500 ★ | 65.5 % | 4.1 % (6.4) | 0.73 % | 30.4 % | 4.1 | 0.3 | 3.5 | — | no | no |
+| Calculadora calibrada + stock | 70.5 % | 6.0 % (8.0) | 1.09 % | 23.6 % | 5.5 | 0.1 | 3.2 | +5.0 [+0.2; +12.5] | no | no |
+| Calculadora inteligente | 70.0 % | 4.6 % (7.0) | 0.69 % | 25.4 % | 2.4 | 0.3 | 3.2 | +4.5 [-0.8; +12.0] | no | no |
+| MPC mejor | 66.8 % | 1.9 % (3.0) | 0.11 % | 31.3 % | 1.6 | 2.0 | 3.7 | +1.3 [-3.6; +7.4] | sí | sí |
+
 ## Sensor con retardo de 20 min
 
 90 días por estrategia.
@@ -39,6 +51,18 @@ Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo 
 | Calculadora calibrada + stock | 69.0 % | 6.9 % (9.0) | 1.36 % | 24.0 % | 5.6 | 0.2 | 3.5 | +4.8 [+0.4; +11.6] | no | no |
 | Calculadora inteligente | 68.8 % | 5.2 % (8.6) | 1.00 % | 26.0 % | 2.5 | 0.3 | 3.3 | +4.6 [-0.4; +12.2] | no | no |
 | MPC mejor | 66.3 % | 2.6 % (3.5) | 0.27 % | 31.1 % | 1.9 | 2.0 | 4.5 | +2.1 [-3.0; +8.6] | sí | sí |
+
+## Sensor con menos ruido (× 0,75) · noche tranquila
+
+90 días por estrategia.
+
+| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Reglas 500/1800 ★ | 68.8 % | 3.4 % (6.4) | 0.37 % | 27.8 % | 3.1 | 0.3 | 3.3 | — | promedio | no |
+| Reglas 500/1500 | 68.6 % | 3.4 % (5.9) | 0.35 % | 28.0 % | 3.1 | 0.3 | 3.3 | -0.2 [-0.6; +0.3] | promedio | no |
+| Calculadora calibrada + stock | 74.1 % | 4.9 % (6.8) | 0.52 % | 21.0 % | 4.5 | 0.2 | 3.1 | +5.3 [+0.3; +13.3] | no | no |
+| Calculadora inteligente | 72.8 % | 5.0 % (6.5) | 0.64 % | 22.2 % | 2.4 | 0.4 | 3.0 | +4.0 [-2.3; +12.9] | no | no |
+| MPC mejor | 69.7 % | 1.2 % (1.5) | 0.02 % | 29.1 % | 1.2 | 2.0 | 3.4 | +0.9 [-6.0; +9.1] | sí | sí |
 
 ## Sensor con más ruido (× 1,75)
 
