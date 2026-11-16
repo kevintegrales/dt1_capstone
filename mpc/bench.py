@@ -125,6 +125,7 @@ class DeichmannWorld:
     name = "deichmann"
     bases = {TUNE: 300_000, EVAL: 500_000}       # las de scripts/mpc_experiments.py
     sessions = SESSION_TYPES
+    legacy = True                                # reutiliza las calibraciones de scripts/mpc_experiments.py
 
     def __init__(self):
         from .virtual_patients import cohort
@@ -154,7 +155,7 @@ class DeichmannWorld:
         if self._calib is None:
             self._calib = json.loads(self.calib_path.read_text(encoding="utf-8")) if self.calib_path.exists() else {}
             legacy = ROOT / "docs" / "experimentos_mpc" / "calibracion.json"   # las de scripts/mpc_experiments.py
-            if legacy.exists():
+            if self.legacy and legacy.exists():
                 old = json.loads(legacy.read_text(encoding="utf-8"))
                 for k in self.subjects():
                     for key, new in ((f"nominal|libre|{k}", self._key(k, "calibrada", {}, SafetyConfig(), None)),
@@ -263,6 +264,49 @@ def _anaerobic_library(seed):
 _M29 = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=4)
 _REAL = SafetyConfig(stock=True, max_injections_stock=6, max_snacks_per_day=3, snacks_exclude_rescues=True)
 _SMART3 = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}
+
+
+# ---------------------------------------------------------------------------- cohorte de pacientes virtuales
+PROFILES = {   # perfil de ejercicio: probabilidad de cada tipo de día
+    "sedentario": {"none": 1.0},
+    "moderado": {"none": 0.5, "aerobic_low": 0.25, "aerobic_high": 0.1, "intervals": 0.05, "strength": 0.1},
+    "activo": {"none": 0.15, "aerobic_low": 0.25, "aerobic_high": 0.25, "intervals": 0.15, "strength": 0.2},
+}
+
+
+class CohortWorld(DeichmannWorld):
+    """Cohorte grande: pacientes sorteados alrededor de los seis de siempre, en tres perfiles de ejercicio.
+
+    El paciente ``i`` parte del paciente base ``i % 6`` y cambia su sensibilidad (p1, p3), peso, basal, glucosa
+    basal y carbohidratos diarios; su perfil es el ``i % 3``. El mundo «real» de cada día se sortea igual que en
+    :class:`DeichmannWorld` (efectos ocultos, otro sensor). Las calculadoras se calibran por paciente.
+    """
+
+    name = "cohorte"
+    bases = {TUNE: 30_000_000, EVAL: 50_000_000}
+    legacy = False
+
+    def __init__(self, n=300):
+        from .virtual_patients import sampled_patient
+        super().__init__()
+        base = self.patients
+        self.profiles = [list(PROFILES)[(i // len(base)) % 3] for i in range(n)]   # cada base, en los tres perfiles
+        self.patients = [sampled_patient(base[i % len(base)], i) for i in range(n)]
+        self.calib_path = OUT / "calibracion_cohorte.json"
+
+    def label(self, k):
+        return f"v{k:04d}", self.profiles[k]
+
+    def days(self, k, n_days, seeds, sessions=None):
+        """[(sesión, día, semilla)]: ``n_days`` días con el tipo de sesión sorteado según el perfil."""
+        weights = PROFILES[self.profiles[k]]
+        out = []
+        for day in range(n_days):
+            seed = self.bases[seeds] + 1000 * k + day
+            session = str(np.random.default_rng([seed, 9]).choice(list(weights), p=list(weights.values())))
+            if sessions is None or session in sessions:
+                out.append((session, day, seed))
+        return out
 
 
 # ---------------------------------------------------------------------------- mundo UVA/Padova
@@ -401,7 +445,7 @@ class UVAWorld:
                        quiet_night=bool(dict(v.world).get("quiet_night")))
 
 
-WORLDS = {"deichmann": DeichmannWorld, "uva": UVAWorld}
+WORLDS = {"deichmann": DeichmannWorld, "cohorte": CohortWorld, "uva": UVAWorld}
 _world_cache = {}
 
 

@@ -83,6 +83,20 @@ def cohort():
     return [child(i) for i in range(1, 6)] + [hupa_0027()]
 
 
+def sampled_patient(base, i, seed=9000):
+    """Paciente virtual ``i`` de la cohorte grande: ``base`` con otra sensibilidad, peso, basal, Gb y carbohidratos."""
+    rng = np.random.default_rng([seed, i])
+    scale = {k: float(np.exp(rng.normal(0.0, sd))) for k, sd in (("p1", 0.3), ("p3", 0.3), ("BW", 0.15),
+                                                                  ("basal", 0.15), ("carbs", 0.2))}
+    params = update(base.params, p1=base.params["p1"] * scale["p1"], p3=base.params["p3"] * scale["p3"],
+                    BW=base.params["BW"] * scale["BW"],
+                    Gb=float(np.clip(base.params["Gb"] + rng.normal(0.0, 8.0), 95.0, 145.0)))
+    basal = base.basal_u_per_day * scale["BW"] * scale["basal"]
+    return VirtualPatient(name=f"v{i:04d}", params=_consistent(params, basal), basal_u_per_day=basal,
+                          daily_carbs=base.daily_carbs * scale["BW"] * scale["carbs"],
+                          info={"fuente": f"sorteado alrededor de {base.name}", "base": base.name})
+
+
 def real_patient(patient, rng, settings=None, fit=None, modules=True):
     """Parámetros del paciente «real»: incertidumbre del ajuste + efectos del mundo de prueba."""
     settings = settings or ScenarioSettings()
