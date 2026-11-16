@@ -981,3 +981,731 @@ deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,1,ajuste,34
 deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,intervals,1,ajuste,340301,75.9889,0.0,0.0,24.0111,13.1159,45.3154,10.0,30.0,4,3,1,38,0.8421,0.9656,1.838
 deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,intervals,1,ajuste,340301,75.1561,1.6655,0.0,23.1783,13.4629,48.4686,12.0,30.0,3,2,2,38,nan,0.0004,0.0006
 deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,intervals,1,ajuste,340301,74.0458,0.0,0.0,25.9542,14.0874,44.2577,10.0,40.0,4,3,1,38,0.8421,0.9713,1.8273
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,intervals,1,ajuste,340301,74.6704,2.0125,0.0,23.3171,14.2956,48.9475,12.0,30.0,3,2,2,39,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,intervals,1,ajuste,340301,76.1971,0.0,0.0,23.8029,11.1728,44.8966,10.0,30.0,4,3,1,38,0.8421,0.9909,1.9147
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,intervals,1,ajuste,340301,76.1971,0.0,0.0,23.8029,11.1728,44.8966,10.0,30.0,4,3,1,38,0.8421,0.9821,1.9797
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,39,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,39,nan,0.0003,0.0125
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,39,nan,0.0004,0.0051
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,intervals,1,ajuste,340301,73.9764,0.0,0.0,26.0236,14.712,45.4716,11.0,45.0,5,4,2,39,0.8974,0.9702,1.8293
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,1,ajuste,350301,74.1152,0.0,0.0,25.8848,15.7529,55.8796,7.0,15.0,3,1,1,38,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,intervals,1,ajuste,350301,74.7398,0.0,0.0,25.2602,14.1568,56.2333,7.0,10.0,3,1,1,38,nan,0.0003,0.0016
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,intervals,1,ajuste,340301,73.9764,0.0,0.0,26.0236,13.1853,41.9684,9.0,30.0,4,3,1,38,0.9211,0.9712,1.6458
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,intervals,1,ajuste,340301,73.6294,0.0,0.0,26.3706,13.5323,41.2902,9.0,35.0,4,3,1,38,0.9211,0.9517,1.7859
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,intervals,1,ajuste,350301,69.1881,0.0,0.0,30.8119,19.9167,56.5127,4.0,0.0,3,0,0,37,nan,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9618,2.4069
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9396,2.4526
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9595,2.3772
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,intervals,1,ajuste,350301,74.7398,0.0,0.0,25.2602,14.1568,56.2333,7.0,10.0,3,1,1,38,nan,0.0004,0.0008
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9395,2.7058
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,intervals,1,ajuste,350301,74.3234,0.0,0.0,25.6766,15.3366,50.3148,7.0,30.0,3,2,2,39,nan,0.0003,0.0004
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9647,2.7268
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,intervals,1,ajuste,350301,69.1881,0.0,0.0,30.8119,19.9167,56.5127,4.0,0.0,3,0,0,37,nan,0.0004,0.0007
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9473,2.4731
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9561,2.4027
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,1,ajuste,360301,67.8695,0.0,0.0,32.1305,9.7849,46.7372,8.0,0.0,3,0,0,36,nan,0.0003,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,1,ajuste,360301,67.8695,0.0,0.0,32.1305,9.7849,46.7372,8.0,0.0,3,0,0,36,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,1,ajuste,360301,89.7988,1.6655,0.0,8.5357,3.678,38.071,45.0,115.0,3,8,7,42,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,1,ajuste,360301,87.5087,0.0,0.0,12.4913,4.372,45.5054,33.0,70.0,3,5,4,40,nan,0.0003,0.0011
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,intervals,1,ajuste,350301,74.254,0.0,0.0,25.746,15.9611,51.4924,7.0,35.0,3,3,1,38,0.6579,0.9389,2.5753
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,90.5621,0.0,0.0,9.4379,4.6495,47.0039,36.0,55.0,3,5,4,40,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9237,2.5578
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,37,0.7568,0.9471,2.2034
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,87.9944,4.2332,0.0,7.7724,3.8168,37.3575,35.0,60.0,3,3,3,38,nan,0.0004,0.0008
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,1,ajuste,360301,74.8092,0.0,0.0,25.1908,8.8133,43.7108,26.0,75.0,4,5,3,39,0.5385,0.9442,1.8622
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,73.6294,0.0,0.0,26.3706,5.2047,44.3017,24.0,65.0,4,5,3,40,0.55,0.9673,2.2376
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,intervals,1,ajuste,360301,87.9944,4.2332,0.0,7.7724,3.8168,37.3575,35.0,60.0,3,3,3,38,nan,0.0004,0.0163
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,72.7967,0.0,0.0,27.2033,6.1069,47.3667,23.0,60.0,4,6,4,40,0.525,0.9386,2.5838
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,74.8092,0.0,0.0,25.1908,8.8133,43.7108,26.0,75.0,4,5,3,39,0.5385,0.9075,1.8188
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,intervals,1,ajuste,360301,87.3005,0.0,0.0,12.6995,4.7883,43.9636,31.0,55.0,3,4,3,39,nan,0.0003,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,74.1152,0.0,0.0,25.8848,8.8827,43.8291,26.0,80.0,4,5,3,39,0.5641,0.9159,1.6082
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,intervals,1,ajuste,360301,87.5087,0.0,0.0,12.4913,4.372,42.0631,33.0,70.0,3,5,4,39,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,intervals,1,ajuste,360301,74.8092,0.0,0.0,25.1908,8.8133,43.7108,26.0,75.0,4,5,3,39,0.5385,0.9101,1.746
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,intervals,1,ajuste,360301,74.1152,0.0,0.0,25.8848,8.8827,43.8291,26.0,80.0,4,5,3,39,0.5641,0.9098,1.7057
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,1,ajuste,310401,50.6593,0.5552,0.0,48.7856,34.6981,62.9392,22.0,30.0,3,2,2,39,nan,0.0003,0.0054
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,intervals,1,ajuste,360301,74.7398,0.0,0.0,25.2602,8.1194,48.9904,27.0,90.0,4,5,3,39,0.7436,0.9277,1.7332
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,1,ajuste,310401,50.6593,0.5552,0.0,48.7856,34.6981,62.9392,22.0,30.0,3,2,2,39,nan,0.0003,0.0014
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,1,ajuste,310401,60.0278,0.0,0.0,39.9722,25.3296,60.4842,28.0,15.0,3,1,1,38,nan,0.0004,0.0004
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,1,ajuste,310401,58.9868,0.8328,0.0,40.1804,25.5378,60.4906,28.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,strength,1,ajuste,310401,59.2644,0.9715,0.0,39.7641,25.1214,62.2531,28.0,10.0,3,1,1,38,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,intervals,1,ajuste,360301,76.9604,0.0,0.0,23.0396,4.9965,42.8728,26.0,65.0,4,5,3,39,0.5385,0.9792,1.7979
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,76.891,0.0,0.0,23.109,4.9965,42.9943,26.0,65.0,4,5,3,39,0.5128,0.912,1.8166
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,strength,1,ajuste,310401,48.4386,1.2491,0.0,50.3123,34.6287,61.2752,21.0,20.0,3,1,1,38,nan,0.0003,0.0017
+deichmann,MPC mejor,niño 1,deichmann,strength,1,ajuste,310401,47.0507,0.9715,0.0,51.9778,37.1964,71.1638,23.0,75.0,3,3,1,38,0.5263,0.9082,1.8495
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,strength,1,ajuste,310401,48.7856,0.7634,0.0,50.4511,35.8085,73.4569,23.0,70.0,4,3,1,38,0.5526,0.916,1.8659
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,strength,1,ajuste,310401,59.2644,0.9715,0.0,39.7641,25.1214,62.2531,28.0,10.0,3,1,1,38,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,strength,1,ajuste,310401,48.7856,0.7634,0.0,50.4511,35.8085,73.4569,23.0,70.0,4,3,1,38,0.5526,0.9152,1.8778
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,strength,1,ajuste,310401,45.3158,0.347,0.0,54.3373,38.6537,64.0625,29.0,95.0,5,3,1,38,0.4737,0.9171,2.029
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,strength,1,ajuste,310401,62.5954,0.0,0.0,37.4046,23.4559,62.4066,29.0,15.0,3,1,1,38,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,strength,1,ajuste,310401,53.7127,0.4164,0.0,45.8709,32.0611,67.3706,28.0,70.0,4,3,1,38,0.4211,0.9302,1.8207
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,strength,1,ajuste,310401,62.179,0.347,0.0,37.474,23.5253,62.4,29.0,15.0,3,1,1,38,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,strength,1,ajuste,310401,48.7856,0.7634,0.0,50.4511,35.8085,73.4569,23.0,70.0,4,3,1,38,0.5526,0.8794,1.8524
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,strength,1,ajuste,310401,48.7856,0.7634,0.0,50.4511,35.8085,73.4569,23.0,70.0,4,3,1,38,0.5526,0.913,2.0221
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,1,ajuste,320401,69.882,0.0,0.0,30.118,14.4344,52.7808,17.0,45.0,4,3,3,39,nan,0.0003,0.0204
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,1,ajuste,320401,65.9958,0.0,0.0,34.0042,15.8917,53.3992,17.0,60.0,4,4,4,39,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,1,ajuste,320401,68.7717,0.0,0.0,31.2283,16.1693,52.9928,17.0,55.0,4,4,3,39,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,strength,1,ajuste,310401,51.0062,0.1388,0.0,48.855,32.5468,65.9906,31.0,85.0,3,3,1,37,0.5946,0.9252,1.9276
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,1,ajuste,320401,62.2484,0.0,0.0,37.7516,18.8064,47.3073,9.0,10.0,4,1,0,37,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,strength,1,ajuste,320401,66.0652,0.0,0.0,33.9348,18.39,51.0331,10.0,0.0,4,0,0,37,nan,0.0004,0.0044
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,strength,1,ajuste,310401,47.0507,0.9715,0.0,51.9778,37.1964,71.1638,23.0,75.0,3,3,1,38,0.5263,0.9267,1.8566
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,strength,1,ajuste,310401,47.0507,0.9715,0.0,51.9778,37.1964,71.1638,23.0,75.0,3,3,1,38,0.5263,0.9318,1.8839
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,strength,1,ajuste,320401,62.4566,0.0,0.0,37.5434,17.9736,50.535,13.0,30.0,4,2,1,37,nan,0.0004,0.0007
+deichmann,MPC mejor,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3147,17.0,30.0,5,3,1,38,0.5789,0.927,1.891
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3147,17.0,30.0,5,3,1,38,0.5526,0.9033,1.6874
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3147,17.0,30.0,5,3,1,38,0.5526,0.9474,1.6396
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,strength,1,ajuste,320401,62.4566,0.0,0.0,37.5434,17.9736,50.535,13.0,30.0,4,2,1,37,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,53.8347,17.0,35.0,5,3,1,38,0.5789,0.9131,1.631
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,strength,1,ajuste,320401,60.0972,0.0,0.0,39.9028,19.7779,57.3114,11.0,30.0,4,2,2,38,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,52.6985,17.0,40.0,5,3,1,38,0.5789,0.9172,1.647
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,strength,1,ajuste,320401,60.4441,0.0,0.0,39.5559,21.0271,53.6459,9.0,25.0,4,2,1,37,nan,0.0004,0.0126
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,53.8347,17.0,35.0,5,3,1,38,0.5789,0.9401,1.709
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,52.6985,17.0,40.0,5,3,1,38,0.5789,0.9,1.7248
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,1,ajuste,330401,73.6294,2.7759,0.0,23.5947,14.4344,50.0588,22.0,75.0,3,5,5,39,nan,0.0004,0.001
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,1,ajuste,330401,72.7273,2.7759,0.0,24.4969,15.1284,49.5764,21.0,75.0,3,5,5,39,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,strength,1,ajuste,320401,76.1277,0.0,0.0,23.8723,13.5323,51.8759,20.0,30.0,5,3,1,39,0.7179,0.9301,1.6842
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,1,ajuste,330401,73.6294,2.7759,0.0,23.5947,14.4344,50.0588,22.0,75.0,3,5,5,39,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,1,ajuste,330401,68.9799,0.7634,0.0,30.2568,16.8633,49.5609,16.0,45.0,3,3,3,38,nan,0.0004,0.0124
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,strength,1,ajuste,330401,62.1096,0.0,0.0,37.8904,24.0111,49.197,10.0,30.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3147,17.0,30.0,5,3,1,39,0.5897,0.8717,1.7109
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,53.8347,17.0,35.0,5,3,1,38,0.5789,0.9399,1.6551
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,strength,1,ajuste,330401,72.3803,0.7634,0.0,26.8563,12.6301,47.9029,16.0,40.0,3,2,2,37,nan,0.0003,0.001
+deichmann,MPC mejor,niño 3,deichmann,strength,1,ajuste,330401,68.6329,0.0,0.0,31.3671,16.3081,43.8627,16.0,65.0,4,4,2,37,0.973,0.8923,1.6101
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,strength,1,ajuste,330401,68.6329,0.0,0.0,31.3671,16.3081,43.8627,16.0,65.0,4,4,2,37,0.9459,0.908,1.5667
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,strength,1,ajuste,330401,68.9799,0.7634,0.0,30.2568,16.8633,49.5609,16.0,45.0,3,3,3,38,nan,0.0003,0.0018
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,strength,1,ajuste,330401,69.535,0.0,0.0,30.465,17.2103,46.8127,16.0,55.0,4,5,3,38,0.7895,0.9457,1.7789
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,strength,1,ajuste,330401,70.9924,0.0,0.0,29.0076,14.6426,44.2636,17.0,65.0,4,4,2,37,0.8919,0.9448,1.7181
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,strength,1,ajuste,330401,70.9924,1.8737,0.0,27.1339,12.2831,46.1648,16.0,45.0,3,3,3,38,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,strength,1,ajuste,330401,70.9924,0.0,0.0,29.0076,14.6426,44.2636,17.0,65.0,4,4,2,37,0.8919,0.9047,1.59
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,strength,1,ajuste,330401,68.7023,0.7634,0.0,30.5344,16.4469,49.2722,16.0,45.0,3,3,3,37,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,strength,1,ajuste,330401,68.6329,0.0,0.0,31.3671,16.3081,43.8627,16.0,65.0,4,4,2,37,0.973,0.9161,1.7622
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,strength,1,ajuste,330401,70.0902,0.0,0.0,29.9098,14.712,44.7828,16.0,55.0,4,4,2,37,0.9459,0.8959,1.7059
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,1,ajuste,340401,63.7752,3.1228,0.0,33.102,19.8473,57.2598,14.0,45.0,3,3,3,38,nan,0.0004,0.0013
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,1,ajuste,340401,63.7752,3.1228,0.0,33.102,19.8473,57.2598,14.0,45.0,3,3,3,38,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,1,ajuste,340401,69.882,5.6211,0.0694,24.4969,10.687,52.7887,28.0,105.0,4,7,7,42,nan,0.0003,0.0008
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,1,ajuste,340401,67.592,3.8168,0.0,28.5913,19.9861,59.5176,14.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,strength,1,ajuste,330401,69.7432,0.0,0.0,30.2568,16.9327,44.7494,17.0,75.0,4,5,3,37,0.8919,0.9448,1.6753
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,strength,1,ajuste,340401,67.8695,3.8862,0.0,28.2443,19.6391,61.7892,14.0,20.0,3,2,2,38,nan,0.0003,0.0008
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,strength,1,ajuste,330401,70.1596,0.0,0.0,29.8404,14.2956,43.6396,16.0,60.0,4,4,2,37,0.9459,0.9592,1.7353
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,strength,1,ajuste,330401,70.0902,0.0,0.0,29.9098,14.712,44.7828,16.0,55.0,4,4,2,37,0.9459,0.9494,1.5834
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,strength,1,ajuste,340401,63.0812,4.8577,0.0,32.0611,20.0555,59.6014,15.0,40.0,3,2,2,38,nan,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,strength,1,ajuste,340401,54.4067,2.9146,0.0,42.6787,30.2568,53.4576,14.0,95.0,5,4,2,38,0.8421,0.9133,1.7946
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,strength,1,ajuste,340401,55.7252,1.8043,0.0,42.4705,29.771,56.6785,15.0,110.0,4,4,2,38,0.7368,0.9679,1.8677
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,strength,1,ajuste,340401,68.1471,1.8043,0.0,30.0486,21.9986,62.2677,15.0,75.0,4,4,2,38,0.7368,0.9166,1.7517
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,strength,1,ajuste,340401,67.8695,3.8862,0.0,28.2443,19.6391,61.7892,14.0,20.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,strength,1,ajuste,340401,56.5579,2.0819,0.0,41.3602,28.73,53.0061,15.0,100.0,5,4,2,38,0.7895,0.8993,1.6467
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,strength,1,ajuste,340401,63.7752,3.1228,0.0,33.102,19.8473,57.2598,14.0,45.0,3,3,3,38,nan,0.0003,0.0004
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,strength,1,ajuste,340401,63.4282,2.0125,0.0,34.5593,21.1659,53.4323,15.0,80.0,5,4,2,38,0.7895,0.9433,1.607
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,strength,1,ajuste,340401,68.0083,3.4698,0.0,28.5219,19.9167,59.5403,14.0,30.0,3,2,2,38,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,strength,1,ajuste,340401,55.7252,1.8043,0.0,42.4705,29.771,56.6785,15.0,110.0,4,4,2,38,0.7368,0.9496,1.7668
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,strength,1,ajuste,340401,68.1471,1.8043,0.0,30.0486,21.9986,62.2677,15.0,75.0,4,4,2,38,0.7368,0.9698,1.9424
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,1,ajuste,350401,72.8661,4.5108,0.0,22.6232,14.0874,66.5769,10.0,125.0,3,8,7,44,nan,0.0004,0.001
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,1,ajuste,350401,72.8661,4.5108,0.0,22.6232,14.0874,66.5769,10.0,125.0,3,8,7,44,nan,0.0003,0.0003
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,strength,1,ajuste,340401,64.2609,0.0694,0.0,35.6697,21.4434,55.3406,17.0,115.0,5,5,3,38,0.7632,0.9818,1.611
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,1,ajuste,350401,73.1437,4.7883,0.0,22.068,13.3935,63.0323,11.0,150.0,3,10,10,47,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,1,ajuste,350401,72.4497,5.8293,0.6246,21.721,12.6301,55.9668,7.0,65.0,3,4,3,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,strength,1,ajuste,350401,69.3963,7.9112,0.694,22.6926,12.6301,58.3333,7.0,60.0,3,5,4,41,nan,0.0004,0.0009
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,strength,1,ajuste,340401,54.823,2.5677,0.0,42.6093,30.1874,53.3686,14.0,95.0,5,4,2,38,0.8421,0.917,1.5546
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,strength,1,ajuste,340401,63.4282,2.8452,0.0,33.7266,22.415,54.818,14.0,70.0,6,4,2,38,0.7895,0.9228,1.8117
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,strength,1,ajuste,350401,67.1062,8.1194,0.6246,24.7745,14.5038,61.1496,5.0,40.0,3,2,2,39,nan,0.0004,0.0009
+deichmann,MPC mejor,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.7105,0.9434,1.9156
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.6842,0.8959,2.0513
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,strength,1,ajuste,350401,69.3963,7.9112,0.694,22.6926,12.6301,58.3333,7.0,60.0,3,5,4,41,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,strength,1,ajuste,350401,68.0777,5.7599,0.0,26.1624,16.5163,58.3469,4.0,40.0,3,4,2,38,0.5526,0.9206,1.9453
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.7105,0.9082,1.8031
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,strength,1,ajuste,350401,71.1312,4.025,0.0,24.8439,14.6426,62.5392,7.0,95.0,3,6,5,42,nan,0.0004,0.0008
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,strength,1,ajuste,350401,67.0368,2.7065,0.0,30.2568,16.5857,53.5875,4.0,60.0,3,4,2,38,0.6842,0.9721,1.7758
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,strength,1,ajuste,350401,68.7023,5.6211,0.0694,25.6766,15.2672,64.7286,5.0,60.0,3,4,4,41,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.6842,0.9253,2.1359
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,strength,1,ajuste,350401,68.0777,5.7599,0.0,26.1624,16.5163,58.3469,4.0,40.0,3,4,2,38,0.5526,0.8986,1.8814
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,1,ajuste,360401,35.3227,0.0,0.0,64.6773,23.8029,35.4675,17.0,0.0,6,0,0,37,nan,0.0003,0.0124
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,1,ajuste,360401,37.8904,0.0,0.0,62.1096,21.8598,34.0575,18.0,0.0,5,0,0,37,nan,0.0003,0.0125
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,1,ajuste,360401,72.0333,0.1388,0.0,27.8279,5.8987,41.4079,54.0,30.0,3,2,2,39,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,strength,1,ajuste,350401,69.2575,2.1513,0.0,28.5913,17.2797,55.8971,4.0,70.0,3,5,3,40,0.75,0.9279,2.0352
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,37,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,strength,1,ajuste,360401,71.6169,0.0,0.0,28.3831,6.5232,41.425,43.0,0.0,3,0,0,37,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.7105,0.915,1.863
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,strength,1,ajuste,350401,70.0902,3.7474,0.0,26.1624,16.5857,55.7304,4.0,50.0,3,4,2,38,0.6579,0.9342,1.9525
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,37,nan,0.0003,0.0006
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,37,0.7568,0.9415,1.8865
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,8.1194,36.6379,48.0,20.0,6,2,0,37,0.7568,0.9315,1.8274
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,37,nan,0.0004,0.0015
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,8.1194,36.6379,48.0,20.0,6,2,0,37,0.7568,0.9479,1.8571
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,7.9112,36.9952,48.0,20.0,5,2,0,37,0.7568,0.975,1.947
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,37,nan,0.0003,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,7.9112,36.9952,48.0,20.0,5,2,0,37,0.7568,0.9417,1.6065
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,37,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,7.9112,36.9952,48.0,20.0,5,2,0,37,0.7568,0.9516,1.9438
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,strength,1,ajuste,360401,65.1631,0.0,0.0,34.8369,7.9112,36.9952,48.0,20.0,5,2,0,37,0.7568,0.9478,1.6586
+deichmann,Reglas 500/1800,niño 1,deichmann,none,2,ajuste,310002,50.2429,0.0,0.0,49.7571,38.1679,60.39,14.0,15.0,4,1,1,36,nan,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 1,deichmann,none,2,ajuste,310002,48.0916,1.2491,0.0,50.6593,39.0701,64.5048,15.0,30.0,4,2,2,38,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,2,ajuste,310002,52.9493,1.9431,0.0,45.1076,30.9507,66.6753,20.0,45.0,4,3,3,38,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,strength,1,ajuste,360401,68.6329,0.0,0.0,31.3671,8.8133,41.2521,55.0,30.0,5,3,1,38,0.7632,0.9143,1.8007
+deichmann,Calculadora inteligente,niño 1,deichmann,none,2,ajuste,310002,55.2394,0.7634,0.0,43.9972,33.6572,69.1486,17.0,30.0,4,2,2,38,nan,0.0004,0.0012
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,none,2,ajuste,310002,54.823,2.0125,0.0,43.1645,32.755,67.7179,17.0,20.0,4,2,2,38,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,37,0.7568,0.9516,1.8208
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,37,0.7568,0.9402,1.936
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,none,2,ajuste,310002,51.0756,0.0,0.0,48.9244,36.78,60.1492,13.0,0.0,4,0,0,36,nan,0.0003,0.0005
+deichmann,MPC mejor,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,54.7251,24.0,75.0,5,4,2,37,0.8108,0.924,1.4451
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,none,2,ajuste,310002,57.0437,0.5552,0.0,42.4011,29.0076,53.4919,24.0,60.0,6,4,2,37,0.7838,0.8917,1.3223
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,none,2,ajuste,310002,54.823,2.0125,0.0,43.1645,32.755,67.7179,17.0,20.0,4,2,2,38,nan,0.0003,0.0006
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,none,2,ajuste,310002,63.4976,0.694,0.0,35.8085,26.9257,58.1226,23.0,40.0,5,4,2,37,0.7568,0.9102,1.5485
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,54.7251,24.0,75.0,5,4,2,37,0.8108,0.9259,1.4533
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,none,2,ajuste,310002,54.1985,1.1797,0.0,44.6218,30.118,65.4806,18.0,30.0,3,2,2,38,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,none,2,ajuste,310002,47.0507,0.9715,0.0,51.9778,30.5344,53.3836,23.0,60.0,4,4,2,37,0.8108,0.9523,1.6039
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,none,2,ajuste,310002,54.4067,1.5961,0.0,43.9972,30.1874,66.1075,18.0,30.0,3,2,2,37,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,none,2,ajuste,310002,57.0437,0.5552,0.0,42.4011,29.0076,53.4919,24.0,60.0,6,4,2,37,0.7838,0.9277,1.4833
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,none,2,ajuste,310002,63.4976,0.694,0.0,35.8085,26.9257,58.1226,23.0,40.0,5,4,2,37,0.7568,0.9058,1.6255
+deichmann,Reglas 500/1800,niño 2,deichmann,none,2,ajuste,320002,87.8557,6.3845,0.0,5.7599,0.0,31.3427,17.0,120.0,3,8,7,42,nan,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 2,deichmann,none,2,ajuste,320002,87.4393,6.3845,0.0,6.1763,0.0,29.6124,16.0,105.0,3,7,6,41,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,2,ajuste,320002,87.8557,6.3845,0.0,5.7599,0.0,29.9563,17.0,105.0,3,7,7,42,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,none,2,ajuste,310002,66.4816,1.1103,0.0,32.408,24.1499,59.7938,26.0,45.0,3,4,2,38,0.7895,0.8895,1.5017
+deichmann,Calculadora inteligente,niño 2,deichmann,none,2,ajuste,320002,84.5246,0.0,0.0,15.4754,0.0,37.3736,9.0,60.0,3,4,3,38,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,none,2,ajuste,320002,85.5656,0.0,0.0,14.4344,0.0,35.0474,7.0,35.0,3,3,2,36,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,54.7251,24.0,75.0,5,4,2,37,0.8108,0.8962,1.4408
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,none,2,ajuste,310002,54.823,0.9715,0.0,44.2054,27.3421,55.7793,23.0,50.0,4,4,2,37,0.8108,0.9132,1.3491
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,none,2,ajuste,320002,78.626,7.009,0.0,14.365,0.0,37.4539,12.0,95.0,3,5,4,39,nan,0.0003,0.0004
+deichmann,MPC mejor,niño 2,deichmann,none,2,ajuste,320002,79.5281,4.7883,0.0,15.6836,4.8577,41.6821,12.0,130.0,4,6,4,39,0.7692,0.9044,1.3386
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,none,2,ajuste,320002,82.7203,3.331,0.0,13.9486,0.0,32.0791,11.0,95.0,4,6,4,39,0.8462,0.9002,1.4301
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,none,2,ajuste,320002,78.626,7.009,0.0,14.365,0.0,37.4539,12.0,95.0,3,5,4,39,nan,0.0003,0.0124
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,none,2,ajuste,320002,85.0798,3.4004,0.0,11.5198,0.0,33.5738,11.0,60.0,4,6,4,39,0.6923,0.8676,1.5712
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,none,2,ajuste,320002,80.8466,4.5108,0.0,14.6426,1.0409,35.9821,11.0,95.0,3,6,4,39,0.7692,0.8997,1.7474
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,none,2,ajuste,320002,83.4837,0.0,0.0,16.5163,0.0,34.2392,8.0,75.0,3,5,4,39,nan,0.0003,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,none,2,ajuste,320002,80.0833,4.5108,0.0,15.406,1.0409,36.4816,11.0,100.0,3,6,4,39,0.7692,0.9364,1.6481
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,none,2,ajuste,320002,84.6634,0.0,0.0,15.3366,0.0,36.9338,9.0,60.0,3,4,3,38,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,none,2,ajuste,320002,80.8466,4.5108,0.0,14.6426,1.0409,35.9821,11.0,95.0,3,6,4,39,0.7692,0.9564,1.329
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,none,2,ajuste,320002,80.0833,4.5108,0.0,15.406,1.0409,36.4816,11.0,100.0,3,6,4,39,0.7692,0.97,1.2941
+deichmann,Reglas 500/1800,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,37,nan,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,37,nan,0.0003,0.0008
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,37,nan,0.0003,0.001
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,none,2,ajuste,320002,84.6634,3.2616,0.0,12.0749,0.0,30.8529,12.0,95.0,4,6,4,39,0.8462,0.9477,1.5333
+deichmann,Calculadora inteligente,niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,35,nan,0.0004,0.0007
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,none,2,ajuste,330002,68.2165,0.0,0.0,31.7835,21.5128,55.5538,13.0,0.0,3,0,0,35,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,none,2,ajuste,320002,80.6384,4.025,0.0,15.3366,4.8577,41.8262,12.0,125.0,4,6,4,39,0.7692,0.8843,1.4671
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,none,2,ajuste,320002,80.2915,4.7883,0.0,14.9202,4.8577,43.2188,12.0,115.0,4,6,4,39,0.7179,0.8716,1.5388
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,35,nan,0.0004,0.0015
+deichmann,MPC mejor,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.8939,1.4896
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.9297,1.4332
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,35,nan,0.0004,0.0125
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.9392,1.6614
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,none,2,ajuste,330002,74.3234,0.0,0.0,25.6766,16.6551,54.3045,19.0,25.0,4,2,0,35,0.8857,0.9546,1.5607
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,none,2,ajuste,330002,73.1437,0.0,0.0,26.8563,17.9736,54.3581,19.0,30.0,3,2,2,37,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,none,2,ajuste,330002,74.3234,0.0,0.0,25.6766,16.6551,54.3045,19.0,25.0,4,2,0,35,0.8857,0.9086,1.4506
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,none,2,ajuste,330002,73.0743,0.0,0.0,26.9257,18.043,54.4644,19.0,30.0,3,2,2,37,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.9085,1.458
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.8962,1.4599
+deichmann,Reglas 500/1800,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0003,0.0094
+deichmann,Reglas 500/1500,niño 4,deichmann,none,2,ajuste,340002,67.5226,0.0,0.0,32.4774,16.3775,39.3145,9.0,0.0,3,0,0,35,nan,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,2,ajuste,340002,78.7647,2.2207,0.0,19.0146,5.1353,42.4035,19.0,30.0,3,2,2,36,nan,0.0004,0.0045
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,none,2,ajuste,330002,75.7113,0.0,0.0,24.2887,15.5448,47.6703,21.0,50.0,4,4,2,37,0.8919,0.9197,1.6099
+deichmann,Calculadora inteligente,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0003,0.0037
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0004,0.0018
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.914,1.5681
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,35,0.9429,0.9233,1.4055
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0003,0.001
+deichmann,MPC mejor,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,35,0.8286,0.9284,1.9648
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,none,2,ajuste,340002,78.0014,0.0,0.0,21.9986,7.6336,41.9451,15.0,20.0,4,2,0,35,0.7429,0.9101,2.0635
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,none,2,ajuste,340002,78.0014,0.0,0.0,21.9986,7.6336,41.9451,15.0,20.0,4,2,0,35,0.7429,0.9106,2.0831
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,35,0.8286,0.9406,2.1043
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,35,0.8286,0.8996,1.8622
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,35,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,none,2,ajuste,340002,78.0014,0.0,0.0,21.9986,7.6336,41.9451,15.0,20.0,4,2,0,35,0.7429,0.8894,2.0904
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,none,2,ajuste,340002,78.0014,0.0,0.0,21.9986,7.6336,41.9451,15.0,20.0,4,2,0,35,0.7429,0.8926,1.7803
+deichmann,Reglas 500/1800,niño 5,deichmann,none,2,ajuste,350002,57.6683,9.1603,0.0,33.1714,22.5538,56.5138,7.0,30.0,3,2,2,38,nan,0.0003,0.0044
+deichmann,Reglas 500/1500,niño 5,deichmann,none,2,ajuste,350002,57.6683,9.1603,0.0,33.1714,22.5538,56.5138,7.0,30.0,3,2,2,38,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,2,ajuste,350002,57.6683,9.1603,0.0,33.1714,22.5538,56.5138,7.0,30.0,3,2,2,38,nan,0.0004,0.0012
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,none,2,ajuste,340002,76.7523,0.0,0.0,23.2477,9.8543,45.8652,16.0,65.0,4,3,1,36,0.8611,0.8909,1.5725
+deichmann,Calculadora inteligente,niño 5,deichmann,none,2,ajuste,350002,61.7627,0.0,0.0,38.2373,25.399,51.3756,4.0,0.0,3,0,0,36,nan,0.0004,0.0011
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,none,2,ajuste,350002,58.501,4.1638,0.0,37.3352,25.052,54.1237,5.0,10.0,4,1,1,36,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,35,0.8286,0.9347,1.7967
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,35,0.8286,0.897,2.1254
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,none,2,ajuste,350002,61.7627,0.0,0.0,38.2373,25.399,51.3756,4.0,0.0,3,0,0,36,nan,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,50.1676,6.0,20.0,4,2,0,36,0.9167,0.9213,1.4053
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,none,2,ajuste,350002,66.551,0.1388,0.0,33.3102,20.6107,53.2973,6.0,20.0,4,2,0,36,0.9167,0.9195,1.5365
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,none,2,ajuste,350002,66.551,0.1388,0.0,33.3102,20.6107,53.2973,6.0,20.0,4,2,0,36,0.9167,0.8907,1.4707
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,none,2,ajuste,350002,58.501,4.1638,0.0,37.3352,25.052,54.1237,5.0,10.0,4,1,1,36,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,none,2,ajuste,350002,60.5829,4.1638,0.0,35.2533,23.5253,51.5634,6.0,30.0,4,3,1,37,0.8919,0.86,1.5637
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,none,2,ajuste,350002,61.7627,0.0,0.0,38.2373,25.399,51.3756,4.0,0.0,3,0,0,36,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,none,2,ajuste,350002,59.8196,4.025,0.0,36.1554,24.9133,53.1851,6.0,40.0,4,3,1,37,0.8919,0.8839,1.5264
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,none,2,ajuste,350002,61.7627,0.0,0.0,38.2373,25.399,51.3756,4.0,0.0,3,0,0,36,nan,0.0004,0.0007
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,none,2,ajuste,350002,66.551,0.1388,0.0,33.3102,20.6107,53.2973,6.0,20.0,4,2,0,36,0.9167,0.8958,1.5621
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,none,2,ajuste,350002,66.551,0.1388,0.0,33.3102,20.6107,53.2973,6.0,20.0,4,2,0,36,0.9167,0.9183,1.4579
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,2,ajuste,360002,40.6662,0.0,0.0,59.3338,14.4344,22.5971,17.0,0.0,5,0,0,35,nan,0.0004,0.0059
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,2,ajuste,360002,40.3886,0.0,0.0,59.6114,15.6142,23.3184,17.0,0.0,5,0,0,35,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,none,2,ajuste,350002,65.3019,2.7759,0.0,31.9223,19.2922,56.2348,8.0,50.0,5,3,1,38,0.9211,0.9073,1.583
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,2,ajuste,360002,81.7488,0.0,0.0,18.2512,4.8577,40.3567,68.0,45.0,3,3,3,37,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,2,ajuste,360002,82.4427,0.0,0.0,17.5573,3.5392,35.3635,53.0,15.0,3,1,1,36,nan,0.0003,0.0004
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,none,2,ajuste,360002,84.3858,0.0,0.0,15.6142,3.2616,34.8952,54.0,10.0,3,1,1,36,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,50.1676,6.0,20.0,4,2,0,36,0.9167,0.8805,1.5768
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,50.1676,6.0,20.0,4,2,0,36,0.9167,0.8956,1.4081
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,none,2,ajuste,360002,81.3324,0.0,0.0,18.6676,3.5392,36.5894,54.0,20.0,3,1,1,36,nan,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,35,0.5714,0.872,2.074
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,none,2,ajuste,360002,79.5281,0.0,0.0,20.4719,7.7724,35.4525,46.0,20.0,4,2,0,35,0.6286,0.8924,1.9275
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,none,2,ajuste,360002,79.5281,0.0,0.0,20.4719,7.7724,35.4525,46.0,20.0,4,2,0,35,0.6286,0.8719,1.8981
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,none,2,ajuste,360002,81.3324,0.0,0.0,18.6676,3.5392,36.5894,54.0,20.0,3,1,1,36,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,none,2,ajuste,360002,82.6509,0.0,0.0,17.3491,7.7724,40.706,48.0,20.0,3,2,0,36,0.5278,0.8873,2.1384
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,none,2,ajuste,360002,82.7203,0.0,0.0,17.2797,3.5392,34.9479,53.0,15.0,3,1,1,36,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,none,2,ajuste,360002,82.6509,0.0,0.0,17.3491,7.7724,40.706,48.0,20.0,3,2,0,36,0.5278,0.919,2.0562
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,none,2,ajuste,360002,82.5815,0.0,0.0,17.4185,3.5392,35.1537,53.0,15.0,3,1,1,36,nan,0.0003,0.0024
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,none,2,ajuste,360002,82.6509,0.0,0.0,17.3491,7.7724,40.706,48.0,20.0,3,2,0,36,0.5278,0.8734,2.1807
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,none,2,ajuste,360002,82.6509,0.0,0.0,17.3491,7.7724,40.706,48.0,20.0,3,2,0,36,0.5278,0.9067,1.6858
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.7502,3.4698,0.0,36.78,20.4719,56.7295,15.0,105.0,4,7,7,43,nan,0.0004,0.0036
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,2,ajuste,310102,62.9424,3.9556,0.0,33.102,19.9167,56.9559,16.0,105.0,4,7,7,42,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,none,2,ajuste,360002,80.4997,0.0,0.0,19.5003,8.5357,43.3946,57.0,40.0,4,3,1,36,0.6111,0.919,2.1159
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,2,ajuste,310102,51.9778,6.9396,0.0,41.0826,15.9611,57.5265,21.0,135.0,5,9,9,44,nan,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,2,ajuste,310102,66.2734,8.3969,0.0,25.3296,15.6836,70.0178,19.0,90.0,3,6,6,42,nan,0.0004,0.0015
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,63.7058,9.5767,0.0,26.7176,15.1284,70.9034,19.0,90.0,3,9,9,44,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,36,0.5833,0.9682,2.0039
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,35,0.5714,0.904,2.0701
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,50.7981,7.356,0.0,41.8459,26.1624,69.0868,16.0,140.0,4,7,7,42,nan,0.0003,0.0016
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,2,ajuste,310102,54.0597,0.5552,0.0,45.3851,33.102,68.3024,10.0,120.0,3,6,4,40,0.45,0.92,1.805
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,57.9459,0.6246,0.0,41.4296,32.6856,74.8758,9.0,115.0,3,6,4,41,0.4634,0.9102,1.8974
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,63.22,2.0819,0.0,34.6981,26.2318,81.3018,9.0,80.0,3,7,5,42,0.3333,0.8806,2.067
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,aerobic_low,2,ajuste,310102,63.7058,9.5767,0.0,26.7176,15.1284,70.9034,19.0,90.0,3,9,9,44,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,54.0597,0.5552,0.0,45.3851,33.102,68.3024,10.0,120.0,3,6,4,40,0.45,0.8897,1.9817
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,aerobic_low,2,ajuste,310102,62.9424,5.6211,0.0,31.4365,14.712,62.7281,19.0,105.0,4,7,7,43,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,52.6024,2.0125,0.0,45.3851,27.4809,68.2059,11.0,120.0,3,7,5,41,0.4146,0.9007,1.8451
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,aerobic_low,2,ajuste,310102,54.2679,9.0215,0.0,36.7106,20.5413,67.8991,20.0,135.0,4,9,9,45,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,aerobic_low,2,ajuste,310102,57.9459,0.6246,0.0,41.4296,32.6856,74.8758,9.0,115.0,3,6,4,41,0.4634,0.9079,1.792
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,aerobic_low,2,ajuste,310102,63.22,2.0819,0.0,34.6981,26.2318,81.3018,9.0,80.0,3,7,5,42,0.3333,0.9464,1.8323
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,2,ajuste,320102,88.4108,5.0659,2.984,6.5232,0.0,32.9567,25.0,180.0,3,12,12,46,nan,0.0004,0.0009
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,2,ajuste,320102,88.4108,5.0659,2.984,6.5232,0.0,32.9567,25.0,180.0,3,12,12,46,nan,0.0004,0.0007
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,aerobic_low,2,ajuste,310102,56.3498,0.1388,0.0,43.5115,34.8369,71.7073,9.0,115.0,3,6,4,41,0.439,0.8884,1.9844
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,2,ajuste,320102,83.9001,6.1069,2.7065,9.9931,0.0,38.5525,20.0,120.0,3,8,8,42,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.4983,0.0,16.9327,2.0819,37.3304,10.0,80.0,3,5,4,40,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.0819,0.0,17.3491,2.0819,37.5655,9.0,70.0,3,6,5,41,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,aerobic_low,2,ajuste,310102,53.9209,0.5552,0.0,45.5239,33.1714,67.8579,10.0,120.0,3,6,4,40,0.45,0.8961,2.2291
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.6808,0.5552,0.0,39.7641,26.1624,71.2858,10.0,95.0,3,7,5,42,0.4286,0.8923,2.015
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,81.8876,3.7474,1.6655,14.365,0.0,36.6714,13.0,100.0,3,5,4,40,nan,0.0004,0.0005
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,39,0.2821,0.9775,2.5028
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,68.7717,0.0,0.0,31.2283,7.2866,39.6623,7.0,130.0,2,5,3,39,0.3333,0.9149,2.5287
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,aerobic_low,2,ajuste,320102,81.8876,3.7474,1.6655,14.365,0.0,36.6714,13.0,100.0,3,5,4,40,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,77.4462,0.0,0.0,22.5538,7.5642,43.4333,6.0,55.0,2,5,3,39,0.2821,0.9149,2.4669
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,39,0.2821,0.9979,2.6245
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,aerobic_low,2,ajuste,320102,80.1527,1.9431,0.0,17.9042,4.2332,39.9053,10.0,90.0,3,6,6,41,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,79.1117,0.0,0.0,20.8883,4.6495,42.2579,7.0,60.0,2,4,2,38,0.2105,0.9201,2.4805
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,aerobic_low,2,ajuste,320102,79.7363,2.2901,0.0,17.9736,4.372,38.296,10.0,95.0,3,6,5,41,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,39,0.2821,0.9492,2.5471
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,aerobic_low,2,ajuste,320102,79.1117,0.0,0.0,20.8883,4.6495,42.2579,7.0,60.0,2,4,2,38,0.2105,0.9388,2.5127
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,2,ajuste,330102,67.8001,8.05,1.3879,24.1499,9.9931,41.2673,18.0,110.0,3,7,6,42,nan,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,2,ajuste,330102,70.0208,8.05,1.3879,21.9292,10.4094,42.6614,17.0,90.0,3,6,6,42,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,2,ajuste,330102,74.7398,0.0,0.0,25.2602,10.4788,38.5036,14.0,80.0,3,5,4,41,nan,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,2,ajuste,330102,70.2984,0.0,0.0,29.7016,13.4629,40.9969,11.0,45.0,4,3,3,40,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,aerobic_low,2,ajuste,320102,72.3803,0.0,0.0,27.6197,2.6371,35.4268,9.0,125.0,3,5,3,37,0.3243,0.9381,2.5828
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,69.6044,0.0,0.0,30.3956,17.4185,41.361,8.0,30.0,4,3,3,40,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.327,7.0,125.0,2,5,3,39,0.2821,0.9249,2.5614
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,79.1117,0.0,0.0,20.8883,4.5108,40.1588,7.0,65.0,2,5,3,39,0.2308,0.936,2.3722
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,74.3928,0.0,0.0,25.6072,13.6711,42.9145,11.0,40.0,3,2,2,38,nan,0.0003,0.0007
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,41,0.9512,0.9199,1.8318
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,72.8661,0.0,0.0,27.1339,10.0625,39.8709,13.0,90.0,5,4,2,40,0.875,0.9157,2.0954
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,aerobic_low,2,ajuste,330102,70.2984,0.0,0.0,29.7016,13.4629,40.9969,11.0,45.0,4,3,3,40,nan,0.0003,0.0004
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,78.6954,0.0,0.0,21.3046,9.9931,43.399,13.0,60.0,5,5,3,40,0.725,0.9381,1.8045
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.3199,0.0,0.0,20.6801,8.8133,36.3006,13.0,70.0,6,4,2,41,0.9512,0.9194,1.8199
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,aerobic_low,2,ajuste,330102,74.1846,0.0,0.0,25.8154,13.5323,40.4443,11.0,45.0,4,3,3,39,nan,0.0003,0.0288
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.1117,0.0,0.0,20.8883,9.5073,39.0181,13.0,60.0,5,4,2,41,0.9268,0.9546,1.876
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,aerobic_low,2,ajuste,330102,70.6454,0.0,0.0,29.3546,13.4629,40.9587,11.0,45.0,4,3,3,40,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,41,0.9512,0.9399,1.7652
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,aerobic_low,2,ajuste,330102,71.8251,0.0,0.0,28.1749,10.6176,39.9438,12.0,65.0,5,5,3,40,0.9,0.9833,1.9875
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,2,ajuste,340102,58.3622,3.4698,0.0,38.1679,21.9292,51.829,11.0,60.0,3,4,4,41,nan,0.0004,0.0125
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,2,ajuste,340102,58.3622,3.4698,0.0,38.1679,21.9292,51.829,11.0,60.0,3,4,4,41,nan,0.0003,0.0011
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,aerobic_low,2,ajuste,330102,81.3324,0.0,0.0,18.6676,9.0909,37.6664,14.0,75.0,4,5,3,43,0.9767,0.9124,1.9301
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,2,ajuste,340102,61.2769,3.9556,0.0,34.7675,14.7814,50.1853,16.0,90.0,3,6,6,42,nan,0.0003,0.0014
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,2,ajuste,340102,66.898,2.0125,0.0,31.0895,19.5697,60.0969,8.0,15.0,3,1,1,38,nan,0.0003,0.0008
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,63.0812,2.0819,0.0,34.8369,22.8314,60.0152,7.0,10.0,3,1,1,38,nan,0.0004,0.0125
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,aerobic_low,2,ajuste,330102,77.7238,0.0,0.0,22.2762,9.1603,37.4043,13.0,75.0,6,5,3,40,0.95,0.9087,1.8696
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,71.8251,0.0,0.0,28.1749,10.6176,39.9438,12.0,65.0,5,5,3,40,0.9,0.9777,1.9589
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,64.1915,1.9431,0.0,33.8654,19.5697,58.6863,8.0,20.0,3,1,1,38,nan,0.0003,0.0016
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,39,0.7179,0.9881,1.8389
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,62.2484,0.9022,0.0,36.8494,24.2887,53.4195,12.0,90.0,4,4,2,38,0.8158,0.9639,1.8024
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,aerobic_low,2,ajuste,340102,63.0812,2.0819,0.0,34.8369,22.8314,60.0152,7.0,10.0,3,1,1,38,nan,0.0004,0.0012
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,70.5066,0.2082,0.0,29.2852,19.431,60.7863,11.0,45.0,3,4,2,38,0.9211,0.9803,1.7706
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,39,0.7179,0.9133,1.8
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,aerobic_low,2,ajuste,340102,67.592,1.3185,0.0,31.0895,19.5697,60.2458,8.0,15.0,3,1,1,38,nan,0.0004,0.0013
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,60.9299,1.0409,0.0,38.0291,15.3366,48.5917,12.0,80.0,3,5,3,40,0.7,0.9427,1.8139
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,aerobic_low,2,ajuste,340102,67.245,1.6655,0.0,31.0895,19.5697,60.1678,8.0,15.0,3,1,1,38,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,aerobic_low,2,ajuste,340102,62.2484,0.9022,0.0,36.8494,24.2887,53.4195,12.0,90.0,4,4,2,38,0.8158,0.9711,1.7372
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,aerobic_low,2,ajuste,340102,70.5066,0.2082,0.0,29.2852,19.431,60.7863,11.0,45.0,3,4,2,38,0.9211,0.9544,1.7468
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.9639,8.3276,0.0,19.7085,10.1319,57.2843,12.0,75.0,3,5,4,40,nan,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.9639,8.3276,0.0,19.7085,10.1319,57.2843,12.0,75.0,3,5,4,40,nan,0.0004,0.0022
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,2,ajuste,350102,75.9889,4.025,0.0,19.9861,12.0056,59.8654,11.0,75.0,3,5,5,39,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,aerobic_low,2,ajuste,340102,73.4906,0.694,0.0,25.8154,17.0021,52.0195,14.0,80.0,3,5,3,39,0.8205,0.9431,1.662
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.6169,3.4004,0.0,24.9827,13.6711,62.2749,7.0,45.0,3,3,3,38,nan,0.0003,0.0022
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,66.1346,8.1888,0.0,25.6766,14.7814,62.4707,8.0,50.0,3,5,5,40,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,39,0.7179,0.9729,1.8182
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,66.8286,1.1103,0.0,32.0611,15.3366,51.2973,12.0,65.0,3,5,3,40,0.675,0.9418,1.8883
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,69.535,1.2491,0.0,29.2158,14.712,64.2492,6.0,40.0,3,2,2,38,nan,0.0003,0.0006
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.3866,3.0,90.0,2,3,1,37,0.5405,0.9159,1.9765
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.3866,3.0,90.0,2,3,1,37,0.5405,0.9733,1.9932
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,aerobic_low,2,ajuste,350102,66.1346,8.1888,0.0,25.6766,14.7814,62.4707,8.0,50.0,3,5,5,40,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,55.517,1.6655,0.0,42.8175,29.1464,79.4351,3.0,70.0,2,3,1,37,0.4054,0.9178,1.9581
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.3866,3.0,90.0,2,3,1,37,0.5676,0.937,1.9898
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,aerobic_low,2,ajuste,350102,70.576,1.7349,0.0,27.6891,17.5573,60.2456,7.0,60.0,3,4,4,40,nan,0.0003,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,54.9618,1.4573,0.0,43.5808,30.3262,76.6588,3.0,80.0,2,3,1,37,0.5405,0.9152,2.162
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,aerobic_low,2,ajuste,350102,70.1596,3.6086,0.0,26.2318,14.4344,64.4583,6.0,30.0,3,2,2,37,nan,0.0003,0.0007
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.3866,3.0,90.0,2,3,1,37,0.5405,0.9373,1.9596
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,aerobic_low,2,ajuste,350102,55.517,1.6655,0.0,42.8175,29.1464,79.4351,3.0,70.0,2,3,1,37,0.4054,0.9119,1.9493
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,73.4906,0.0,0.0,26.5094,6.4539,31.1529,9.0,0.0,4,0,0,37,nan,0.0004,0.0011
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,74.8786,0.0,0.0,25.1214,4.9271,30.0142,10.0,0.0,4,0,0,37,nan,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,90.1457,2.2901,0.0,7.5642,2.1513,35.111,34.0,60.0,3,4,4,41,nan,0.0003,0.0018
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,aerobic_low,2,ajuste,350102,56.0028,0.6246,0.0,43.3727,30.0486,76.6519,3.0,80.0,2,3,1,37,0.7568,0.9127,1.9532
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,89.313,2.9146,0.0,7.7724,0.0,28.3458,25.0,30.0,3,2,2,39,nan,0.0003,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,90.0069,2.9146,0.0,7.0784,0.0,28.7473,28.0,30.0,3,3,3,40,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,aerobic_low,2,ajuste,350102,49.8959,0.9715,0.0,49.1325,31.0895,74.3551,3.0,90.0,2,3,1,37,0.5405,0.9407,2.1334
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,55.2394,1.5267,0.0,43.2339,29.7016,77.9833,3.0,75.0,2,3,1,37,0.5135,0.8886,2.1367
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,83.4837,2.8452,0.0,13.6711,0.0,30.0953,25.0,40.0,3,2,2,39,nan,0.0004,0.0013
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,80.2221,0.0,0.0,19.7779,0.0,27.6508,20.0,55.0,4,3,1,38,0.8158,0.9355,2.063
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,74.5316,0.0,0.0,25.4684,3.2616,31.2795,21.0,75.0,5,3,1,38,0.8158,0.8947,1.9186
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,83.4837,2.8452,0.0,13.6711,0.0,30.0953,25.0,40.0,3,2,2,39,nan,0.0003,0.0011
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,87.3699,0.0,0.0,12.6301,0.0,29.9267,21.0,40.0,5,3,1,38,0.7895,0.9281,1.8801
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,82.7897,0.0,0.0,17.2103,0.0,26.9587,21.0,55.0,4,3,1,38,0.8158,0.9226,1.7253
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,90.0069,2.2207,0.0,7.7724,0.0,28.0419,25.0,30.0,3,2,2,39,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,88.7578,0.0,0.0,11.2422,0.0,26.2788,21.0,45.0,4,3,1,38,0.7895,0.9156,1.8344
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,89.66,2.5677,0.0,7.7724,0.0,28.1817,25.0,30.0,3,2,2,39,nan,0.0003,0.0004
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,82.7897,0.0,0.0,17.2103,0.0,26.9587,21.0,55.0,4,3,1,38,0.8158,0.9313,1.7316
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,88.7578,0.0,0.0,11.2422,0.0,26.2788,21.0,45.0,4,3,1,38,0.7895,0.912,2.0802
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,2,ajuste,310202,32.1999,6.8008,0.0,60.9993,42.3317,60.2264,25.0,15.0,5,1,1,38,nan,0.0003,0.002
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,2,ajuste,310202,35.4615,4.9271,0.0,59.6114,40.9438,60.4713,26.0,15.0,5,1,1,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.8709,3.0534,0.0,51.0756,36.7106,63.5725,29.0,15.0,5,1,1,38,nan,0.0004,0.002
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,84.2471,0.0,0.0,15.7529,1.4573,28.3567,22.0,55.0,3,3,1,38,0.8421,0.9221,2.0381
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.177,3.7474,0.0,51.0756,36.7106,63.1931,29.0,15.0,5,1,1,38,nan,0.0003,0.0004
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.0382,3.8862,0.0,51.0756,36.7106,66.498,29.0,10.0,5,1,1,38,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,80.2221,0.0,0.0,19.7779,0.0,27.6508,20.0,55.0,4,3,1,38,0.8158,0.8859,2.0292
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,88.272,0.0,0.0,11.728,0.0,26.6986,20.0,40.0,4,3,1,38,0.7895,0.9279,1.9351
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,20.2637,11.1728,0.0,68.5635,51.7002,59.511,22.0,20.0,5,1,1,38,nan,0.0004,0.0009
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.9924,2.4191
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.9481,2.5554
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,aerobic_high,2,ajuste,310202,45.0382,3.8862,0.0,51.0756,36.7106,66.498,29.0,10.0,5,1,1,38,nan,0.0003,0.0008
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.4545,7.0784,0.0,47.467,33.2408,64.542,29.0,30.0,5,3,1,38,0.6316,0.9273,2.534
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.9601,2.5712
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,aerobic_high,2,ajuste,310202,42.5399,2.7065,0.0,54.7536,37.6822,62.6422,27.0,15.0,4,1,1,38,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,35.7391,7.0784,0.0,57.1825,40.1804,61.2597,29.0,40.0,5,3,1,38,0.6579,0.9619,2.6256
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,aerobic_high,2,ajuste,310202,42.1929,3.0534,0.0,54.7536,37.6822,62.4527,27.0,15.0,4,1,1,38,nan,0.0004,0.0015
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.986,2.1851
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,aerobic_high,2,ajuste,310202,45.4545,7.0784,0.0,47.467,33.2408,64.542,29.0,30.0,5,3,1,38,0.6316,0.9574,2.4466
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,15.9611,7.2866,16.5857,4.372,44.4536,24.0,150.0,3,10,10,44,nan,0.0004,0.0085
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,2,ajuste,320202,69.6044,13.3935,7.2866,17.0021,4.7189,43.9081,23.0,150.0,3,10,10,44,nan,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,2,ajuste,320202,66.8286,17.2103,7.356,15.9611,4.372,44.9967,24.0,135.0,3,9,9,43,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,aerobic_high,2,ajuste,310202,41.152,1.6655,0.0,57.1825,40.8744,64.4727,36.0,105.0,5,3,1,38,0.5526,0.9707,2.6424
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,2,ajuste,320202,73.3518,7.1478,0.8328,19.5003,4.9271,44.0561,12.0,60.0,3,4,4,40,nan,0.0004,0.0084
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,66.6898,12.3525,1.9431,20.9577,8.4663,49.5,11.0,50.0,3,5,5,40,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.9383,2.5427
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.6054,29.0,35.0,5,3,1,38,0.6579,0.9338,2.5034
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,70.229,9.9237,6.0375,19.8473,3.2616,40.7637,17.0,120.0,3,6,6,42,nan,0.0004,0.0005
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,39,0.4103,0.9119,2.4642
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,66.9674,1.6655,0.0,31.3671,19.7779,65.2997,6.0,120.0,2,4,2,39,0.4103,0.9284,3.0095
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,aerobic_high,2,ajuste,320202,70.229,9.9237,6.0375,19.8473,3.2616,40.7637,17.0,120.0,3,6,6,42,nan,0.0004,0.0009
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,68.7717,0.0,0.0,31.2283,20.1943,67.741,5.0,90.0,3,5,3,40,0.3,0.9288,3.0381
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,66.9674,1.6655,0.0,31.3671,19.7779,65.2997,6.0,120.0,2,4,2,39,0.4359,0.9347,3.2512
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,aerobic_high,2,ajuste,320202,72.7967,7.009,1.2491,20.1943,6.7314,41.2542,11.0,75.0,3,5,5,41,nan,0.0004,0.002
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,65.9958,3.4698,0.0,30.5344,19.7085,68.8398,7.0,120.0,2,5,3,39,0.3333,0.893,3.1857
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,aerobic_high,2,ajuste,320202,73.8376,6.8702,0.347,19.2922,4.9271,43.5411,12.0,60.0,3,4,4,39,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,aerobic_high,2,ajuste,320202,66.9674,1.6655,0.0,31.3671,19.7779,65.2997,6.0,120.0,2,4,2,39,0.4359,0.9427,3.2628
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,aerobic_high,2,ajuste,320202,65.9958,3.4698,0.0,30.5344,19.7085,68.8398,7.0,120.0,2,5,3,39,0.3333,0.9808,3.405
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,2,ajuste,330202,75.9195,6.0375,2.7065,18.043,9.7155,49.8633,28.0,125.0,3,8,7,43,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.2491,0.0,31.2977,19.9861,66.956,6.0,115.0,2,5,3,38,0.5,0.9933,2.064
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,2,ajuste,330202,75.9195,6.0375,2.7065,18.043,9.7155,49.8633,28.0,125.0,3,8,7,43,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,2,ajuste,330202,71.6169,10.34,3.4004,18.043,9.7155,47.79,28.0,135.0,3,9,9,45,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,2,ajuste,330202,73.6294,5.2047,2.984,21.1659,12.3525,50.2981,19.0,65.0,3,4,3,39,nan,0.0003,0.0007
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,68.2165,6.1069,4.372,25.6766,16.3775,55.4249,14.0,30.0,3,2,1,38,nan,0.0004,0.0014
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,39,0.4103,0.9207,2.5486
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.9389,2.1513,0.0,29.9098,18.8064,68.4096,6.0,105.0,2,5,3,40,0.3,0.9159,2.7855
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,74.0458,4.6495,2.6371,21.3046,12.4913,49.1635,19.0,80.0,3,4,3,39,nan,0.0004,0.0124
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,38,0.5789,0.9584,1.9708
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,66.551,0.0,0.0,33.449,21.0965,55.6844,14.0,115.0,4,4,2,39,0.5897,0.9444,1.8436
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,aerobic_high,2,ajuste,330202,73.6294,5.2047,2.984,21.1659,12.3525,50.2981,19.0,65.0,3,4,3,39,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,73.4906,0.0,0.0,26.5094,17.7654,56.1433,14.0,75.0,3,4,2,39,0.5641,0.9328,1.987
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,38,0.6316,0.9689,2.4632
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,aerobic_high,2,ajuste,330202,73.3518,5.4823,2.3595,21.1659,12.3525,49.6211,19.0,65.0,3,4,3,40,nan,0.0004,0.0035
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,72.5885,1.1797,0.0,26.2318,17.3491,54.471,15.0,95.0,4,4,2,38,0.6316,0.909,1.9304
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,aerobic_high,2,ajuste,330202,73.4906,5.3435,2.7065,21.1659,12.3525,50.2526,19.0,65.0,3,4,3,40,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,38,0.5789,0.9115,1.8089
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,aerobic_high,2,ajuste,330202,72.7967,1.3879,0.0,25.8154,16.9327,54.9532,15.0,85.0,4,4,2,38,0.5789,0.9276,1.8336
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.8286,5.6211,1.8043,27.5503,16.3775,59.2809,12.0,105.0,3,7,7,43,nan,0.0004,0.0025
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.8286,5.6211,1.8043,27.5503,16.3775,59.2809,12.0,105.0,3,7,7,43,nan,0.0004,0.0015
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.2734,17.2797,3.6086,16.4469,8.9521,61.4356,25.0,165.0,3,11,11,47,nan,0.0004,0.0009
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,2,ajuste,340202,70.6454,8.7439,2.2207,20.6107,15.406,64.7999,13.0,90.0,3,6,6,43,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,aerobic_high,2,ajuste,330202,60.5829,7.0784,0.0,32.3387,17.4185,55.2419,16.0,115.0,3,4,2,39,0.6154,0.9008,2.1041
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,64.8855,15.059,2.3595,20.0555,14.4344,67.4541,13.0,60.0,3,6,6,43,nan,0.0003,0.0007
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,38,0.5789,0.9596,1.767
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,72.7967,1.3879,0.0,25.8154,16.9327,54.9532,15.0,85.0,4,4,2,38,0.5789,0.9789,1.7035
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,63.0812,5.6211,1.9431,31.2977,17.0715,60.4913,12.0,120.0,3,6,6,42,nan,0.0003,0.0005
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.8919,2.1
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.895,1.8004
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.9109,2.0891
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,aerobic_high,2,ajuste,340202,64.8855,15.059,2.3595,20.0555,14.4344,67.4541,13.0,60.0,3,6,6,43,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.8943,2.0035
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,aerobic_high,2,ajuste,340202,64.1221,8.3276,1.8043,27.5503,16.3775,61.3002,12.0,90.0,3,6,6,43,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,53.7127,4.9965,0.0,41.2908,22.9008,62.6792,7.0,85.0,4,5,3,40,0.775,0.895,2.002
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,aerobic_high,2,ajuste,340202,63.6364,8.5357,2.2207,27.8279,16.4469,61.8624,12.0,90.0,3,6,6,43,nan,0.0004,0.0019
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.898,1.7404
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.0827,7.0,55.0,3,5,3,40,0.775,0.9114,2.0687
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,2,ajuste,350202,70.1596,3.8168,1.3185,26.0236,12.3525,52.5771,14.0,140.0,3,9,8,43,nan,0.0004,0.0019
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.7023,4.9271,0.9715,26.3706,12.9771,54.108,13.0,125.0,3,8,7,42,nan,0.0004,0.0011
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,2,ajuste,350202,72.7273,7.009,2.3595,20.2637,12.2831,53.5767,14.0,120.0,3,8,8,44,nan,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.0777,7.4254,1.2491,24.4969,16.1693,56.3496,10.0,80.0,3,5,4,39,nan,0.0004,0.0015
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,aerobic_high,2,ajuste,340202,71.0618,4.9271,0.0694,24.0111,17.4879,67.1355,8.0,55.0,3,5,3,42,0.8333,0.943,1.7543
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,67.0368,7.4948,1.4573,25.4684,16.7939,60.8711,9.0,50.0,3,5,5,40,nan,0.0003,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,70.095,7.0,55.0,3,5,3,41,0.7805,0.9158,2.1655
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,57.1825,5.0659,0.0,37.7516,19.9861,65.4654,7.0,70.0,4,5,3,40,0.775,0.9069,1.7708
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,65.7876,4.9965,1.5267,29.2158,18.8064,60.8502,7.0,60.0,3,3,3,39,nan,0.0003,0.0007
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,37,0.7838,0.9574,3.3266
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,37,0.7838,0.9436,2.6951
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,aerobic_high,2,ajuste,350202,67.0368,7.4948,1.4573,25.4684,16.7939,60.8711,9.0,50.0,3,5,5,40,nan,0.0004,0.0024
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.5704,0.0,0.0,41.4296,30.118,75.8343,2.0,65.0,2,3,1,37,0.7568,0.9264,2.6498
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,37,0.7838,0.9026,3.3449
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,aerobic_high,2,ajuste,350202,72.3803,3.1228,0.2776,24.4969,16.1693,54.4078,10.0,95.0,3,6,5,40,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.0847,0.0,0.0,41.9153,30.7425,76.1895,2.0,75.0,2,3,1,37,0.7838,0.9685,3.3274
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,aerobic_high,2,ajuste,350202,67.8001,5.4823,1.1797,26.7176,18.3206,61.2237,7.0,45.0,3,3,3,39,nan,0.0004,0.0007
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,37,0.7838,0.9482,2.5516
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,aerobic_high,2,ajuste,350202,58.5704,0.0,0.0,41.4296,30.118,75.8343,2.0,65.0,2,3,1,37,0.7568,0.9455,2.5032
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,66.2734,0.0,0.0,33.7266,11.1034,38.5345,9.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,66.2734,0.0,0.0,33.7266,11.1034,38.5345,9.0,30.0,3,2,2,38,nan,0.0004,0.0015
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,90.2845,6.1069,0.0,3.6086,0.0,28.1952,48.0,165.0,3,11,11,47,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,aerobic_high,2,ajuste,350202,59.0562,0.0,0.0,40.9438,24.8439,63.0918,3.0,40.0,3,3,1,37,0.7568,0.9493,3.4454
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,93.2686,3.8168,0.0,2.9146,0.0,28.3903,32.0,75.0,3,5,4,39,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,95.4198,2.2901,0.0,2.2901,0.0,27.3914,38.0,85.0,3,8,7,42,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2235,0.0,0.0,41.7765,30.5344,75.7812,2.0,70.0,2,3,1,37,0.7838,0.9322,3.0129
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,37,0.7838,0.8991,2.9584
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,90.1457,3.678,0.0,6.1763,0.0,27.4353,32.0,95.0,3,5,4,40,nan,0.0004,0.0007
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.4212,0.0,0.0,26.5788,9.9931,42.296,19.0,95.0,3,4,2,38,0.5789,0.8704,3.0425
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,70.2984,0.0,0.0,29.7016,10.9646,42.5807,19.0,105.0,3,5,3,39,0.5641,0.8859,2.8868
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,90.1457,3.678,0.0,6.1763,0.0,27.4353,32.0,95.0,3,5,4,40,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,78.2096,0.0,0.0,21.7904,4.025,39.0205,18.0,65.0,3,6,4,40,0.475,0.8976,2.8693
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.4212,0.0,0.0,26.5788,9.9931,42.296,19.0,95.0,3,4,2,38,0.5789,0.8814,2.7702
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,89.9375,5.8987,0.0,4.1638,0.0,28.7642,36.0,105.0,3,7,6,40,nan,0.0004,0.0116
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,81.0548,0.0,0.0,18.9452,3.1228,35.0629,19.0,70.0,3,4,2,38,0.5263,0.9038,2.9064
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,88.5496,3.4698,0.0,7.9806,0.0,33.5566,34.0,90.0,3,6,5,41,nan,0.0004,0.0126
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.4212,0.0,0.0,26.5788,9.9931,42.296,19.0,95.0,3,4,2,38,0.5789,0.8751,2.6971
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,81.0548,0.0,0.0,18.9452,3.1228,35.0629,19.0,70.0,3,4,2,38,0.5263,0.8974,3.1032
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,2,ajuste,310302,57.0437,8.8827,0.347,34.0736,20.4025,59.9369,15.0,95.0,4,6,5,40,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,2,ajuste,310302,57.5989,10.6176,0.347,31.7835,19.9167,60.6555,16.0,95.0,4,6,5,40,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,86.3289,0.0,0.0,13.6711,2.7065,34.639,19.0,60.0,4,4,2,38,0.6842,0.9021,3.8688
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,2,ajuste,310302,66.4816,7.4948,2.4289,26.0236,16.6551,62.9779,23.0,120.0,3,8,8,42,nan,0.0004,0.0127
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,2,ajuste,310302,59.8196,15.4754,5.8987,24.7051,16.7245,62.267,22.0,110.0,3,7,6,41,nan,0.0004,0.0022
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,78.279,0.0,0.0,21.721,4.025,37.1449,19.0,75.0,3,4,2,38,0.5789,0.9101,2.5467
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,intervals,2,ajuste,310302,60.9993,16.6551,5.4823,22.3456,16.5163,65.9369,21.0,80.0,3,7,6,41,nan,0.0004,0.001
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,82.304,0.0,0.0,17.696,3.1228,35.2223,18.0,60.0,3,4,2,38,0.5526,0.8999,3.0889
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,intervals,2,ajuste,310302,60.8605,10.6176,0.8328,28.5219,20.4719,71.3044,15.0,100.0,3,5,4,39,nan,0.0004,0.0014
+deichmann,MPC mejor,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,37,0.4865,0.9319,1.7357
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,37,0.4865,0.9675,1.7399
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.8168,0.0,29.424,22.4844,61.9052,12.0,60.0,2,4,2,37,0.4595,0.9544,1.8218
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,intervals,2,ajuste,310302,60.9993,16.6551,5.4823,22.3456,16.5163,65.9369,21.0,80.0,3,7,6,41,nan,0.0003,0.0005
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,intervals,2,ajuste,310302,65.4407,3.7474,0.0,30.8119,24.1499,59.9057,13.0,90.0,2,4,2,37,0.4324,0.913,1.8496
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,intervals,2,ajuste,310302,64.5385,12.9771,4.7189,22.4844,16.3775,63.5828,21.0,95.0,3,6,5,40,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,intervals,2,ajuste,310302,59.542,3.7474,0.0,36.7106,24.1499,56.2757,13.0,100.0,2,4,2,37,0.4324,0.9808,1.9767
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,intervals,2,ajuste,310302,59.6114,14.018,5.2047,26.3706,17.0715,61.404,21.0,110.0,3,7,6,41,nan,0.0003,0.0124
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.8168,0.0,29.424,22.4844,61.9052,12.0,60.0,2,4,2,37,0.4595,0.932,1.5405
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,37,0.4865,0.9441,1.6085
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,2,ajuste,320302,84.1083,7.7724,0.0,8.1194,0.9022,34.6663,24.0,165.0,3,11,10,44,nan,0.0003,0.0013
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,2,ajuste,320302,84.1083,7.7724,0.0,8.1194,0.9022,34.6663,24.0,165.0,3,11,10,44,nan,0.0004,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,2,ajuste,320302,82.8591,8.8827,0.0,8.2582,0.9022,34.8923,24.0,180.0,3,12,12,46,nan,0.0004,0.0007
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,2,ajuste,320302,73.56,16.7939,0.0,9.6461,1.5267,40.2535,13.0,45.0,3,3,3,39,nan,0.0004,0.0007
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,intervals,2,ajuste,310302,64.4691,3.1228,0.0,32.408,24.0805,60.0534,14.0,110.0,2,6,4,39,0.4615,0.9625,2.6554
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,intervals,2,ajuste,320302,87.7863,2.2901,0.0,9.9237,1.9431,40.0296,11.0,30.0,3,3,3,40,nan,0.0004,0.0015
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,intervals,2,ajuste,310302,67.1062,3.4698,0.0,29.424,22.4844,61.7777,12.0,60.0,2,4,2,37,0.4865,0.9041,1.8164
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,intervals,2,ajuste,310302,64.7467,3.6086,0.0,31.6447,22.6926,58.9813,12.0,70.0,2,4,2,37,0.4865,0.9267,1.8183
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,intervals,2,ajuste,320302,80.9854,8.7439,0.0,10.2706,1.2491,37.4795,17.0,95.0,3,5,4,41,nan,0.0004,0.0016
+deichmann,MPC mejor,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,39,0.7436,0.8744,3.0745
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,39,0.6923,0.8976,3.3485
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,intervals,2,ajuste,320302,79.9445,0.0,0.0,20.0555,8.6051,55.9768,6.0,85.0,3,5,3,39,0.6154,0.8929,3.4087
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,intervals,2,ajuste,320302,80.9854,8.7439,0.0,10.2706,1.2491,37.4795,17.0,95.0,3,5,4,41,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,39,0.7436,0.8754,3.5351
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,intervals,2,ajuste,320302,88.3414,1.5267,0.0,10.1319,1.9431,38.1192,11.0,60.0,3,4,4,40,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,intervals,2,ajuste,320302,76.0583,0.0,0.0,23.9417,8.6051,54.3924,7.0,115.0,4,5,3,39,0.6923,0.8805,3.4891
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,intervals,2,ajuste,320302,79.3893,11.1728,0.0,9.4379,1.5267,38.3349,13.0,45.0,3,3,3,40,nan,0.0003,0.0007
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,39,0.7436,0.8839,3.753
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,intervals,2,ajuste,320302,76.0583,0.0,0.0,23.9417,8.6051,54.3924,7.0,115.0,4,5,3,39,0.6923,0.8806,3.2209
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,2,ajuste,330302,64.3997,10.687,1.1103,24.9133,14.5732,49.677,21.0,125.0,3,8,7,43,nan,0.0004,0.0019
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,2,ajuste,330302,66.1346,10.8258,1.2491,23.0396,13.1159,48.7894,22.0,125.0,3,8,7,43,nan,0.0004,0.0085
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,intervals,2,ajuste,320302,82.5815,0.0,0.0,17.4185,6.3151,43.6465,7.0,85.0,3,5,3,40,0.825,0.9202,1.9071
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,2,ajuste,330302,61.6933,13.3935,2.2901,24.9133,14.5732,50.5918,21.0,120.0,3,8,8,44,nan,0.0004,0.0011
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,2,ajuste,330302,59.3338,12.9077,4.3026,27.7585,16.0305,52.7997,15.0,60.0,3,4,4,41,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,intervals,2,ajuste,330302,56.211,11.5892,2.5677,32.1999,19.5003,56.461,11.0,30.0,3,3,3,40,nan,0.0003,0.0127
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,intervals,2,ajuste,320302,79.5281,0.0,0.0,20.4719,8.6051,54.6059,7.0,105.0,4,5,3,40,0.7,0.9041,3.4382
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,intervals,2,ajuste,320302,78.626,0.0,0.0,21.374,8.6051,56.8358,6.0,85.0,4,4,2,38,0.7368,0.9284,3.5938
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,intervals,2,ajuste,330302,60.8605,10.8952,4.0944,28.2443,17.0021,50.9163,15.0,80.0,3,4,4,41,nan,0.0004,0.0005
+deichmann,MPC mejor,niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,39,0.5897,0.9334,1.8161
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,39,0.5897,0.9158,1.6704
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,intervals,2,ajuste,330302,59.3338,12.9077,4.3026,27.7585,16.0305,52.7997,15.0,60.0,3,4,4,41,nan,0.0004,0.0015
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,intervals,2,ajuste,330302,68.6329,7.356,1.2491,24.0111,13.6711,47.9211,16.0,70.0,4,6,4,41,0.5854,0.9145,1.8191
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,intervals,2,ajuste,330302,67.4532,7.4254,1.1797,25.1214,15.6142,50.3105,17.0,100.0,4,5,3,40,0.625,0.9162,1.6427
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,intervals,2,ajuste,330302,61.6239,11.034,2.7759,27.3421,14.365,52.1519,15.0,60.0,3,4,4,41,nan,0.0004,0.0025
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,intervals,2,ajuste,330302,68.2165,7.4948,1.1797,24.2887,14.7814,49.431,17.0,90.0,4,5,3,40,0.575,0.938,1.7265
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,intervals,2,ajuste,330302,60.8605,11.6586,3.6086,27.4809,15.1978,52.275,15.0,60.0,3,4,4,41,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,39,0.5897,0.876,1.7695
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,intervals,2,ajuste,330302,68.2165,7.8418,1.1797,23.9417,14.0874,50.8088,17.0,75.0,4,5,3,40,0.525,0.9086,1.8227
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,2,ajuste,340302,58.7786,0.0694,0.0,41.152,28.6607,58.9176,14.0,45.0,4,3,3,38,nan,0.0004,0.0007
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,2,ajuste,340302,60.8605,0.4164,0.0,38.7231,26.6482,58.7021,15.0,45.0,4,3,3,38,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,2,ajuste,340302,63.9139,4.5802,0.0,31.5059,18.8758,62.1089,28.0,90.0,3,6,6,41,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,2,ajuste,340302,61.6933,0.8328,0.0,37.474,26.3012,60.9852,13.0,30.0,3,2,2,38,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,intervals,2,ajuste,330302,68.6329,7.9112,0.4858,23.4559,12.9771,47.023,18.0,90.0,4,5,3,40,0.7,0.9743,1.656
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,intervals,2,ajuste,340302,65.1631,0.9022,0.0,33.9348,26.1624,65.0272,13.0,20.0,3,2,2,38,nan,0.0004,0.0554
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,39,0.5897,0.9462,1.7192
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,intervals,2,ajuste,330302,68.2165,7.8418,1.1797,23.9417,14.0874,50.8088,17.0,75.0,4,5,3,40,0.525,0.9236,1.7223
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,intervals,2,ajuste,340302,52.533,0.8328,0.0,46.6343,26.44,57.7317,13.0,40.0,3,2,2,38,nan,0.0004,0.0084
+deichmann,MPC mejor,niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,37,0.8108,0.9245,1.765
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.746,62.9805,13.0,20.0,4,2,0,36,0.8333,0.9355,2.1777
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.746,62.9805,13.0,20.0,4,2,0,36,0.8333,0.9555,2.2184
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,intervals,2,ajuste,340302,65.1631,0.9022,0.0,33.9348,26.1624,65.0272,13.0,20.0,3,2,2,38,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,37,0.8108,0.9457,1.8991
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,intervals,2,ajuste,340302,63.8446,0.0694,0.0,36.0861,26.2318,61.2202,13.0,30.0,3,2,2,38,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,intervals,2,ajuste,340302,62.873,2.2207,0.0,34.9063,24.1499,65.1344,15.0,40.0,4,3,1,37,0.7568,0.9056,1.7351
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,intervals,2,ajuste,340302,62.526,0.4858,0.0,36.9882,26.3012,61.0526,13.0,30.0,3,2,2,38,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.746,62.9805,13.0,20.0,4,2,0,36,0.8333,0.96,2.0849
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.746,62.9805,13.0,20.0,4,2,0,36,0.8333,0.9715,1.9661
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,2,ajuste,350302,82.1652,3.4698,0.0,14.365,1.5961,41.4466,8.0,65.0,3,4,3,37,nan,0.0004,0.0005
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,2,ajuste,350302,82.1652,3.4698,0.0,14.365,1.5961,41.4466,8.0,65.0,3,4,3,37,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,intervals,2,ajuste,340302,68.2165,2.4289,0.0,29.3546,23.109,65.2344,17.0,50.0,3,4,2,38,0.8158,0.9322,1.7336
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,2,ajuste,350302,78.6954,6.9396,0.0,14.365,1.5961,41.396,8.0,60.0,3,4,4,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,2,ajuste,350302,77.0298,1.9431,0.0,21.0271,5.9681,46.9416,6.0,55.0,3,4,3,38,nan,0.0004,0.0008
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,intervals,2,ajuste,350302,81.0548,2.0125,0.0,16.9327,5.4129,46.8488,6.0,40.0,3,4,3,38,nan,0.0003,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,37,0.8108,0.9811,1.6761
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,intervals,2,ajuste,340302,64.6773,2.2901,0.0,33.0326,24.0805,66.5806,15.0,35.0,4,3,1,37,0.7568,0.9451,1.6864
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,intervals,2,ajuste,350302,71.8945,0.0,0.0,28.1055,10.7564,51.38,5.0,60.0,3,3,3,38,nan,0.0004,0.0006
+deichmann,MPC mejor,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,37,0.7838,0.9666,1.5307
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,37,0.7838,0.9469,1.7337
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,intervals,2,ajuste,350302,71.8945,0.0,0.0,28.1055,14.7814,46.2905,3.0,75.0,2,4,2,37,0.7297,0.9506,1.6352
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,intervals,2,ajuste,350302,81.0548,2.0125,0.0,16.9327,5.4129,46.8488,6.0,40.0,3,4,3,38,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,37,0.7838,0.9423,1.8101
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,intervals,2,ajuste,350302,77.932,1.2491,0.0,20.8189,5.7599,43.2818,6.0,70.0,3,5,4,38,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,intervals,2,ajuste,350302,69.4656,0.0,0.0,30.5344,16.1693,46.2902,3.0,95.0,2,4,2,37,0.7568,0.9299,1.6139
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,intervals,2,ajuste,350302,75.8501,0.0,0.0,24.1499,8.4663,48.9511,5.0,45.0,3,3,3,38,nan,0.0003,0.0092
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,intervals,2,ajuste,350302,71.8945,0.0,0.0,28.1055,14.7814,46.2905,3.0,75.0,2,4,2,37,0.7297,0.9064,1.6148
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,37,0.7838,0.9433,1.6601
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,2,ajuste,360302,39.1395,0.0,0.0,60.8605,19.7779,27.2274,12.0,0.0,5,0,0,36,nan,0.0004,0.0131
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,2,ajuste,360302,42.8869,0.0,0.0,57.1131,18.043,27.1948,13.0,0.0,5,0,0,36,nan,0.0004,0.0118
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,2,ajuste,360302,75.9889,0.0,0.0,24.0111,2.0125,30.8971,47.0,45.0,3,3,3,39,nan,0.0004,0.0084
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,2,ajuste,360302,76.5441,0.0,0.0,23.4559,3.2616,34.8042,36.0,15.0,3,1,1,36,nan,0.0004,0.0012
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,intervals,2,ajuste,350302,73.7682,0.0,0.0,26.2318,9.4379,42.4652,3.0,55.0,2,5,3,38,0.7895,0.9291,1.6589
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,78.5566,0.0,0.0,21.4434,3.2616,35.6321,36.0,10.0,3,1,1,36,nan,0.0004,0.0014
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,intervals,2,ajuste,350302,68.2859,0.0,0.0,31.7141,17.1409,48.1778,3.0,100.0,2,4,2,37,0.8108,0.9094,1.7582
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,intervals,2,ajuste,350302,71.2006,0.0,0.0,28.7994,15.4754,46.1028,3.0,85.0,2,4,2,37,0.7568,0.904,1.7141
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,75.3643,0.0,0.0,24.6357,3.2616,35.6071,37.0,20.0,3,1,1,36,nan,0.0004,0.0014
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.9444,4.7969
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4788,36.3838,29.0,20.0,6,2,0,36,0.8889,0.9166,4.8267
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4788,36.3838,29.0,20.0,6,2,0,36,0.8889,0.922,4.9955
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,intervals,2,ajuste,360302,75.3643,0.0,0.0,24.6357,3.2616,35.6071,37.0,20.0,3,1,1,36,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.8988,5.1199
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,intervals,2,ajuste,360302,76.2665,0.0,0.0,23.7335,3.2616,33.6083,35.0,15.0,3,1,1,37,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.91,5.0704
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,intervals,2,ajuste,360302,76.5441,0.0,0.0,23.4559,3.2616,34.8042,36.0,15.0,3,1,1,36,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.909,5.0088
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.9557,5.577
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,2,ajuste,310402,46.2179,0.9715,0.0,52.8105,37.3352,66.1563,21.0,45.0,5,3,3,40,nan,0.0004,0.0187
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,intervals,2,ajuste,360302,63.7058,0.0,0.0,36.2942,7.0784,38.6605,37.0,50.0,5,3,1,36,0.8889,0.9479,2.5165
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,2,ajuste,310402,45.6627,1.7349,0.0,52.6024,38.2373,66.7111,21.0,30.0,4,2,2,38,nan,0.0004,0.0122
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,2,ajuste,310402,43.3033,2.5677,0.0,54.1291,34.6287,59.749,25.0,45.0,4,3,3,39,nan,0.0004,0.0021
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,2,ajuste,310402,41.8459,2.9146,0.0694,55.2394,34.6981,59.8158,25.0,45.0,4,3,3,40,nan,0.0004,0.0009
+deichmann,Calculadora inteligente · rescate 10 g,niño 1,deichmann,strength,2,ajuste,310402,53.5739,3.1228,0.0694,43.3033,35.1145,71.1534,24.0,20.0,4,2,2,39,nan,0.0004,0.0085
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,intervals,2,ajuste,360302,63.1506,0.0,0.0,36.8494,17.8348,39.1423,32.0,50.0,6,3,1,37,0.8649,0.9035,2.6052
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,36,0.8889,0.9446,5.2888
+deichmann,Calculadora inteligente · rescate 20 g,niño 1,deichmann,strength,2,ajuste,310402,49.5489,1.7349,0.0,48.7162,39.1395,68.1934,19.0,20.0,4,1,1,37,nan,0.0004,0.0004
+deichmann,MPC mejor,niño 1,deichmann,strength,2,ajuste,310402,49.2713,1.8737,0.0,48.855,36.5718,62.5511,31.0,75.0,5,4,2,39,0.5897,0.9443,2.2136
+deichmann,MPC mejor · rescate 10 g,niño 1,deichmann,strength,2,ajuste,310402,47.3976,2.0125,0.0,50.5899,39.3477,65.4885,27.0,75.0,6,4,2,39,0.6154,1.0003,1.8681
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 1,deichmann,strength,2,ajuste,310402,53.5739,3.1228,0.0694,43.3033,35.1145,71.1534,24.0,20.0,4,2,2,39,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 10 g,niño 1,deichmann,strength,2,ajuste,310402,55.5864,2.3595,0.0,42.0541,34.0042,67.8985,25.0,50.0,5,5,3,40,0.475,0.9231,1.9234
+deichmann,MPC mejor · rescate 20 g,niño 1,deichmann,strength,2,ajuste,310402,49.2713,1.8737,0.0,48.855,36.5718,62.5511,31.0,75.0,5,4,2,39,0.6154,0.9195,2.2698
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 1,deichmann,strength,2,ajuste,310402,41.6378,1.7349,0.0,56.6273,35.1839,59.6784,23.0,45.0,4,3,3,39,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 20 g,niño 1,deichmann,strength,2,ajuste,310402,44.3442,2.0819,0.0,53.5739,30.9507,60.4993,30.0,60.0,4,4,2,39,0.5128,0.922,2.207
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 1,deichmann,strength,2,ajuste,310402,40.2498,2.0819,0.0,57.6683,35.1839,59.7632,23.0,45.0,4,3,3,40,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 1,deichmann,strength,2,ajuste,310402,47.3976,2.0125,0.0,50.5899,39.3477,65.4885,27.0,75.0,6,4,2,39,0.6154,0.8921,1.8189
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 1,deichmann,strength,2,ajuste,310402,55.5864,2.3595,0.0,42.0541,34.0042,67.8985,25.0,50.0,5,5,3,40,0.475,0.908,1.8666
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,2,ajuste,320402,82.0958,9.0215,1.0409,8.8827,0.0,35.4368,32.0,135.0,3,9,8,45,nan,0.0004,0.001
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,2,ajuste,320402,80.1527,11.2422,1.1797,8.6051,0.0,36.4034,34.0,150.0,3,10,9,46,nan,0.0004,0.0006
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,2,ajuste,320402,79.6669,11.728,1.1797,8.6051,0.0,36.1053,34.0,150.0,3,10,10,47,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,2,ajuste,320402,80.0833,6.4539,2.7065,13.4629,4.5108,41.3986,16.0,45.0,3,3,2,39,nan,0.0004,0.001
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 1,deichmann,strength,2,ajuste,310402,54.5455,1.8737,0.0,43.5808,31.7141,62.4623,35.0,75.0,4,4,2,39,0.5897,0.9414,1.9279
+deichmann,Calculadora inteligente · rescate 10 g,niño 2,deichmann,strength,2,ajuste,320402,78.5566,8.5357,2.984,12.9077,3.8862,41.5946,17.0,45.0,3,4,3,40,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 1,deichmann,strength,2,ajuste,310402,49.2713,1.8737,0.0,48.855,36.5718,62.5836,31.0,75.0,5,4,2,39,0.5897,0.893,2.3114
+deichmann,MPC mejor · rescate fijo 15 g,niño 1,deichmann,strength,2,ajuste,310402,46.2873,2.1513,0.0,51.5614,30.9507,63.5159,29.0,50.0,4,4,2,39,0.4872,0.8886,2.5804
+deichmann,Calculadora inteligente · rescate 20 g,niño 2,deichmann,strength,2,ajuste,320402,81.8876,7.2866,0.8328,10.8258,0.0,38.5898,25.0,95.0,3,5,4,39,nan,0.0004,0.0177
+deichmann,MPC mejor,niño 2,deichmann,strength,2,ajuste,320402,70.5066,2.5677,0.0,26.9257,13.4629,58.3021,8.0,100.0,3,4,2,39,0.5897,0.8952,3.929
+deichmann,MPC mejor · rescate 10 g,niño 2,deichmann,strength,2,ajuste,320402,72.1721,2.6371,0.0,25.1908,14.0874,61.9027,6.0,55.0,3,2,0,37,0.6757,0.9327,3.6244
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 2,deichmann,strength,2,ajuste,320402,81.8876,7.2866,0.8328,10.8258,0.0,38.5898,25.0,95.0,3,5,4,39,nan,0.0004,0.0007
+deichmann,MPC mejor · rescate fijo 10 g,niño 2,deichmann,strength,2,ajuste,320402,72.1721,2.6371,0.0,25.1908,14.0874,61.9027,6.0,55.0,3,2,0,37,0.6757,0.8916,3.7573
+deichmann,MPC mejor · rescate 20 g,niño 2,deichmann,strength,2,ajuste,320402,75.0867,2.6371,0.0,22.2762,14.0874,58.5994,7.0,75.0,3,3,1,38,0.5789,0.902,3.7913
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 2,deichmann,strength,2,ajuste,320402,83.2061,3.8862,0.0,12.9077,3.8862,38.7298,16.0,45.0,3,3,3,40,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,niño 2,deichmann,strength,2,ajuste,320402,75.0867,2.6371,0.0,22.2762,14.0874,58.5994,7.0,75.0,3,3,1,38,0.5789,0.9079,3.956
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 2,deichmann,strength,2,ajuste,320402,82.5815,3.9556,0.0694,13.4629,4.5108,40.769,16.0,45.0,3,3,2,39,nan,0.0004,0.0025
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 2,deichmann,strength,2,ajuste,320402,75.0867,2.6371,0.0,22.2762,14.0874,58.5994,7.0,75.0,3,3,1,38,0.5789,0.9135,3.4327
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 2,deichmann,strength,2,ajuste,320402,75.0867,2.6371,0.0,22.2762,14.0874,58.5994,7.0,75.0,3,3,1,38,0.5789,0.8676,3.7256
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,46,nan,0.0004,0.0019
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,46,nan,0.0004,0.0174
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,46,nan,0.0004,0.0008
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 2,deichmann,strength,2,ajuste,320402,73.2824,2.0125,0.0,24.7051,12.0749,56.1524,9.0,90.0,4,4,2,39,0.7179,0.8922,3.6607
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,2,ajuste,330402,80.7772,5.2741,0.0,13.9486,2.2207,36.8829,20.0,80.0,3,5,4,41,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · rescate 10 g,niño 3,deichmann,strength,2,ajuste,330402,78.0708,2.2901,0.0,19.6391,6.1763,37.5903,14.0,60.0,3,5,4,41,nan,0.0004,0.0006
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 2,deichmann,strength,2,ajuste,320402,71.1312,2.2207,0.0,26.6482,13.4629,58.1742,8.0,100.0,3,4,2,39,0.5897,0.932,4.0123
+deichmann,MPC mejor · rescate fijo 15 g,niño 2,deichmann,strength,2,ajuste,320402,71.5475,2.6371,0.0,25.8154,13.4629,60.0488,8.0,90.0,3,4,2,39,0.5641,0.9406,3.6814
+deichmann,Calculadora inteligente · rescate 20 g,niño 3,deichmann,strength,2,ajuste,330402,77.7238,8.3969,0.0,13.8793,2.3595,36.6285,21.0,100.0,3,5,4,41,nan,0.0004,0.0005
+deichmann,MPC mejor,niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,38.6762,13.0,90.0,4,4,2,38,0.7895,0.9242,1.677
+deichmann,MPC mejor · rescate 10 g,niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,38.6762,13.0,90.0,4,4,2,38,0.7895,0.9344,1.7778
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 3,deichmann,strength,2,ajuste,330402,80.7772,5.2741,0.0,13.9486,2.2207,36.8829,20.0,80.0,3,5,4,41,nan,0.0004,0.0124
+deichmann,MPC mejor · rescate fijo 10 g,niño 3,deichmann,strength,2,ajuste,330402,80.8466,0.0,0.0,19.1534,7.6336,41.4454,13.0,60.0,4,4,2,38,0.7368,0.9442,1.6814
+deichmann,MPC mejor · rescate 20 g,niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,38.6762,13.0,90.0,4,4,2,38,0.7895,0.8931,1.7233
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 3,deichmann,strength,2,ajuste,330402,80.4303,5.5517,0.0,14.018,2.4289,35.9356,21.0,110.0,3,7,6,43,nan,0.0004,0.0005
+deichmann,MPC mejor · rescate fijo 20 g,niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,39.7148,13.0,80.0,4,4,2,38,0.7632,0.996,1.7632
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 3,deichmann,strength,2,ajuste,330402,81.0548,4.9965,0.0,13.9486,2.1513,36.6984,20.0,80.0,3,5,4,41,nan,0.0004,0.006
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,38.6762,13.0,90.0,4,4,2,38,0.7895,0.9561,1.6712
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 3,deichmann,strength,2,ajuste,330402,80.7078,0.0,0.0,19.2922,7.7724,40.4398,13.0,70.0,4,4,2,38,0.7632,0.9405,1.8591
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,2,ajuste,340402,67.1756,2.2207,0.0,30.6037,22.2762,57.7662,9.0,30.0,3,2,2,39,nan,0.0004,0.0006
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,2,ajuste,340402,67.1756,2.2207,0.0,30.6037,22.2762,57.7662,9.0,30.0,3,2,2,39,nan,0.0003,0.0006
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 3,deichmann,strength,2,ajuste,330402,79.1117,0.0,0.0,20.8883,9.7849,41.2319,14.0,95.0,4,4,2,38,0.8947,0.984,1.8949
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,2,ajuste,340402,75.1561,1.5267,0.0,23.3171,15.406,51.4003,18.0,90.0,3,6,6,42,nan,0.0003,0.0007
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,2,ajuste,340402,67.8001,2.9146,0.0,29.2852,19.084,56.8534,9.0,15.0,3,1,1,38,nan,0.0004,0.0005
+deichmann,Calculadora inteligente · rescate 10 g,niño 4,deichmann,strength,2,ajuste,340402,67.9389,2.984,0.0,29.077,18.6676,58.1873,9.0,10.0,3,1,1,38,nan,0.0004,0.001
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.8418,38.4111,13.0,90.0,4,4,2,39,0.7949,0.9487,1.7664
+deichmann,MPC mejor · rescate fijo 15 g,niño 3,deichmann,strength,2,ajuste,330402,80.7078,0.0,0.0,19.2922,7.7724,40.4398,13.0,70.0,4,4,2,38,0.7632,0.9588,1.9233
+deichmann,Calculadora inteligente · rescate 20 g,niño 4,deichmann,strength,2,ajuste,340402,63.8446,2.9146,0.0,33.2408,19.431,55.8669,9.0,20.0,3,1,1,38,nan,0.0004,0.0035
+deichmann,MPC mejor,niño 4,deichmann,strength,2,ajuste,340402,66.0652,0.0,0.0,33.9348,18.2512,50.3787,11.0,45.0,4,4,2,39,0.9744,0.9138,2.0287
+deichmann,MPC mejor · rescate 10 g,niño 4,deichmann,strength,2,ajuste,340402,66.0652,0.0,0.0,33.9348,18.2512,50.3787,11.0,45.0,4,4,2,39,0.9744,0.9127,1.9945
+deichmann,MPC mejor · rescate fijo 10 g,niño 4,deichmann,strength,2,ajuste,340402,71.9639,0.0,0.0,28.0361,18.2512,51.7316,11.0,40.0,4,4,2,39,0.9487,0.9284,2.0178
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 4,deichmann,strength,2,ajuste,340402,67.9389,2.984,0.0,29.077,18.6676,58.1873,9.0,10.0,3,1,1,38,nan,0.0003,0.0004
+deichmann,MPC mejor · rescate 20 g,niño 4,deichmann,strength,2,ajuste,340402,71.8945,0.0,0.0,28.1055,18.39,51.7382,10.0,35.0,3,3,1,38,0.9737,0.8865,2.1537
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 4,deichmann,strength,2,ajuste,340402,67.1756,2.2207,0.0,30.6037,22.2762,57.7662,9.0,30.0,3,2,2,39,nan,0.0004,0.0124
+deichmann,MPC mejor · rescate fijo 20 g,niño 4,deichmann,strength,2,ajuste,340402,68.9105,0.0,0.0,31.0895,14.365,51.9132,11.0,45.0,4,3,1,38,0.8947,0.9121,1.8133
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 4,deichmann,strength,2,ajuste,340402,68.2165,2.5677,0.0,29.2158,18.9452,56.7861,9.0,15.0,3,1,1,38,nan,0.0004,0.0014
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 4,deichmann,strength,2,ajuste,340402,66.0652,0.0,0.0,33.9348,18.2512,50.3787,11.0,45.0,4,4,2,39,0.9744,0.9157,1.7206
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 4,deichmann,strength,2,ajuste,340402,71.9639,0.0,0.0,28.0361,18.2512,51.7316,11.0,40.0,4,4,2,39,0.9487,0.9344,1.9404
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,2,ajuste,350402,71.8945,5.7599,0.0,22.3456,12.4219,52.0293,8.0,60.0,3,4,4,40,nan,0.0004,0.0012
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 4,deichmann,strength,2,ajuste,340402,68.7717,2.0819,0.0,29.1464,20.1249,54.6118,11.0,40.0,3,4,2,38,0.8684,0.924,1.789
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,2,ajuste,350402,71.8945,5.7599,0.0,22.3456,12.4219,52.0293,8.0,60.0,3,4,4,40,nan,0.0004,0.001
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,2,ajuste,350402,75.6419,4.9965,1.9431,19.3616,7.4948,48.3938,9.0,70.0,3,5,4,40,nan,0.0004,0.0124
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,2,ajuste,350402,70.7842,6.1069,0.0,23.109,11.728,56.5876,6.0,40.0,3,3,2,38,nan,0.0004,0.0006
+deichmann,Calculadora inteligente · rescate 10 g,niño 5,deichmann,strength,2,ajuste,350402,69.1187,6.2457,0.0,24.6357,13.0465,55.9591,5.0,30.0,3,3,2,38,nan,0.0004,0.0076
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 4,deichmann,strength,2,ajuste,340402,71.9639,0.0,0.0,28.0361,18.2512,51.7133,11.0,40.0,4,4,2,39,0.9744,0.9238,2.0417
+deichmann,MPC mejor · rescate fijo 15 g,niño 4,deichmann,strength,2,ajuste,340402,74.0458,0.0,0.0,25.9542,14.2262,53.7184,11.0,35.0,4,3,1,38,0.8947,0.9187,2.0667
+deichmann,Calculadora inteligente · rescate 20 g,niño 5,deichmann,strength,2,ajuste,350402,67.7307,6.0375,0.0,26.2318,13.9486,56.9961,5.0,50.0,3,3,2,38,nan,0.0004,0.0035
+deichmann,MPC mejor,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,37,0.8919,0.9,2.1848
+deichmann,MPC mejor · rescate 10 g,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,37,0.8649,0.8957,2.0243
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",niño 5,deichmann,strength,2,ajuste,350402,69.1187,6.2457,0.0,24.6357,13.0465,55.9591,5.0,30.0,3,3,2,38,nan,0.0004,0.0092
+deichmann,MPC mejor · rescate fijo 10 g,niño 5,deichmann,strength,2,ajuste,350402,58.848,0.0,0.0,41.152,26.3706,55.2247,2.0,65.0,2,3,1,37,0.8378,0.8999,2.0726
+deichmann,MPC mejor · rescate 20 g,niño 5,deichmann,strength,2,ajuste,350402,59.1256,0.0,0.0,40.8744,26.9257,53.9379,2.0,55.0,2,3,1,37,0.8649,0.8655,1.789
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",niño 5,deichmann,strength,2,ajuste,350402,71.4781,5.4129,0.0,23.109,11.728,55.8011,6.0,40.0,3,3,2,39,nan,0.0004,0.017
+deichmann,MPC mejor · rescate fijo 20 g,niño 5,deichmann,strength,2,ajuste,350402,58.501,0.0,0.0,41.499,28.1055,54.1045,2.0,60.0,2,3,1,37,0.8649,0.9119,2.1612
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",niño 5,deichmann,strength,2,ajuste,350402,70.229,0.0,0.0,29.771,17.9042,57.6015,4.0,40.0,3,3,2,39,nan,0.0004,0.0376
+deichmann,"MPC mejor · rescate 0,3 g/kg",niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,37,0.8649,0.9289,1.7756
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",niño 5,deichmann,strength,2,ajuste,350402,58.848,0.0,0.0,41.152,26.3706,55.2247,2.0,65.0,2,3,1,37,0.8378,0.9479,1.6609
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,2,ajuste,360402,69.6738,0.0,0.0,30.3262,5.8293,33.7698,12.0,15.0,3,1,1,38,nan,0.0004,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,2,ajuste,360402,70.5066,0.0,0.0,29.4934,5.8293,34.2001,13.0,15.0,4,1,1,38,nan,0.0004,0.0005
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,2,ajuste,360402,73.6988,19.9167,3.7474,6.3845,0.0,35.7957,66.0,105.0,3,7,7,44,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",niño 5,deichmann,strength,2,ajuste,350402,65.9958,0.0,0.0,34.0042,20.0555,48.9742,3.0,30.0,2,3,1,38,0.8947,0.9209,2.0656
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,ajuste,360402,71.3393,19.2922,1.3185,9.3685,0.0,38.1306,50.0,60.0,3,4,4,40,nan,0.0004,0.0176
+deichmann,Calculadora inteligente · rescate 10 g,HUPA-0027,deichmann,strength,2,ajuste,360402,68.1471,23.8723,1.1797,7.9806,0.0,38.2722,51.0,40.0,3,4,4,41,nan,0.0004,0.0011
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.7585,54.8849,2.0,70.0,2,3,1,38,0.8947,0.914,2.1648
+deichmann,MPC mejor · rescate fijo 15 g,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,37,0.8919,0.9402,1.659
+deichmann,Calculadora inteligente · rescate 20 g,HUPA-0027,deichmann,strength,2,ajuste,360402,65.6489,18.5288,1.5267,15.8223,0.0,40.1026,52.0,80.0,3,4,4,40,nan,0.0004,0.001
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,2,ajuste,360402,63.6364,0.694,0.0,35.6697,5.5517,39.0187,32.0,95.0,4,4,2,39,0.6923,0.9397,2.5532
+deichmann,MPC mejor · rescate 10 g,HUPA-0027,deichmann,strength,2,ajuste,360402,48.0916,4.025,0.0,47.8834,18.1124,42.3033,37.0,160.0,4,5,3,39,0.6667,0.9633,3.0361
+deichmann,MPC mejor · rescate fijo 10 g,HUPA-0027,deichmann,strength,2,ajuste,360402,70.8536,2.8452,0.0,26.3012,6.5232,41.5296,35.0,95.0,4,6,4,40,0.6,0.9595,3.2865
+deichmann,"Calculadora inteligente · rescate 0,3 g/kg",HUPA-0027,deichmann,strength,2,ajuste,360402,65.6489,18.5288,1.5267,15.8223,0.0,40.1026,52.0,80.0,3,4,4,40,nan,0.0004,0.0014
+deichmann,MPC mejor · rescate 20 g,HUPA-0027,deichmann,strength,2,ajuste,360402,63.6364,0.694,0.0,35.6697,5.5517,39.0187,32.0,95.0,4,4,2,39,0.6923,0.9696,2.3758
+deichmann,"Calculadora inteligente · rescate 15 g, 1 lectura",HUPA-0027,deichmann,strength,2,ajuste,360402,73.2824,17.5573,0.0,9.1603,0.0,36.997,49.0,60.0,3,4,4,41,nan,0.0004,0.0006
+deichmann,MPC mejor · rescate fijo 20 g,HUPA-0027,deichmann,strength,2,ajuste,360402,80.3609,0.7634,0.0,18.8758,1.8043,36.5817,31.0,60.0,3,4,2,39,0.641,0.9282,2.434
+deichmann,"Calculadora inteligente · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,strength,2,ajuste,360402,71.8945,18.8758,0.9022,9.2297,0.0,37.6575,50.0,60.0,3,4,4,41,nan,0.0004,0.0005
+deichmann,"MPC mejor · rescate 0,3 g/kg",HUPA-0027,deichmann,strength,2,ajuste,360402,63.6364,0.694,0.0,35.6697,5.5517,39.0187,32.0,95.0,4,4,2,39,0.6923,0.933,2.5329
+deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,strength,2,ajuste,360402,80.3609,0.7634,0.0,18.8758,1.8043,36.5817,31.0,60.0,3,4,2,39,0.641,0.9324,2.6197
+deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,strength,2,ajuste,360402,50.2429,4.4414,0.0,45.3158,14.8508,41.1606,41.0,165.0,5,5,3,40,0.6,0.9183,2.5879
+deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,strength,2,ajuste,360402,63.7752,0.2776,0.0,35.9473,5.2047,38.5669,32.0,95.0,4,4,2,38,0.7368,0.5605,2.3878
+deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,strength,2,ajuste,360402,79.7363,1.9431,0.0,18.3206,1.5267,37.272,31.0,50.0,3,4,2,39,0.5897,0.5748,2.3428
