@@ -745,3 +745,8 @@ cohorte,Calculadora inteligente,v0056,sedentario,none,2,evaluacion,50056002,73.2
 cohorte,MPC final,v0053,activo,aerobic_high,2,evaluacion,50053002,85.7738,0.0,0.0,14.2262,1.8043,32.8878,26.0,80.0,3,6,4,40,0.35,0.9314,1.9783
 cohorte,Reglas 500/1800,v0057,sedentario,none,2,evaluacion,50057002,77.7932,0.0,0.0,22.2068,5.4129,36.6645,9.0,0.0,3,0,0,36,nan,0.0004,0.0004
 cohorte,MPC final,v0054,sedentario,none,2,evaluacion,50054002,57.2519,3.0534,0.0,39.6947,29.2158,72.7742,29.0,70.0,4,5,3,39,0.3333,0.9028,1.805
+cohorte,Calculadora inteligente,v0057,sedentario,none,2,evaluacion,50057002,77.7932,0.0,0.0,22.2068,5.4129,36.6645,9.0,0.0,3,0,0,36,nan,0.0004,0.0005
+cohorte,MPC final,v0055,sedentario,none,2,evaluacion,50055002,80.2221,0.0,0.0,19.7779,4.5108,46.7269,16.0,20.0,4,2,0,35,0.8571,0.9061,1.9354
+cohorte,Reglas 500/1800,v0058,sedentario,none,2,evaluacion,50058002,64.2609,0.0,0.0,35.7391,24.1499,62.7526,8.0,30.0,3,2,2,38,nan,0.0005,0.0009
+cohorte,Calculadora inteligente,v0058,sedentario,none,2,evaluacion,50058002,59.542,0.0,0.0,40.458,27.0645,51.7397,6.0,0.0,3,0,0,36,nan,0.0006,0.0007
+cohorte,Reglas 500/1800,v0059,sedentario,none,2,evaluacion,50059002,57.0437,0.0,0.0,42.9563,14.018,33.4188,16.0,15.0,5,1,1,37,nan,0.0004,0.0004
