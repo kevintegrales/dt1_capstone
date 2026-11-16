@@ -1709,3 +1709,273 @@ deichmann,"MPC mejor · rescate fijo 0,3 g/kg",HUPA-0027,deichmann,strength,2,aj
 deichmann,"MPC mejor · rescate 15 g, 1 lectura",HUPA-0027,deichmann,strength,2,ajuste,360402,50.2429,4.4414,0.0,45.3158,14.8508,41.1606,41.0,165.0,5,5,3,40,0.6,0.9183,2.5879
 deichmann,"MPC mejor · rescate 15 g, 2 lecturas",HUPA-0027,deichmann,strength,2,ajuste,360402,63.7752,0.2776,0.0,35.9473,5.2047,38.5669,32.0,95.0,4,4,2,38,0.7368,0.5605,2.3878
 deichmann,MPC mejor · rescate fijo 15 g,HUPA-0027,deichmann,strength,2,ajuste,360402,79.7363,1.9431,0.0,18.3206,1.5267,37.272,31.0,50.0,3,4,2,39,0.5897,0.5748,2.3428
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,0,ajuste,320000,75.0173,0.0,0.0,24.9827,0.0,28.5821,15.0,90.0,4,4,2,37,0.9189,0.9121,1.6463
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,0,ajuste,310000,64.8161,0.0,0.0,35.1839,24.4275,62.629,24.0,75.0,3,4,2,38,0.6316,0.9021,1.5703
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,0,ajuste,310000,46.4261,0.0,0.0,53.5739,32.2693,55.7297,25.0,100.0,3,4,2,38,0.6842,0.9387,1.4619
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,0,ajuste,310000,58.848,0.0,0.0,41.152,24.7051,60.6288,25.0,90.0,3,4,2,38,0.6579,0.9407,1.5687
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,0,ajuste,320000,82.0958,0.0,0.0,17.9042,0.0,29.444,14.0,45.0,4,4,2,37,0.9189,0.8835,1.6707
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,0,ajuste,320000,81.957,0.0,0.0,18.043,0.0,27.7016,14.0,55.0,4,4,2,37,0.9189,0.8671,1.3747
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,0,ajuste,330000,69.882,2.1513,0.0,27.9667,14.0874,47.6634,26.0,70.0,5,4,2,37,0.7297,0.8967,1.5543
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,0,ajuste,330000,77.7238,2.2901,0.0,19.9861,14.0874,53.5239,24.0,30.0,4,3,1,36,0.7222,0.882,1.6119
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,0,ajuste,340000,68.4247,2.4983,0.0,29.077,20.8189,58.1878,15.0,30.0,3,3,1,36,1.0,0.8422,1.4423
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,0,ajuste,340000,68.9799,2.6371,0.0,28.3831,20.2637,57.6489,16.0,40.0,3,3,1,36,1.0,0.8968,1.5511
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,0,ajuste,340000,69.0493,2.5677,0.0,28.3831,20.2637,55.6391,16.0,45.0,3,3,1,36,1.0,0.8907,1.5134
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,0,ajuste,330000,75.1561,2.2207,0.0,22.6232,14.0874,54.2937,25.0,35.0,4,3,1,36,0.6944,0.8974,1.6594
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,0,ajuste,360000,88.5496,6.9396,0.0,4.5108,0.0,25.6743,42.0,60.0,6,4,2,36,0.6944,0.9103,1.5007
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,0,ajuste,350000,73.907,0.0,0.0,26.093,12.7689,45.4104,8.0,20.0,4,2,0,35,0.8571,0.9212,1.4447
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,0,ajuste,350000,73.907,0.0,0.0,26.093,12.7689,45.4104,8.0,20.0,4,2,0,35,0.8571,0.9171,1.5517
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,0,ajuste,350000,73.907,0.0,0.0,26.093,12.7689,45.4104,8.0,20.0,4,2,0,35,0.8571,0.9191,1.5325
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,0,ajuste,360000,82.9285,8.9521,0.0,8.1194,0.0,30.9952,39.0,55.0,5,5,3,37,0.7027,0.9083,1.5026
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,0,ajuste,360000,87.9251,7.8418,0.0,4.2332,0.0,26.421,41.0,55.0,5,4,2,36,0.6944,0.9149,1.5584
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,0,ajuste,310100,66.1346,0.5552,0.0,33.3102,23.109,62.2365,18.0,85.0,3,4,2,39,0.3846,0.9226,2.8159
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,0,ajuste,310100,66.7592,0.0,0.0,33.2408,24.7745,64.3269,16.0,80.0,3,4,2,39,0.4615,0.9227,2.7438
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,0,ajuste,310100,62.3872,0.5552,0.0,37.0576,23.0396,61.9068,18.0,85.0,3,4,2,39,0.3333,0.9591,2.8314
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,0,ajuste,320100,67.4532,0.0,0.0,32.5468,19.5697,53.0146,11.0,55.0,4,4,2,37,0.6486,0.9083,2.7097
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,0,ajuste,320100,67.592,0.0,0.0,32.408,19.0146,54.5318,11.0,50.0,4,4,2,37,0.5946,0.9395,2.7783
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,0,ajuste,320100,68.0083,0.0,0.0,31.9917,18.8064,53.1036,11.0,50.0,4,4,2,37,0.6486,0.9123,2.699
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.9924,2.0819,0.0,26.9257,16.2387,61.3846,27.0,65.0,4,3,1,37,0.5135,1.0109,1.9549
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,0,ajuste,330100,74.948,2.5677,0.0,22.4844,16.2387,66.597,27.0,40.0,4,4,2,38,0.4474,1.0018,1.9603
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,0,ajuste,330100,75.1561,2.3595,0.0,22.4844,16.2387,63.9342,27.0,50.0,4,4,2,38,0.5,0.8992,1.7965
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.3463,0.0,0.0,38.6537,24.3581,65.8348,12.0,60.0,4,2,0,37,0.7297,0.8799,1.9718
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.3463,0.0,0.0,38.6537,24.3581,65.8348,12.0,60.0,4,2,0,37,0.7297,0.8955,2.1462
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.3463,0.0,0.0,38.6537,24.3581,65.8348,12.0,60.0,4,2,0,37,0.7297,0.9075,2.0529
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,0,ajuste,350100,61.4851,0.0,0.0,38.5149,25.3296,62.5477,4.0,55.0,2,2,0,36,0.5833,0.9159,2.2869
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,0,ajuste,350100,61.1381,0.0,0.0,38.8619,25.746,64.1468,4.0,60.0,2,2,0,36,0.5833,0.9513,2.2707
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,0,ajuste,350100,61.4851,0.0,0.0,38.5149,25.3296,62.5477,4.0,55.0,2,2,0,36,0.5833,0.9298,2.1796
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.0833,0.0,0.0,19.9167,4.9965,39.9234,38.0,30.0,4,2,0,37,0.6757,0.9674,1.9997
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,80.0833,0.0,0.0,19.9167,4.9965,39.9234,38.0,30.0,4,2,0,37,0.6757,0.9799,1.9806
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,84.8716,0.0,0.0,15.1284,0.0,36.3649,41.0,30.0,4,2,0,37,0.5405,0.9684,1.94
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,0,ajuste,310200,41.3602,2.0819,0.5552,56.5579,40.0416,57.7439,16.0,125.0,3,5,3,40,0.45,0.9146,2.4588
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,0,ajuste,310200,54.8924,2.7759,0.694,42.3317,29.7016,75.2823,17.0,100.0,5,6,4,41,0.1707,0.9624,1.8919
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,0,ajuste,310200,48.508,2.4983,1.3879,48.9938,31.6447,67.7837,16.0,120.0,3,6,4,40,0.225,0.9142,1.7142
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,0,ajuste,320200,83.0673,2.2901,0.0,14.6426,7.4254,52.1272,3.0,150.0,2,5,3,40,0.45,0.9136,2.4362
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,0,ajuste,320200,85.4268,2.7065,0.0,11.8668,7.4254,54.5173,2.0,100.0,2,6,4,41,0.4146,0.9198,2.4541
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,0,ajuste,320200,85.3574,2.5677,0.0,12.0749,7.4254,55.0787,3.0,120.0,2,6,4,41,0.4146,0.8724,2.5969
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,0,ajuste,330200,68.4941,1.5267,0.0,29.9792,16.9327,54.8097,21.0,105.0,4,4,2,39,0.6154,0.9089,1.9478
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,0,ajuste,330200,70.7148,1.3185,0.0,27.9667,18.9452,60.0714,19.0,55.0,4,5,3,39,0.641,0.953,1.747
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.6044,1.2491,0.0,29.1464,22.068,68.057,10.0,50.0,4,4,2,38,0.8421,0.884,2.0475
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,0,ajuste,330200,72.0333,1.3879,0.0,26.5788,18.1124,60.6594,20.0,75.0,4,5,3,39,0.6667,0.9768,2.2084
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.882,0.0,0.0,30.118,22.9702,69.7894,9.0,45.0,3,4,2,38,0.8158,0.8844,2.1346
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.6738,1.1797,0.0,29.1464,22.068,66.0401,10.0,55.0,4,4,2,38,0.8421,0.9116,1.9948
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,0,ajuste,350200,63.4282,3.6086,0.0,32.9632,13.7405,43.3558,4.0,110.0,2,4,2,37,0.5405,0.9399,1.7011
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,0,ajuste,350200,73.56,4.025,0.0,22.415,10.1319,46.4569,4.0,50.0,2,5,3,38,0.5,0.9764,1.9477
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,0,ajuste,350200,73.6988,3.8862,0.0,22.415,10.1319,46.9273,4.0,50.0,2,4,2,37,0.5135,0.9703,1.9426
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,62.2484,0.0,0.0,37.7516,12.6995,38.8729,34.0,65.0,4,4,2,39,0.8974,0.9695,1.8689
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,69.7432,0.0,0.0,30.2568,13.2547,44.2173,34.0,55.0,6,5,3,40,0.825,0.9263,2.2116
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,72.9355,0.0,0.0,27.0645,12.6995,40.7172,34.0,50.0,4,4,2,39,0.8718,0.9112,1.7252
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,0,ajuste,310300,55.4476,2.4983,0.8328,42.0541,29.9792,68.2589,26.0,110.0,3,4,2,39,0.4103,0.9343,2.2924
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,0,ajuste,310300,60.0278,2.7759,0.0,37.1964,28.3831,71.9421,23.0,60.0,3,4,2,39,0.4103,0.9038,1.6621
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,0,ajuste,320300,77.4462,0.0,0.0,22.5538,11.1034,44.4352,9.0,70.0,4,4,2,38,0.8421,0.8888,2.2733
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,0,ajuste,310300,57.1131,3.0534,1.0409,39.8334,28.3137,70.236,25.0,100.0,3,5,3,41,0.3902,0.9234,2.2179
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,0,ajuste,320300,73.6988,0.0,0.0,26.3012,16.8633,49.1495,7.0,65.0,3,5,3,39,0.7949,0.8773,2.025
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,0,ajuste,320300,73.9764,0.0,0.0,26.0236,15.7529,47.4622,6.0,50.0,3,5,3,39,0.8205,0.9468,1.9177
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,0,ajuste,330300,66.7592,0.0,0.0,33.2408,14.9202,43.4431,17.0,100.0,3,3,1,38,0.8421,0.9471,1.7023
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,0,ajuste,340300,76.8217,1.5961,0.0,21.5822,13.7405,55.2153,11.0,60.0,3,5,3,38,0.7368,0.8942,1.4899
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,0,ajuste,330300,72.7273,0.0,0.0,27.2727,14.9202,47.0621,17.0,75.0,3,4,2,39,0.7436,0.9537,1.897
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,0,ajuste,330300,72.7273,0.0,0.0,27.2727,14.9202,48.5378,17.0,70.0,3,3,1,38,0.8421,0.9425,2.0247
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,0,ajuste,340300,76.1277,1.8043,0.0,22.068,14.4344,60.5567,11.0,60.0,3,5,3,39,0.5897,0.928,1.7127
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,0,ajuste,340300,76.1971,1.5961,0.0,22.2068,14.2956,59.132,11.0,70.0,3,5,3,38,0.6579,0.9185,1.6265
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,0,ajuste,350300,60.9299,2.6371,1.1103,36.433,21.0965,65.1642,5.0,130.0,3,7,5,41,0.4146,0.9081,1.6346
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,0,ajuste,350300,61.9015,5.4129,0.4164,32.6856,21.374,70.8506,5.0,100.0,3,8,6,42,0.4048,0.8925,1.618
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,0,ajuste,350300,63.3588,4.2332,2.0819,32.408,22.2068,66.7565,5.0,115.0,3,7,5,43,0.3721,0.9275,1.6711
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.9445,0.0,0.0,20.0555,8.2582,46.5335,31.0,50.0,5,3,1,37,0.6757,0.9005,3.0176
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,0,ajuste,360300,84.5246,0.0,0.0,15.4754,7.7724,40.3712,27.0,30.0,5,3,1,37,0.8108,0.8926,2.7736
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,0,ajuste,360300,86.3983,0.0,0.0,13.6017,8.2582,46.9048,29.0,35.0,5,3,1,37,0.7297,0.9081,2.6056
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,0,ajuste,310400,62.4566,6.0375,0.0,31.5059,20.4719,63.9261,16.0,30.0,3,3,1,36,0.5556,0.947,1.9532
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,0,ajuste,310400,62.0402,6.1069,0.0,31.8529,20.4025,62.6349,16.0,30.0,3,3,1,36,0.5556,0.9243,1.9629
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,0,ajuste,310400,62.4566,6.0375,0.0,31.5059,20.4719,61.1372,16.0,35.0,3,3,1,36,0.5556,0.9224,2.0602
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,0,ajuste,320400,78.0014,0.0,0.0,21.9986,5.8293,41.0444,11.0,85.0,2,4,2,38,0.6842,0.9126,1.6493
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,0,ajuste,320400,78.0708,0.0,0.0,21.9292,5.2047,44.9205,11.0,60.0,3,4,2,37,0.6216,0.908,1.7408
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,0,ajuste,320400,78.279,0.0,0.0,21.721,5.6905,42.59,11.0,70.0,2,4,2,38,0.6579,0.9263,1.7782
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,0,ajuste,330400,64.0527,0.7634,0.0,35.1839,15.2672,43.9273,22.0,105.0,5,5,3,39,0.6923,0.9453,1.7744
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,0,ajuste,330400,73.213,0.0,0.0,26.787,15.8223,46.4758,21.0,70.0,4,6,4,40,0.6,0.927,1.6939
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,0,ajuste,330400,67.1756,0.0,0.0,32.8244,16.3081,44.615,21.0,90.0,4,6,4,40,0.725,0.9302,1.6259
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,0,ajuste,340400,60.7911,5.6905,0.0,33.5184,24.7745,61.8375,11.0,80.0,4,4,2,37,0.9189,0.9164,1.8748
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,0,ajuste,340400,67.8695,7.009,0.0,25.1214,19.1534,65.8698,12.0,45.0,4,4,2,37,0.8919,0.9553,1.899
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,0,ajuste,340400,68.4941,5.6211,0.0,25.8848,20.1943,65.9754,11.0,55.0,4,4,2,37,0.9189,0.9337,1.7876
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,0,ajuste,350400,58.0153,0.0,0.0,41.9847,30.5344,73.2848,4.0,80.0,3,4,2,39,0.8205,0.9083,2.2188
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,0,ajuste,350400,54.8924,0.0,0.0,45.1076,32.1305,59.341,3.0,40.0,2,4,2,39,1.0,0.9546,2.1843
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,0,ajuste,350400,58.4316,0.0,0.0,41.5684,29.9792,70.5858,4.0,70.0,3,4,2,39,0.8205,0.863,2.5162
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,0,ajuste,360400,62.7342,14.1568,0.0,23.109,0.0,38.8385,31.0,90.0,4,4,2,37,0.8378,0.9131,1.9452
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,0,ajuste,360400,78.8341,8.6051,0.0,12.5607,0.0,39.6642,28.0,40.0,4,4,2,39,0.641,0.9082,1.7233
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,0,ajuste,360400,70.7842,14.1568,0.0,15.059,0.0,36.3626,31.0,75.0,4,4,2,37,0.8108,0.9261,1.9396
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,1,ajuste,310001,53.0881,1.3185,0.0,45.5933,29.9098,62.2859,26.0,120.0,4,5,3,37,0.4865,0.927,1.6509
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,1,ajuste,310001,55.5864,4.372,2.2901,40.0416,27.6891,68.5808,24.0,55.0,4,5,3,44,0.3864,0.8596,1.5661
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,1,ajuste,310001,40.9438,7.5642,0.0,51.492,28.0361,66.3672,26.0,100.0,4,5,3,38,0.3947,0.8617,1.7174
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,1,ajuste,320001,69.1881,0.0,0.0,30.8119,5.3435,35.7549,17.0,165.0,4,6,4,38,0.6053,0.8579,1.6663
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,1,ajuste,320001,77.6544,0.0,0.0,22.3456,7.0784,41.7243,15.0,100.0,3,8,6,40,0.575,0.8863,1.5703
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,1,ajuste,320001,79.4587,0.0,0.0,20.5413,6.4539,39.0334,16.0,115.0,3,7,5,41,0.6585,0.8645,1.524
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,1,ajuste,330001,71.7557,0.8328,0.0,27.4115,12.5607,44.9354,26.0,65.0,6,3,1,36,0.7222,0.9118,1.4053
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,1,ajuste,330001,70.6454,0.9022,0.0,28.4525,15.6142,50.5749,26.0,40.0,6,4,2,37,0.7297,0.875,1.4786
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,1,ajuste,330001,70.1596,1.5961,0.0,28.2443,15.3366,48.9521,27.0,50.0,6,4,2,38,0.7895,0.9072,1.3519
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,1,ajuste,340001,73.3518,0.0,0.0,26.6482,14.712,47.7573,16.0,70.0,4,4,2,39,0.7949,0.8874,1.3693
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,1,ajuste,340001,73.3518,0.0,0.0,26.6482,13.1853,45.2609,17.0,70.0,5,4,2,39,0.7436,0.8627,1.5863
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,1,ajuste,340001,74.6704,0.0,0.0,25.3296,14.712,50.5168,16.0,60.0,4,4,2,39,0.7692,0.908,1.5819
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,1,ajuste,350001,69.0493,0.0,0.0,30.9507,21.1659,53.7024,6.0,30.0,3,3,1,37,0.9189,0.905,1.6376
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,1,ajuste,350001,68.7717,0.0,0.0,31.2283,21.5822,54.7668,6.0,35.0,3,3,1,37,0.9189,0.9274,1.7302
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,1,ajuste,350001,69.0493,0.0,0.0,30.9507,21.1659,51.6969,6.0,35.0,3,3,1,37,0.9189,0.9023,1.4543
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,1,ajuste,360001,92.644,0.0,0.0,7.356,0.0,28.9312,40.0,35.0,4,3,1,37,0.6486,0.8764,1.5504
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,1,ajuste,360001,88.8272,0.0,0.0,11.1728,0.0,29.4581,37.0,30.0,3,3,1,37,0.6757,0.87,1.4782
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,1,ajuste,360001,92.644,0.0,0.0,7.356,0.0,28.9312,40.0,35.0,4,3,1,37,0.6486,0.8805,1.5085
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.7661,0.0,0.0,43.2339,30.0486,54.4659,16.0,75.0,3,4,2,38,0.4211,0.8873,4.3666
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,1,ajuste,320101,83.2061,0.0,0.0,16.7939,8.9521,57.7219,8.0,55.0,4,2,0,36,0.6389,0.8927,2.4098
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,1,ajuste,310101,55.6558,0.0,0.0,44.3442,24.0805,51.0661,15.0,50.0,4,4,2,39,0.5385,0.8973,4.066
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,1,ajuste,310101,62.3872,0.0,0.0,37.6128,26.5788,57.504,15.0,50.0,4,4,2,42,0.5,0.8971,4.3052
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,1,ajuste,320101,83.2061,0.0,0.0,16.7939,8.9521,57.7219,8.0,55.0,4,2,0,36,0.6389,0.9318,1.5283
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,1,ajuste,320101,83.2061,0.0,0.0,16.7939,8.9521,57.7219,8.0,55.0,4,2,0,36,0.6389,0.9085,2.1141
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,1,ajuste,330101,78.8341,0.0,0.0,21.1659,5.5517,36.9725,16.0,40.0,5,4,2,37,0.8919,0.9591,1.6295
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.7523,0.0,0.0,23.2477,6.3845,40.6122,17.0,50.0,5,4,2,37,0.8108,0.9631,1.6694
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,1,ajuste,340101,71.4781,0.0,0.0,28.5219,20.8189,77.8351,7.0,30.0,3,3,1,37,0.8919,0.9049,1.8471
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.7523,0.0,0.0,23.2477,6.3845,40.6122,17.0,50.0,5,4,2,37,0.8108,0.928,1.8843
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,1,ajuste,340101,71.4781,0.0,0.0,28.5219,20.8189,77.8351,7.0,30.0,3,3,1,37,0.8919,0.9197,2.023
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,1,ajuste,340101,70.923,0.0,0.0,29.077,21.5128,77.4968,7.0,35.0,3,3,1,37,0.8919,0.9007,1.9111
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,37,0.5946,0.9461,2.8714
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,79.7363,0.0,0.0,20.2637,0.0,33.6012,28.0,65.0,4,3,1,38,0.5526,0.9291,2.7723
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,37,0.5946,0.9892,2.6946
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,37,0.5946,0.9862,2.7865
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,1,ajuste,310201,64.0527,0.6246,0.0,35.3227,21.1659,67.9596,16.0,95.0,3,4,2,38,0.3421,0.9214,2.4701
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,90.0069,0.0,0.0,9.9931,0.0,26.4641,27.0,35.0,3,3,1,38,0.5,0.9376,2.6368
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,90.7703,0.0,0.0,9.2297,0.0,25.5083,25.0,30.0,3,3,1,37,0.4865,0.9439,3.4044
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,1,ajuste,310201,71.2006,0.694,0.0,28.1055,20.5413,72.708,16.0,70.0,3,4,2,38,0.2632,0.9356,2.9012
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,1,ajuste,320201,79.0423,0.694,0.0,20.2637,9.2991,44.8562,11.0,40.0,3,3,1,38,0.6842,0.9523,1.6825
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,1,ajuste,310201,70.4372,0.6246,0.0,28.9382,21.1659,70.5051,16.0,90.0,3,4,2,38,0.3158,0.9561,2.9542
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,1,ajuste,320201,78.1402,0.8328,0.0,21.0271,10.34,45.5663,10.0,40.0,2,4,2,39,0.5641,0.9514,2.4912
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,1,ajuste,320201,79.0423,0.7634,0.0,20.1943,9.2297,45.5533,11.0,35.0,3,3,1,38,0.6842,0.9436,1.5303
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,1,ajuste,330201,77.1686,0.0,0.0,22.8314,7.2866,38.8987,15.0,85.0,3,5,3,42,0.6667,0.9038,2.6891
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,1,ajuste,330201,81.7488,0.0,0.0,18.2512,7.2172,42.3605,15.0,55.0,3,5,3,42,0.619,0.9182,1.778
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.4303,1.8737,0.0,17.696,13.4629,72.3362,5.0,70.0,3,5,3,39,0.7692,0.9014,2.0234
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,1,ajuste,330201,76.891,0.0,0.0,23.109,7.2172,41.0959,15.0,70.0,3,5,3,40,0.65,0.9323,1.7295
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.4303,1.8737,0.0,17.696,13.4629,72.3362,5.0,70.0,3,5,3,39,0.7692,0.9222,1.8615
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,1,ajuste,340201,75.5725,1.8043,0.0,22.6232,13.4629,70.3777,5.0,85.0,3,5,3,39,0.7436,0.9233,1.7765
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,1,ajuste,350201,64.6773,4.6495,0.0,30.6731,18.5288,58.3354,6.0,120.0,2,4,2,39,0.3846,0.9487,1.7274
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,1,ajuste,350201,72.7967,4.8577,0.0,22.3456,13.8793,62.253,6.0,70.0,2,4,2,39,0.3077,0.9502,1.7546
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,77.1686,0.0,0.0,22.8314,8.1888,42.9584,37.0,50.0,5,3,1,37,0.7027,0.9657,1.7426
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,1,ajuste,350201,72.1721,4.7883,0.0,23.0396,14.5038,62.0669,6.0,90.0,2,4,2,39,0.359,0.9786,1.7835
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,73.7682,0.9022,0.0,25.3296,4.3026,38.1348,34.0,40.0,4,4,2,37,0.6486,0.9801,1.7494
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,81.4712,0.0,0.0,18.5288,2.2901,39.0167,37.0,35.0,4,3,1,37,0.6486,0.9969,1.7063
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,1,ajuste,310301,69.1881,6.662,0.0,24.1499,10.1319,60.4849,13.0,50.0,3,4,2,39,0.4872,0.9393,3.2788
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,1,ajuste,310301,71.7557,3.331,0.0,24.9133,10.2706,58.9374,12.0,40.0,3,4,2,39,0.4615,0.9602,3.1382
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,1,ajuste,310301,61.4851,6.662,0.0,31.8529,9.8543,57.1051,13.0,50.0,3,4,2,39,0.4872,0.9372,3.1249
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,1,ajuste,320301,78.626,0.0,0.0,21.374,7.2866,43.8675,11.0,35.0,3,3,1,38,0.5789,0.9196,3.4372
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,1,ajuste,320301,76.6829,0.0,0.0,23.3171,11.5198,44.6564,10.0,40.0,3,4,2,38,0.5526,0.9183,3.3549
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,1,ajuste,320301,78.626,0.0,0.0,21.374,7.2866,43.8675,11.0,35.0,3,3,1,38,0.5789,0.9383,3.621
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,1,ajuste,330301,75.0173,0.0,0.0,24.9827,15.6142,47.808,15.0,85.0,4,4,2,39,0.7436,0.9519,1.7184
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,1,ajuste,330301,75.9195,0.0,0.0,24.0805,14.5038,47.9866,15.0,40.0,4,4,2,39,0.6154,0.94,1.873
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,1,ajuste,330301,75.3643,0.0,0.0,24.6357,15.1978,49.2956,15.0,50.0,4,4,2,39,0.641,0.9276,1.6706
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,1,ajuste,340301,74.5316,0.0,0.0,25.4684,15.7529,47.292,11.0,45.0,5,4,2,39,0.9231,0.8888,1.781
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,1,ajuste,340301,74.601,0.0,0.0,25.399,15.6836,48.148,11.0,40.0,5,4,2,39,0.8974,0.9141,1.7186
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,1,ajuste,340301,74.254,0.0,0.0,25.746,16.0999,46.6289,11.0,50.0,5,4,2,39,0.9231,0.9358,1.6992
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,1,ajuste,350301,71.4087,0.0,0.0,28.5913,19.3616,57.825,5.0,35.0,2,3,1,38,0.7632,0.9156,1.7612
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,1,ajuste,350301,71.1312,0.0,0.0,28.8688,19.7085,59.4435,5.0,40.0,2,3,1,37,0.7027,0.9241,1.8723
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,1,ajuste,350301,72.2415,0.0,0.0,27.7585,18.8064,55.9485,6.0,55.0,2,4,2,39,0.5897,0.9373,1.7943
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,1,ajuste,360301,83.7613,0.0,0.0,16.2387,5.8293,46.8813,24.0,55.0,3,5,3,40,0.65,0.9297,2.6958
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,82.0958,0.0,0.0,17.9042,5.8293,47.0694,24.0,50.0,4,5,3,40,0.65,0.8946,2.6462
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,1,ajuste,360301,80.569,0.0,0.0,19.431,5.1353,45.0867,26.0,65.0,4,5,3,40,0.7,0.924,1.94
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,1,ajuste,310401,47.8834,0.347,0.0,51.7696,36.7106,67.334,31.0,105.0,5,3,1,38,0.4737,0.902,2.0087
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,1,ajuste,310401,59.3338,1.7349,0.0,38.9313,25.8848,70.9741,31.0,30.0,4,3,1,40,0.45,0.9134,2.0864
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,1,ajuste,310401,54.7536,0.4858,0.0,44.7606,30.8813,70.223,29.0,75.0,4,3,1,38,0.3947,0.8962,2.1485
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,1,ajuste,320401,76.1277,0.0,0.0,23.8723,13.5323,51.9815,20.0,30.0,5,3,1,38,0.7105,0.992,1.8812
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,1,ajuste,320401,75.9195,0.0,0.0,24.0805,13.6711,50.9321,19.0,30.0,5,3,1,38,0.7368,0.9665,1.8029
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,1,ajuste,320401,76.1277,0.0,0.0,23.8723,13.5323,50.5546,20.0,35.0,5,3,1,38,0.7105,0.9629,1.8047
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,1,ajuste,330401,68.1471,0.0,0.0,31.8529,21.5822,50.3685,17.0,105.0,4,5,3,38,0.7895,0.9453,1.6645
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,1,ajuste,330401,69.535,0.0,0.0,30.465,17.2103,46.8127,16.0,55.0,4,5,3,38,0.8158,0.9187,1.8209
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,1,ajuste,330401,70.2984,0.0,0.0,29.7016,14.5732,47.4739,17.0,65.0,4,5,3,38,0.8421,0.9087,1.65
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,1,ajuste,340401,56.5579,1.7349,0.0,41.7071,29.5628,61.1452,15.0,110.0,3,4,2,38,0.7632,0.9479,1.6954
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,1,ajuste,340401,68.7023,2.3595,0.0,28.9382,21.5128,69.0179,16.0,80.0,4,4,2,38,0.6842,0.9114,1.6337
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,1,ajuste,340401,67.4532,1.5961,0.0,30.9507,21.9292,64.2247,15.0,85.0,3,4,2,38,0.7895,0.9175,1.7041
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,38,0.7895,0.9217,1.779
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,1,ajuste,350401,68.0777,5.7599,0.0,26.1624,16.5163,58.3469,4.0,40.0,3,4,2,38,0.7632,0.9415,2.1093
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,1,ajuste,350401,70.0902,3.7474,0.0,26.1624,16.5857,55.7304,4.0,50.0,3,4,2,38,0.7632,0.9415,1.8134
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,1,ajuste,360401,71.8945,0.0,0.0,28.1055,6.662,39.6422,54.0,20.0,6,2,0,37,0.7297,0.9597,1.9289
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,1,ajuste,360401,70.5066,0.694,0.0,28.7994,8.1194,41.6177,53.0,20.0,5,2,0,37,0.7297,0.9152,1.9876
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,1,ajuste,360401,71.8945,0.0,0.0,28.1055,6.662,39.6422,54.0,20.0,6,2,0,37,0.7297,0.936,1.9772
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,none,2,ajuste,310002,65.3019,1.4573,0.0,33.2408,24.9133,56.9224,26.0,50.0,4,4,2,38,0.8421,0.8805,1.5859
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,none,2,ajuste,310002,64.6773,1.8737,0.0,33.449,24.9133,59.5635,26.0,40.0,4,4,2,38,0.7368,0.8957,1.4863
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,none,2,ajuste,310002,57.0437,1.5267,0.0,41.4296,24.7051,55.9389,26.0,50.0,4,4,2,38,0.7895,0.8903,1.5265
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,none,2,ajuste,320002,82.8591,4.2332,0.0,12.9077,0.0,31.7507,12.0,100.0,4,6,4,39,0.8462,0.8676,1.5425
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,none,2,ajuste,320002,82.9979,7.2172,0.0,9.7849,0.0,35.5321,12.0,60.0,4,6,4,39,0.7179,0.8695,1.4559
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,none,2,ajuste,320002,83.6919,4.2332,0.0,12.0749,0.0,32.5111,12.0,85.0,4,6,4,39,0.8462,0.8801,1.4534
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,none,2,ajuste,330002,76.3359,0.0,0.0,23.6641,14.712,51.9574,21.0,30.0,4,2,0,35,0.8857,0.903,1.5864
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,none,2,ajuste,330002,76.3359,0.0,0.0,23.6641,14.712,51.9574,21.0,30.0,4,2,0,35,0.8857,0.9002,1.2783
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,none,2,ajuste,330002,76.3359,0.0,0.0,23.6641,14.712,51.9574,21.0,30.0,4,2,0,35,0.8857,0.877,1.9757
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,none,2,ajuste,340002,77.7238,0.0,0.0,22.2762,8.5357,42.215,16.0,40.0,4,3,1,36,0.8611,0.9029,2.082
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,none,2,ajuste,340002,78.2096,0.0,0.0,21.7904,7.009,41.2829,15.0,20.0,4,2,0,35,0.9143,0.9366,2.9424
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,none,2,ajuste,340002,78.0708,0.0,0.0,21.9292,8.5357,43.5327,17.0,45.0,6,3,1,36,0.8611,0.8978,2.3671
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,none,2,ajuste,350002,65.3019,2.7759,0.0,31.9223,19.2922,56.2265,8.0,50.0,5,3,1,37,0.9189,0.9128,1.5295
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,none,2,ajuste,350002,64.8855,3.6086,0.0,31.5059,20.5413,54.4002,8.0,40.0,5,4,2,38,0.8684,0.8694,1.4455
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,none,2,ajuste,360002,79.3199,0.0,0.0,20.6801,7.2172,42.1302,55.0,35.0,4,3,1,35,0.6286,0.8905,2.2782
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,none,2,ajuste,350002,65.3019,2.7759,0.0,31.9223,19.2922,54.4874,8.0,55.0,5,3,1,37,0.9189,0.8803,1.546
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,none,2,ajuste,360002,78.0014,0.0,0.0,21.9986,6.5232,35.9686,52.0,30.0,5,3,1,35,0.6857,0.8716,2.1772
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,none,2,ajuste,360002,79.3199,0.0,0.0,20.6801,7.2172,42.1302,55.0,35.0,4,3,1,35,0.6286,0.8578,2.1602
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,63.22,2.0819,0.0,34.6981,26.2318,81.3018,9.0,80.0,3,7,5,42,0.3571,0.8798,2.0184
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_low,2,ajuste,310102,55.3088,2.3595,0.0,42.3317,30.0486,70.4172,12.0,120.0,3,6,4,41,0.3902,0.8964,2.0698
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.6808,0.5552,0.0,39.7641,26.1624,71.2858,10.0,95.0,3,7,5,42,0.4286,0.8648,1.9533
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_low,2,ajuste,320102,73.56,0.0,0.0,26.44,4.8577,37.8344,7.0,110.0,2,5,3,39,0.3846,0.9417,2.5706
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,77.7932,0.0,0.0,22.2068,5.4823,41.2413,6.0,50.0,2,5,3,39,0.3077,0.9387,2.5037
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_low,2,ajuste,320102,78.8341,0.0,0.0,21.1659,4.5108,38.4651,7.0,65.0,2,5,3,39,0.3333,0.9641,2.6053
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_low,2,ajuste,330102,80.4303,0.0,0.0,19.5697,8.2582,39.3299,15.0,65.0,5,5,3,41,0.8537,0.9237,1.8578
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,78.9729,0.0,0.0,21.0271,9.4379,38.5945,13.0,60.0,5,6,4,40,0.825,0.9289,2.1237
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_low,2,ajuste,330102,76.4747,0.0,0.0,23.5253,8.2582,39.9056,15.0,65.0,5,5,3,41,0.8049,0.9499,1.9044
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_low,2,ajuste,340102,69.7432,0.2082,0.0,30.0486,18.4594,58.3008,12.0,60.0,3,5,3,39,0.8718,0.986,1.8109
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,71.7557,1.2491,0.0,26.9951,17.9736,56.5325,13.0,60.0,3,5,3,40,0.85,0.9474,1.5623
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_low,2,ajuste,340102,68.2165,1.1103,0.0,30.6731,17.8348,52.3367,13.0,75.0,3,5,3,40,0.85,0.9469,1.6399
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_low,2,ajuste,350102,54.9618,1.4573,0.0,43.5808,30.3262,76.6588,3.0,80.0,2,3,1,37,0.7297,0.8842,1.9179
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,55.517,1.6655,0.0,42.8175,29.1464,79.4351,3.0,70.0,2,3,1,37,0.6486,0.912,1.8101
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_low,2,ajuste,350102,55.2394,1.5267,0.0,43.2339,29.7016,77.9833,3.0,75.0,2,3,1,37,0.7027,0.8861,2.0179
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,75.0867,0.0,0.0,24.9133,4.2332,32.7084,22.0,75.0,3,3,1,38,0.7895,0.8935,2.023
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,87.9944,0.0,0.0,12.0056,1.4573,31.2342,22.0,40.0,3,3,1,38,0.7368,0.9176,2.1109
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,87.9944,0.0,0.0,12.0056,1.4573,29.5266,22.0,45.0,3,3,1,38,0.7632,0.8954,2.1812
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,aerobic_high,2,ajuste,310202,43.5115,2.0125,0.0,54.4761,38.0291,60.1265,36.0,70.0,5,3,1,38,0.6053,0.9393,1.8104
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,51.145,3.8862,0.0,44.9688,34.0042,68.3438,36.0,75.0,6,4,2,39,0.5897,0.9814,1.6565
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.592,1.7349,0.0,30.6731,18.737,67.0732,6.0,110.0,2,4,2,39,0.4872,0.9087,1.8971
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,aerobic_high,2,ajuste,310202,42.6093,4.4414,1.3879,52.9493,32.8244,63.3721,36.0,55.0,5,4,2,40,0.6,0.927,1.7276
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,68.7717,0.0,0.0,31.2283,20.1943,67.741,5.0,90.0,3,5,3,40,0.425,0.8694,2.074
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,aerobic_high,2,ajuste,330202,60.9299,7.6336,0.0,31.4365,17.4879,54.6308,16.0,120.0,3,4,2,38,0.5526,0.8968,1.7751
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.9389,2.1513,0.0,29.9098,18.8064,68.4096,6.0,105.0,2,5,3,40,0.425,0.8843,1.9622
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.6613,7.9112,0.0,24.4275,16.3775,57.4452,16.0,75.0,3,4,2,38,0.5263,0.8881,1.7303
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.6613,7.7724,0.0,24.5663,16.5163,55.7539,16.0,85.0,3,4,2,38,0.5526,0.9133,1.8044
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,aerobic_high,2,ajuste,340202,70.7842,5.8293,0.7634,23.3865,16.7245,66.2559,8.0,45.0,3,4,2,40,0.8,0.8715,2.101
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,72.7967,5.6211,0.7634,21.5822,14.6426,65.8659,9.0,55.0,4,4,2,40,0.8,0.8844,2.0958
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,aerobic_high,2,ajuste,340202,70.7842,5.8293,0.7634,23.3865,16.7245,66.2559,8.0,45.0,3,4,2,40,0.8,0.9166,2.2243
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,aerobic_high,2,ajuste,350202,62.1096,0.0,0.0,37.8904,25.1214,65.0425,3.0,40.0,3,3,1,37,0.7568,0.9217,2.6231
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,86.6759,0.0,0.0,13.3241,3.1228,30.8919,20.0,80.0,5,5,3,38,0.6579,0.9044,2.7869
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,59.0562,0.0,0.0,40.9438,24.8439,63.508,3.0,40.0,3,3,1,37,0.7568,0.9329,3.8488
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,aerobic_high,2,ajuste,350202,62.1096,0.0,0.0,37.8904,25.1214,65.0425,3.0,40.0,3,3,1,37,0.7568,0.9014,2.5662
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,79.7363,0.0,0.0,20.2637,3.4698,37.7485,19.0,65.0,3,6,4,40,0.575,0.874,3.0341
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,81.6794,0.0,0.0,18.3206,3.1228,34.9732,19.0,65.0,3,5,3,39,0.5641,0.9122,3.1017
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,intervals,2,ajuste,310302,66.6204,4.025,0.0,29.3546,22.762,64.587,14.0,85.0,3,5,3,38,0.4474,0.931,1.6423
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,intervals,2,ajuste,310302,66.0652,3.8168,0.0,30.118,23.5947,61.8341,14.0,95.0,2,5,3,38,0.4737,0.9622,1.8891
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,intervals,2,ajuste,310302,63.8446,3.7474,0.0,32.408,23.9417,60.8458,14.0,105.0,2,5,3,38,0.4737,0.9725,2.0373
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,intervals,2,ajuste,320302,85.982,0.0,0.0,14.018,4.9271,39.1908,8.0,75.0,4,5,3,40,0.7,0.8652,2.151
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,intervals,2,ajuste,320302,84.0389,0.0,0.0,15.9611,5.4129,42.2189,7.0,60.0,3,5,3,40,0.7,0.8473,1.7923
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,intervals,2,ajuste,320302,85.9126,0.0,0.0,14.0874,4.9271,39.8741,8.0,70.0,4,5,3,40,0.725,0.8304,2.2369
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,intervals,2,ajuste,330302,67.3838,8.1194,0.4858,24.4969,14.5732,47.9396,18.0,105.0,4,5,3,40,0.7,0.8998,1.6385
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,intervals,2,ajuste,340302,65.6489,1.8043,0.0,32.5468,23.5947,67.8047,16.0,30.0,4,3,1,37,0.7838,0.932,1.8024
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,intervals,2,ajuste,330302,65.2325,10.2706,0.4858,24.4969,14.5732,49.6806,18.0,95.0,4,5,3,40,0.675,0.9223,1.7601
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,intervals,2,ajuste,330302,65.0243,11.9362,2.5677,23.0396,12.9771,49.8636,17.0,70.0,4,6,4,41,0.6341,0.9128,1.7289
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,intervals,2,ajuste,340302,68.5635,0.0,0.0,31.4365,24.2193,62.1162,15.0,30.0,4,3,1,36,0.9167,0.9188,2.0691
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,intervals,2,ajuste,350302,71.6169,0.0,0.0,28.3831,12.2831,44.6922,3.0,60.0,2,4,2,37,0.8649,0.9192,1.6935
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,intervals,2,ajuste,340302,65.7876,1.6655,0.0,32.5468,23.5947,66.2935,16.0,35.0,4,3,1,37,0.8108,0.9241,1.7437
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,intervals,2,ajuste,350302,73.907,0.0,0.0,26.093,11.1034,43.5139,3.0,45.0,2,4,2,37,0.7838,0.9193,1.6793
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,intervals,2,ajuste,350302,73.213,0.0,0.0,26.787,11.7974,43.6746,3.0,55.0,2,4,2,37,0.8378,0.9444,1.8391
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,69.3269,0.0,0.0,30.6731,8.5357,36.8283,33.0,30.0,6,3,1,37,0.8108,0.9491,2.5135
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,intervals,2,ajuste,360302,62.7342,0.0,0.0,37.2658,12.4219,40.8801,38.0,65.0,5,3,1,37,0.8649,0.986,2.52
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,intervals,2,ajuste,360302,71.6863,0.0,0.0,28.3137,7.0784,38.4079,35.0,35.0,4,3,1,37,0.8378,0.9922,2.5306
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 1,deichmann,strength,2,ajuste,310402,43.7196,2.8452,0.694,53.4351,33.102,56.926,35.0,85.0,5,4,2,39,0.5897,0.9404,2.0889
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 1,deichmann,strength,2,ajuste,310402,46.8425,3.5392,1.1797,49.6183,29.0076,61.1261,34.0,65.0,4,5,3,41,0.4878,0.9006,1.9966
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 1,deichmann,strength,2,ajuste,310402,57.8071,4.5802,2.3595,37.6128,29.2158,66.5079,34.0,50.0,4,5,3,43,0.4186,0.8845,2.0009
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 2,deichmann,strength,2,ajuste,320402,71.7557,2.7065,0.0,25.5378,12.2831,56.5139,9.0,100.0,4,4,2,39,0.7179,0.9081,3.8332
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 2,deichmann,strength,2,ajuste,320402,74.1846,2.9146,0.0,22.9008,12.2831,60.1656,9.0,80.0,4,4,2,39,0.641,0.8927,3.879
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 2,deichmann,strength,2,ajuste,320402,72.8661,2.7759,0.0,24.3581,12.2831,58.1904,9.0,90.0,4,4,2,39,0.7179,0.8922,3.7939
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 3,deichmann,strength,2,ajuste,330402,79.5975,0.0,0.0,20.4025,9.5073,42.2653,15.0,105.0,4,4,2,38,0.7895,0.9163,1.7603
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 3,deichmann,strength,2,ajuste,330402,78.626,0.0,0.0,21.374,10.5482,44.7466,14.0,80.0,4,4,2,38,0.8158,0.9175,1.7916
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 3,deichmann,strength,2,ajuste,330402,79.6669,0.0,0.0,20.3331,9.3685,42.1219,15.0,100.0,4,5,3,39,0.7692,0.9363,1.5438
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 4,deichmann,strength,2,ajuste,340402,72.3803,0.0,0.0,27.6197,18.1818,56.0223,11.0,40.0,3,4,2,39,0.8205,0.9153,2.1142
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 4,deichmann,strength,2,ajuste,340402,68.7717,2.3595,0.0,28.8688,14.1568,52.8776,13.0,50.0,4,4,2,39,0.7949,0.9097,2.1343
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 4,deichmann,strength,2,ajuste,340402,70.1596,2.4289,0.0,27.4115,16.9327,53.6572,12.0,40.0,4,4,2,41,0.8537,0.9038,2.1179
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,niño 5,deichmann,strength,2,ajuste,350402,65.3019,0.0,0.0,34.6981,21.721,50.0066,3.0,35.0,2,3,1,38,0.8684,0.862,2.0863
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,2,ajuste,350402,62.0402,0.0,0.0,37.9598,23.5947,49.1853,2.0,30.0,2,3,1,38,0.9474,0.8785,1.9952
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,2,ajuste,350402,65.3019,0.0,0.0,34.6981,21.721,50.0066,3.0,35.0,2,3,1,38,0.8684,0.8925,2.0459
+deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,2,ajuste,360402,49.4101,4.9271,0.0,45.6627,16.1693,42.9754,40.0,160.0,5,5,3,40,0.6,0.9354,2.4288
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,2,ajuste,360402,73.9764,3.7474,0.0,22.2762,1.8737,38.3714,36.0,80.0,4,5,3,39,0.5385,0.4765,2.5971
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,2,ajuste,360402,71.27,4.5802,0.0,24.1499,3.678,38.275,39.0,105.0,4,5,3,39,0.5385,0.3921,1.8765
