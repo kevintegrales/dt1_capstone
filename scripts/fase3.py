@@ -57,6 +57,19 @@ def rescue_block():
     return out
 
 
+def fixed_block():
+    """El rescate de cantidad fija combinado con el límite de 6 % por decisión."""
+    six, fixed = {"tbr70_max": 0.06}, {"alarm_fixed_rescue": True}
+    return calcs() + [
+        variant(MPC),
+        variant(f"{MPC} · rescate fijo 10 g", MPC, calc={"rescue_grams": 10.0}, cfg=fixed),
+        variant(f"{MPC} · rescate fijo 15 g", MPC, cfg=fixed),
+        variant(f"{MPC} · TBR ≤ 6 % por decisión", MPC, cfg=six),
+        variant(f"{MPC} · TBR ≤ 6 % y rescate fijo 10 g", MPC, calc={"rescue_grams": 10.0}, cfg={**six, **fixed}),
+        variant(f"{MPC} · TBR ≤ 6 % y rescate fijo 15 g", MPC, cfg={**six, **fixed}),
+    ]
+
+
 def cap_block():
     out = calcs() + [variant(MPC)]
     for n in (0, 1, 3):                              # 2 es la calculadora inteligente de siempre
@@ -133,6 +146,7 @@ BLOCKS = {
     "sensor_ruido_alto": lambda: sensor_block({"sensor": {"noise_scale": 1.75}}),
     "sensor_peor": lambda: sensor_block({"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}),
     "rescates": rescue_block,
+    "rescate_fijo": fixed_block,
     "topes": cap_block,
     "horizonte": horizon_block,
     "comidas": meal_block,
@@ -146,7 +160,7 @@ TITLES = {
     "sensor_tau5": "Sensor con retardo de 5 min", "sensor_tau15": "Sensor con retardo de 15 min",
     "sensor_tau20": "Sensor con retardo de 20 min", "sensor_ruido_bajo": "Sensor con menos ruido (× 0,75)",
     "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
-    "rescates": "Tipos de rescate", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
+    "rescates": "Tipos de rescate", "rescate_fijo": "Rescate de cantidad fija con límite de 6 %", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",
     "candidatas": "Candidatas a versión final",
