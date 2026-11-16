@@ -20,7 +20,7 @@ Tipos de pregunta:
 
 | Experimento | Tipo | Qué se quería saber | Resultado | Documento |
 |---|---|---|---|---|
-| Varias personas de HUPA-UCM | Validez | Si el pronóstico vale para más de una persona | A 4 h el gemelo gana a la persistencia en las 10 personas | `resultados_plataforma.md` |
+| Varias personas de HUPA-UCM | Validez | Si el pronóstico vale para más de una persona | A 4 h el gemelo gana a la persistencia en las 10 personas | `experimentos/hupa_ucm/pronostico.md` |
 | Imputar comidas no registradas | Mejora | Si adivinar comidas faltantes mejora el pronóstico | No aporta | `resultados_imputacion.md` |
 | Ventanas de futuro de 30 min a 6 h | Sensibilidad | Hasta qué horizonte sirve el pronóstico | El gemelo aventaja más a la persistencia mientras más largo es el horizonte | `resultados_ventanas.md` |
 
