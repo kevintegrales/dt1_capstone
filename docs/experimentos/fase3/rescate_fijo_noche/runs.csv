@@ -2871,3 +2871,5 @@ deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,2,evaluacion,560402,78.97
 deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,2,evaluacion,560402,78.9729,0.0,0.0,21.0271,3.4698,31.7012,9.0,15.0,3,1,1,38,nan,0.0004,0.0006
 deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.7578,6.3151,0.0,4.9271,0.0,30.669,48.0,120.0,3,8,8,45,nan,0.0004,0.0011
 deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,evaluacion,560402,88.2026,7.6336,0.0,4.1638,0.0,29.6605,39.0,95.0,3,6,5,42,nan,0.0004,0.0005
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,niño 5,deichmann,strength,2,evaluacion,550402,62.6648,7.4948,0.0,29.8404,16.1693,56.8213,6.0,30.0,4,3,1,38,0.8158,0.8805,1.5462
+deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strength,2,evaluacion,550402,62.6648,7.4948,0.0,29.8404,16.1693,54.8452,6.0,35.0,4,3,1,38,0.8158,0.8624,1.6412
