@@ -495,3 +495,107 @@ uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 5 (UVA/Padova),adolescent
 uva,MPC mejor · rescate fijo 15 g,adolescente 5 (UVA/Padova),adolescent,none,1,evaluacion,854001,65.7876,10.8258,3.331,23.3865,6.8008,40.1524,23.0,65.0,4,5,3,41,0.7561,0.8787,1.5762
 uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 1 (UVA/Padova),adult,none,1,evaluacion,830001,96.322,0.0,0.0,3.678,0.0,19.8007,29.0,95.0,4,5,3,39,0.7436,0.8562,1.4946
 uva,MPC mejor · rescate fijo 10 g,adolescente 5 (UVA/Padova),adolescent,none,1,evaluacion,854001,65.857,11.4504,3.678,22.6926,6.8008,40.3024,23.0,60.0,4,6,4,41,0.7561,0.9084,1.4871
+uva,MPC mejor · rescate fijo 15 g,adulto 1 (UVA/Padova),adult,none,1,evaluacion,830001,100.0,0.0,0.0,0.0,0.0,15.5283,25.0,65.0,6,5,3,39,0.7179,0.9118,2.0535
+uva,MPC mejor · rescate fijo 10 g,adulto 1 (UVA/Padova),adult,none,1,evaluacion,830001,100.0,0.0,0.0,0.0,0.0,15.9224,25.0,50.0,6,5,3,39,0.6923,0.9189,1.719
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 2 (UVA/Padova),adult,none,1,evaluacion,831001,87.5087,0.0,0.0,12.4913,0.0,22.477,37.0,65.0,5,4,2,39,0.5641,0.8697,1.6722
+uva,MPC mejor · rescate fijo 15 g,adulto 2 (UVA/Padova),adult,none,1,evaluacion,831001,96.322,0.0,0.0,3.678,0.0,17.4534,33.0,35.0,5,3,1,37,0.5135,0.9159,1.5713
+uva,MPC mejor · rescate fijo 10 g,adulto 2 (UVA/Padova),adult,none,1,evaluacion,831001,95.628,0.0,0.0,4.372,0.0,17.1313,32.0,35.0,5,3,1,37,0.4865,0.8672,1.6589
+uva,MPC mejor · rescate fijo 15 g,adulto 3 (UVA/Padova),adult,none,1,evaluacion,832001,95.9056,2.7065,0.0,1.3879,0.0,22.6202,40.0,45.0,3,2,0,35,0.9429,0.8918,1.7651
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 3 (UVA/Padova),adult,none,1,evaluacion,832001,95.9056,2.7065,0.0,1.3879,0.0,22.6202,40.0,45.0,3,2,0,35,1.0,0.8836,1.7221
+uva,MPC mejor · rescate fijo 10 g,adulto 3 (UVA/Padova),adult,none,1,evaluacion,832001,95.4198,2.7065,0.0,1.8737,0.0,22.4425,40.0,50.0,3,2,0,35,0.9429,0.9303,1.6872
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 4 (UVA/Padova),adult,none,1,evaluacion,833001,90.1457,0.0,0.0,9.8543,0.0,23.6837,16.0,30.0,4,2,0,36,0.9722,0.9021,1.5023
+uva,MPC mejor · rescate fijo 15 g,adulto 4 (UVA/Padova),adult,none,1,evaluacion,833001,89.66,0.0,0.0,10.34,0.0,23.3993,16.0,35.0,4,2,0,36,0.8889,0.8913,1.4291
+uva,MPC mejor · rescate fijo 10 g,adulto 4 (UVA/Padova),adult,none,1,evaluacion,833001,89.66,0.0,0.0,10.34,0.0,23.3993,16.0,35.0,4,2,0,36,0.8611,0.8952,1.5
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 5 (UVA/Padova),adult,none,1,evaluacion,834001,96.5996,0.0,0.0,3.4004,0.0,19.275,56.0,30.0,5,2,0,36,0.9722,0.9397,1.823
+uva,MPC mejor · rescate fijo 15 g,adulto 5 (UVA/Padova),adult,none,1,evaluacion,834001,94.7259,0.0,0.0,5.2741,0.0,17.6002,53.0,25.0,5,2,0,36,0.9167,0.8747,1.5305
+uva,MPC mejor · rescate fijo 10 g,adulto 5 (UVA/Padova),adult,none,1,evaluacion,834001,94.7259,0.0,0.0,5.2741,0.0,17.1982,53.0,25.0,5,2,0,36,0.9444,0.8887,1.4486
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 1 (UVA/Padova),child,none,2,evaluacion,870002,79.0423,3.2616,0.0,17.696,5.6905,39.5502,8.0,65.0,5,4,2,38,0.8947,0.8795,1.5074
+uva,MPC mejor · rescate fijo 15 g,niño 1 (UVA/Padova),child,none,2,evaluacion,870002,78.626,3.1228,0.0,18.2512,6.7314,39.1005,8.0,70.0,5,4,2,38,0.9211,0.8699,1.5655
+uva,MPC mejor · rescate fijo 10 g,niño 1 (UVA/Padova),child,none,2,evaluacion,870002,79.5975,3.1228,0.0,17.2797,5.4823,38.5077,8.0,60.0,5,4,2,37,0.8919,0.8835,1.3896
+uva,MPC mejor · rescate fijo 15 g,niño 2 (UVA/Padova),child,none,2,evaluacion,871002,86.6065,0.0,0.0,13.3935,0.0,23.7348,9.0,35.0,3,3,1,37,0.9189,0.8814,1.3708
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 2 (UVA/Padova),child,none,2,evaluacion,871002,82.5121,6.2457,0.6246,11.2422,0.0,29.1928,11.0,65.0,4,5,3,40,0.65,0.9009,1.5021
+uva,MPC mejor · rescate fijo 10 g,niño 2 (UVA/Padova),child,none,2,evaluacion,871002,88.3414,0.0,0.0,11.6586,0.0,26.5305,10.0,40.0,5,4,2,37,0.7568,0.905,1.4775
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 3 (UVA/Padova),child,none,2,evaluacion,872002,71.4781,0.0,0.0,28.5219,7.5642,36.0153,16.0,60.0,5,5,3,45,0.8889,0.9142,1.7414
+uva,MPC mejor · rescate fijo 15 g,niño 3 (UVA/Padova),child,none,2,evaluacion,872002,71.5475,0.0,0.0,28.4525,6.8008,30.9405,15.0,50.0,5,4,2,44,0.8864,0.9163,1.5071
+uva,MPC mejor · rescate fijo 10 g,niño 3 (UVA/Padova),child,none,2,evaluacion,872002,73.0049,0.0,0.0,26.9951,9.1603,32.8567,14.0,55.0,5,5,3,42,0.881,0.9426,1.6047
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 4 (UVA/Padova),child,none,2,evaluacion,873002,92.1582,7.009,1.9431,0.8328,0.0,31.115,9.0,75.0,4,6,4,40,0.775,0.9533,1.5063
+uva,MPC mejor · rescate fijo 15 g,niño 4 (UVA/Padova),child,none,2,evaluacion,873002,83.2061,12.1443,1.5961,4.6495,0.0,32.874,9.0,90.0,4,6,4,41,0.7805,0.8933,1.5439
+uva,MPC mejor · rescate fijo 10 g,niño 4 (UVA/Padova),child,none,2,evaluacion,873002,88.3414,10.8258,2.1513,0.8328,0.0,31.2667,9.0,70.0,4,6,4,40,0.7,0.9184,1.4047
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 5 (UVA/Padova),child,none,2,evaluacion,874002,91.6724,4.5802,0.0,3.7474,0.0,26.6513,32.0,80.0,3,4,2,39,0.5641,0.9046,1.5625
+uva,MPC mejor · rescate fijo 15 g,niño 5 (UVA/Padova),child,none,2,evaluacion,874002,100.0,0.0,0.0,0.0,0.0,19.1373,28.0,35.0,3,3,1,37,0.4324,0.8754,1.3825
+uva,MPC mejor · rescate fijo 10 g,niño 5 (UVA/Padova),child,none,2,evaluacion,874002,100.0,0.0,0.0,0.0,0.0,18.0023,28.0,40.0,3,4,2,38,0.4737,0.8742,1.4696
+uva,MPC mejor · rescate fijo 15 g,adolescente 1 (UVA/Padova),adolescent,none,2,evaluacion,850002,100.0,0.0,0.0,0.0,0.0,12.3209,19.0,20.0,5,2,0,35,0.7714,0.8762,1.678
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 1 (UVA/Padova),adolescent,none,2,evaluacion,850002,100.0,0.0,0.0,0.0,0.0,13.7901,19.0,85.0,6,4,2,37,0.7568,0.9247,1.9085
+uva,MPC mejor · rescate fijo 10 g,adolescente 1 (UVA/Padova),adolescent,none,2,evaluacion,850002,100.0,0.0,0.0,0.0,0.0,15.2797,17.0,35.0,4,3,1,36,0.8056,0.9039,1.4974
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 2 (UVA/Padova),adolescent,none,2,evaluacion,851002,73.0743,0.0,0.0,26.9257,8.9521,32.4328,46.0,20.0,6,2,0,36,0.9167,0.8681,1.5204
+uva,MPC mejor · rescate fijo 15 g,adolescente 2 (UVA/Padova),adolescent,none,2,evaluacion,851002,66.9674,0.0,0.0,33.0326,8.05,28.8036,44.0,20.0,6,2,0,35,0.9714,0.9103,1.609
+uva,MPC mejor · rescate fijo 10 g,adolescente 2 (UVA/Padova),adolescent,none,2,evaluacion,851002,63.6364,0.0,0.0,36.3636,4.5108,27.2704,44.0,20.0,6,2,0,35,0.9143,0.9006,1.426
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 3 (UVA/Padova),adolescent,none,2,evaluacion,852002,87.6475,9.0909,0.0,3.2616,0.0,28.745,11.0,70.0,4,6,4,40,0.8,0.8744,1.5581
+uva,MPC mejor · rescate fijo 15 g,adolescente 3 (UVA/Padova),adolescent,none,2,evaluacion,852002,92.0194,3.8862,0.0,4.0944,0.0,30.4678,12.0,85.0,5,6,4,41,0.7805,0.8582,1.5041
+uva,MPC mejor · rescate fijo 10 g,adolescente 3 (UVA/Padova),adolescent,none,2,evaluacion,852002,88.966,11.034,0.0,0.0,0.0,28.5806,11.0,65.0,4,6,4,40,0.675,0.8837,1.5296
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 4 (UVA/Padova),adolescent,none,2,evaluacion,853002,93.338,0.0,0.0,6.662,0.0,27.2383,21.0,65.0,5,5,3,38,0.7632,0.8931,1.4894
+uva,MPC mejor · rescate fijo 15 g,adolescente 4 (UVA/Padova),adolescent,none,2,evaluacion,853002,92.5746,3.8168,0.0,3.6086,0.0,24.102,20.0,50.0,5,4,2,38,0.5789,0.8535,1.6685
+uva,MPC mejor · rescate fijo 10 g,adolescente 4 (UVA/Padova),adolescent,none,2,evaluacion,853002,90.6315,5.7599,0.0,3.6086,0.0,25.0225,20.0,50.0,5,5,3,40,0.525,0.8886,1.911
+uva,MPC mejor · rescate fijo 15 g,adolescente 5 (UVA/Padova),adolescent,none,2,evaluacion,854002,72.5191,0.0,0.0,27.4809,5.2047,35.6418,25.0,70.0,5,5,3,39,0.7692,0.8445,1.5333
+uva,MPC mejor · rescate fijo 10 g,adolescente 5 (UVA/Padova),adolescent,none,2,evaluacion,854002,72.3109,0.0,0.0,27.6891,5.4823,36.6388,25.0,65.0,5,6,4,40,0.775,0.8886,1.496
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 5 (UVA/Padova),adolescent,none,2,evaluacion,854002,61.9015,2.6371,0.0,35.4615,3.6086,32.528,30.0,115.0,5,4,2,43,0.7907,0.896,1.4575
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 1 (UVA/Padova),adult,none,2,evaluacion,830002,100.0,0.0,0.0,0.0,0.0,23.632,25.0,20.0,5,2,0,36,0.7778,0.9054,1.3896
+uva,MPC mejor · rescate fijo 15 g,adulto 1 (UVA/Padova),adult,none,2,evaluacion,830002,100.0,0.0,0.0,0.0,0.0,21.9953,23.0,20.0,5,2,0,36,0.75,0.9262,1.3744
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 2 (UVA/Padova),adult,none,2,evaluacion,831002,100.0,0.0,0.0,0.0,0.0,16.6587,32.0,65.0,4,3,1,35,0.7429,0.8586,1.3923
+uva,MPC mejor · rescate fijo 10 g,adulto 1 (UVA/Padova),adult,none,2,evaluacion,830002,100.0,0.0,0.0,0.0,0.0,21.9953,23.0,20.0,5,2,0,36,0.7222,0.9051,1.4658
+uva,MPC mejor · rescate fijo 15 g,adulto 2 (UVA/Padova),adult,none,2,evaluacion,831002,100.0,0.0,0.0,0.0,0.0,15.7447,29.0,45.0,4,3,1,35,0.6857,0.904,1.5592
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 3 (UVA/Padova),adult,none,2,evaluacion,832002,93.338,6.662,0.6246,0.0,0.0,21.1677,30.0,70.0,5,3,1,36,0.9722,0.8789,1.4535
+uva,MPC mejor · rescate fijo 10 g,adulto 2 (UVA/Padova),adult,none,2,evaluacion,831002,100.0,0.0,0.0,0.0,0.0,17.6787,29.0,55.0,5,3,1,35,0.6571,0.8737,2.0258
+uva,MPC mejor · rescate fijo 15 g,adulto 3 (UVA/Padova),adult,none,2,evaluacion,832002,90.9091,9.0909,0.0,0.0,0.0,25.6083,34.0,145.0,6,9,7,44,0.7955,0.9042,1.4896
+uva,MPC mejor · rescate fijo 10 g,adulto 3 (UVA/Padova),adult,none,2,evaluacion,832002,92.991,7.009,0.5552,0.0,0.0,23.5265,30.0,90.0,6,7,5,41,0.7805,0.8802,1.5141
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 4 (UVA/Padova),adult,none,2,evaluacion,833002,80.6384,3.7474,0.0,15.6142,2.4983,28.5966,25.0,90.0,6,3,1,37,0.8378,0.892,1.437
+uva,MPC mejor · rescate fijo 15 g,adulto 4 (UVA/Padova),adult,none,2,evaluacion,833002,83.1367,1.2491,0.0,15.6142,5.4823,37.2627,21.0,35.0,6,3,1,37,0.8649,0.9095,1.5548
+uva,MPC mejor · rescate fijo 10 g,adulto 4 (UVA/Padova),adult,none,2,evaluacion,833002,83.1367,1.2491,0.0,15.6142,5.4823,38.6798,21.0,30.0,6,3,1,37,0.8378,0.8918,1.4045
+uva,MPC mejor · rescate fijo 15 g,adulto 5 (UVA/Padova),adult,none,2,evaluacion,834002,96.2526,0.0,0.0,3.7474,0.0,15.0505,38.0,35.0,5,3,1,37,0.9459,0.9019,1.4614
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 5 (UVA/Padova),adult,none,2,evaluacion,834002,92.0194,0.0,0.0,7.9806,0.0,19.2456,49.0,105.0,6,5,3,39,0.9744,0.9227,1.482
+uva,MPC mejor · rescate fijo 10 g,adulto 5 (UVA/Padova),adult,none,2,evaluacion,834002,100.0,0.0,0.0,0.0,0.0,13.5066,39.0,30.0,5,2,0,36,0.9444,0.9388,1.4652
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 1 (UVA/Padova),child,none,3,evaluacion,870003,85.4268,0.6246,0.0,13.9486,6.2457,42.6858,9.0,50.0,5,4,2,39,0.8718,0.8873,1.459
+uva,MPC mejor · rescate fijo 15 g,niño 1 (UVA/Padova),child,none,3,evaluacion,870003,84.941,0.0,0.0,15.059,6.5232,44.3429,9.0,60.0,5,4,2,37,0.8378,0.9008,1.5361
+uva,MPC mejor · rescate fijo 10 g,niño 1 (UVA/Padova),child,none,3,evaluacion,870003,85.5656,0.0,0.0,14.4344,6.1069,43.4771,9.0,50.0,5,4,2,39,0.8462,0.8856,1.3822
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 2 (UVA/Padova),child,none,3,evaluacion,871003,70.229,7.356,0.0,22.415,17.4879,58.958,12.0,80.0,6,5,3,39,0.641,0.9097,1.5643
+uva,MPC mejor · rescate fijo 15 g,niño 2 (UVA/Padova),child,none,3,evaluacion,871003,83.4143,0.0,0.0,16.5857,0.0,38.3098,10.0,50.0,5,4,2,38,0.6579,0.8986,1.6052
+uva,MPC mejor · rescate fijo 10 g,niño 2 (UVA/Padova),child,none,3,evaluacion,871003,80.916,3.4004,0.0,15.6836,0.0,38.3894,10.0,40.0,5,4,2,39,0.6154,0.8864,1.5349
+uva,MPC mejor · rescate fijo 15 g,niño 3 (UVA/Padova),child,none,3,evaluacion,872003,76.4747,10.0625,3.1922,13.4629,2.0819,39.5617,9.0,50.0,4,4,2,39,0.7692,0.8448,1.4333
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 3 (UVA/Padova),child,none,3,evaluacion,872003,74.3234,10.2706,5.2047,15.406,4.9965,42.6091,10.0,80.0,5,7,5,42,0.7619,0.9007,1.4338
+uva,MPC mejor · rescate fijo 10 g,niño 3 (UVA/Padova),child,none,3,evaluacion,872003,78.4872,8.05,3.8862,13.4629,2.0819,38.7046,9.0,50.0,4,5,3,39,0.7692,0.8511,1.3783
+uva,MPC mejor · rescate fijo 15 g,niño 4 (UVA/Padova),child,none,3,evaluacion,873003,96.8078,0.0,0.0,3.1922,0.0,18.5209,7.0,80.0,3,4,2,38,1.0,0.8975,1.378
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 4 (UVA/Padova),child,none,3,evaluacion,873003,97.2935,0.0,0.0,2.7065,0.0,20.7125,7.0,70.0,3,4,2,38,1.0,0.9361,1.5988
+uva,MPC mejor · rescate fijo 10 g,niño 4 (UVA/Padova),child,none,3,evaluacion,873003,98.0569,0.0,0.0,1.9431,0.0,21.358,7.0,70.0,3,4,2,38,1.0,0.8993,1.4111
+uva,MPC mejor · TBR ≤ 6 % por decisión,niño 5 (UVA/Padova),child,none,3,evaluacion,874003,95.8362,4.1638,1.8737,0.0,0.0,21.1756,38.0,50.0,4,4,2,38,0.5263,0.9051,1.3695
+uva,MPC mejor · rescate fijo 15 g,niño 5 (UVA/Padova),child,none,3,evaluacion,874003,94.5871,5.4129,2.5677,0.0,0.0,20.8412,39.0,50.0,4,4,2,38,0.5,0.8649,1.5293
+uva,MPC mejor · rescate fijo 10 g,niño 5 (UVA/Padova),child,none,3,evaluacion,874003,95.4198,4.5802,2.2207,0.0,0.0,21.4572,37.0,45.0,4,4,2,37,0.4865,0.8846,1.5351
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 1 (UVA/Padova),adolescent,none,3,evaluacion,850003,100.0,0.0,0.0,0.0,0.0,14.7583,21.0,105.0,4,8,6,40,0.575,0.8921,1.5615
+uva,MPC mejor · rescate fijo 15 g,adolescente 1 (UVA/Padova),adolescent,none,3,evaluacion,850003,100.0,0.0,0.0,0.0,0.0,13.9522,20.0,80.0,4,6,4,41,0.5122,0.9069,1.6224
+uva,MPC mejor · rescate fijo 10 g,adolescente 1 (UVA/Padova),adolescent,none,3,evaluacion,850003,100.0,0.0,0.0,0.0,0.0,14.3288,19.0,80.0,4,8,6,40,0.475,0.8598,1.4658
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 2 (UVA/Padova),adolescent,none,3,evaluacion,851003,66.6204,0.0,0.0,33.3796,0.0,32.8951,43.0,30.0,6,3,1,37,0.973,0.8924,1.8068
+uva,MPC mejor · rescate fijo 15 g,adolescente 2 (UVA/Padova),adolescent,none,3,evaluacion,851003,63.1506,0.0,0.0,36.8494,0.0,30.5925,41.0,35.0,6,3,1,37,0.9189,0.8927,1.4697
+uva,MPC mejor · rescate fijo 10 g,adolescente 2 (UVA/Padova),adolescent,none,3,evaluacion,851003,68.4941,0.0,0.0,31.5059,1.5267,32.2223,42.0,40.0,6,4,2,38,0.8947,0.9065,1.7295
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 3 (UVA/Padova),adolescent,none,3,evaluacion,852003,81.4712,7.7724,0.0,10.7564,0.0,34.5894,17.0,80.0,6,4,2,39,0.7949,0.8879,1.3345
+uva,MPC mejor · rescate fijo 15 g,adolescente 3 (UVA/Padova),adolescent,none,3,evaluacion,852003,93.9625,0.0,0.0,6.0375,0.0,25.5669,14.0,25.0,5,2,0,36,0.8611,0.8807,1.4571
+uva,MPC mejor · rescate fijo 10 g,adolescente 3 (UVA/Padova),adolescent,none,3,evaluacion,852003,93.9625,0.0,0.0,6.0375,0.0,25.5669,14.0,25.0,5,2,0,36,0.8611,0.8963,1.5323
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 4 (UVA/Padova),adolescent,none,3,evaluacion,853003,96.3914,2.0125,0.0,1.5961,0.0,23.7344,17.0,25.0,6,2,0,36,0.75,0.8918,1.5286
+uva,MPC mejor · rescate fijo 10 g,adolescente 4 (UVA/Padova),adolescent,none,3,evaluacion,853003,96.322,0.9022,0.0,2.7759,0.0,22.67,16.0,25.0,6,2,0,36,0.75,0.9017,1.7744
+uva,MPC mejor · rescate fijo 15 g,adolescente 4 (UVA/Padova),adolescent,none,3,evaluacion,853003,96.322,0.9022,0.0,2.7759,0.0,22.67,16.0,25.0,6,2,0,36,0.75,0.9048,1.8387
+uva,MPC mejor · TBR ≤ 6 % por decisión,adolescente 5 (UVA/Padova),adolescent,none,3,evaluacion,854003,74.4622,3.8168,0.0,21.721,12.2137,49.4629,30.0,90.0,6,4,2,38,0.6579,0.9022,1.4481
+uva,MPC mejor · rescate fijo 15 g,adolescente 5 (UVA/Padova),adolescent,none,3,evaluacion,854003,74.254,2.1513,0.0,23.5947,13.9486,50.8142,28.0,85.0,6,4,2,38,0.6053,0.8969,1.4549
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 1 (UVA/Padova),adult,none,3,evaluacion,830003,86.6759,0.0,0.0,13.3241,0.0,30.6951,33.0,70.0,6,4,2,36,0.8889,0.8725,1.8459
+uva,MPC mejor · rescate fijo 10 g,adolescente 5 (UVA/Padova),adolescent,none,3,evaluacion,854003,71.6169,5.2047,0.0,23.1783,13.3935,45.7687,26.0,50.0,6,4,2,39,0.641,0.8835,1.5058
+uva,MPC mejor · rescate fijo 15 g,adulto 1 (UVA/Padova),adult,none,3,evaluacion,830003,83.3449,0.0,0.0,16.6551,0.0,28.2559,30.0,60.0,6,3,1,34,0.9412,0.9008,1.4872
+uva,MPC mejor · rescate fijo 10 g,adulto 1 (UVA/Padova),adult,none,3,evaluacion,830003,83.3449,0.0,0.0,16.6551,0.0,28.2563,30.0,55.0,6,3,1,34,0.9118,0.8736,1.5935
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 2 (UVA/Padova),adult,none,3,evaluacion,831003,100.0,0.0,0.0,0.0,0.0,18.1347,31.0,55.0,4,3,1,37,0.6216,0.902,1.4623
+uva,MPC mejor · rescate fijo 15 g,adulto 2 (UVA/Padova),adult,none,3,evaluacion,831003,100.0,0.0,0.0,0.0,0.0,19.0188,29.0,60.0,4,4,2,38,0.5,0.8855,1.8738
+uva,MPC mejor · rescate fijo 10 g,adulto 2 (UVA/Padova),adult,none,3,evaluacion,831003,95.1423,4.8577,0.0,0.0,0.0,21.8092,28.0,65.0,5,5,3,39,0.5128,0.8848,1.8917
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 3 (UVA/Padova),adult,none,3,evaluacion,832003,95.3505,0.0,0.0,4.6495,0.0,21.427,41.0,100.0,6,4,2,38,0.8684,0.9131,1.4815
+uva,MPC mejor · rescate fijo 15 g,adulto 3 (UVA/Padova),adult,none,3,evaluacion,832003,96.1832,0.0,0.0,3.8168,0.0,17.153,39.0,85.0,6,5,3,39,0.7436,0.8887,1.4222
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 4 (UVA/Padova),adult,none,3,evaluacion,833003,94.3095,0.0,0.0,5.6905,0.0,25.0477,18.0,50.0,4,3,1,36,0.8889,0.8956,1.6056
+uva,MPC mejor · rescate fijo 10 g,adulto 3 (UVA/Padova),adult,none,3,evaluacion,832003,98.1957,0.4164,0.0,1.3879,0.0,18.1075,37.0,60.0,5,4,2,38,0.7105,0.8964,1.4379
+uva,MPC mejor · rescate fijo 15 g,adulto 4 (UVA/Padova),adult,none,3,evaluacion,833003,94.3789,0.0,0.0,5.6211,0.0,25.6623,17.0,40.0,5,3,1,36,0.8611,0.8832,1.4101
+uva,MPC mejor · rescate fijo 10 g,adulto 4 (UVA/Padova),adult,none,3,evaluacion,833003,94.3789,0.0,0.0,5.6211,0.0,26.2219,17.0,35.0,5,3,1,36,0.8611,0.8556,1.2334
+uva,MPC mejor · rescate fijo 15 g,adulto 5 (UVA/Padova),adult,none,3,evaluacion,834003,91.8112,0.0,0.0,8.1888,0.0,17.3851,48.0,35.0,6,2,0,36,1.0,0.8934,1.3837
+uva,MPC mejor · TBR ≤ 6 % por decisión,adulto 5 (UVA/Padova),adult,none,3,evaluacion,834003,91.8806,0.0,0.0,8.1194,0.0,18.7551,50.0,40.0,6,2,0,36,1.0,0.9322,1.2133
+uva,MPC mejor · rescate fijo 10 g,adulto 5 (UVA/Padova),adult,none,3,evaluacion,834003,91.8112,0.0,0.0,8.1888,0.0,17.3851,48.0,35.0,6,2,0,36,1.0,0.8795,1.1995
