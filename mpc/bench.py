@@ -397,7 +397,8 @@ class UVAWorld:
         plan = practice_day(person, "none", seed, settings)
         world = UVAPadovaWorld(person.uva, plan, np.random.default_rng([plan.seed, 1]), settings.p3_day_sd,
                                sensor=sensor_of(v))
-        return run_day(person.base, None, self.strategy(name, v), plan, world=world)
+        return run_day(person.base, None, self.strategy(name, v), plan, world=world,
+                       quiet_night=bool(dict(v.world).get("quiet_night")))
 
 
 WORLDS = {"deichmann": DeichmannWorld, "uva": UVAWorld}

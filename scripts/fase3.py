@@ -21,6 +21,7 @@ Uso:  python scripts/fase3.py [--bloques base,sensor_tau5] [--dias 10] [--semill
 import argparse
 import os
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -154,6 +155,14 @@ TITLES = {
 }
 
 
+QUIET_SUFFIX = "_noche"
+
+
+def quiet(v):
+    """La misma estrategia en el mundo sin revisiones mientras la persona duerme."""
+    return replace(v, world=tuple(sorted({**dict(v.world), "quiet_night": True}.items())))
+
+
 def experiment(block):
     return f"fase3/{block}"
 
@@ -166,15 +175,16 @@ def report(seeds):
              "tiempo en rango entre las que cumplen bajo 70 ≤ 4 % y bajo 54 ≤ 1 % en esos mismos días.", "",
              "Metas: «sí» si además el peor paciente queda bajo 4 %; «promedio» si solo el promedio cumple. Carga "
              "realista: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día en promedio.", ""]
-    for block in BLOCKS:
-        rows = bench.load_runs(experiment(block))
+    for block, suffix in [(b, s) for b in BLOCKS for s in ("", QUIET_SUFFIX)]:
+        rows = bench.load_runs(experiment(block + suffix))
         table, n = bench.select(rows, "deichmann", seeds)
         if not table:
             continue
         order = [v.name for v in BLOCKS[block]() if v.name in table]
         table = {name: table[name] for name in order}
         calculators = [v.name for v in BLOCKS[block]() if v.kind == "calc" and v.name in table]
-        lines += [f"## {TITLES[block]}", "", f"{n} días por estrategia.", ""]
+        title = TITLES[block] + (" · noche tranquila" if suffix else "")
+        lines += [f"## {title}", "", f"{n} días por estrategia.", ""]
         lines += bench.markdown_table(table, calculators)[0] + [""]
     path = DOC if seeds == TUNE else DOC.with_name("resultados_fase3_evaluacion.md")
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -191,10 +201,15 @@ def main():
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=TUNE)
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--reporte", action="store_true")
+    ap.add_argument("--noche-tranquila", action="store_true",
+                    help="sin revisiones mientras la persona duerme; los resultados van a fase3/<bloque>_noche")
     args = ap.parse_args()
     if not args.reporte:
         for block in args.bloques.split(","):
-            bench.run_experiment(experiment(block), "deichmann", BLOCKS[block](), args.dias, seeds=args.semillas,
+            variants, name = BLOCKS[block](), experiment(block)
+            if args.noche_tranquila:
+                variants, name = [quiet(v) for v in variants], experiment(block + QUIET_SUFFIX)
+            bench.run_experiment(name, "deichmann", variants, args.dias, seeds=args.semillas,
                                  processes=args.procesos, log=lambda m: print(m, flush=True))
             report(args.semillas)
     report(args.semillas)
