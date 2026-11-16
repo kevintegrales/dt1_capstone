@@ -773,3 +773,5 @@ cohorte,MPC final,v0062,moderado,aerobic_high,2,evaluacion,50062002,59.0562,0.0,
 cohorte,MPC final,v0063,moderado,none,2,evaluacion,50063002,68.0777,0.0,0.0,31.9223,22.762,59.7698,24.0,35.0,3,3,1,37,0.8108,0.9025,1.9065
 cohorte,Reglas 500/1800,v0066,activo,intervals,2,evaluacion,50066002,51.839,0.0,0.0,48.161,37.6822,61.2908,19.0,15.0,4,1,1,36,nan,0.0004,0.0006
 cohorte,Calculadora inteligente,v0066,activo,intervals,2,evaluacion,50066002,56.0722,3.7474,0.2776,40.1804,26.0236,58.2194,34.0,45.0,3,3,3,39,nan,0.0004,0.0007
+cohorte,Reglas 500/1800,v0067,activo,none,2,evaluacion,50067002,55.5864,0.694,0.0,43.7196,17.0021,40.6946,33.0,45.0,3,3,3,39,nan,0.0004,0.0014
+cohorte,Calculadora inteligente,v0067,activo,none,2,evaluacion,50067002,62.8036,0.0,0.0,37.1964,22.2762,45.0539,26.0,15.0,4,1,1,37,nan,0.0004,0.0046
