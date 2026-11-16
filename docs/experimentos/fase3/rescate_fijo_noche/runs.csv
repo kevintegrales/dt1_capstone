@@ -1979,3 +1979,7 @@ deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,niño 5,deichmann,strengt
 deichmann,MPC mejor · TBR ≤ 6 % por decisión,HUPA-0027,deichmann,strength,2,ajuste,360402,49.4101,4.9271,0.0,45.6627,16.1693,42.9754,40.0,160.0,5,5,3,40,0.6,0.9354,2.4288
 deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 10 g,HUPA-0027,deichmann,strength,2,ajuste,360402,73.9764,3.7474,0.0,22.2762,1.8737,38.3714,36.0,80.0,4,5,3,39,0.5385,0.4765,2.5971
 deichmann,MPC mejor · TBR ≤ 6 % y rescate fijo 15 g,HUPA-0027,deichmann,strength,2,ajuste,360402,71.27,4.5802,0.0,24.1499,3.678,38.275,39.0,105.0,4,5,3,39,0.5385,0.3921,1.8765
+deichmann,Reglas 500/1800,niño 1,deichmann,none,0,evaluacion,510000,52.2554,0.0,0.0,47.7446,28.6607,62.0897,22.0,30.0,3,2,2,36,nan,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 1,deichmann,none,0,evaluacion,510000,52.2554,0.0,0.0,47.7446,28.6607,62.0897,22.0,30.0,3,2,2,36,nan,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,0,evaluacion,510000,61.4157,0.0,0.0,38.5843,21.7904,56.6541,31.0,45.0,3,3,2,36,nan,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,none,0,evaluacion,510000,61.0687,0.0,0.0,38.9313,21.8598,57.6336,31.0,45.0,3,3,2,37,nan,0.0004,0.0007
