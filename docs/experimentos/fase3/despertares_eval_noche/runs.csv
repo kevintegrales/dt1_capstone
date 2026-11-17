@@ -208,3 +208,42 @@ deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,2,evaluacion,540
 deichmann,MPC final,niño 3,deichmann,aerobic_low,2,evaluacion,530102,74.5316,0.0,0.0,25.4684,15.1978,57.8562,11.0,45.0,3,3,1,37,0.7838,0.9439,2.308,0,0,0.0,0.0,0.0,90.2566
 deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 3,deichmann,aerobic_low,2,evaluacion,530102,74.5316,0.0,0.0,25.4684,15.1978,57.8562,11.0,45.0,3,3,1,37,0.7838,0.9482,2.1883,0,0,0.0,0.0,0.0,90.2566
 deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,2,evaluacion,550102,72.7273,2.8452,0.0,24.4275,11.3116,46.216,5.0,45.0,3,3,3,39,nan,0.0004,0.0006,2,2,0.0,0.0,9.0909,62.8955
+deichmann,MPC final,niño 4,deichmann,aerobic_low,2,evaluacion,540102,73.213,0.0,0.0,26.787,12.2137,43.8751,13.0,55.0,3,4,2,38,0.5526,0.9192,2.4057,0,0,0.0,0.0,0.0,124.8553
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 4,deichmann,aerobic_low,2,evaluacion,540102,73.213,0.0,0.0,26.787,12.2137,43.8751,13.0,55.0,3,4,2,38,0.5526,0.9572,2.5773,0,0,0.0,0.0,0.0,124.8553
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,89.8681,0.0,0.0,10.1319,0.0,29.4851,36.0,50.0,3,3,2,39,nan,0.0004,0.0006,1,1,0.0,20.0,0.0,76.3552
+deichmann,MPC final,niño 5,deichmann,aerobic_low,2,evaluacion,550102,71.2006,0.0,0.0,28.7994,14.9202,48.7794,4.0,50.0,3,4,2,38,0.6053,0.9774,2.0791,2,2,0.0,0.0,0.0,75.3715
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 5,deichmann,aerobic_low,2,evaluacion,550102,71.2006,0.0,0.0,28.7994,14.9202,48.7794,4.0,50.0,3,4,2,38,0.6053,0.9796,2.1014,2,2,0.0,0.0,0.0,75.3715
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,2,evaluacion,510202,61.8321,6.9396,1.8737,31.2283,23.5947,63.5938,17.0,60.0,3,4,4,40,nan,0.0004,0.0006,1,1,0.0,0.0,8.6475,63.5584
+deichmann,MPC final,HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,86.1207,0.0,0.0,13.8793,4.8577,36.8518,27.0,35.0,5,3,1,38,0.6316,0.9342,2.1258,0,0,0.0,0.0,0.0,82.5102
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",HUPA-0027,deichmann,aerobic_low,2,evaluacion,560102,86.1207,0.0,0.0,13.8793,4.8577,36.8518,27.0,35.0,5,3,1,38,0.6053,0.9472,3.3492,0,0,0.0,0.0,0.0,82.5102
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,2,evaluacion,520202,73.7682,2.4983,1.2491,23.7335,5.6211,43.1057,11.0,60.0,3,4,4,40,nan,0.0004,0.0006,2,2,0.0,0.0,0.0,75.0705
+deichmann,MPC final,niño 1,deichmann,aerobic_high,2,evaluacion,510202,57.3907,2.5677,0.0,40.0416,28.4525,61.9262,11.0,50.0,3,4,2,38,0.5789,0.9754,2.5674,1,1,2.0,0.0,0.0,72.005
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 1,deichmann,aerobic_high,2,evaluacion,510202,50.3817,2.5677,0.0,47.0507,29.771,59.7872,9.0,50.0,2,4,2,38,0.5789,0.9837,2.6924,1,1,0.0,0.0,0.0,88.3876
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,2,evaluacion,530202,75.5725,7.9112,2.984,16.5163,6.0375,51.766,14.0,60.0,3,4,4,40,nan,0.0004,0.0007,0,0,0.0,0.0,0.0,73.2283
+deichmann,MPC final,niño 2,deichmann,aerobic_high,2,evaluacion,520202,67.5226,0.0,0.0,32.4774,20.3331,60.5851,4.0,75.0,2,3,1,40,0.45,0.9125,1.9394,1,1,0.0,0.0,0.0,88.6998
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 2,deichmann,aerobic_high,2,evaluacion,520202,67.5226,0.0,0.0,32.4774,20.3331,60.5851,4.0,75.0,2,3,1,40,0.45,0.8955,1.9364,1,1,0.0,0.0,0.0,88.6998
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,2,evaluacion,540202,72.3803,1.8737,0.0,25.746,17.0715,54.4357,10.0,15.0,4,1,1,38,nan,0.0004,0.0005,0,0,0.0,0.0,0.0,116.473
+deichmann,MPC final,niño 3,deichmann,aerobic_high,2,evaluacion,530202,73.6294,2.2901,0.0,24.0805,11.728,71.5586,8.0,90.0,4,4,2,37,0.8919,0.908,2.5448,0,0,0.0,0.0,0.0,73.2956
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 3,deichmann,aerobic_high,2,evaluacion,530202,73.6294,2.2901,0.0,24.0805,11.728,71.5586,8.0,90.0,4,4,2,37,0.8649,0.9287,2.6167,0,0,0.0,0.0,0.0,73.2956
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,2,evaluacion,550202,66.6204,7.9112,2.4289,25.4684,12.1443,51.7831,5.0,90.0,3,6,6,40,nan,0.0004,0.0013,3,3,0.0,0.0,0.0,77.8748
+deichmann,MPC final,niño 4,deichmann,aerobic_high,2,evaluacion,540202,65.7183,0.0,0.0,34.2817,23.8723,72.0519,7.0,35.0,4,2,0,37,0.8649,0.892,1.6019,0,0,0.0,0.0,0.0,119.3004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,65.5795,17.9042,6.1069,16.5163,3.2616,40.3686,31.0,55.0,3,4,3,39,nan,0.0004,0.0005,1,1,0.0,0.0,38.8027,53.2784
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 4,deichmann,aerobic_high,2,evaluacion,540202,65.7183,0.0,0.0,34.2817,23.8723,72.0519,7.0,35.0,4,2,0,37,0.8649,0.9287,1.4637,0,0,0.0,0.0,0.0,119.3004
+deichmann,MPC final,niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.0049,0.0,0.0,26.9951,17.5573,50.5956,2.0,50.0,1,4,2,37,0.5135,0.9516,1.9074,1,1,0.0,0.0,0.0,84.3014
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 5,deichmann,aerobic_high,2,evaluacion,550202,73.0049,0.0,0.0,26.9951,17.5573,50.5956,2.0,50.0,1,4,2,37,0.5135,1.0003,1.8466,1,1,0.0,0.0,0.0,84.3014
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,2,evaluacion,510302,58.9174,1.5961,0.0,39.4865,22.3456,50.9115,22.0,30.0,4,2,2,39,nan,0.0004,0.0006,1,1,0.0,0.0,0.0,77.299
+deichmann,MPC final,HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,77.0298,3.7474,0.0,19.2228,0.8328,33.0549,25.0,50.0,5,4,2,37,0.6486,0.969,1.8251,0,0,0.0,0.0,0.0,94.7562
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",HUPA-0027,deichmann,aerobic_high,2,evaluacion,560202,77.0298,3.7474,0.0,19.2228,0.8328,33.0549,25.0,50.0,5,4,2,37,0.6486,0.9322,1.8606,0,0,0.0,0.0,0.0,94.7562
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,2,evaluacion,520302,74.3928,0.0,0.0,25.6072,4.8577,34.5621,10.0,45.0,3,3,1,38,nan,0.0004,0.0005,1,1,0.0,20.0,0.0,84.795
+deichmann,MPC final,niño 1,deichmann,intervals,2,evaluacion,510302,64.8855,0.0,0.0,35.1145,21.6516,54.1954,20.0,35.0,4,3,1,38,0.5263,0.9198,1.5417,0,0,0.0,0.0,0.0,90.2404
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 1,deichmann,intervals,2,evaluacion,510302,64.8855,0.0,0.0,35.1145,21.6516,54.1954,20.0,35.0,4,3,1,38,0.5263,0.9532,1.6713,0,0,0.0,0.0,0.0,90.2404
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,2,evaluacion,530302,71.2006,0.0,0.0,28.7994,17.9736,52.7956,15.0,0.0,4,0,0,37,nan,0.0005,0.0006,0,0,0.0,0.0,0.0,93.7923
+deichmann,MPC final,niño 2,deichmann,intervals,2,evaluacion,520302,76.5441,0.0,0.0,23.4559,8.1888,38.9783,15.0,65.0,5,5,3,40,0.475,0.9263,3.5394,2,2,0.0,0.0,0.0,81.1172
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 2,deichmann,intervals,2,evaluacion,520302,76.5441,0.0,0.0,23.4559,8.1888,38.9783,15.0,65.0,5,5,3,40,0.475,0.898,3.7774,2,2,0.0,0.0,0.0,81.1172
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,2,evaluacion,540302,67.7307,0.9022,0.0,31.3671,17.2103,59.3159,12.0,35.0,4,2,1,38,nan,0.0004,0.0005,0,0,0.0,20.0,1.5521,66.5353
+deichmann,MPC final,niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,37,0.8919,0.971,1.7944,0,0,0.0,0.0,0.0,101.8276
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 3,deichmann,intervals,2,evaluacion,530302,75.7807,0.0,0.0,24.2193,13.6017,44.7546,19.0,25.0,6,2,0,37,0.8919,0.9981,1.874,0,0,0.0,0.0,0.0,101.8276
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,2,evaluacion,550302,68.0083,4.9965,0.0,26.9951,15.6836,50.6561,5.0,30.0,3,2,2,37,nan,0.0004,0.001,1,1,0.0,0.0,11.0865,67.6272
+deichmann,MPC final,niño 4,deichmann,intervals,2,evaluacion,540302,72.4497,0.0,0.0,27.5503,11.3116,56.1349,12.0,35.0,6,3,1,38,0.8421,0.9197,1.6712,0,0,0.0,0.0,0.0,74.3695
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 4,deichmann,intervals,2,evaluacion,540302,72.4497,0.0,0.0,27.5503,11.3116,56.1349,12.0,35.0,6,3,1,38,0.8421,0.9276,2.0137,0,0,0.0,0.0,0.0,74.3695
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,2,evaluacion,560302,73.4212,5.1353,0.0,21.4434,0.0,37.6506,29.0,45.0,3,3,3,40,nan,0.0004,0.0005,1,1,0.0,0.0,13.082,54.1988
