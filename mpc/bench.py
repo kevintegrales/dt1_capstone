@@ -58,7 +58,8 @@ LOAD = {"rescates": 2.0, "inyecciones": 6.0, "colaciones": 3.0}
 KEYS = ("mundo", "variante", "paciente", "seed")
 FIELDS = ["mundo", "variante", "paciente", "grupo", "sesion", "dia", "semillas", "seed", "tir", "tbr70", "tbr54",
           "tar180", "tar250", "cv", "insulina", "carbs", "inyecciones", "ingestas", "rescates", "decisiones",
-          "certificadas", "seg_mediana", "seg_max", "rescates_noche"]   # rescates_noche: CSV nuevos (fase 3, noche)
+          "certificadas", "seg_mediana", "seg_max", "rescates_noche",
+          "alarmas_noche", "dosis_dormir", "colacion_dormir", "tbr70_noche", "gmin_noche"]   # rescates_noche: CSV nuevos (fase 3, noche)
 TEXT = ("mundo", "variante", "paciente", "grupo", "sesion", "semillas")
 
 
@@ -468,6 +469,18 @@ def _prepare_task(task):
     return subject
 
 
+def _night(out):
+    """La noche (22:30 a 6:00): alarmas que despiertan a la persona, la decisión de la hora de dormir y la glucosa."""
+    night = BEDTIME_TOD - DAY_START_TOD
+    bed = [d for d in out.decisions if d["evento"] == "bedtime"]
+    G = np.asarray(out.G)[int(night):]
+    return {"alarmas_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["t"] > night),
+            "dosis_dormir": float(sum(d["dosis"] or 0.0 for d in bed)),
+            "colacion_dormir": float(sum(d["carbohidratos"] or 0.0 for d in bed)),
+            "tbr70_noche": float(100 * np.mean(G < 70)) if G.size else float("nan"),
+            "gmin_noche": float(G.min()) if G.size else float("nan")}
+
+
 def _day_task(task):
     """Un día de un paciente con una estrategia → una fila de resultados."""
     world_name, world_kw, subject, v, session, day, seeds, seed, calib = task
@@ -486,6 +499,7 @@ def _day_task(task):
             "rescates": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0),
             "rescates_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0
                                   and d["t"] > BEDTIME_TOD - DAY_START_TOD),
+            **_night(out),
             "decisiones": len(out.decisions), "certificadas": float(np.mean(cert)) if cert else float("nan"),
             "seg_mediana": float(np.median(secs)), "seg_max": float(np.max(secs))}
 

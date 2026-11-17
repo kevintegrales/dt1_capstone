@@ -1,0 +1,17 @@
+mundo,variante,paciente,grupo,sesion,dia,semillas,seed,tir,tbr70,tbr54,tar180,tar250,cv,insulina,carbs,inyecciones,ingestas,rescates,decisiones,certificadas,seg_mediana,seg_max,rescates_noche,alarmas_noche,dosis_dormir,colacion_dormir,tbr70_noche,gmin_noche
+deichmann,Calculadora inteligente,niño 1,deichmann,none,0,ajuste,310000,64.8161,0.0,0.0,35.1839,21.5822,49.3534,21.0,15.0,3,1,1,37,nan,0.0004,0.1455,1,1,0.0,0.0,0.0,92.9917
+deichmann,MPC final · última decisión con escudo suelto,niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.6503,3.126,1,1,0.0,0.0,0.0,97.6755
+deichmann,"MPC final · ≤ 0,3 rescates nocturnos esperados",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.7768,3.1215,1,1,0.0,0.0,0.0,97.6755
+deichmann,MPC final,niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.7114,3.2358,1,1,0.0,0.0,0.0,97.6755
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.5789,1.8705,3.0784,1,1,0.0,0.0,0.0,97.6755
+deichmann,Calculadora inteligente,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,36,nan,0.0004,0.0004,0,0,0.0,0.0,0.0,102.8284
+deichmann,MPC final,niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,1.9208,3.0491,1,1,0.0,0.0,0.0,83.8714
+deichmann,"MPC final · escudo suelto y ≤ 0,3 rescates nocturnos",niño 1,deichmann,none,0,ajuste,310000,55.3782,0.0,0.0,44.6218,26.0236,61.0119,23.0,85.0,3,4,2,38,0.6053,1.9351,3.3412,1,1,0.0,0.0,0.0,97.6755
+deichmann,MPC final · última decisión con escudo suelto,niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,1.9365,3.2185,1,1,0.0,0.0,0.0,83.8714
+deichmann,"MPC final · ≤ 0,3 rescates nocturnos esperados",niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,1.9125,3.1623,1,1,0.0,0.0,0.0,83.8714
+deichmann,Calculadora inteligente,niño 3,deichmann,none,0,ajuste,330000,67.245,0.0,0.0,32.755,19.3616,54.7024,13.0,0.0,3,0,0,35,nan,0.0004,0.0008,0,0,0.0,0.0,0.0,115.7868
+deichmann,"MPC final · escudo suelto y ≤ 0,3 rescates nocturnos",niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.8158,1.8532,3.1785,1,1,0.0,0.0,0.0,83.8714
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 2,deichmann,none,0,ajuste,320000,80.3609,0.0,0.0,19.6391,2.5677,32.4819,13.0,50.0,4,4,2,38,0.7895,1.8964,3.3461,1,1,0.0,0.0,0.0,83.8714
+deichmann,MPC final,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,36,0.7778,1.9228,3.5375,0,0,0.0,0.0,0.0,85.7251
+deichmann,MPC final · última decisión con escudo suelto,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,36,0.7778,1.8984,3.7177,0,0,0.0,0.0,0.0,85.7251
+deichmann,Calculadora inteligente,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,35,nan,0.0004,0.0009,0,0,0.0,0.0,0.0,86.3703

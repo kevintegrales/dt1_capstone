@@ -162,6 +162,7 @@ BLOCKS = {
     "rescates": rescue_block,
     "rescate_fijo": fixed_block,
     "noche_mpc": night_mpc_block,
+    "despertares": lambda: [v for v in night_mpc_block() if v.kind == "mpc" or v.name == SMART],
     "topes": cap_block,
     "horizonte": horizon_block,
     "comidas": meal_block,
@@ -176,7 +177,8 @@ TITLES = {
     "sensor_tau20": "Sensor con retardo de 20 min", "sensor_ruido_bajo": "Sensor con menos ruido (× 0,75)",
     "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
     "rescates": "Tipos de rescate", "rescate_fijo": "Rescate de cantidad fija con límite de 6 %",
-    "noche_mpc": "El MPC sabe que la hora de dormir es su última decisión", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
+    "noche_mpc": "El MPC sabe que la hora de dormir es su última decisión",
+    "despertares": "Cuántas veces se despierta la persona, con y sin planificación nocturna", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",
     "candidatas": "Candidatas a versión final",
@@ -195,6 +197,29 @@ def quiet(v):
 
 def experiment(block):
     return f"fase3/{block}"
+
+
+def night_table(table, ref="MPC final"):
+    """Despertares (alarmas después de las 22:30) y cuánto cambia la decisión de la hora de dormir contra ``ref``."""
+    lines = ["Noche (22:30 a 6:00). Despertar: cualquier alarma, termine o no en rescate. «Decisión distinta»: noches en "
+             "que la decisión de la hora de dormir (bolo o colación) difiere de la del MPC final el mismo día.", "",
+             "| Estrategia | Despertares/noche | Noches con algún despertar | Δ despertares vs MPC final [IC 95 %] | "
+             "Rescates nocturnos/noche | Decisión distinta | Bolo al dormir (U) | Colación al dormir (g) | Bajo 70 de noche | "
+             "Glucosa mínima de noche |", "|---|---|---|---|---|---|---|---|---|---|"]
+    base = table.get(ref)
+    for name, rs in table.items():
+        v = list(rs.values())
+        mean = lambda k: sum(r[k] for r in v) / len(v)
+        d = bench.paired(rs, base, "alarmas_noche") if base and name != ref else None
+        diff = "—" if d is None else f"{d[0]:+.2f} [{d[1]:+.2f}; {d[2]:+.2f}]"
+        changed = "—"
+        if base and name != ref and "MPC" in name:
+            keys = [k for k in rs if k in base]
+            changed = f"{100 * sum((abs(rs[k]['dosis_dormir'] - base[k]['dosis_dormir']) > 1e-6) or (abs(rs[k]['colacion_dormir'] - base[k]['colacion_dormir']) > 1e-6) for k in keys) / len(keys):.0f} %"
+        lines.append(f"| {name} | {mean('alarmas_noche'):.2f} | {100 * sum(r['alarmas_noche'] > 0 for r in v) / len(v):.0f} % "
+                     f"| {diff} | {mean('rescates_noche'):.2f} | {changed} | {mean('dosis_dormir'):.2f} | "
+                     f"{mean('colacion_dormir'):.1f} | {mean('tbr70_noche'):.1f} % | {mean('gmin_noche'):.0f} |")
+    return lines + [""]
 
 
 def report(seeds):
@@ -224,6 +249,10 @@ def report(seeds):
                 vals = [r["rescates_noche"] for r in rs]
                 lines.append(f"| {name} | {sum(vals) / len(vals):.2f} | {100 * sum(v > 0 for v in vals) / len(vals):.0f} % |")
             lines.append("")
+        wake = {name: rs for name, rs in table.items() if any(r.get("alarmas_noche") == r.get("alarmas_noche")
+                                                                for r in rs.values())}
+        if wake:
+            lines += night_table(wake)
     path = DOC if seeds == TUNE else DOC.with_name("resultados_fase3_evaluacion.md")
     path.write_text("\n".join(lines), encoding="utf-8")
     print(f"→ {path.relative_to(ROOT)}")
