@@ -80,8 +80,8 @@ Primero se filtra con 20 escenarios y las acciones que sobreviven se certifican 
 | Noche tranquila en las pruebas | Nadie corrige mientras duerme | Casi no cambia el resultado (≤ 0,2 puntos de TIR) |
 
 **Probado y descartado**: comidas habituales anticipadas, imputación de comidas no registradas, alarma de registro
-faltante (detecta 38–45 % de los casos, pero no mejora el control), límite de 6 % (mejora el mundo de prueba pero sube
-la hipoglucemia en UVA/Padova, peor persona 7,4 %) y la planificación nocturna explícita (sección 5).
+faltante (detecta 38–45 % de los casos, pero no mejora el control) y el límite de 6 % (mejora el mundo de prueba pero
+sube la hipoglucemia en UVA/Padova, peor persona 7,4 %). La planificación nocturna explícita está en la sección 5.
 
 ## 4. Resultados
 
@@ -108,13 +108,24 @@ la carga realista (2,6 rescates al día).
 
 ## 5. La noche
 
-Con el MPC final, unos 0,66 rescates al día ocurren después de la hora de dormir (la mitad de los días tiene al menos
-uno); con la calculadora inteligente, 0,74. Se probó que el MPC planifique la noche sabiendo que a las 22:30 toma su
-última decisión: un escudo más permisivo solo en esa decisión, y un tope de 0,3 o 0,1 rescates nocturnos esperados.
-**Ninguna variante cambió nada relevante** (TIR 69,5 % en todas; rescates nocturnos de 0,66 a 0,62 al día, 90 días
-de ajuste). La razón: el MPC ya planificaba hasta las 7:00 suponiendo que nadie corrige, así que la restricción de
-hipoglucemia ya cubría la noche. Los rescates nocturnos que quedan vienen de lo que el gemelo no anticipa (efectos
-ocultos del mundo de prueba), no de una mala planificación. No se adoptó ninguna variante.
+Se probó que el MPC planifique sabiendo que a las 22:30 toma su última decisión: un escudo más permisivo solo en esa
+decisión, y un tope de 0,3 o 0,1 rescates nocturnos esperados. Un «despertar» es cualquier alarma después de las 22:30
+(casi todas terminan en rescate). Mundo de Deichmann, 6 pacientes, 90 noches de ajuste por estrategia:
+
+| Estrategia | Despertares por 100 noches | Noches con algún despertar | Bajo 70 de noche | Decisión al dormir distinta | TIR del día |
+|---|---|---|---|---|---|
+| Calculadora inteligente | 74 | 58 % | 2,8 % | — | 70,8 % |
+| MPC final | 67 | 56 % | 1,0 % | — | 69,5 % |
+| MPC final · ≤ 0,3 rescates nocturnos | 66 | 54 % | 0,8 % | 4 % | 69,5 % |
+| MPC final · ≤ 0,1 rescates nocturnos | 63 | 52 % | 0,8 % | 7 % | 69,5 % |
+
+El tiempo en rango no cambia, pero **las decisiones sí**: con el tope de 0,1, en 7 % de las noches el MPC pone menos
+bolo de corrección al dormir (0,17 → 0,07 U en promedio), y eso baja los despertares (−3 por 100 noches, IC 95 %
+[−8; 0]) y el tiempo bajo 70 nocturno, sin costo en el día. El escudo permisivo no cambió ninguna decisión. El efecto
+es pequeño porque el MPC rara vez corrige a la hora de dormir: el rollout desde las 22:30 ya simulaba la noche sin
+correcciones, así que la restricción de hipoglucemia ya la cubría en casi todas las noches. Los despertares que quedan
+vienen de lo que el gemelo no anticipa (efectos ocultos del mundo de prueba). El tope de 0,1 se está confirmando en
+días de evaluación antes de decidir si entra a la versión final.
 
 ## 6. Salvedades
 

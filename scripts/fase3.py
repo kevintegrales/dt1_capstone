@@ -162,6 +162,8 @@ BLOCKS = {
     "rescates": rescue_block,
     "rescate_fijo": fixed_block,
     "noche_mpc": night_mpc_block,
+    "despertares_eval": lambda: [v for v in night_mpc_block()
+                                 if v.name in (SMART, "MPC final", "MPC final · ≤ 0,1 rescates nocturnos esperados")],
     "despertares": lambda: [v for v in night_mpc_block() if v.kind == "mpc" or v.name == SMART],
     "topes": cap_block,
     "horizonte": horizon_block,
@@ -178,6 +180,7 @@ TITLES = {
     "sensor_ruido_alto": "Sensor con más ruido (× 1,75)", "sensor_peor": "Sensor con retardo de 20 min y ruido × 1,75",
     "rescates": "Tipos de rescate", "rescate_fijo": "Rescate de cantidad fija con límite de 6 %",
     "noche_mpc": "El MPC sabe que la hora de dormir es su última decisión",
+    "despertares_eval": "Confirmación: tope de 0,1 rescates nocturnos esperados",
     "despertares": "Cuántas veces se despierta la persona, con y sin planificación nocturna", "topes": "Tope de rescates al día", "horizonte": "Ventana de futuro del MPC",
     "comidas": "Comidas anticipadas, comidas de siempre",
     "agresividad": "Versiones menos conservadoras del MPC",

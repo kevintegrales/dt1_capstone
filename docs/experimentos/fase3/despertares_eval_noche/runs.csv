@@ -1,0 +1,9 @@
+mundo,variante,paciente,grupo,sesion,dia,semillas,seed,tir,tbr70,tbr54,tar180,tar250,cv,insulina,carbs,inyecciones,ingestas,rescates,decisiones,certificadas,seg_mediana,seg_max,rescates_noche,alarmas_noche,dosis_dormir,colacion_dormir,tbr70_noche,gmin_noche
+deichmann,Calculadora inteligente,niño 1,deichmann,none,0,evaluacion,510000,61.0687,0.0,0.0,38.9313,21.8598,57.6336,31.0,45.0,3,3,2,37,nan,0.0004,0.0007,1,1,0.0,15.0,0.0,82.4081
+deichmann,Calculadora inteligente,niño 2,deichmann,none,0,evaluacion,520000,75.3643,2.7759,0.0,21.8598,4.1638,38.7055,12.0,30.0,3,2,2,36,nan,0.0004,0.0013,0,0,0.0,0.0,0.0,103.8182
+deichmann,MPC final,niño 1,deichmann,none,0,evaluacion,510000,54.5455,0.0,0.0,45.4545,27.9667,66.8217,27.0,85.0,3,4,2,37,0.5405,0.9315,1.6681,1,1,0.0,0.0,0.0,81.7248
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 1,deichmann,none,0,evaluacion,510000,54.5455,0.0,0.0,45.4545,27.9667,66.8217,27.0,85.0,3,4,2,37,0.5405,0.9444,1.5956,1,1,0.0,0.0,0.0,81.7248
+deichmann,MPC final,niño 2,deichmann,none,0,evaluacion,520000,75.9889,2.0819,0.0,21.9292,5.5517,39.9764,14.0,50.0,3,4,2,37,0.6216,0.9239,1.4588,0,0,0.0,0.0,0.0,104.279
+deichmann,Calculadora inteligente,niño 3,deichmann,none,0,evaluacion,530000,75.5725,0.0,0.0,24.4275,8.6745,41.8999,18.0,0.0,3,0,0,36,nan,0.0004,0.0085,0,0,0.0,0.0,0.0,107.2416
+deichmann,"MPC final · ≤ 0,1 rescates nocturnos esperados",niño 2,deichmann,none,0,evaluacion,520000,75.9889,2.0819,0.0,21.9292,5.5517,39.9764,14.0,50.0,3,4,2,37,0.6216,0.9363,1.6819,0,0,0.0,0.0,0.0,104.279
+deichmann,Calculadora inteligente,niño 4,deichmann,none,0,evaluacion,540000,63.4282,0.0,0.0,36.5718,26.0236,55.3221,8.0,30.0,3,2,2,38,nan,0.0004,0.0015,1,1,0.0,0.0,0.0,70.0237
