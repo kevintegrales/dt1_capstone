@@ -44,6 +44,7 @@ Tablas en `resultados_fase3.md` (días de ajuste) y `resultados_fase3_evaluacion
 | Tipos de rescate (10, 15, 20 g, 0,3 g/kg; 1 a 3 lecturas) | Sensibilidad | Qué regla de rescate conviene | Cambiar la cantidad casi no afecta al MPC; con 1 lectura mejora el TIR pero pasa de 2 rescates |
 | Rescate de cantidad fija en la alarma | Mejora | Si quitarle al MPC la elección de la cantidad ayuda | Sí: +2,3 puntos de TIR sin más hipoglucemia (días de evaluación: 69,3 %, bajo 70 1,4 % (2,7), Δ TIR −0,5 [−2,1; +1,2]) |
 | Rescate fijo combinado con límite de 6 % | Mejora | Si las dos mejoras se suman | En el mundo de prueba sí (TIR 70,4 %), pero ver UVA/Padova |
+| El MPC sabe que a la hora de dormir toma su última decisión (escudo más suelto, tope de 0,3 o 0,1 rescates nocturnos esperados) | Realismo | Si planificar la noche explícitamente reduce los rescates que despiertan a la persona | No: TIR igual (69,5 %) y rescates nocturnos de 0,66 a 0,62 al día. El MPC ya planificaba hasta las 7:00 sin correcciones futuras; queda fuera |
 
 ## Alarma de registro faltante (Fase 4)
 
@@ -71,7 +72,8 @@ Tablas en `resultados_fase3.md` (días de ajuste) y `resultados_fase3_evaluacion
 - **Versión final** (`MPC final` en `mpc/presets.py`, igual a `CURRENT_MPC` en `mpc/config.py`): restricción de tiempo
   bajo 70 de 4 % por decisión, alarma con 3 lecturas, a lo más 1,5 rescates esperados al día, rescate fijo de 15 g en la
   alarma, a lo más 6 bolos y 2 colaciones al día, sin revisiones de noche en las pruebas.
-- **Quedan fuera**: comidas anticipadas, imputación de comidas, alarma de registro faltante y el límite de 6 %.
+- **Quedan fuera**: comidas anticipadas, imputación de comidas, alarma de registro faltante, el límite de 6 % y las
+  variantes de planificación nocturna.
 
 ## Salvedades
 
@@ -80,4 +82,5 @@ Tablas en `resultados_fase3.md` (días de ajuste) y `resultados_fase3_evaluacion
 - La cohorte tiene 3 días por paciente, así que el dato del «peor paciente» es ruidoso; son 96 pacientes y no miles
   porque calibrar las calculadoras cuesta unos 13 minutos de cómputo por paciente.
 - Las calculadoras del mundo de prueba se calibraron con días regulares y con el sensor de siempre.
-- Falta probar que el MPC planifique sabiendo que a las 22:30 toma su última decisión del día.
+- Cerca de 0,65 rescates al día ocurren de noche con el MPC y con la calculadora inteligente (la mitad de los días
+  tiene alguno); la planificación nocturna no los redujo.

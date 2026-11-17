@@ -216,7 +216,8 @@ def report(seeds):
         title = TITLES[block] + (" · noche tranquila" if suffix else "")
         lines += [f"## {title}", "", f"{n} días por estrategia.", ""]
         lines += bench.markdown_table(table, calculators)[0] + [""]
-        night = {name: rs for name, rs in table.items() if any(r["rescates_noche"] == r["rescates_noche"] for r in rs)}
+        night = {name: list(rs.values()) for name, rs in table.items()
+                 if any(r.get("rescates_noche") == r.get("rescates_noche") for r in rs.values())}
         if night:   # rescates después de la hora de dormir: despiertan a la persona
             lines += ["| Estrategia | Rescates nocturnos/día | Días con algún rescate nocturno |", "|---|---|---|"]
             for name, rs in night.items():
