@@ -124,8 +124,11 @@ bolo de corrección al dormir (0,17 → 0,07 U en promedio), y eso baja los desp
 [−8; 0]) y el tiempo bajo 70 nocturno, sin costo en el día. El escudo permisivo no cambió ninguna decisión. El efecto
 es pequeño porque el MPC rara vez corrige a la hora de dormir: el rollout desde las 22:30 ya simulaba la noche sin
 correcciones, así que la restricción de hipoglucemia ya la cubría en casi todas las noches. Los despertares que quedan
-vienen de lo que el gemelo no anticipa (efectos ocultos del mundo de prueba). El tope de 0,1 se está confirmando en
-días de evaluación antes de decidir si entra a la versión final.
+vienen de lo que el gemelo no anticipa (efectos ocultos del mundo de prueba). En días de evaluación (180 noches por estrategia) se
+confirma la dirección, pero el efecto es aún menor: la decisión cambia en 5 % de las noches, los despertares bajan de
+61 a 59 por 100 noches [−5; 0] y el tiempo bajo 70 nocturno queda igual (0,7 %). El tope de 0,1 no cuesta nada y queda
+como punto de partida del trabajo de la noche; los números de «MPC final» de este informe son sin él. Con la mitad de
+las noches con algún despertar (la calculadora inteligente también, 49 %), la noche es el principal pendiente.
 
 ## 6. Salvedades
 
