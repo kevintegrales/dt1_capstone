@@ -21,6 +21,26 @@ Todo lo que se mide aquí es **simulado**. Ningún resultado de este plan es una
 
 ---
 
+## Metodología: validación en Deichmann, prueba en UVA/Padova y mGIPsim
+
+El **MPC siempre planifica con el mismo gemelo**: el modelo de Deichmann ajustado al historial de cada persona. Lo
+que cambia es la **persona simulada**, la que «tiene» el sensor y vive el día:
+
+| Etapa | Persona simulada | Semillas y personas | Para qué |
+|---|---|---|---|
+| **Validación** | Deichmann con efectos ocultos (glucagón, sensibilidad que cambia en el día, absorción con ejercicio) | días de **ajuste** | elegir o afinar cualquier cosa: parámetros de la noche, umbrales, topes |
+| **Prueba** | **mGIPsim** (con ejercicio) y **UVA/Padova** (solo días sin ejercicio) | días de **evaluación** y **personas nunca usadas antes** | medir el resultado final; aquí no se elige nada |
+| Prueba dentro del mismo modelo | Deichmann con efectos ocultos | días de evaluación, pacientes nuevos de la cohorte | se reporta, pero es optimista: es la misma familia de modelos que el gemelo |
+
+Dos salvedades a declarar en los resultados:
+- **UVA/Padova ya influyó en una decisión**: en la Fase 5 se descartó el límite de 6 % por lo que pasó con las 15
+  personas originales. Por eso la prueba usa **personas sorteadas nuevas** (k ≥ 30) y las originales solo se reportan
+  aparte.
+- **mGIPsim influyó en el anclaje**: se diseñó mirando 4 personas originales (0, 2, 6 y 11). Por eso la prueba usa
+  **personas sorteadas nuevas** (k ≥ 20).
+
+---
+
 ## 0. Qué queremos responder y reglas para todas las sesiones
 
 Repetimos con **muchos más pacientes** las pruebas que hicimos con 6 a 96 pacientes, en tres simuladores:
@@ -140,9 +160,9 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte, 2 días cada uno, con
 >    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight`, colación reservada sí o no y umbral nocturno
 >    75, 70 y 65.
->    Criterio, en orden: bajo 70 del día ≤ 4 %, noches con algún despertar lo más bajo posible, y TIR. Repite con
->    10 personas de mGIPsim para verificar que la elección se sostiene. Escribe la elección y la tabla en la
->    bitácora y congélala como preset **`MPC noche`**.
+>    Criterio, en orden: bajo 70 del día ≤ 4 %, bajo 54 nocturno ≤ 1 %, noches con algún despertar ≤ 10 % (o lo
+>    más bajo posible) y TIR. **Solo en Deichmann**: es la validación. No mires mGIPsim ni UVA/Padova para elegir.
+>    Escribe la elección y la tabla en la bitácora y congélala como preset **`MPC noche`**.
 > 3. Verifica el anclaje en mGIPsim con días de ajuste: personas 0, 2, 6 y 11 (las del diagnóstico de
 >    `docs/compatibilidad_mpc_mgipsim.md`), T1 y T2. Criterio: con `MPC final anclado`, bajo 70 promedio ≤ 4 %. Si no
 >    se cumple, detente y pregunta. Revisa también que las personas sorteadas de UVA/Padova tengan glucosa basal entre
@@ -151,9 +171,9 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > 4. Agrega a `battery()` en `pruebas_finales/correr.py`:
 >    - en T1, las calculadoras de reglas y la habitual **sin alarmas de noche** como comparador principal;
 >    - **T11** (prioridad A): `MPC noche` y «calculadora + colación al dormir»;
->    - **T12** (prioridad C): personalización. Las variantes de 2.3, de a una, sobre `MPC noche` y sobre la
->      calculadora inteligente, **solo en los primeros 50 pacientes de cada tramo**: usa un `--hasta` interno o una
->      lista de sujetos.
+>    - **T12** (prioridad B): sensibilidad de los parámetros elegidos. Las variantes de 2.3, de a una, sobre
+>      `MPC noche` y sobre la calculadora inteligente, **solo en las primeras 20 personas de cada tramo**. Ya está
+>      el mecanismo: las pruebas en `SMALL_TESTS` de `correr.py` usan `SMALL_N = 20` personas.
 > 5. Corre el **piloto** (paso 3) y fija N. Actualiza la tabla de la sección 5 con los tramos exactos.
 > 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA: N = …» y avisa a Kevin para
 >    que se lancen S1 a S6.
@@ -221,6 +241,12 @@ mundo.
 ## 4. La batería de pruebas
 
 Las prioridades deciden el orden y qué se recorta si falta tiempo: A es imprescindible, B importante y C deseable.
+
+**Dos tipos de prueba.** Las de **desempeño y robustez** (T1 a T6, T8 a T11) corren en todas las personas del tramo,
+con los parámetros que elegimos en las pruebas anteriores y en la validación de S0. Las de **sensibilidad** (T7 y T12)
+prueban los *otros* valores de esos parámetros solo en **20 personas por tramo** (40 por mundo). Sirven para mostrar
+que los valores elegidos son los mejores según las simulaciones, o cuánto cuesta cambiarlos. Con 40 personas los
+intervalos son anchos: se reportan como sensibilidad, no como prueba definitiva.
 `python pruebas_finales/correr.py --listar --mundo <mundo>` muestra las estrategias exactas. En los mundos `uva` y
 `mgipsim`, el MPC y la calculadora inteligente de referencia van **anclados** a la terapia titulada.
 
@@ -233,11 +259,11 @@ Las prioridades deciden el orden y qué se recorta si falta tiempo: A es impresc
 | T11 | **Noche, versión nueva**: `MPC noche` contra calculadoras que no despiertan (S0 la agrega) | Realismo | los 3 | A |
 | T5 | **Qué anunciar**: solo hora y tipo | Realismo | cohorte, mgipsim | B |
 | T6 | **Desvíos**: la sesión no ocurre o se atrasa | Robustez | cohorte, mgipsim | B |
-| T7 | **Límite de 6 %** por decisión | Sensibilidad | los 3 | B |
+| T7 | **Límite por decisión de 6 % y 8 %** (el elegido es 4 %) | Sensibilidad | los 3, solo 20 personas por tramo | B |
 | T8 | **Comidas corridas u omitidas** | Robustez | cohorte, uva | B |
 | T9 | **Sensor peor**: más retardo y ruido | Robustez | cohorte | C |
 | T10 | **Calculadoras sin alarmas de noche** | Comparador | los 3 | C (S0 la sube a A dentro de T1) |
-| T12 | **Personalización**: rescates, colaciones, comidas, hora de dormir (S0 la agrega) | Sensibilidad | los 3, primeros 50 pacientes por tramo | C |
+| T12 | **Personalización**: rescates, colaciones, comidas, hora de dormir (S0 la agrega) | Sensibilidad | los 3, solo 20 personas por tramo | B |
 
 **Días**: cohorte, 5 días por paciente con el tipo que le toca según su perfil; UVA/Padova, 3 días sin ejercicio;
 mGIPsim, 1 día por cada uno de los 5 tipos. T4 a T6 usan solo días con ejercicio.
@@ -248,16 +274,18 @@ mGIPsim, 1 día por cada uno de los 5 tipos. T4 a T6 usan solo días con ejercic
 
 Cuando S0 escriba «S0 TERMINADA» en la bitácora, cada persona abre sus sesiones en
 [claude.ai/code](https://claude.ai/code), con el repositorio `kevintegrales/dt1_capstone`, y pega el mensaje
-correspondiente. **Tramos** (S0 los ajusta según el piloto; por defecto N = 200 por mundo):
+correspondiente. **Tramos** (S0 los ajusta según el piloto; por defecto 200 personas por mundo). Empiezan después de
+las personas ya usadas: en la cohorte, después de las 96 de la Fase 6; en UVA/Padova y mGIPsim, después de las
+originales. Las 30 originales de UVA/Padova y las 20 de mGIPsim se pueden correr aparte, solo como referencia:
 
 | Sesión | Quién | Mundo | Desde | Hasta | Rama de resultados |
 |---|---|---|---|---|---|
-| S1 | Kevin | cohorte | 0 | 100 | `pruebas-finales/cohorte-0-100` |
-| S2 | Kevin | uva | 0 | 100 | `pruebas-finales/uva-0-100` |
-| S3 | Kevin | mgipsim | 0 | 100 | `pruebas-finales/mgipsim-0-100` |
-| S4 | **Vicente** | cohorte | 100 | 200 | `pruebas-finales/cohorte-100-200` |
-| S5 | **Vicente** | uva | 100 | 200 | `pruebas-finales/uva-100-200` |
-| S6 | **Vicente** | mgipsim | 100 | 200 | `pruebas-finales/mgipsim-100-200` |
+| S1 | Kevin | cohorte | 100 | 200 | `pruebas-finales/cohorte-100-200` |
+| S2 | Kevin | uva | 30 | 130 | `pruebas-finales/uva-30-130` |
+| S3 | Kevin | mgipsim | 20 | 120 | `pruebas-finales/mgipsim-20-120` |
+| S4 | **Vicente** | cohorte | 200 | 300 | `pruebas-finales/cohorte-200-300` |
+| S5 | **Vicente** | uva | 130 | 230 | `pruebas-finales/uva-130-230` |
+| S6 | **Vicente** | mgipsim | 120 | 220 | `pruebas-finales/mgipsim-120-220` |
 
 **Mensaje para pegar** (cambiando `<mundo>`, `<desde>` y `<hasta>` por los de la tabla):
 

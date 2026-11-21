@@ -29,6 +29,8 @@ from mpc import bench  # noqa: E402
 from mpc.bench import EVAL, TUNE, variant  # noqa: E402
 
 EXTERNAL = ("uva", "mgipsim")
+SMALL_TESTS = ("T7", "T12")          # sensibilidad de parámetros ya elegidos: solo en pocas personas
+SMALL_N = 20
 EXERCISE_WORLDS = ("cohorte", "mgipsim")
 EXERCISE_DAYS = ("aerobic_low", "aerobic_high", "intervals", "strength")
 ANCHOR = (0.8, 1.25)                 # paso 2: ICR y CF dentro de × [0,8; 1,25] de la terapia titulada
@@ -86,7 +88,9 @@ def battery(world):
             t6.append(main_mpc(world, f"MPC final · sesión {label}", "MPC final", world={"deviation": dev}))
             t6.append(calc(world, suffix=f" · sesión {label}", deviation=dev))
         tests.append(("T6", "B", True, t6))
-    tests.append(("T7", "B", False, [main_mpc(world, f"MPC final · TBR ≤ 6 %", "MPC final", cfg={"tbr70_max": 0.06})]))
+    # T7 · sensibilidad del límite por decisión: solo en las primeras SMALL personas del tramo (como T12)
+    tests.append(("T7", "B", False, [main_mpc(world, f"MPC final · TBR ≤ {x} %", "MPC final", cfg={"tbr70_max": x / 100})
+                                     for x in (6, 8)]))
     if world != "mgipsim":
         tests.append(("T8", "B", False, [main_mpc(world, f"MPC final · comidas irregulares", "MPC final", world=IRREGULAR),
                                          calc(world, suffix=" · comidas irregulares", **IRREGULAR)]))
@@ -147,14 +151,18 @@ def main():
     print(f"{experiment}: {len(subjects)} pacientes, {n_days} días, prioridades {args.prioridades}", flush=True)
     for prio in args.prioridades:
         for exercise_only in (False, True):
-            variants = [v for tid, p, ex, vs in tests if p == prio and ex == exercise_only for v in vs]
-            if not variants:
-                continue
-            print(f"== prioridad {prio}{' · días con ejercicio' if exercise_only else ''}: {len(variants)} "
-                  f"estrategias", flush=True)
-            bench.run_experiment(experiment, args.mundo, variants, n_days, seeds=args.semillas, subjects=subjects,
-                                 sessions=EXERCISE_DAYS if exercise_only else None, processes=args.procesos,
-                                 world_kw=kw, log=lambda m: print(m, flush=True))
+            for small in (False, True):
+                variants = [v for tid, p, ex, vs in tests if p == prio and ex == exercise_only
+                            and (tid in SMALL_TESTS) == small for v in vs]
+                if not variants:
+                    continue
+                subj = subjects[:SMALL_N] if small else subjects
+                print(f"== prioridad {prio}{' · días con ejercicio' if exercise_only else ''}"
+                      f"{f' · sensibilidad en {len(subj)} personas' if small else ''}: {len(variants)} estrategias",
+                      flush=True)
+                bench.run_experiment(experiment, args.mundo, variants, n_days, seeds=args.semillas, subjects=subj,
+                                     sessions=EXERCISE_DAYS if exercise_only else None, processes=args.procesos,
+                                     world_kw=kw, log=lambda m: print(m, flush=True))
     print(f"FIN en {(time.time() - t0) / 3600:.2f} h", flush=True)
 
 
