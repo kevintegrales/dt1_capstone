@@ -18,7 +18,9 @@ Reglas (explicadas en docs/simulador_explicado.md, sección «Datos de la plataf
 * **Ejercicio** desde la FC cada 5 min de cada actividad (Fase 5); sin actividades, AC = 0.
 * **Día válido** con un criterio que respeta el intervalo real del sensor (5 o 15 min): la
   regla de la plataforma mide cobertura sobre celdas de 5 min y con un sensor de 15 min
-  nunca llega al 70 %.
+  nunca llega al 70 %. El intervalo se infiere **día por día**, porque un paciente puede
+  cambiar de sensor, y la cobertura es la fracción de casillas de ese intervalo con al menos
+  una lectura (así las lecturas extra no la llevan sobre 100 %).
 """
 
 import pickle
@@ -44,9 +46,10 @@ ASSUMED_HR_REST = 60.0  # lpm, si no hay perfil de FC (decisión D4)
 class DayRules:
     """Criterio de día válido (adaptado al intervalo del sensor) y reglas de la basal."""
 
-    min_coverage: float = 0.7          # lecturas medidas / esperadas según el intervalo del sensor
+    min_coverage: float = 0.7          # casillas del intervalo del sensor con al menos una lectura
     max_gap_min: float = 180.0         # mayor hueco permitido sin lecturas (incluye los bordes del día)
-    sensor_interval_min: float | None = None  # si no se da, el más frecuente en todo el rango pedido
+    sensor_interval_min: float | None = None  # fijo para todos los días; si no se da, se infiere cada día
+    min_interval_share: float = 0.25   # fracción de separaciones que debe tener un intervalo para ser el del día
     min_meals: int = 2
     min_boluses: int = 2
     basal_lookback_days: int = 14      # días hacia atrás para estimar la basal
@@ -99,8 +102,9 @@ def _utc(series):
 def sensor_interval_min(times_utc):
     """Intervalo del sensor: la separación más frecuente entre lecturas medidas (5 o 15 min…).
 
-    Se usa la moda y no la mediana para que las lecturas perdidas no lo inflen; conviene
-    calcularlo sobre muchos días (lo hace :func:`build_days` con todo el rango pedido).
+    Se usa la moda y no la mediana para que las lecturas perdidas no lo inflen. :func:`build_days`
+    la calcula sobre todo el rango pedido y la usa como respaldo para los días con pocas
+    lecturas (el intervalo de cada día lo da :func:`day_sensor_interval`).
     """
     t = pd.DatetimeIndex(times_utc).sort_values()
     if len(t) < 2:
@@ -111,6 +115,36 @@ def sensor_interval_min(times_utc):
         return 5.0
     values, counts = np.unique(diffs, return_counts=True)
     return float(values[np.argmax(counts)])
+
+
+SENSOR_INTERVALS = (1.0, 5.0, 15.0)  # intervalos con que informan los CGM [min]
+
+
+def day_sensor_interval(cgm_t, fallback, min_share=0.25, min_diffs=12):
+    """Intervalo del sensor en un día: el **mayor** intervalo estándar presente en al menos ``min_share`` de las separaciones.
+
+    El mayor y no el más frecuente porque el FreeStyle Libre guarda una lectura cada 15 min y,
+    mientras el teléfono está cerca, agrega tramos cada 5 min (o cada minuto). Un día con la
+    serie de 15 min completa y algunas horas cada 5 min debe medirse contra la de 15 min; uno
+    que mide cada 5 min casi todo el día, contra la de 5. Solo se aceptan intervalos estándar
+    (1, 5 o 15 min): si faltan lecturas sueltas, las separaciones de 10 o 30 min no lo cambian.
+    Con pocas lecturas, o si ningún intervalo estándar llega a ``min_share``, se usa ``fallback``.
+    """
+    t = np.unique(np.asarray(cgm_t, dtype=float))
+    diffs = np.diff(t)
+    diffs = diffs[(diffs > 0) & (diffs <= 60)]
+    if diffs.size < min_diffs:
+        return float(fallback)
+    present = [s for s in SENSOR_INTERVALS if np.mean(np.abs(diffs - s) <= max(0.5, 0.1 * s)) >= min_share]
+    return float(max(present)) if present else float(fallback)
+
+
+def slot_coverage(cgm_t, n_minutes, interval):
+    """Fracción de casillas de ``interval`` minutos del día con al menos una lectura (entre 0 y 1)."""
+    t = np.asarray(cgm_t, dtype=float)
+    t = t[(t >= 0) & (t < n_minutes)]
+    expected = int(np.ceil(n_minutes / interval))
+    return len(np.unique(np.floor(t / interval))) / expected if expected else 0.0
 
 
 def daily_basal_estimate(basal, day_start_local, lookback_days, zone):
@@ -157,7 +191,8 @@ def build_days(source, codigo, desde, hasta, rules=DayRules(), hr_profile=None, 
     glu = source.glucose(codigo, d0, d1)
     glu = glu[glu["observado"].astype(bool) & glu["glucosa_mg_dl"].notna()].copy()
     glu["t"] = _utc(glu["hora_utc"])
-    interval = rules.sensor_interval_min or (sensor_interval_min(glu["t"]) if len(glu) else 5.0)
+    # Intervalo de todo el rango: respaldo para los días con pocas lecturas
+    range_interval = rules.sensor_interval_min or (sensor_interval_min(glu["t"]) if len(glu) else 5.0)
 
     tr = source.treatments(codigo, d0 - timedelta(days=rules.basal_lookback_days), d1)
     tr = tr.copy()
@@ -224,8 +259,8 @@ def build_days(source, codigo, desde, hasta, rules=DayRules(), hr_profile=None, 
             sessions.append((a, b, kind))
 
         reasons = []
-        expected = n_minutes / interval
-        coverage = len(cgm) / expected if expected else 0.0
+        interval = rules.sensor_interval_min or day_sensor_interval(cgm_t, range_interval, rules.min_interval_share)
+        coverage = slot_coverage(cgm_t, n_minutes, interval)
         edges = np.r_[0, np.sort(cgm_t), n_minutes] if len(cgm_t) else np.array([0, n_minutes])
         max_gap = float(np.max(np.diff(edges)))
         if coverage < rules.min_coverage:

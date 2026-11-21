@@ -21,6 +21,7 @@
 - [`informe_mpc_final.md`](informe_mpc_final.md) ([PDF](informe_mpc_final.pdf)): el MPC hoy, resultados unificados (M33); tablas en [`resultados_mpc_final.md`](resultados_mpc_final.md).
 - [`informe_uva_gemelo.md`](informe_uva_gemelo.md) ([PDF](informe_uva_gemelo.pdf)): el gemelo y el MPC frente a personas UVA/Padova (M31); tablas completas en [`resultados_uva_gemelo.md`](resultados_uva_gemelo.md).
 - [`resultados_experimentos_mpc.md`](resultados_experimentos_mpc.md): gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`).
+- [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md): pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente (`mpc/tuning.py`), para las configuraciones A, C3, P7 y D11. Incluye figuras con las lecturas del CGM de P001.
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 - [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) ([PDF](plan_mejoras_mpc.pdf)): mejoras propuestas para ganarle a las calculadoras con una carga parecida (inyecciones y carbohidratos), cada una con su experimento y una estimación del resultado.
 

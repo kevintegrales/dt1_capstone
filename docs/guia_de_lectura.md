@@ -103,13 +103,15 @@ Cómo se ajusta el modelo a una persona y qué tan bien predice con datos reales
 | 1 | `simulador_explicado.md`, secc. 8 (Fase 6), Hallazgos 1 a 3 | Ajustar $p_1$, $p_3$ y $G_b$ con días de CGM; por qué 3 días juntos | `t1dsim/fit.py`, `t1dsim/validation.py` |
 | 2 | `simulador_explicado.md`, **Hallazgo 4 (D11)** | Por qué la predicción del día siguiente fallaba y cómo se corrigió | `t1dsim/fit.py` (`fit_days`), `t1dsim/baselines.py` |
 | 3 | [`resultados_plataforma.md`](resultados_plataforma.md) y [`..._ventana2.md`](resultados_plataforma_ventana2.md) | Los números con HUPA-0027 (generados) | `scripts/platform_validation.py` |
-| 4 | — | Cómo llegan los datos de la plataforma | `t1dsim/data/schema.py` (`DayData`), `t1dsim/data/platform.py` |
+| 4 | `simulador_explicado.md`, **Hallazgo 5 (P001)** | Un segundo paciente real: por qué un día no alcanza y por qué conviene una $p_3$ de 7 días para dosificar | `t1dsim/fit.py` (`fit_days`) |
+| 5 | — | Cómo llegan los datos de la plataforma (días locales, intervalo del sensor por día, día válido) | `t1dsim/data/schema.py` (`DayData`), `t1dsim/data/platform.py` |
 
 Pruebas: `test_phase6_fit.py`, `test_baselines.py`, `test_platform_adapter.py` (con un servidor falso).
 
 > **Datos y credenciales.** `scripts/platform_validation.py` necesita credenciales que se pasan **solo por variables
 > de entorno** (README). Los datos descargados quedan en `datos_locales/`, que git ignora. En el repositorio hay solo
-> resultados agregados. Los datos de participantes no se usan hasta que estén anonimizados.
+> resultados agregados, salvo las figuras de [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md), que el
+> equipo decidió incluir.
 
 ---
 
@@ -127,7 +129,7 @@ Conviene leer el código en el mismo orden en que el MPC toma una decisión:
 | 3 | `mpc/record.py` | Lo que el asesor sabe de la persona (IOB, comidas, CGM) | 2 |
 | 4 | `mpc/shield.py` | Reglas duras que descartan acciones | 3 |
 | 5 | `mpc/calculator.py`, `mpc/calibration.py` | La calculadora de bolo (línea base y política base) | 4 |
-| 6 | `mpc/estimation.py`, `mpc/forecast.py` | El filtro de Kalman (UKF) | 5 |
+| 6 | `mpc/estimation.py`, `mpc/forecast.py`, `mpc/tuning.py` | El filtro de Kalman (UKF) y su ajuste a cada paciente | 5 |
 | 7 | `mpc/scenarios.py` | Qué puede salir distinto (escenarios) | 6 |
 | 8 | `mpc/rollout.py` | Simular cada acción en cada escenario | 7 |
 | 9 | `mpc/controller.py` | Elegir y certificar (Clopper–Pearson o tiempo bajo 70) y explicar | 8 |
@@ -135,7 +137,7 @@ Conviene leer el código en el mismo orden en que el MPC toma una decisión:
 
 Para ver una decisión: `python scripts/mpc_decision_figure.py` (genera `figuras/mpc_decision.png`).
 
-Pruebas: `test_mpc_core.py` (acciones, calculadora, escudo, rollout), `test_mpc_estimation.py` (UKF),
+Pruebas: `test_mpc_core.py` (acciones, calculadora, escudo, rollout), `test_mpc_estimation.py` (UKF), `test_mpc_tuning.py` (ajuste del UKF),
 `test_mpc_controller.py` (decisiones y un día completo).
 
 ---

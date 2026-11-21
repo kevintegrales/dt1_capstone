@@ -134,6 +134,27 @@ def test_validity_respects_the_sensor_interval():
     assert sensor_interval_min(t) == 5.0
 
 
+def test_sensor_interval_is_inferred_day_by_day():
+    """Cambio de sensor de 15 a 5 min, días mixtos del Libre (15 min + tramos de 5) y lecturas perdidas."""
+    days_tr = [(2021, 12, d) for d in range(1, 6)]
+    treatments = sum((typical_treatments(d) for d in days_tr), [])
+    glucose = (grid(local(2021, 12, 1), local(2021, 12, 3), step_obs=15)       # días 1 y 2: cada 15 min
+               + grid(local(2021, 12, 3), local(2021, 12, 4), step_obs=5))     # día 3: cada 5 min
+    mixed = grid(local(2021, 12, 4), local(2021, 12, 5), step_obs=15)         # día 4: 15 min + 8 h cada 5 min
+    mixed = [(t, v, o or local(2021, 12, 4, 8) <= pd.Timestamp(t) < local(2021, 12, 4, 16), i) for t, v, o, i in mixed]
+    every5 = grid(local(2021, 12, 5), local(2021, 12, 6), step_obs=5)           # día 5: cada 5 min, falta el 40 %
+    lossy = [(t, v, o and k % 5 not in (1, 3), i) for k, (t, v, o, i) in enumerate(every5)]
+    days = build_days(PlatformSource(FakeClient(glucose + mixed + lossy, treatments)), "FAKE-1", "2021-12-01", "2021-12-05")
+    assert [d.info["intervalo_sensor_min"] for d in days] == [15.0, 15.0, 5.0, 15.0, 5.0]
+    assert [round(d.info["cobertura"], 2) for d in days[:4]] == [1.0, 1.0, 1.0, 1.0]  # nunca sobre 100 %
+    assert all(d.valid for d in days[:4])
+    assert not days[4].valid and days[4].info["cobertura"] == pytest.approx(0.6, abs=0.01) and "cobertura" in days[4].info["motivo"]
+    # Con un intervalo fijo se usa ese para todos los días: el día 3 queda con cobertura 100 % a 15 min
+    fixed = build_days(PlatformSource(FakeClient(glucose + mixed + lossy, treatments)), "FAKE-1", "2021-12-01",
+                       "2021-12-05", DayRules(sensor_interval_min=15.0))
+    assert all(d.info["intervalo_sensor_min"] == 15.0 for d in fixed) and fixed[4].valid
+
+
 def test_exercise_from_heart_rate_every_5_min():
     glucose = grid(local(2021, 12, 1), local(2021, 12, 2))
     start = local(2021, 12, 1, 17, 0)

@@ -55,6 +55,7 @@ Cuando dos fuentes no coinciden, se sigue este orden:
 
 - Ningún dato de participantes (Paciente 1 ni pacientes reclutados) se sube al repositorio.
 - Los datos del Paciente 1 no se procesan con IA hasta anonimizarlos formalmente. El código se prueba con datos sintéticos y públicos. El equipo lo corre sobre los datos del Paciente 1 en su servidor.
+- **Actualización (noviembre de 2026).** La plataforma autorizó para uso con IA a P001, un paciente real, el 31-10-2026; el filtro lo aplica la base de datos del servidor MCP. Sus datos se leen con el adaptador y quedan solo en `datos_locales/` (ignorada por git). Por decisión del equipo, `docs/pronostico_P001_octubre2026.md` incluye figuras con su CGM, comidas y bolos del 8 al 10 de octubre de 2026; el resto de lo que llega al repositorio son resultados agregados.
 - Datos públicos que sí se pueden usar: los del repositorio de Deichmann (estudios de validación digitalizados y datos de 5 niños, licencia CC BY-NC 4.0, uso académico con atribución) y HUPA-UCM (CC BY 4.0, autorizado para uso con IA).
 
 ---
