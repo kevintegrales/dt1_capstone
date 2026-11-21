@@ -1,7 +1,7 @@
 # Pruebas finales del MPC: plan paso a paso
 
 Rama de trabajo: **`pruebas-finales`**. Las pruebas corren en **sesiones de Claude Code en la nube**, de 4 núcleos
-cada una, con un plazo de **48 horas de cómputo**. Hay 7 sesiones en total:
+cada una, con un plazo de **48 horas de cómputo**. Hay 8 sesiones en total:
 
 | Sesión | Quién la lanza | Qué hace | Cuándo |
 |---|---|---|---|
@@ -12,6 +12,7 @@ cada una, con un plazo de **48 horas de cómputo**. Hay 7 sesiones en total:
 | **S4 · cohorte, tramo 2** | **Vicente** | cohorte de Deichmann, pacientes N/2 a N | ídem |
 | **S5 · UVA/Padova, tramo 2** | **Vicente** | UVA/Padova, personas N/2 a N | ídem |
 | **S6 · mGIPsim, tramo 2** | **Vicente** | mGIPsim, personas N/2 a N | ídem |
+| **SR · replay con datos reales** | Kevin | Sección R1: los tres modelos contra datos de la plataforma dm1lab.cl | en paralelo con S1 a S6; necesita las credenciales en el ambiente |
 
 **Vicente: tu parte son las sesiones S4, S5 y S6.** En la sección 5 está el mensaje exacto para pegar al abrir cada
 una. No necesitas hacer nada más: cada sesión vigila su corrida, la relanza si se cae y sube sus resultados a su
@@ -208,6 +209,70 @@ Relación con `docs/tareas_pendientes.md`. Al terminar, márcalas allí con el d
 
 ---
 
+## R. Fases de replay: ¿qué tan parecido a la realidad es cada mundo?
+
+Las pruebas comparan estrategias **dentro** de cada mundo simulado. Falta medir cuánto se parece cada mundo a
+personas reales, para saber cuánto pesa cada resultado. Son dos fases, con preguntas distintas.
+
+### R1 · Replay con datos reales de la plataforma dm1lab.cl (validez externa de los tres modelos)
+
+**Pregunta**: ¿cuál de los tres modelos (Deichmann, UVA/Padova, mGIPsim) reproduce mejor la glucosa de personas
+reales con lo que ellas registraron (comidas, insulina, ejercicio)?
+
+**Por qué sirve**: si, por ejemplo, mGIPsim se parece más a las personas reales que UVA/Padova, sus resultados de
+prueba pesan más en las conclusiones. Y si ninguno se parece en algo (la respuesta al ejercicio, por ejemplo), es
+una limitación que hay que declarar.
+
+**Cómo**:
+- Personas de la plataforma con suficientes días válidos: las 10 de HUPA-UCM de `docs/experimentos/hupa_ucm/` y P001,
+  que trae ejercicio con frecuencia cardíaca.
+- Para cada modelo, ajustar a cada persona unos pocos parámetros con 14 días y predecir los días siguientes:
+  - Deichmann: ya existe (`scripts/hupa_pronostico.py`, `scripts/platform_validation.py`).
+  - UVA/Padova y mGIPsim: ajustar **pocos** parámetros, una escala de sensibilidad a la insulina, la absorción de las
+    comidas y la glucosa basal, partiendo de la persona virtual más parecida por peso y dosis diaria. Usar el mismo
+    optimizador de `t1dsim/fit.py`.
+- Métricas: replay del día completo y pronóstico a 30, 60, 120 y 240 min contra la persistencia, y aparte en las
+  4 h después de cada sesión de ejercicio (P001).
+- **Alternativa barata si el ajuste de UVA/Padova o mGIPsim no converge**: comparar distribuciones, sin ajustar
+  persona a persona. Por ejemplo, TIR, bajo 70, variabilidad (CV), subida tras una comida de ~50 g y bajada tras el
+  ejercicio, entre las personas reales y las cohortes simuladas.
+
+**Privacidad y credenciales**:
+- P001 es un participante: a git solo van resultados agregados, nunca sus series.
+- La sesión necesita las credenciales de la plataforma como **variables de entorno del ambiente en la nube**
+  (`DM1LAB_MCP_TOKEN`, `DM1LAB_CF_ID`, `DM1LAB_CF_SECRET`, o `DM1LAB_MCP_CONFIG` con la ruta a un archivo). Las agrega
+  Kevin en la configuración del ambiente (menú del ambiente en la barra de la sesión → Editar). Nunca se pegan en el
+  chat ni se suben al repositorio.
+
+### R2 · Replay del gemelo de Deichmann sobre UVA/Padova y mGIPsim (diagnóstico)
+
+**Pregunta**: ¿qué tan bien logra el gemelo imitar a una persona de otro modelo, con solo su historial?
+
+**¿Sirve metodológicamente?** **Sí, pero como diagnóstico, no como validación.** No dice nada sobre personas reales.
+Lo que permite es **explicar** los resultados de prueba: si el MPC falla en una persona, ¿es porque el gemelo quedó
+mal ajustado? Ya se hizo en parte: `docs/replay_perfiles_mgipsim.md` encontró que el gemelo le gana a la persistencia
+solo por 5–15 % en mGIPsim, contra 30–45 % en Deichmann.
+
+**Cómo, casi sin costo extra**: cada persona de prueba de UVA/Padova y mGIPsim ya ajusta su gemelo en la
+preparación. Basta con **guardar, por persona**:
+- el error del ajuste (RMSD);
+- el pronóstico a 2 h contra la persistencia, en 3 días del historial no usados en el ajuste;
+- la respuesta del gemelo a 1 U contra la de la persona.
+
+Después, en el análisis, se cruza la **calidad del gemelo** con la **ganancia del MPC** sobre la calculadora.
+Si la ganancia cae cuando el gemelo es malo, el resultado es honesto y explicable. Además sugiere una regla práctica:
+«usar el MPC solo si el gemelo pasa una validación».
+
+> **Para la IA**
+> - **R2** lo implementa S0, porque toca la preparación de las personas: agrega esas métricas a la preparación de
+>   `ExternalWorld` y una columna por persona en el CSV o un archivo aparte por tramo. Las sesiones S1 a S6 lo
+>   generan solas.
+> - **R1** es una sesión aparte, **SR (Kevin)**, que se puede correr en paralelo con S1 a S6 porque no usa los mismos
+>   mundos. Necesita las credenciales como variables de entorno. Entregable: `docs/resultados_replay_real.md`, con
+>   una tabla por modelo y persona y una conclusión de qué modelo se parece más a los datos reales y en qué.
+
+---
+
 ## 3. Costos, piloto y N
 
 **La GPU no sirve para esto.** Todo el código corre en CPU, compilado con numba. Pasarlo a GPU tomaría días y podría
@@ -334,4 +399,6 @@ rama pruebas-finales. Tu tramo: mundo <mundo>, pacientes <desde> a <hasta>.
 - [x] Anclaje, cohorte de UVA/Padova, corredor por tramos y script de unión.
 - [ ] S0: noche (2.1–2.2), personalización (2.3), `MPC noche` elegido con días de ajuste, piloto y N.
 - [ ] S1 a S6: prioridad A completa en los tres mundos; B y C hasta donde alcance.
+- [ ] R1: `docs/resultados_replay_real.md` (los tres modelos contra datos reales de la plataforma).
+- [ ] R2: calidad del gemelo por persona de prueba, cruzada con la ganancia del MPC.
 - [ ] `docs/resultados_pruebas_finales.md` con figuras y PR a `main`.

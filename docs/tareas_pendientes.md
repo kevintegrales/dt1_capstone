@@ -52,6 +52,11 @@ Ideas para lograrlo:
 
 ## 4. Datos reales y validación del gemelo
 
+- [ ] **Replay con datos reales de la plataforma dm1lab.cl para los tres modelos** (Deichmann, UVA/Padova y mGIPsim):
+      cuál reproduce mejor a personas reales. Ver `pruebas_finales/PLAN.md`, sección R1.
+- [ ] **Replay del gemelo de Deichmann sobre UVA/Padova y mGIPsim**, como diagnóstico: cruzar la calidad del
+      gemelo con la ganancia del MPC. Ver `pruebas_finales/PLAN.md`, sección R2.
+
 - [ ] Buscar otras bases de datos reales además de HUPA-UCM.
 - [ ] Importar la frecuencia cardíaca de HUPA-UCM a la plataforma, para validar el gemelo con ejercicio.
 - [ ] Reporte completo de P001 con `scripts/platform_validation.py` (tiene fuerza y carrera, y días con sensor de 5 min).
