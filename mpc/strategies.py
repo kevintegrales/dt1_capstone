@@ -63,6 +63,10 @@ class BaseStrategy:
     def observe(self, t, cgm, ac=None):
         self.record.add_cgm(t, cgm)
 
+    def announce_session(self, t, session):
+        """La persona anuncia en ``t`` una sesión de ejercicio que aún no empieza."""
+        self.record.add_session(session)
+
     def wants_alarm(self, t):
         g = self.record.cgm_now(t)
         last = [tc for tc, _, kind in self.record.carbs if kind == "rescue" and tc <= t]
@@ -163,6 +167,10 @@ class MPCStrategy(BaseStrategy):
                                         config=self.model_config)
         for s in sessions:
             self.estimator.add_session(s)
+
+    def announce_session(self, t, session):
+        super().announce_session(t, session)
+        self.estimator.add_session(session)
 
     def observe(self, t, cgm, ac=None):
         super().observe(t, cgm, ac)

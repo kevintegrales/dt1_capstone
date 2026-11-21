@@ -204,7 +204,7 @@ class SimWorld:
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, world=None, oracle_info=False, quiet_night=False):
+            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
@@ -212,18 +212,32 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     ``config`` y ``sensor`` no se usan).
     ``oracle_info``: la estrategia conoce las comidas reales (gramos, f, τm) y la sesión real.
     ``quiet_night``: después de la hora de dormir no hay revisiones (la persona duerme); solo la despierta una alarma.
+    ``session_lead`` [min]: cuándo se anuncia la sesión de ejercicio. ``None``: al empezar el día (planificada);
+    un número: tantos minutos antes de empezar (el evento «antes del ejercicio» ocurre solo si la sesión ya se
+    anunció 45 min antes); ``"nunca"``: no se anuncia y la estrategia solo ve la actividad que mide el reloj.
     """
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
     meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
     known = plan.actual if oracle_info else plan.planned
-    pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in known}
+    if session_lead is None:
+        at_start, later = known, {}
+    elif session_lead == "nunca":
+        at_start, later = [], {}
+    else:
+        at_start = []
+        later = {max(0, int(TICK * round((s.t_start - float(session_lead)) / TICK))): s for s in known}
+    pre_at = {}
+    for s in known:
+        tp = int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK))
+        if any(sv is s for sv in at_start) or any(sv is s and ta <= tp for ta, sv in later.items()):
+            pre_at[tp] = s
 
     first = world.read(0)
     if hasattr(strategy, "estimator"):
-        strategy.start(plan.tod0, known, G0=first)
+        strategy.start(plan.tod0, at_start, G0=first)
     else:
-        strategy.start(plan.tod0, known)
+        strategy.start(plan.tod0, at_start)
 
     decisions, cgm_t, cgm = [], [], []
     missing, unlogged = [], list(getattr(plan, "unlogged", ()))
@@ -237,6 +251,8 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         strategy.observe(t, y, ac)
         if t >= plan.n_minutes:
             break
+        if t in later:
+            strategy.announce_session(t, later[t])
         event = None
         if t in meals_at:
             meal = meals_at[t]
