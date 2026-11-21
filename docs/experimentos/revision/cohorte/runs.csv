@@ -1,0 +1,8 @@
+mundo,variante,paciente,grupo,sesion,dia,semillas,seed,tir,tbr70,tbr54,tar180,tar250,cv,insulina,carbs,inyecciones,ingestas,rescates,decisiones,certificadas,seg_mediana,seg_max,rescates_noche,alarmas_noche,dosis_dormir,colacion_dormir,tbr70_noche,gmin_noche,tir_ej,tbr70_ej,tbr54_ej,gmin_ej,rescates_ej,carbs_ej,tar180_ej
+cohorte,Reglas 500/1800,v0000,sedentario,none,0,ajuste,30000000,49.6183,0.0,0.0,50.3817,37.1964,55.9452,10.0,15.0,4,1,1,36,nan,0.0003,0.0004,0,0,0.0,0.0,0.0,110.8441,nan,nan,nan,nan,nan,nan,nan
+cohorte,Reglas 500/1500,v0000,sedentario,none,0,ajuste,30000000,49.6183,0.0,0.0,50.3817,37.1964,55.9452,10.0,15.0,4,1,1,36,nan,0.0003,0.0004,0,0,0.0,0.0,0.0,110.8441,nan,nan,nan,nan,nan,nan,nan
+cohorte,Calculadora calibrada + stock,v0000,sedentario,none,0,ajuste,30000000,67.0368,7.703,0.0,25.2602,18.8064,62.7582,30.0,90.0,3,6,6,40,nan,0.0002,0.0003,1,1,0.0,0.0,1.7738,68.0623,nan,nan,nan,nan,nan,nan,nan
+cohorte,Calculadora inteligente,v0000,sedentario,none,0,ajuste,30000000,66.1346,3.9556,0.0,29.9098,18.8758,55.8266,23.0,45.0,3,3,3,38,nan,0.0002,0.0003,1,1,0.0,0.0,5.765,66.8605,nan,nan,nan,nan,nan,nan,nan
+cohorte,MPC final,v0000,sedentario,none,0,ajuste,30000000,66.2734,0.347,0.0,33.3796,23.7335,65.7216,19.0,50.0,3,4,2,38,0.7632,0.0258,0.586,0,0,0.0,0.0,0.0,77.7798,nan,nan,nan,nan,nan,nan,nan
+cohorte,Calculadora inteligente · sin alarmas de noche,v0000,sedentario,none,0,ajuste,30000000,63.3588,9.2991,0.0,27.3421,18.8758,65.4363,23.0,30.0,3,2,2,37,nan,0.0002,0.0004,0,0,0.0,0.0,22.8381,66.5099,nan,nan,nan,nan,nan,nan,nan
+cohorte,Reglas 500/1800 · sin alarmas de noche,v0000,sedentario,none,0,ajuste,30000000,49.6183,0.0,0.0,50.3817,37.1964,55.9452,10.0,15.0,4,1,1,36,nan,0.0002,0.0055,0,0,0.0,0.0,0.0,110.8441,nan,nan,nan,nan,nan,nan,nan
