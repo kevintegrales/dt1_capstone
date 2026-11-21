@@ -1,0 +1,491 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tcolorbox}
+
+\definecolor{morado}{HTML}{7A4FB5}
+\definecolor{azul}{HTML}{2A78D6}
+\definecolor{naranjo}{HTML}{EB6834}
+\definecolor{gris}{HTML}{55534F}
+
+\newtcolorbox{idea}{colback=morado!6,colframe=morado!70,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\newtcolorbox{honesto}{colback=naranjo!7,colframe=naranjo!80,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={Lo que no hemos hecho},fonttitle=\bfseries\small,coltitle=black,colbacktitle=naranjo!25}
+
+\graphicspath{{figuras/}}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+
+\title{\textbf{El gemelo y el MPC por dentro}\\[2pt]
+\large Ajuste de parámetros, filtro de Kalman, ejercicio desde la frecuencia cardíaca,\\escenarios y persistencia}
+\author{Capstone IMT2116 · Asistente de dosificación de insulina en DT1}
+\date{Noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Este documento explica, de forma sencilla pero completa, cinco piezas del proyecto: cómo se ajusta el modelo de
+Deichmann a una persona y cómo sabemos qué parámetros se pueden ajustar; cómo funciona el filtro de Kalman que sigue a
+la persona en vivo; cómo se transforma la frecuencia cardíaca en la entrada de ejercicio del modelo; cómo se construyen
+los escenarios en los que el MPC evalúa sus decisiones; y cómo se ve la persistencia frente a la predicción del MPC.
+Todas las figuras se generan con \texttt{scripts/explicacion\_figuras.py}. Las que usan datos reales son de HUPA-UCM
+(persona HUPA-0027, base pública); el resto son simulaciones.
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% =====================================================================================
+\section{Cómo ajustamos el modelo de Deichmann a una persona}
+
+\subsection{Qué se ajusta y qué no}
+
+El modelo de Deichmann et al.\ (2023) tiene 14 estados y unos 40 parámetros. Con los datos que tenemos de una persona
+(lecturas del sensor continuo, dosis de insulina, comidas registradas y, a veces, frecuencia cardíaca) no se pueden
+determinar todos. Ajustamos solo los que los datos sí determinan:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lp{6.2cm}p{5.6cm}@{}}
+\toprule
+Parámetro & Qué representa & Cómo se trata \\
+\midrule
+$p_1$ & efectividad de la glucosa: cuánto baja sola, sin insulina extra & se ajusta, común a una ventana de días \\
+$p_3$ & sensibilidad a la insulina (con $p_2$ fijo) & se ajusta, común a una ventana de días \\
+$G_b$ & glucosa basal & se ajusta, por día \\
+$f_j,\ \tau_{m,j}$ & fracción absorbida y tiempo de absorción de la comida $j$ & se ajustan por comida, con un «resorte» \\
+\midrule
+$k_1\dots k_4$, $V_i$ & cinética de la insulina inyectada & poblacionales (valores del artículo) \\
+$p_4,\ p_5$ & intercambio de glucosa entre plasma y tejidos & poblacionales \\
+todos los de ejercicio & umbrales, efecto en captación, producción y sensibilidad & poblacionales \\
+\bottomrule
+\end{tabular}
+\caption{Parámetros ajustados y fijos. El peso corporal se toma de la persona.}
+\end{table}
+
+\subsection{El método: mínimos cuadrados con un resorte}
+
+Llamemos $\theta$ al vector de parámetros libres. Para cada $\theta$ el modelo simula el día con las entradas registradas
+(insulina, comidas, ejercicio) y produce la glucosa que vería el sensor, $G_{cgm}(t;\theta)$. Buscamos el $\theta$ que
+hace que esa curva pase lo más cerca posible de las lecturas $y_k$:
+\begin{equation}
+\hat\theta=\arg\min_\theta\ \underbrace{\sum_k\big(G_{cgm}(t_k;\theta)-y_k\big)^2}_{\text{error de ajuste}}
+\;+\;\underbrace{\sigma_{cgm}^2\sum_j\left[\frac{(f_j-1)^2}{0{,}3^2}+\frac{(\ln\tau_{m,j}-\ln 45)^2}{0{,}4^2}\right]}_{\text{resorte sobre las comidas}} .
+\label{eq:ls}
+\end{equation}
+El segundo término es el \emph{resorte}: las comidas pueden alejarse de lo típico ($f=1$, $\tau_m=45$ min) si los datos
+lo piden, pero les cuesta. Estadísticamente es un ajuste de máximo a posteriori con una distribución a priori
+log-normal sobre cada comida.
+
+Detalles que importan:
+\begin{itemize}
+\item Solo se usan lecturas \textbf{medidas}, nunca interpoladas.
+\item El optimizador (\texttt{scipy.optimize.least\_squares}) parte de 5 puntos distintos y se queda con el mejor, para no
+quedar atrapado en un mínimo local.
+\item Se ajustan \textbf{3 días juntos}, con $p_1$ y $p_3$ comunes y $G_b$ y comidas propios de cada día. El gemelo del
+MPC usa la mediana de varias ventanas de 3 días.
+\item El jacobiano (cuánto cambia cada residuo al mover cada parámetro) se calcula con una sola simulación en lote. Un
+día se ajusta en menos de un segundo.
+\end{itemize}
+
+\subsection{¿Cómo sabemos qué parámetros son identificables?}
+
+Un parámetro es \textbf{identificable} si los datos alcanzan para determinarlo. Hay dos sentidos:
+\begin{itemize}
+\item \emph{Estructural}: con datos perfectos (sin ruido, continuos), ¿hay un solo valor que los explica?
+\item \emph{Práctico}: con los datos que de verdad tendremos (ruido, lecturas cada 5 o 15 minutos, pocos días), ¿el valor
+queda determinado con precisión útil?
+\end{itemize}
+Usamos tres herramientas, de la más teórica a la más empírica.
+
+\paragraph{1. El análisis del artículo y la física del problema.} Deichmann et al.\ personalizan solo $p_1$, $p_3$, $G_b$
+y las comidas, porque son los que el sensor informa en días normales. Los parámetros del ejercicio necesitan muchas
+sesiones con distintas intensidades y duraciones para separarse; la cinética de la insulina necesitaría medir insulina
+en sangre, que nunca tendremos.
+
+\paragraph{2. La información del jacobiano (identificabilidad local).} Cerca del óptimo, el error de
+\eqref{eq:ls} se parece a un paraboloide cuya curvatura es $J^\top J$, donde $J$ es el jacobiano de los residuos. La
+covarianza aproximada del ajuste es
+\begin{equation}
+\widehat{\operatorname{Cov}}(\hat\theta)=s^2\,\frac{1+\rho}{1-\rho}\,(J^\top J)^{-1},
+\qquad s^2=\frac{\sum_k r_k^2}{n-k},
+\end{equation}
+donde $\rho$ es la autocorrelación de los residuos entre lecturas seguidas. El factor $\frac{1+\rho}{1-\rho}$ corrige
+que los errores del sensor tienen memoria (sección~\ref{sec:vk}): 200 lecturas correlacionadas informan menos que 200
+independientes. De esta matriz salen tres diagnósticos:
+\begin{itemize}
+\item si $J^\top J$ es casi singular, alguna combinación de parámetros no está determinada;
+\item el \textbf{intervalo de confianza} de cada parámetro;
+\item la \textbf{correlación} entre parámetros. El código avisa si $|\operatorname{corr}(p_1,p_3)|>0{,}95$, señal de que
+los datos no los separan.
+\end{itemize}
+
+\paragraph{3. Recuperación con datos sintéticos (identificabilidad práctica).} Es la prueba más directa: se simula un día
+con parámetros \emph{conocidos}, se le agrega ruido de sensor realista, se ajusta y se compara lo recuperado con la
+verdad. Sin ruido se recuperan los valores exactos (el método funciona). Con ruido:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Configuración & Error típico de $p_3$ \\
+\midrule
+1 día, cada comida libre (como el artículo) & 30\,\% \\
+1 día, con resorte & 20\,\% \\
+\textbf{3 días juntos, con resorte (lo que usamos)} & \textbf{10\,\%} \\
+\bottomrule
+\end{tabular}
+\caption{Error de $p_3$ recuperado (8 repeticiones por configuración; \texttt{docs/resultados\_validacion.md}).}
+\end{table}
+
+La figura~\ref{fig:valle} muestra la causa. Una subida grande de glucosa tras comer se explica con \textbf{más
+absorción} ($f$ alto) \emph{o} con \textbf{menos sensibilidad} ($p_3$ bajo). El error forma un valle diagonal: a lo
+largo del valle, combinaciones muy distintas ajustan casi igual de bien. El resorte inclina el valle hacia $f\approx 1$,
+y juntar varios días agrega comidas distintas que comparten el mismo $p_3$, lo que estrecha el valle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{ident_valle.png}
+\caption{\textbf{A}: error típico del ajuste de un día sintético según $p_3$ y la absorción común de las comidas. La
+línea naranja es el mejor $f$ para cada $p_3$: el fondo del valle. \textbf{B}: dos puntos del valle, con $p_3$ que
+difiere el doble, explican el mismo día con el mismo error (13 mg/dL).}
+\label{fig:valle}
+\end{figure}
+
+\begin{idea}
+\textbf{En una frase.} Ajustamos pocos parámetros ($p_1$, $p_3$, $G_b$ y las comidas), sabemos que son identificables
+porque el jacobiano no es singular y porque en días sintéticos recuperamos $p_3$ con 10\,\% de error usando 3 días y el
+resorte; y la incertidumbre que queda no se esconde: el MPC la usa para sortear escenarios (sección~\ref{sec:esc}).
+\end{idea}
+
+\begin{honesto}
+\small No hicimos un análisis de identificabilidad \emph{estructural} formal (por ejemplo con álgebra diferencial o el
+programa DAISY), ni perfiles de verosimilitud, que muestran el valle sin suponer que el error es un paraboloide. Ambos
+se podrían agregar; el segundo es barato con el mismo código de ajuste.
+\end{honesto}
+
+% =====================================================================================
+\section{Cómo funciona el filtro de Kalman}
+
+\subsection{El problema que resuelve}
+
+El MPC necesita saber \emph{dónde está la persona ahora} para simular el futuro: los 14 estados del modelo. El sensor
+mide uno solo, la glucosa intersticial, cada 5 minutos y con error. El filtro de Kalman combina dos fuentes imperfectas:
+\begin{itemize}
+\item \textbf{el modelo}, que dice cómo debería evolucionar todo según la insulina y las comidas registradas, pero se
+equivoca si hubo una colación no registrada o si la persona está más sensible que de costumbre;
+\item \textbf{el sensor}, que mide la realidad, pero con ruido y retardo.
+\end{itemize}
+
+\subsection{Dos piezas: reconstrucción y filtro}
+
+\begin{enumerate}
+\item \textbf{Reconstrucción en lazo abierto.} Los estados de la insulina y del ejercicio dependen solo de lo registrado
+(dosis, frecuencia cardíaca). Se obtienen simulando, sin filtro.
+\item \textbf{Filtro sobre lo que el sensor sí informa.} Seis cantidades:
+\begin{equation}
+z=(X,\ Q_1,\ Q_2,\ G_{cgm},\ d,\ s),
+\end{equation}
+donde $X$ es la acción de la insulina; $Q_1$ y $Q_2$, la glucosa en plasma y tejidos; $G_{cgm}$, la glucosa
+intersticial; y dos cantidades que \emph{agregamos} al modelo:
+\begin{itemize}
+\item $d$ [mg/kg/min]: una \textbf{perturbación} sumada a $dQ_1/dt$, que absorbe comidas no registradas, gramos mal
+contados y errores del modelo;
+\item $s$: la \textbf{sensibilidad relativa} a la insulina; el modelo usa $s\cdot p_3$ en vez de $p_3$.
+\end{itemize}
+\end{enumerate}
+Respondiendo directamente: \textbf{el filtro no es solo $d$ y $s$}. Estima las seis cantidades a la vez; $d$ y $s$ son
+las dos que no se pueden medir y que el filtro \emph{infiere} de cómo se desvía la glucosa de lo previsto.
+
+\subsection{Las ecuaciones}
+
+El filtro supone que el estado evoluciona según el modelo más un error, y que el sensor mide $G_{cgm}$ más un error:
+\begin{align}
+z_{k+1}&=F(z_k,u_k)+w_k, & w_k&\sim\mathcal N(0,Q\,\Delta t), \label{eq:proc}\\
+y_k&=G_{cgm}(t_k)+v_k, & v_k&\sim\mathcal N(0,R),\quad R=(10\ \text{mg/dL})^2. \label{eq:obs}
+\end{align}
+$F$ es simular el modelo de Deichmann desde $t_k$ hasta $t_{k+1}$; $u_k$ son las entradas registradas. $d$ y $s$ siguen
+una \emph{caminata aleatoria}: el modelo no dice cómo cambian, solo que pueden cambiar de a poco.
+
+Con cada lectura el filtro hace dos pasos:
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=1.2cm, every node/.style={font=\small},
+  caja/.style={draw=morado, fill=morado!8, rounded corners=3pt, align=center, minimum width=4.2cm, minimum height=1.25cm},
+  flecha/.style={-Stealth, thick, gris}]
+\node[caja] (pred) {\textbf{1. Predecir}\\ 13 puntos sigma $\to$ simular $F$\\ $\hat z^-,\ P^-$};
+\node[caja, right=2.2cm of pred] (corr) {\textbf{2. Corregir}\\ innovación $\nu=y_k-\hat G_{cgm}^-$\\ $\hat z=\hat z^-+K\nu$};
+\node[above=0.6cm of corr, align=center] (cgm) {lectura del sensor $y_k$};
+\node[above=0.6cm of pred, align=center] (reg) {insulina, comidas, ejercicio registrados};
+\draw[flecha] (pred) -- (corr);
+\draw[flecha] (cgm) -- (corr);
+\draw[flecha] (reg) -- (pred);
+\draw[flecha] (corr.south) -- ++(0,-0.6) -| node[pos=0.25, below] {siguiente lectura (5 min)} (pred.south);
+\end{tikzpicture}
+\caption{Ciclo del filtro de Kalman en cada lectura.}
+\end{figure}
+
+\paragraph{1. Predecir.} El modelo es no lineal, así que en vez de linealizarlo (filtro de Kalman extendido) se usa el
+filtro \textbf{unscented} (UKF): se eligen $2n+1=13$ puntos alrededor de la estimación actual, repartidos según la
+covarianza $P$ («puntos sigma»), se simula cada uno con el modelo completo, y de los 13 resultados se calcula la nueva
+media $\hat z^-$ y la nueva covarianza $P^-$ (más $Q\,\Delta t$, que representa lo que el modelo no sabe). Así se captura
+la no linealidad sin derivar las ecuaciones.
+
+\paragraph{2. Corregir.} Llega la lectura $y_k$. La \emph{innovación} es la sorpresa: $\nu=y_k-\hat G_{cgm}^-$. Como la
+medición es lineal (se mide directamente $G_{cgm}$), la corrección es la clásica:
+\begin{equation}
+S=P^-_{GG}+R,\qquad K=\frac{P^-_{\cdot G}}{S},\qquad \hat z=\hat z^-+K\,\nu,\qquad P=P^--K K^\top S .
+\end{equation}
+La ganancia $K$ reparte la sorpresa entre los seis estados según cuánto se correlaciona cada uno con $G_{cgm}$. Si la
+glucosa sube más de lo previsto durante varias lecturas, parte de la sorpresa va a $d$ (algo entró) y parte a $s$ (la
+insulina hace menos efecto). La figura~\ref{fig:kalman} lo muestra: una colación de 35 g no registrada hace que el
+gemelo sin filtro se equivoque en más de 60 mg/dL, mientras el filtro sigue a la persona y $d$ sube justo después de la
+colación.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{kalman_seguimiento.png}
+\caption{Día simulado con una colación de 35 g a las 15:00 que la persona no registró. \textbf{A}: el gemelo solo con
+lo registrado (naranja) cree que la glucosa baja; con el filtro (azul) sigue a las lecturas. \textbf{B}: la
+perturbación estimada $d$ se dispara tras la colación (toca su tope de 5 mg/kg/min) y vuelve a cero.}
+\label{fig:kalman}
+\end{figure}
+
+\subsection{¿Qué es el ruido $v_k$?}\label{sec:vk}
+
+$v_k$ es \textbf{todo lo que separa la lectura del sensor de la glucosa intersticial verdadera}: el ruido electrónico,
+los errores de calibración de fábrica, la deriva del sensor a lo largo de sus días de uso, las caídas por compresión
+cuando la persona duerme sobre el sensor y el redondeo a mg/dL enteros. No incluye el retardo entre sangre e
+intersticio, que está modelado aparte con el estado $G_{cgm}$ ($\tau_s=10$ min).
+
+El filtro supone que $v_k$ es \textbf{blanco} (independiente entre lecturas) y normal con desviación 10 mg/dL. La
+realidad es distinta (figura~\ref{fig:ruido}): en nuestro simulador, que usa el modelo de ruido de Breton y Kovatchev
+(2008), el error tiene desviación de unos 14 mg/dL y una correlación de 0,95 entre lecturas seguidas, con picos
+ocasionales grandes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{ruido_sensor.png}
+\caption{\textbf{A}: la glucosa en sangre, la intersticial y las lecturas. \textbf{B}: el error $v_k$ durante un día.
+\textbf{C}: cada error contra el siguiente; si fuera blanco sería una nube redonda.}
+\label{fig:ruido}
+\end{figure}
+
+¿Qué consecuencias tiene suponer ruido blanco cuando no lo es? El filtro cree que cada lectura trae información nueva y
+puede «perseguir» un error del sensor que dura varias lecturas, atribuyéndolo a $d$. Lo mitigamos de tres formas:
+\begin{itemize}
+\item $R$ y las varianzas de $Q$ no se eligieron a mano, sino por el error de pronóstico a 30--240 min en datos reales
+de HUPA-0027 (decisión M3);
+\item el \textbf{test NIS}: si la innovación normalizada $\nu^2/S$ supera el percentil 99,9 de una $\chi^2_1$ (10,83) en
+3 lecturas seguidas, el filtro se reinicia desde la reconstrucción;
+\item las lecturas en el tope del sensor (40 o 400 mg/dL) se tratan como censuradas: solo dicen «a lo más 40» o «al
+menos 400».
+\end{itemize}
+
+\subsection{Otras preguntas frecuentes}
+
+\paragraph{¿Qué es $w_k$?} El error del modelo en cada paso: lo que la dinámica no explica. Su covarianza $Q$ es
+diagonal; por ejemplo, $d$ se mueve con desviación $0{,}15$ mg/kg/min por $\sqrt{\text{min}}$ y $s$ con $0{,}01$.
+Una $Q$ grande hace al filtro nervioso (cree más al sensor); una chica lo hace lento (cree más al modelo).
+
+\paragraph{¿Por qué no filtrar los 14 estados?} Porque el sensor no informa sobre la insulina ni el ejercicio: el filtro
+solo agregaría ruido a estados que ya se conocen por simulación. Comprobamos que el sistema reducido es observable: la
+matriz de observabilidad linealizada tiene rango completo cuando hay insulina y una comida en curso.
+
+\paragraph{¿Qué pasa con $d$ al predecir?} En los escenarios del MPC, $d$ no se mantiene para siempre: se apaga como
+$d(t)=\hat d\,e^{-t/\tau_d}$ con $\tau_d=60$ min (15 min con datos cada 15 min). Una colación no registrada termina de
+absorberse; suponer que dura 5 horas sería un error grande.
+
+\paragraph{¿Y $s$?} Si el filtro aprende que la persona está más sensible hoy, eso se arrastra a la predicción: cada
+escenario usa $p_3\cdot s$, con $s$ sorteado de su distribución posterior.
+
+% =====================================================================================
+\section{De la frecuencia cardíaca al ejercicio de Deichmann}
+
+\subsection{La cadena de conversión}
+
+El modelo de Deichmann mide el ejercicio en \emph{counts} de acelerómetro por minuto (AC). Es solo su moneda interna: sus
+parámetros se calibraron con la recta del artículo (ec.~12)
+\begin{equation}
+\%\text{VO}_2\text{máx}=0{,}0135\cdot AC+1{,}7228 .
+\end{equation}
+Las personas registran frecuencia cardíaca (FC), no counts. Basta estimar el \%VO$_2$máx desde la FC e invertir la recta.
+Usamos la relación de Swain y Leutholtz (1997): el porcentaje de FC de reserva es igual al porcentaje de VO$_2$ de reserva.
+\begin{align}
+HRR&=\operatorname{clip}\!\left(\frac{FC-FC_{rep}}{FC_{máx}-FC_{rep}};\,0,\,1\right),\\
+\%\text{VO}_2\text{máx}&=100\left[HRR+(1-HRR)\frac{3{,}5}{\text{VO}_2\text{máx}}\right],\\
+AC&=\max\!\left(0,\ \frac{\%\text{VO}_2\text{máx}-1{,}7228}{0{,}0135}\right).
+\end{align}
+Por ejemplo, 30, 60 y 80\,\% de VO$_2$máx equivalen a unos 2.100, 4.300 y 5.800 counts/min. VO$_2$máx pesa poco (solo en
+el término $3{,}5/\text{VO}_2\text{máx}$); $FC_{rep}$ y $FC_{máx}$ pesan mucho. Si no hay prueba de esfuerzo, $FC_{máx}$
+es el percentil 99,5 de la FC en las sesiones y $FC_{rep}$ el percentil 5 de toda la FC.
+
+Fuera de las sesiones registradas, $AC=0$: el estrés, el café o el calor suben la FC sin que haya ejercicio. Si la FC
+viene continua (como en el Fitbit de HUPA-UCM), se detectan sesiones como tramos de al menos 10 minutos con FC de
+reserva $\ge 30$\,\%.
+
+\subsection{¿Cómo se considera la duración?}
+
+La duración \textbf{no es una entrada}: el modelo la \emph{acumula} en tres estados de «memoria» de la sesión,
+\begin{itemize}
+\item $t_{PA}$: minutos transcurridos de la sesión en curso;
+\item $PA_{int}$: intensidad acumulada (la integral de AC durante la sesión);
+\item $t_h$: minutos acumulados en alta intensidad (sobre unos 5.600 counts, $\approx 77$\,\% VO$_2$máx).
+\end{itemize}
+Con ellos el modelo calcula cuándo se agota el glucógeno hepático,
+$t_{depl}=-a_{depl}\,PA_{int}/t_{PA}+b_{depl}$ (unos 3 horas a intensidad baja, antes si es intensa), y desde ese
+momento la producción de glucosa del hígado cae. Además, el efecto de largo plazo sobre la sensibilidad, $Z$, crece
+mientras dura el ejercicio y se apaga con constante de tiempo de 10 horas: por eso una sesión más larga deja más riesgo
+de hipoglucemia nocturna.
+
+\subsection{¿Y si la intensidad varía durante la sesión?}
+
+La FC se lleva a una grilla de 1 minuto (interpolando huecos de hasta 2 minutos) y \textbf{cada minuto se convierte por
+separado}. El modelo recibe un perfil de AC minuto a minuto, no un promedio. Dentro del modelo, la intensidad pasa por un
+filtro de primer orden ($\tau_{AC}=5$ min) y por interruptores suaves (funciones de Hill): uno detecta si hay ejercicio
+($\approx 22$\,\% VO$_2$máx) y otro si el minuto es de alta intensidad, que cambia el régimen de producción de glucosa.
+
+Esto importa porque el modelo es \textbf{no lineal}: un intervalo de 3 minutos fuerte y 2 suaves no equivale a su
+promedio. En la figura~\ref{fig:fc}, la misma sesión de intervalos simulada con la FC minuto a minuto y con su intensidad
+promedio da glucosas muy distintas: el promedio elimina los minutos de alta intensidad, que hacen que el hígado produzca
+más glucosa, y la glucosa llega a bajar unos 35 mg/dL más.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fc_intervalos.png}
+\caption{Una sesión de intervalos de 50 minutos. \textbf{1--3}: FC $\to$ FC de reserva $\to$ intensidad del modelo,
+minuto a minuto. \textbf{4}: glucosa simulada con la FC minuto a minuto, con la intensidad promedio constante, con una
+sesión 25\,\% más larga y sin ejercicio.}
+\label{fig:fc}
+\end{figure}
+
+Para intervalos y fuerza hay además un \textbf{residuo anaeróbico} empírico: un escalón de amplitud $A$ durante la sesión
+que se apaga con escala $T$ después, ajustado a las sesiones de la persona, porque el modelo de Deichmann solo describe
+ejercicio aeróbico.
+
+\subsection{¿Lo hemos validado? ¿Se podría?}
+
+\begin{honesto}
+\small Validamos que la \emph{conversión} esté bien implementada (7 pruebas automáticas en
+\texttt{tests/test\_phase5\_hr.py}: el ejemplo numérico del plan, los extremos, la monotonía, la ida y vuelta, las
+grillas desde datos por segundo y por 5 minutos, la detección de sesiones y la estimación del perfil). \textbf{No hemos
+validado que la glucosa predicha con la FC real coincida con la medida después de ejercicio}: la persona de HUPA-UCM
+que usamos para validar no tenía la FC importada, y la validación con P001, que sí tiene actividades con FC, se hizo en
+días sin ejercicio. En simulación, el ejercicio se define directamente en AC, así que la conversión no entra en los
+experimentos del MPC.
+\end{honesto}
+
+Sí se puede validar, y es una prueba concreta:
+\begin{enumerate}
+\item \textbf{Datos}: HUPA-UCM (Fitbit con FC para unas 25 personas), las actividades con FC de P001 y, si se consigue
+acceso, T1DEXI, un estudio con cientos de adultos con ejercicio estructurado, FC y sensor continuo.
+\item \textbf{Prueba}: pronosticar la glucosa de 0 a 6 horas después del inicio de cada sesión con el gemelo ajustado
+\emph{(a)} con la FC minuto a minuto, \emph{(b)} con la intensidad promedio, \emph{(c)} sin ejercicio, y comparar el
+error contra la persistencia. Si (a) no le gana a (c), la conversión no está aportando.
+\item \textbf{Sensibilidad}: repetir con $FC_{máx}$ y $FC_{rep}$ estimadas de otras formas, para medir cuánto depende el
+resultado de ellas.
+\end{enumerate}
+
+% =====================================================================================
+\section{Cómo se crean los escenarios del MPC}\label{sec:esc}
+
+\subsection{Qué es un escenario}
+
+Cuando el MPC decide (en una comida, una revisión, una alarma o a la hora de dormir), no sabe con certeza qué va a
+pasar. Un \textbf{escenario} es un futuro posible completo: un sorteo de todo lo incierto. El MPC simula cada acción
+candidata en los mismos escenarios y elige con el promedio (objetivo) y con una cota superior (restricción de
+hipoglucemia).
+
+\subsection{Qué se sortea en cada escenario}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{4.6cm}p{5.4cm}p{4.6cm}@{}}
+\toprule
+Qué & Distribución & Por qué \\
+\midrule
+Gramos reales de cada comida & declarados $\times\,e^{\mathcal N(0;\,0{,}25^2)}$ & la estimación por foto se equivoca \\
+Absorción $f$ y tiempo $\tau_m$ & referencia $\times\,e^{\mathcal N(0;\,0{,}2^2)}$ y $e^{\mathcal N(0;\,0{,}25^2)}$ & cada comida se absorbe distinto \\
+Intensidad y duración de cada sesión planificada & $\times\,e^{\mathcal N(0;\,0{,}15^2)}$ cada una & nadie hace exactamente lo planeado \\
+$p_1$, $p_3$, $G_b$ & de la covarianza del ajuste (sección 1) & el ajuste tiene incertidumbre \\
+Estado actual, $d$ y $s$ & $\mathcal N(\hat z,P)$ del filtro de Kalman & no sabemos exactamente dónde está la persona \\
+Residuo anaeróbico $(A,T)$ & de la biblioteca de sesiones de la persona & solo con fuerza o intervalos \\
+\bottomrule
+\end{tabular}
+\caption{Fuentes de incertidumbre de cada escenario (\texttt{mpc/scenarios.py}, \texttt{ScenarioSettings}).}
+\end{table}
+
+\paragraph{¿Se le añade ruido al instante en que se decide?} \textbf{Sí}: el punto de partida de cada escenario no es el
+estado estimado, sino un sorteo de la distribución que entrega el filtro de Kalman, $z_0\sim\mathcal N(\hat z,P)$, que
+incluye la glucosa actual, la perturbación $d$ y la sensibilidad $s$. Si el filtro está seguro ($P$ chica), los
+escenarios parten juntos; si acaba de haber una sorpresa, parten separados. Lo que \emph{no} se agrega es ruido de
+sensor a las trayectorias futuras: la restricción se evalúa sobre la glucosa en sangre simulada.
+
+\paragraph{Reglas del sorteo.}
+\begin{itemize}
+\item El \textbf{escenario 0 es el nominal}: todo en su valor central. Sirve de referencia y para el piso duro de
+54 mg/dL.
+\item \textbf{Números aleatorios comunes}: todas las acciones candidatas ven exactamente los mismos escenarios. Así la
+diferencia entre dos acciones refleja la acción, no la suerte del sorteo.
+\item \textbf{Dos etapas}: todas las acciones en 20 escenarios; las mejores se certifican en 200 escenarios
+\emph{nuevos}, para que la certificación no reutilice los sorteos con que se eligió.
+\item \textbf{Rollout}: después de la acción, el futuro de cada escenario sigue una política base fija (la calculadora
+de bolo de la persona en las comidas futuras), no decisiones optimizadas.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{escenarios.png}
+\caption{\textbf{A}: los escenarios de una decisión real (HUPA-0027, colación de 20 g a las 16:53 del 30-05-2021): el
+nominal, 40 de los 200 escenarios y sus percentiles 5 y 95. Los escenarios más bajos combinan poca absorción, más
+sensibilidad y un punto de partida bajo. \textbf{B}: las distribuciones de los factores que se sortean.}
+\label{fig:esc}
+\end{figure}
+
+% =====================================================================================
+\section{La persistencia y la predicción del MPC}
+
+La \textbf{persistencia} es el pronóstico más simple posible: «dentro de $h$ minutos la glucosa será igual a la de
+ahora», $\hat G(t+h)=y(t)$. No usa modelo, comidas ni insulina. En un gráfico es una \textbf{línea horizontal} que parte
+de la última lectura. Es la vara mínima: si un modelo de 14 ecuaciones no le gana a «nada va a cambiar», no aporta.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{persistencia.png}
+\caption{HUPA-0027, 30-05-2021. A las 16:53 la persona come 20 g. \textbf{A}: la persistencia predice 64 mg/dL por 5
+horas; la glucosa real sube a 180 y su error es de 81 mg/dL. \textbf{B}: el MPC, con el gemelo ajustado con los 14 días
+previos y el filtro de Kalman, predice la subida con un error de 20 mg/dL; la banda son sus escenarios. La predicción no
+usa ninguna lectura posterior a las 16:53.}
+\label{fig:pers}
+\end{figure}
+
+La figura~\ref{fig:pers} es un ejemplo favorable. En general:
+\begin{itemize}
+\item A \textbf{30 minutos} la persistencia es difícil de superar, porque la glucosa cambia poco en media hora (en los
+niños del artículo: 30,7 mg/dL la persistencia contra 31,8 el gemelo).
+\item A \textbf{2--4 horas} falla mucho, porque no ve venir la comida ni la insulina (a 4 h: 70,9 contra 66,3 mg/dL en
+los niños). En las 10 personas de HUPA-UCM, el gemelo le gana a 4 horas en todas.
+\item Al MPC le importa justamente el horizonte largo (5 horas en comidas, hasta las 7:00 al dormir), donde el gemelo sí
+aporta.
+\end{itemize}
+
+\begin{idea}
+\textbf{Cómo leer el gráfico.} Puntos negros: lo que el sensor ya mostró. Puntos blancos: lo que va a pasar, que nadie ve
+al decidir. Línea naranja: la persistencia. Línea morada y banda: lo que el MPC cree que pasará y cuánto podría variar.
+El MPC elige su acción mirando la banda completa, no solo la línea.
+\end{idea}
+
+\end{document}

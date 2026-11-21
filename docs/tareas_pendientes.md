@@ -1,0 +1,69 @@
+# Tareas pendientes
+
+Lista viva de lo que falta, para el equipo. Se actualiza al cerrar cada tarea (marcar con `[x]` y dejar el documento
+donde quedó el resultado). Lo ya hecho y sus resultados están en `experimentos_y_objetivos.md` e `informe_final.md`.
+
+## 1. La noche (prioridad de estas semanas)
+
+Hoy, en el mundo de prueba, la persona despierta en la mitad de las noches (MPC final: 51 %; calculadora inteligente:
+49 %; días de evaluación, `resultados_fase3_evaluacion.md`).
+
+- [ ] **Reducir las noches con algún despertar a menos del 10 %**, o a la cifra que fije la literatura o el doctor.
+- [ ] **Comparar contra calculadoras que no despiertan de noche**: lo que la mayoría de la gente hace al dormir (sin
+      alarma ni rescates después de las 22:30).
+- [ ] Agregar «noches con algún despertar» como meta de la evaluación, al mismo nivel que el tiempo bajo 70.
+
+Ideas para lograrlo:
+
+- [ ] Una **colación especial para la hora de dormir**, aparte del tope de colaciones del día; el MPC decide si se
+      consume o no. (Hoy el MPC llega a las 22:30 con las 2 colaciones del día gastadas.)
+- [ ] **Más varianza en los escenarios nocturnos**: con un tope de 0,1 rescates nocturnos esperados ocurren ~0,6.
+      Primero medir la calibración: probabilidad de alarma que predice el gemelo a las 22:30 contra lo que pasa.
+- [ ] Una **meta de despertares esperados** en la decisión de la hora de dormir (partir del tope de 0,1 rescates
+      nocturnos, que no le cuesta nada al día).
+- [ ] **Ajustar la insulina basal con un lazo lento** (semanal), como titulan los médicos.
+- [ ] **Consultar con el doctor** si conviene cambiar el umbral de la alarma nocturna. Es la alarma que protege de una
+      hipoglucemia peligrosa: moverla puede mejorar los números sin mejorar la seguridad.
+
+## 2. Ejercicio
+
+- [ ] **Comprobar que el anuncio planificado del ejercicio tiene un efecto en los resultados del MPC**: mismos días con
+      la sesión anunciada al inicio del día, anunciada 45 min antes y sin anunciar; comparar TIR, bajo 70 y rescates.
+- [ ] Probar ejercicio **sin anunciar** (según el doctor, la gente no suele planificarlo) y ejercicio que **no ocurre
+      tal como se planificó** (otra duración o intensidad).
+- [ ] **Validar la conversión frecuencia cardíaca → ejercicio del modelo** con glucosa real después de sesiones:
+      pronóstico de 0 a 6 h con la FC minuto a minuto, con la intensidad promedio y sin ejercicio, contra la
+      persistencia. Datos: HUPA-UCM (Fitbit), actividades de P001, T1DEXI si se consigue acceso. Ver
+      `explicacion/explicacion_gemelo_mpc.pdf`, sección 3.4.
+
+## 3. Otros mundos y simuladores
+
+- [ ] **py-mgipsim como tercer mundo de evaluación** (Hovorka extendido con ejercicio por frecuencia cardíaca; Python;
+      licencia GPL-3, revisar implicancias si se copia código). Cubre lo que falta hoy: otra fisiología *con* ejercicio.
+      Integración parecida a `mpc/uva_padova.py`.
+- [ ] Decidir con datos si vale la pena cambiar el gemelo: ajustar el Hovorka extendido por persona con HUPA-UCM y
+      comparar su pronóstico a 1, 2 y 4 h con el de Deichmann. No reemplazar el gemelo sin esa evidencia.
+- [ ] **Cohorte de pacientes virtuales más grande** (hoy 96 pacientes × 3 días; calibrar las calculadoras cuesta
+      ~13 min de cómputo por paciente).
+- [ ] Revisar el replay con muchos pacientes de UVA/Padova.
+
+## 4. Datos reales y validación del gemelo
+
+- [ ] Buscar otras bases de datos reales además de HUPA-UCM.
+- [ ] Importar la frecuencia cardíaca de HUPA-UCM a la plataforma, para validar el gemelo con ejercicio.
+- [ ] Reporte completo de P001 con `scripts/platform_validation.py` (tiene fuerza y carrera, y días con sensor de 5 min).
+- [ ] Identificabilidad: agregar perfiles de verosimilitud de $p_3$ (barato, con el mismo código de ajuste) y,
+      opcionalmente, un análisis estructural formal.
+
+## 5. Preguntas abiertas para el asesor
+
+- [ ] La cota de t de Student sobre una variable con mucha masa en cero: ¿hay una cota mejor?
+- [ ] La restricción es por decisión y la meta clínica es por día: ¿cómo componerlas sin sobreajustar a un simulador?
+- [ ] ¿Vale la pena un método de aprendizaje reforzado sobre el mismo gemelo?
+
+## 6. Entrega
+
+- [ ] Presentación final y su orden.
+- [ ] Plantilla del informe, si falta.
+- [ ] Reunión con el doctor esta semana y otra la última semana de clases (llevar las preguntas de la noche y de la
+      alarma).
