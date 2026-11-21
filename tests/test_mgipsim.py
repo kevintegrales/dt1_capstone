@@ -138,3 +138,14 @@ def test_uva_world_keeps_its_seeds_and_keys():
     assert w.days("adult#001", 2, EVAL) == [("none", 0, 730_000 + 1000 * 100), ("none", 1, 730_000 + 1000 * 100 + 1)]
     assert w.label("child#001")[1] == "child"
     assert w.calc_key("adult#001", variant("Calculadora calibrada + stock")).startswith("adult#001|calibrada_stock|")
+
+
+def test_sampled_cohort_has_plausible_basals():
+    from mpc.practice import MGIPSIM_BASAL_RANGE, mgipsim_sampled_params
+    lo, hi = MGIPSIM_BASAL_RANGE
+    basals = [24 * mgipsim_person(k).ext["basal_u_per_h"] for k in range(20, 220)]
+    assert all(lo <= b <= hi for b in basals)
+    # un rango estrecho obliga a volver a sortear y sigue siendo determinista
+    a = mgipsim_sampled_params("Patient_4", 77, basal_range=(20.0, 22.0))
+    b = mgipsim_sampled_params("Patient_4", 77, basal_range=(20.0, 22.0))
+    assert a == b and 20.0 <= 24 * a[1] <= 22.0

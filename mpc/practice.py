@@ -220,18 +220,32 @@ def uva_person(k):
 MGIPSIM_OFFSET = 200                 # índices de las personas de mGIPsim en las semillas (UVA usa 100–149)
 MGIPSIM_SAMPLE_SEED = 740_000        # sorteo de la cohorte ampliada de mGIPsim
 MGIPSIM_SAMPLE_SD = {"kb": 0.3, "EGP0": 0.15, "tmaxI": 0.15, "tmaxG": 0.15}
+# Basal diaria plausible de la cohorte sorteada [U/día]. Los 20 pacientes del original van de 9,3 a 48 U/día; sin
+# filtro, el sorteo daba de 0,55 a 102 U/día (≈ 5,5 % fuera de 8–60), porque la basal de equilibrio depende de
+# kb y EGP0 de forma no lineal.
+MGIPSIM_BASAL_RANGE = (8.0, 60.0)
+MGIPSIM_MAX_DRAWS = 100
 
 
-def mgipsim_sampled_params(base_name, k, sd=MGIPSIM_SAMPLE_SD):
+def mgipsim_sampled_params(base_name, k, sd=MGIPSIM_SAMPLE_SD, basal_range=MGIPSIM_BASAL_RANGE):
     """Paciente ``k`` de la cohorte ampliada: el de ``base_name`` con otra sensibilidad, producción de glucosa y
     tiempos de absorción (× e^{N(0, sd²)}; la misma ``k`` da el mismo paciente). La basal se recalcula para que
-    el equilibrio siga en 6 mmol/L, como en las fichas del original."""
+    el equilibrio siga en 6 mmol/L, como en las fichas del original.
+
+    Si la basal diaria queda fuera de ``basal_range`` [U/día] (o no existe el equilibrio), se vuelve a sortear con
+    el mismo generador: quien ya estaba en el rango no cambia y la misma ``k`` sigue dando el mismo paciente.
+    """
     rng = np.random.default_rng([MGIPSIM_SAMPLE_SEED, k])
-    p = mgipsim_params(base_name)
-    kb = float(np.exp(rng.normal(0.0, sd["kb"])))
-    p.update(kb1=p["kb1"] * kb, kb2=p["kb2"] * kb, kb3=p["kb3"] * kb,
-             **{n: p[n] * float(np.exp(rng.normal(0.0, sd[n]))) for n in ("EGP0", "tmaxI", "tmaxG")})
-    return p, basal_equilibrium(p) * 60.0 / 1000.0
+    lo, hi = basal_range
+    for _ in range(MGIPSIM_MAX_DRAWS):
+        p = mgipsim_params(base_name)
+        kb = float(np.exp(rng.normal(0.0, sd["kb"])))
+        p.update(kb1=p["kb1"] * kb, kb2=p["kb2"] * kb, kb3=p["kb3"] * kb,
+                 **{n: p[n] * float(np.exp(rng.normal(0.0, sd[n]))) for n in ("EGP0", "tmaxI", "tmaxG")})
+        basal_h = basal_equilibrium(p) * 60.0 / 1000.0
+        if np.isfinite(basal_h) and lo <= 24.0 * basal_h <= hi:
+            return p, basal_h
+    raise RuntimeError(f"mGIPsim: sin basal plausible para el paciente {k} ({base_name}) en {MGIPSIM_MAX_DRAWS} sorteos")
 
 
 def mgipsim_person(k, n_native=len(MGIPSIM_PATIENTS)):
