@@ -67,7 +67,7 @@ pacientes completos.
    anuncio). El MPC sí corrige (pone unas 3 U más en el día que cuando la sesión se cumple), pero la glucosa tarda horas en
    bajar. El costo es 6 puntos de TIR en el día.
 2. **Sesión atrasada: el caso peligroso.** El MPC baja el bolo, la glucosa sube y a la hora anunciada no hay ejercicio.
-   Entre la hora anunciada y la real, el MPC **corrige con unas 1,9 U** en promedio (sin anuncio, 0,2 U), porque ya no
+   Entre la hora anunciada y la real, el MPC **corrige con unas 1,9 U** en promedio (sin anuncio, 0,2 U; muestra de 12 días aeróbicos), porque ya no
    espera ejercicio. Cuando el ejercicio llega, encuentra esa insulina activa. El tiempo bajo 54 llega a 1,9–2,1 %, del
    orden de no anunciar (2,9 %). Pasa sobre todo en el aeróbico (13 % bajo 70); en intervalos y fuerza casi no se nota
    (1–3 %).
