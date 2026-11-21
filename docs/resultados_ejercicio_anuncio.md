@@ -16,15 +16,27 @@ Cuándo se entera la estrategia de la sesión: **al inicio del día** (lo de tod
 | Calculadora inteligente · al inicio del día | 69.8 % | 4.1 % | 0.66 % | 2.42 | 16.5 | 71.3 % | 10.3 % | 2.46 % | 71 | 1.04 | 68 % |
 | Calculadora inteligente · 45 min antes | 70.1 % | 4.5 % | 0.74 % | 2.58 | 17.3 | 71.5 % | 12.4 % | 2.80 % | 67 | 1.20 | 74 % |
 | Calculadora inteligente · sin anunciar | 70.1 % | 4.5 % | 0.75 % | 2.62 | 17.4 | 71.7 % | 12.6 % | 2.87 % | 67 | 1.23 | 77 % |
+| MPC final · hora y tipo | 69.0 % | 1.4 % | 0.01 % | 1.64 | 15.3 | 71.7 % | 2.2 % | 0.06 % | 89 | 0.53 | 45 % |
+| MPC final · hora y tipo, más incertidumbre | 68.5 % | 1.5 % | 0.01 % | 1.59 | 15.1 | 70.6 % | 2.4 % | 0.05 % | 89 | 0.47 | 42 % |
+| MPC final · hora y aeróbico/intervalos/fuerza | 68.7 % | 1.3 % | 0.02 % | 1.68 | 15.3 | 71.5 % | 2.2 % | 0.10 % | 88 | 0.54 | 46 % |
+| MPC final · hora y aeróbico/intervalos/fuerza, más incertidumbre | 68.4 % | 1.4 % | 0.01 % | 1.58 | 15.0 | 70.3 % | 2.0 % | 0.05 % | 90 | 0.47 | 41 % |
+| Calculadora inteligente · hora y tipo | 69.8 % | 4.0 % | 0.66 % | 2.41 | 16.4 | 71.1 % | 10.2 % | 2.46 % | 72 | 1.02 | 66 % |
+| Calculadora inteligente · hora y aeróbico/intervalos/fuerza | 69.7 % | 3.5 % | 0.36 % | 2.20 | 15.5 | 71.8 % | 7.4 % | 1.09 % | 76 | 0.79 | 60 % |
 
 ## Diferencias contra anunciarla al inicio del día
 
 | Estrategia | Δ TIR día | Δ bajo 70 día | Δ bajo 70 ventana | Δ rescates en la ventana | Δ TIR ventana |
 |---|---|---|---|---|---|
-| MPC final · 45 min antes | +0.7 [-0.1; +1.5] | +1.9 [+1.4; +2.6] | +9.7 [+6.5; +13.1] | +0.8 [+0.7; +1.0] | -1.7 [-6.9; +3.4] |
-| MPC final · sin anunciar | +0.9 [+0.4; +1.4] | +1.9 [+1.3; +2.5] | +8.9 [+6.0; +12.1] | +0.7 [+0.6; +0.8] | +0.2 [-3.7; +3.9] |
-| Calculadora inteligente · 45 min antes | +0.2 [+0.0; +0.4] | +0.4 [+0.2; +0.6] | +2.1 [+1.1; +3.0] | +0.2 [+0.1; +0.2] | +0.2 [-0.7; +1.1] |
+| MPC final · 45 min antes | +0.7 [-0.1; +1.5] | +1.9 [+1.4; +2.6] | +9.7 [+6.7; +13.1] | +0.8 [+0.7; +1.0] | -1.7 [-6.8; +3.4] |
+| MPC final · sin anunciar | +0.9 [+0.4; +1.4] | +1.9 [+1.3; +2.5] | +8.9 [+6.1; +12.1] | +0.7 [+0.6; +0.8] | +0.2 [-3.9; +3.9] |
+| Calculadora inteligente · 45 min antes | +0.2 [+0.0; +0.4] | +0.4 [+0.2; +0.6] | +2.1 [+1.0; +3.0] | +0.2 [+0.1; +0.2] | +0.2 [-0.8; +1.1] |
 | Calculadora inteligente · sin anunciar | +0.2 [-0.1; +0.5] | +0.5 [+0.1; +0.8] | +2.3 [+0.8; +3.5] | +0.2 [+0.2; +0.2] | +0.4 [-0.8; +1.5] |
+| MPC final · hora y tipo | -0.0 [-0.3; +0.3] | -0.1 [-0.2; +0.0] | -0.2 [-0.7; +0.3] | +0.0 [-0.1; +0.1] | -0.6 [-0.9; -0.1] |
+| MPC final · hora y tipo, más incertidumbre | -0.5 [-1.0; +0.0] | -0.0 [-0.2; +0.1] | -0.0 [-0.5; +0.5] | -0.0 [-0.1; +0.0] | -1.6 [-3.1; -0.5] |
+| MPC final · hora y aeróbico/intervalos/fuerza | -0.3 [-0.8; +0.2] | -0.1 [-0.2; -0.1] | -0.2 [-0.7; +0.2] | +0.0 [-0.0; +0.1] | -0.8 [-1.5; -0.2] |
+| MPC final · hora y aeróbico/intervalos/fuerza, más incertidumbre | -0.6 [-1.1; -0.1] | -0.1 [-0.3; +0.1] | -0.4 [-1.2; +0.5] | -0.1 [-0.1; +0.0] | -1.9 [-3.0; -1.0] |
+| Calculadora inteligente · hora y tipo | -0.0 [-0.1; +0.0] | -0.0 [-0.1; +0.0] | -0.1 [-0.4; +0.2] | -0.0 [-0.1; +0.0] | -0.2 [-0.5; +0.1] |
+| Calculadora inteligente · hora y aeróbico/intervalos/fuerza | -0.2 [-0.9; +0.5] | -0.6 [-0.8; -0.3] | -2.9 [-4.2; -1.9] | -0.2 [-0.3; -0.2] | +0.5 [-2.5; +2.8] |
 
 ## Por tipo de sesión: bajo 70 en la ventana del ejercicio (rescates en la ventana)
 
@@ -36,3 +48,9 @@ Cuándo se entera la estrategia de la sesión: **al inicio del día** (lo de tod
 | Calculadora inteligente · al inicio del día | 6.7 % (0.73) | 19.3 % (1.73) | 4.4 % (0.83) | 10.6 % (0.87) |
 | Calculadora inteligente · 45 min antes | 15.3 % (1.37) | 19.3 % (1.73) | 4.4 % (0.83) | 10.6 % (0.87) |
 | Calculadora inteligente · sin anunciar | 14.4 % (1.40) | 19.5 % (1.73) | 4.8 % (0.90) | 11.6 % (0.90) |
+| MPC final · hora y tipo | 3.7 % (0.67) | 2.5 % (0.67) | 1.7 % (0.40) | 0.9 % (0.37) |
+| MPC final · hora y tipo, más incertidumbre | 2.8 % (0.63) | 3.0 % (0.70) | 1.7 % (0.27) | 1.9 % (0.30) |
+| MPC final · hora y aeróbico/intervalos/fuerza | 3.3 % (0.67) | 2.7 % (0.73) | 1.7 % (0.40) | 0.9 % (0.37) |
+| MPC final · hora y aeróbico/intervalos/fuerza, más incertidumbre | 2.8 % (0.63) | 1.7 % (0.67) | 1.7 % (0.27) | 1.9 % (0.30) |
+| Calculadora inteligente · hora y tipo | 6.5 % (0.67) | 19.3 % (1.73) | 4.4 % (0.83) | 10.6 % (0.87) |
+| Calculadora inteligente · hora y aeróbico/intervalos/fuerza | 6.5 % (0.67) | 8.1 % (0.80) | 4.4 % (0.83) | 10.6 % (0.87) |
