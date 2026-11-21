@@ -211,3 +211,15 @@ def test_glycemic_metrics():
     assert kovatchev_risk(112.5)[0] < 0.01
     assert not meets_project_goal(g)
     assert meets_project_goal(np.full(100, 130.0))
+
+
+def test_p3_prior_is_off_by_default_and_pulls_p3_toward_its_reference():
+    """Resorte opcional sobre p3 (docs/rangos_parametros.md): apagado no cambia nada; muy fuerte deja p3 en p3_ref."""
+    from t1dsim.fit import DayProblem
+    day, _ = _random_day(5)
+    assert FitSettings().p3_prior_sd is None
+    off = DayProblem(day, default_params(), FitSettings())
+    assert off.prior_residuals(off.theta0()[None]) is None
+    ref = 1.0e-5
+    strong = fit_day(day, default_params(), FitSettings(n_starts=1, p3_prior_sd=1e-3, p3_ref=ref))
+    assert strong.value("p3") == pytest.approx(ref, rel=0.02)

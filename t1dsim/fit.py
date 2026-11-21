@@ -58,6 +58,12 @@ class FitSettings:
     meal_tau_ref: float = 45.0
     sigma_cgm: float = 12.0              # mg/dL: escala del error del sensor para pesar el resorte
     fit_imputed_meals: bool = True       # False: las comidas imputadas quedan con f y tau_m de referencia (no se ajustan)
+    # «Resorte» opcional sobre p3 (apagado por defecto): término log-normal ln(p3/p3_ref)/p3_prior_sd, en las
+    # mismas unidades que el error del CGM. Motivación (docs/rangos_parametros.md): el factor de corrección de
+    # adultos con MDI varía ~×3 entre personas (≈ 30–100 mg/dL/U), así que p3 no debería alejarse más que eso de
+    # la población. p3_ref None: el p3 de los parámetros de partida. Con varios días se aplica una sola vez.
+    p3_prior_sd: float | None = None
+    p3_ref: float | None = None
 
 
 # Transformaciones al «espacio de ajuste» (números de orden 1 para el optimizador)
@@ -215,6 +221,8 @@ class DayProblem:
             self.G0 = day.G0
         self.fixed_inputs = fixed
         self.obs_idx = self.offset + np.asarray(day.cgm_t, dtype=int)
+        self.p3_ref = float(settings.p3_ref if settings.p3_ref is not None else self.base["p3"])
+        self.p3_prior_weight = 1.0   # fit_days lo reparte entre los días (p3 es común)
         self.cgm = np.asarray(day.cgm, dtype=float)
 
     # ---------------------------------------------------------------- conversión
@@ -259,15 +267,19 @@ class DayProblem:
 
     def prior_residuals(self, thetas):
         """Términos del resorte sobre las comidas, en las mismas unidades que el error del CGM."""
-        sd = self.settings.meal_prior_sd
-        if sd is None or not self.settings.fit_meals or len(self.free_meals) == 0:
-            return None
         s = self.settings
-        cols_f = [self.names.index(f"f_{j}") for j in self.free_meals]
-        cols_t = [self.names.index(f"tau_{j}") for j in self.free_meals]
-        f = thetas[:, cols_f]
-        log_tau = np.log(thetas[:, cols_t] * _SCALE["tau"])
-        return s.sigma_cgm * np.hstack([(f - s.meal_f_ref) / sd[0], (log_tau - np.log(s.meal_tau_ref)) / sd[1]])
+        parts = []
+        if s.p3_prior_sd is not None and "p3" in self.names:
+            log_p3 = thetas[:, [self.names.index("p3")]] + np.log(1e-5)
+            parts.append(self.p3_prior_weight * s.sigma_cgm * (log_p3 - np.log(self.p3_ref)) / s.p3_prior_sd)
+        sd = s.meal_prior_sd
+        if sd is not None and s.fit_meals and len(self.free_meals) > 0:
+            cols_f = [self.names.index(f"f_{j}") for j in self.free_meals]
+            cols_t = [self.names.index(f"tau_{j}") for j in self.free_meals]
+            f = thetas[:, cols_f]
+            log_tau = np.log(thetas[:, cols_t] * _SCALE["tau"])
+            parts.append(s.sigma_cgm * np.hstack([(f - s.meal_f_ref) / sd[0], (log_tau - np.log(s.meal_tau_ref)) / sd[1]]))
+        return np.hstack(parts) if parts else None
 
     def residuals(self, theta):
         return self.residuals_batch(theta[None])[0]
@@ -448,6 +460,8 @@ def fit_days(days, base_params, settings=FitSettings(), warmup=None, share_meals
 
     problems = [DayProblem(day, base_params, settings, warmup=warmup if i == 0 else None)
                 for i, day in enumerate(days)]
+    for prob in problems:  # p3 es común a todos los días: su resorte cuenta una sola vez
+        prob.p3_prior_weight = 1.0 / np.sqrt(len(problems))
     keys, local_name, bounds, layout = [], {}, {}, []
     for i, prob in enumerate(problems):
         cols = []
