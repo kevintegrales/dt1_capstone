@@ -110,6 +110,45 @@ def make_day_plan(rng, patient, session_type, seed=0, photo_sd=0.25, intensity_s
                    seed=seed)
 
 
+# Sesión típica de cada tipo (punto medio de los rangos de make_day_plan): (%VO2máx o None = intervalos, minutos)
+TYPICAL_SESSION = {"aerobic_low": (55.0, 50), "aerobic_high": (85.0, 37), "intervals": (None, 35),
+                   "strength": (35.0, 52), "aerobic": (70.0, 44)}
+
+
+def _profile(pct, dur):
+    if pct is None:  # 2 min al 90 % y 2 min al 40 %
+        return np.where((np.arange(dur) // 2) % 2 == 0, vo2pct_to_ac(90.0), vo2pct_to_ac(40.0))
+    return np.full(dur, float(vo2pct_to_ac(pct)))
+
+
+def announced_session(session, session_type, info):
+    """Lo que la persona anuncia de la sesión. ``info``: None (todo: hora, duración, tipo e intensidad),
+    ``"hora_tipo"`` (hora y tipo; la duración y la intensidad son las típicas del tipo) o ``"hora_tipo3"`` (hora y
+    solo aeróbico/intervalos/fuerza: del aeróbico no se sabe si es suave o intenso)."""
+    if info is None or session_type == "none":
+        return session
+    key = "aerobic" if info == "hora_tipo3" and session.kind == "aerobic" else session_type
+    pct, dur = TYPICAL_SESSION[key]
+    return PlannedSession(session.t_start, session.t_start + dur, _profile(pct, dur), session.kind)
+
+
+def deviate_session(plan, kind, rng):
+    """El mismo día, pero la sesión real no sigue lo anunciado: ``"no_ocurre"``, ``"se_atrasa"`` (60–120 min) o
+    ``"se_adelanta"`` (45–75 min). Lo que conoce la estrategia (``plan.planned``) no cambia."""
+    if kind is None or not plan.actual:
+        return plan
+    if kind == "no_ocurre":
+        actual, anaerobic = [], []
+    else:
+        shift = TICK * round(rng.uniform(60, 120) / TICK) if kind == "se_atrasa" else -TICK * round(rng.uniform(45, 75) / TICK)
+        actual = [PlannedSession(int(max(TICK, s.t_start + shift)), int(max(TICK, s.t_start + shift)) + s.duration, s.ac, s.kind)
+                  for s in plan.actual]
+        anaerobic = plan.anaerobic
+    return DayPlan(session_type=plan.session_type, meals=plan.meals, planned=plan.planned, actual=actual,
+                   anaerobic=anaerobic, seed=plan.seed, hidden_snacks=plan.hidden_snacks, unlogged=plan.unlogged,
+                   n_minutes=plan.n_minutes, tod0=plan.tod0, bedtime=plan.bedtime)
+
+
 def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
     """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
 
@@ -150,6 +189,7 @@ class DayOutcome:
     events: object = None          # EventLog del paciente: lo que de verdad comió e inyectó
     missing_alarms: list = field(default_factory=list)   # (minuto, ¿había algo sin registrar?) de la alarma de registro
     ac: np.ndarray | None = None   # counts/min por minuto (lo que mide el reloj)
+    planned: list = field(default_factory=list)   # (inicio, fin) de las sesiones anunciadas
 
 
 class SimWorld:
@@ -204,7 +244,7 @@ class SimWorld:
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, world=None, oracle_info=False, quiet_night=False):
+            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None, session_info=None):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
@@ -212,18 +252,32 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     ``config`` y ``sensor`` no se usan).
     ``oracle_info``: la estrategia conoce las comidas reales (gramos, f, τm) y la sesión real.
     ``quiet_night``: después de la hora de dormir no hay revisiones (la persona duerme); solo la despierta una alarma.
+    ``session_lead`` [min]: cuándo se anuncia la sesión de ejercicio. ``None``: al empezar el día (planificada);
+    un número: tantos minutos antes de empezar (el evento «antes del ejercicio» ocurre solo si la sesión ya se
+    anunció 45 min antes); ``"nunca"``: no se anuncia y la estrategia solo ve la actividad que mide el reloj.
     """
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
     meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
-    known = plan.actual if oracle_info else plan.planned
-    pre_at = {int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK)): s for s in known}
+    known = plan.actual if oracle_info else [announced_session(s, plan.session_type, session_info) for s in plan.planned]
+    if session_lead is None:
+        at_start, later = known, {}
+    elif session_lead == "nunca":
+        at_start, later = [], {}
+    else:
+        at_start = []
+        later = {max(0, int(TICK * round((s.t_start - float(session_lead)) / TICK))): s for s in known}
+    pre_at = {}
+    for s in known:
+        tp = int(TICK * round((s.t_start - PRE_EXERCISE_LEAD) / TICK))
+        if any(sv is s for sv in at_start) or any(sv is s and ta <= tp for ta, sv in later.items()):
+            pre_at[tp] = s
 
     first = world.read(0)
     if hasattr(strategy, "estimator"):
-        strategy.start(plan.tod0, known, G0=first)
+        strategy.start(plan.tod0, at_start, G0=first)
     else:
-        strategy.start(plan.tod0, known)
+        strategy.start(plan.tod0, at_start)
 
     decisions, cgm_t, cgm = [], [], []
     missing, unlogged = [], list(getattr(plan, "unlogged", ()))
@@ -237,6 +291,8 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         strategy.observe(t, y, ac)
         if t >= plan.n_minutes:
             break
+        if t in later:
+            strategy.announce_session(t, later[t])
         event = None
         if t in meals_at:
             meal = meals_at[t]
@@ -288,4 +344,4 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
                       carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day,
-                      missing_alarms=missing)
+                      missing_alarms=missing, planned=[(s.t_start, s.t_end) for s in plan.planned])
