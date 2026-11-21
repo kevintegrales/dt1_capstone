@@ -132,6 +132,23 @@ def announced_session(session, session_type, info):
     return PlannedSession(session.t_start, session.t_start + dur, _profile(pct, dur), session.kind)
 
 
+def deviate_session(plan, kind, rng):
+    """El mismo día, pero la sesión real no sigue lo anunciado: ``"no_ocurre"``, ``"se_atrasa"`` (60–120 min) o
+    ``"se_adelanta"`` (45–75 min). Lo que conoce la estrategia (``plan.planned``) no cambia."""
+    if kind is None or not plan.actual:
+        return plan
+    if kind == "no_ocurre":
+        actual, anaerobic = [], []
+    else:
+        shift = TICK * round(rng.uniform(60, 120) / TICK) if kind == "se_atrasa" else -TICK * round(rng.uniform(45, 75) / TICK)
+        actual = [PlannedSession(int(max(TICK, s.t_start + shift)), int(max(TICK, s.t_start + shift)) + s.duration, s.ac, s.kind)
+                  for s in plan.actual]
+        anaerobic = plan.anaerobic
+    return DayPlan(session_type=plan.session_type, meals=plan.meals, planned=plan.planned, actual=actual,
+                   anaerobic=anaerobic, seed=plan.seed, hidden_snacks=plan.hidden_snacks, unlogged=plan.unlogged,
+                   n_minutes=plan.n_minutes, tod0=plan.tod0, bedtime=plan.bedtime)
+
+
 def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
     """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
 
@@ -172,6 +189,7 @@ class DayOutcome:
     events: object = None          # EventLog del paciente: lo que de verdad comió e inyectó
     missing_alarms: list = field(default_factory=list)   # (minuto, ¿había algo sin registrar?) de la alarma de registro
     ac: np.ndarray | None = None   # counts/min por minuto (lo que mide el reloj)
+    planned: list = field(default_factory=list)   # (inicio, fin) de las sesiones anunciadas
 
 
 class SimWorld:
@@ -326,4 +344,4 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
                       carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day,
-                      missing_alarms=missing)
+                      missing_alarms=missing, planned=[(s.t_start, s.t_end) for s in plan.planned])

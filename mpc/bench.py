@@ -39,7 +39,8 @@ from t1dsim.sensor import SensorModel
 from t1dsim.test_world import TEST_SENSOR
 
 from .calibration import calibrate_calculator
-from .closed_loop import BEDTIME_TOD, DAY_START_TOD, SESSION_TYPES, irregular_meals, make_day_plan, run_day
+from .closed_loop import (BEDTIME_TOD, DAY_START_TOD, SESSION_TYPES, deviate_session, irregular_meals, make_day_plan,
+                          run_day)
 from .config import MPCConfig, SafetyConfig
 from .presets import CALCULATORS, get_preset
 from .strategies import CalculatorStrategy, MPCStrategy
@@ -60,7 +61,7 @@ FIELDS = ["mundo", "variante", "paciente", "grupo", "sesion", "dia", "semillas",
           "tar180", "tar250", "cv", "insulina", "carbs", "inyecciones", "ingestas", "rescates", "decisiones",
           "certificadas", "seg_mediana", "seg_max", "rescates_noche",
           "alarmas_noche", "dosis_dormir", "colacion_dormir", "tbr70_noche", "gmin_noche",
-          "tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej"]   # *_ej: ventana del ejercicio   # rescates_noche: CSV nuevos (fase 3, noche)
+          "tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej", "tar180_ej"]   # *_ej: ventana del ejercicio   # rescates_noche: CSV nuevos (fase 3, noche)
 TEXT = ("mundo", "variante", "paciente", "grupo", "sesion", "semillas")
 
 
@@ -252,6 +253,7 @@ class DeichmannWorld:
         meals = dict(v.world).get("meals")
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
+        plan = deviate_session(plan, dict(v.world).get("deviation"), np.random.default_rng([seed, 4]))
         return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")),
                        session_lead=dict(v.world).get("session_lead"), session_info=dict(v.world).get("session_info"))
 
@@ -491,15 +493,19 @@ EXERCISE_AFTER = 240   # min después del fin de la sesión que cuentan como «v
 
 def _exercise(out):
     """Ventana del ejercicio (inicio de la sesión real → fin + 4 h, según el reloj): glucosa, rescates y carbohidratos."""
-    keys = ("tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej")
+    keys = ("tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej", "tar180_ej")
     on = np.flatnonzero(np.asarray(out.ac) > 0) if out.ac is not None else np.array([], int)
-    if not on.size:
+    if on.size:
+        a, b = int(on[0]), int(on[-1]) + 1 + EXERCISE_AFTER
+    elif getattr(out, "planned", None):   # la sesión no ocurrió: la ventana de la sesión anunciada
+        a, b = int(out.planned[0][0]), int(out.planned[0][1]) + EXERCISE_AFTER
+    else:
         return dict.fromkeys(keys, float("nan"))
-    a, b = int(on[0]), int(on[-1]) + 1 + EXERCISE_AFTER
     G = np.asarray(out.G)[a:b + 1]
     inside = [d for d in out.decisions if a <= d["t"] <= b]
     return {"tir_ej": float(100 * np.mean((G >= 70) & (G <= 180))), "tbr70_ej": float(100 * np.mean(G < 70)),
             "tbr54_ej": float(100 * np.mean(G < 54)), "gmin_ej": float(G.min()),
+            "tar180_ej": float(100 * np.mean(G > 180)),
             "rescates_ej": sum(1 for d in inside if d["evento"] == "alarm" and d["carbohidratos"] > 0),
             "carbs_ej": float(sum(d["carbohidratos"] or 0.0 for d in inside))}
 
