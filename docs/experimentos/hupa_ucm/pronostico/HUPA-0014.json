@@ -1,0 +1,9 @@
+{
+ "codigo": "HUPA-0014",
+ "dias": 14,
+ "validos": 0,
+ "bomba": false,
+ "unidad_carbohidratos": "raciones de 10 g",
+ "basal_u_dia": 0.0,
+ "omitida": "0 días de prueba (se piden 2)"
+}

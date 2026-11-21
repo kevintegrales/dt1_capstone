@@ -255,6 +255,15 @@ class StateEstimator:
         self.P = self._P0()
         self.resets.append(int(t))
 
+    def resync(self):
+        """Tras registrar tarde una comida o un bolo: los estados que no dependen de la glucosa (insulina, ejercicio)
+        se recalculan con lo registrado, y la perturbación vuelve a 0 (lo que explicaba ya está en el registro)."""
+        sim = self.sim
+        if sim.t > 0:
+            keep = [i for i in range(sim.x.shape[1]) if i not in FILTER_STATES]
+            sim.x[0, keep] = self._open_loop_at(sim.t)[keep]
+        self.d = 0.0
+
     def _open_loop_at(self, t):
         """Estados de insulina y ejercicio en el minuto ``t`` (simulación desde el inicio; d = 0)."""
         sim = self.sim

@@ -1,0 +1,776 @@
+"""Corredor común de experimentos de lazo cerrado (fase 1 del plan para la presentación final).
+
+Un solo lugar para simular **cualquier estrategia** (``mpc/presets.py``) en **cualquier mundo** con las mismas
+reglas de juego, en lugar de un script con etapas propias por experimento:
+
+* **Mismos días para todas las estrategias**: el día sale de la semilla, y la semilla del paciente y del día. Las
+  comparaciones son pareadas.
+* **Días de ajuste y días de evaluación** separados (``TUNE`` y ``EVAL``): se elige en unos y se confirma en otros.
+* **Reanudable**: cada día simulado es una fila de ``docs/experimentos/<experimento>/runs.csv``; al volver a correr
+  solo se simula lo que falta. Sirve para alargar una corrida o para partirla entre la nube y un computador local.
+* **Siempre contra la mejor calculadora** (:func:`best_calculator`): la calculadora con más tiempo en rango entre
+  las que cumplen las metas de hipoglicemia, en los mismos días.
+
+Mundos (:data:`WORLDS`):
+
+* ``deichmann``: los pacientes de :func:`mpc.virtual_patients.cohort` con los efectos ocultos del mundo de prueba,
+  5 tipos de día. Usa las mismas semillas que ``scripts/mpc_experiments.py``: un mismo día da el mismo resultado.
+* ``uva``: personas del simulador UVA/Padova (simglucose), sin ejercicio, con el gemelo ajustado a 28 días de
+  historial. Usa las semillas de ``scripts/uva_gemelo.py``.
+
+Una :class:`Variant` es una estrategia con nombre más cambios puntuales: al MPC (``cfg``), al escudo (``safety``),
+a la calculadora (``calc``) o al mundo (``world``: por ejemplo otro sensor). Así un barrido es una lista de variantes.
+"""
+
+import csv
+import hashlib
+import json
+import multiprocessing
+import os
+import pickle
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from dataclasses import asdict, dataclass, field, replace
+from pathlib import Path
+
+import numpy as np
+
+from t1dsim.sensor import SensorModel
+from t1dsim.test_world import TEST_SENSOR
+
+from .calibration import calibrate_calculator
+from .closed_loop import BEDTIME_TOD, DAY_START_TOD, SESSION_TYPES, irregular_meals, make_day_plan, run_day
+from .config import MPCConfig, SafetyConfig
+from .presets import CALCULATORS, get_preset
+from .strategies import CalculatorStrategy, MPCStrategy
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "experimentos"
+LOCAL = ROOT / "datos_locales"          # caché local (git la ignora)
+
+TUNE, EVAL = "ajuste", "evaluacion"
+REAL_RESCUES = 2.0                      # tope de rescates al día con que se calibra la calculadora inteligente (M32)
+
+# Metas clínicas (consenso CGM) y carga realista (literatura + 1; decisión M32)
+GOALS = {"tbr70": 4.0, "tbr54": 1.0}
+LOAD = {"rescates": 2.0, "inyecciones": 6.0, "colaciones": 3.0}
+
+KEYS = ("mundo", "variante", "paciente", "seed")
+FIELDS = ["mundo", "variante", "paciente", "grupo", "sesion", "dia", "semillas", "seed", "tir", "tbr70", "tbr54",
+          "tar180", "tar250", "cv", "insulina", "carbs", "inyecciones", "ingestas", "rescates", "decisiones",
+          "certificadas", "seg_mediana", "seg_max", "rescates_noche",
+          "alarmas_noche", "dosis_dormir", "colacion_dormir", "tbr70_noche", "gmin_noche"]   # rescates_noche: CSV nuevos (fase 3, noche)
+TEXT = ("mundo", "variante", "paciente", "grupo", "sesion", "semillas")
+
+
+# ---------------------------------------------------------------------------- variantes
+@dataclass(frozen=True)
+class Variant:
+    """Una estrategia a simular: un preset con nombre más cambios puntuales."""
+
+    name: str                                   # nombre con que queda en los resultados
+    preset: str                                 # estrategia de mpc/presets.py
+    cfg: tuple = ()                             # cambios a MPCConfig: ((campo, valor), ...)
+    safety: tuple = ()                          # cambios a SafetyConfig
+    calc: tuple = ()                            # cambios a CalculatorSettings (la calculadora o la política base)
+    world: tuple = ()                           # cambios al mundo: ("sensor", ((campo, valor), ...)), ("tau_s", min)
+    rescue_max: float | None = REAL_RESCUES     # tope de rescates al calibrar la calculadora inteligente
+
+    @property
+    def kind(self):
+        return get_preset(self.preset).kind
+
+
+def variant(name, preset=None, cfg=None, safety=None, calc=None, world=None, **kw):
+    """Atajo: ``variant("MPC mejor")`` o ``variant("horizonte 3 h", "MPC mejor", cfg={"horizon_meal": 180})``."""
+    def tup(d):
+        return tuple(sorted((k, tup(v) if isinstance(v, dict) else v) for k, v in (d or {}).items()))
+    return Variant(name, preset or name, tup(cfg), tup(safety), tup(calc), tup(world), **kw)
+
+
+def resolve(v):
+    """(tipo, MPCConfig o None, SafetyConfig, cambios a la calculadora, de dónde sale el ICR y el CF)."""
+    p = get_preset(v.preset)
+    safety = replace(p.safety, **dict(v.safety))
+    calc_over = {**p.calc_over, **dict(v.calc)}
+    cfg = replace(MPCConfig(), **{**p.cfg, **dict(v.cfg)}) if p.kind == "mpc" else None
+    return p.kind, cfg, safety, calc_over, ("calibrada" if p.kind == "mpc" else p.calc_source)
+
+
+def patient_calc(calc, calc_over, weight):
+    """La calculadora con los cambios de la variante. ``rescue_g_per_kg``: rescate según el peso (múltiplos de 5 g)."""
+    over = dict(calc_over)
+    per_kg = over.pop("rescue_g_per_kg", None)
+    if per_kg:
+        over["rescue_grams"] = float(max(5.0, 5.0 * round(per_kg * weight / 5.0)))
+    return replace(calc, **over)
+
+
+def sensor_of(v, default=TEST_SENSOR):
+    over = dict(v.world).get("sensor")
+    return replace(default, **dict(over)) if over else default
+
+
+def _digest(*parts):
+    return hashlib.sha1(json.dumps(parts, sort_keys=True, default=str).encode()).hexdigest()[:10]
+
+
+def _default_safety(s):
+    return {k: v for k, v in asdict(s).items() if v != getattr(SafetyConfig(), k)}
+
+
+# ---------------------------------------------------------------------------- mundo de Deichmann
+class DeichmannWorld:
+    """Pacientes del modelo de Deichmann con los efectos ocultos del mundo de prueba (t1dsim/test_world.py)."""
+
+    name = "deichmann"
+    bases = {TUNE: 300_000, EVAL: 500_000}       # las de scripts/mpc_experiments.py
+    sessions = SESSION_TYPES
+    legacy = True                                # reutiliza las calibraciones de scripts/mpc_experiments.py
+
+    def __init__(self):
+        from .virtual_patients import cohort
+        self.patients = cohort()
+        self.calib_path = OUT / "calibracion_deichmann.json"
+        self._calib = None
+        self._slots = {}
+
+    def subjects(self):
+        return list(range(len(self.patients)))
+
+    def label(self, k):
+        return self.patients[k].name, "deichmann"
+
+    def days(self, k, n_days, seeds, sessions=None):
+        """[(sesión, día, semilla)]: ``n_days`` días por tipo de sesión."""
+        out = []
+        for day in range(n_days):
+            for j, s in enumerate(self.sessions):
+                if sessions is None or s in sessions:
+                    out.append((s, day, self.bases[seeds] + 10_000 * (k + 1) + 100 * j + day))
+        return out
+
+    # --- calculadoras: se calibran una vez por paciente y quedan en el repositorio (son deterministas)
+    @property
+    def calib(self):
+        if self._calib is None:
+            self._calib = json.loads(self.calib_path.read_text(encoding="utf-8")) if self.calib_path.exists() else {}
+            legacy = ROOT / "docs" / "experimentos_mpc" / "calibracion.json"   # las de scripts/mpc_experiments.py
+            if self.legacy and legacy.exists():
+                old = json.loads(legacy.read_text(encoding="utf-8"))
+                for k in self.subjects():
+                    for key, new in ((f"nominal|libre|{k}", self._key(k, "calibrada", {}, SafetyConfig(), None)),
+                                     (f"nominal|stock|{k}", self._key(k, "calibrada_stock", {}, _M29, None)),
+                                     (f"smart3|{k}", self._key(k, "inteligente", _SMART3, _REAL, REAL_RESCUES))):
+                        if key in old:
+                            self._calib.setdefault(new, old[key])
+        return self._calib
+
+    def _key(self, k, source, calc_over, safety, rescue_max, sensor=None):
+        if source == "calibrada":
+            return f"{k}|calibrada"
+        if source == "calibrada_stock":   # la regla del rescate no entra en la calibración (como en M29–M30)
+            return f"{k}|calibrada_stock|{_digest(_default_safety(safety))}"
+        return f"{k}|inteligente|{_digest(calc_over, _default_safety(safety), rescue_max, sensor and asdict(sensor))}"
+
+    def calc_key(self, k, v):
+        _, _, safety, calc_over, source = resolve(v)
+        if source.startswith("reglas"):
+            return None
+        sensor = sensor_of(v) if dict(v.world).get("sensor") else None
+        return self._key(k, source, calc_over, safety, v.rescue_max, sensor)
+
+    def calibrate(self, k, v):
+        """ICR y CF de la calculadora de la variante ``v`` para el paciente ``k`` (en el gemelo, días de calibración)."""
+        _, _, safety, calc_over, source = resolve(v)
+        p = self.patients[k]
+        if source == "calibrada":
+            calc, _ = calibrate_calculator(p, safety=SafetyConfig())
+        elif source == "calibrada_stock":
+            calc, _ = calibrate_calculator(p, safety=safety)
+        else:   # inteligente: con su regla de rescate, su stock, el sensor ruidoso y el tope de rescates
+            p = p.with_calc(patient_calc(p.calc, calc_over, p.weight))
+            calc, _ = calibrate_calculator(p, safety=safety, sensor=sensor_of(v), rescue_max=v.rescue_max)
+        return {"icr": calc.icr, "cf": calc.cf}
+
+    def has_calc(self, k, v):
+        key = self.calc_key(k, v)
+        return key is None or key in self.calib
+
+    def store_calc(self, key, value):
+        self.calib[key] = value
+        self.save_calib()
+
+    def save_calib(self):
+        self.calib_path.parent.mkdir(parents=True, exist_ok=True)
+        self.calib_path.write_text(json.dumps(self.calib, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+
+    def strategy(self, k, v):
+        from .config import CalculatorSettings
+        from .practice import rules_calculator
+        kind, cfg, safety, calc_over, source = resolve(v)
+        p = self.patients[k]
+        if source.startswith("reglas"):
+            base = rules_calculator(2.0 * p.basal_u_per_day, 500.0, float(source.split("_")[1]))
+        elif source == "habitual":
+            raise ValueError("la calculadora habitual (titulada) solo existe en el mundo UVA/Padova")
+        else:
+            base = CalculatorSettings(**self.calib[self.calc_key(k, v)])
+        p = p.with_calc(patient_calc(base, calc_over, p.weight))
+        if kind == "calc":
+            return p, CalculatorStrategy(p, safety=safety)
+        slots = self.meal_slots(k, dict(v.world).get("meals")) if cfg.anticipate_meals else ()
+        return p, MPCStrategy(p, cfg=cfg, safety=safety, anaerobic=_anaerobic_library(1000 + k), meal_slots=slots)
+
+    def meal_slots(self, k, meals=None, history_days=28):
+        """Patrón de comidas del paciente, aprendido de un historial de 28 días generado como los días de prueba."""
+        from .meal_pattern import learn_meal_pattern
+        key = (k, meals)
+        if key not in self._slots:
+            p, days = self.patients[k], []
+            for i in range(history_days):
+                plan = make_day_plan(np.random.default_rng([7000 + k, i, 2]), p, "none")
+                if meals:
+                    plan = irregular_meals(plan, np.random.default_rng([7000 + k, i, 3]), **dict(meals))
+                days.append([(plan.tod0 + m.t, m.grams_announced) for m in plan.meals])
+            self._slots[key] = learn_meal_pattern(days)
+        return self._slots[key]
+
+    def run(self, k, v, session, seed):
+        from .virtual_patients import real_patient
+        from t1dsim.params import update
+        p, strat = self.strategy(k, v)
+        real = real_patient(p, np.random.default_rng([seed, 1]))
+        tau_s = dict(v.world).get("tau_s")
+        if tau_s is not None:
+            real = update(real, tau_s=float(tau_s))
+        plan = make_day_plan(np.random.default_rng([seed, 2]), p, session, seed=seed)
+        meals = dict(v.world).get("meals")
+        if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
+            plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
+        return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")))
+
+
+def _anaerobic_library(seed):
+    """Biblioteca (A, T) «ajustada» a sesiones previas (como en scripts/mpc_experiments.py)."""
+    from t1dsim.anaerobic import AnaerobicFit, AnaerobicLibrary
+    rng = np.random.default_rng(seed)
+    lib = AnaerobicLibrary()
+    for _ in range(10):
+        lib.add("intervals", AnaerobicFit(float(rng.uniform(20, 60)), float(rng.uniform(30, 120)), 0, 0, 0))
+        lib.add("strength", AnaerobicFit(float(rng.uniform(10, 40)), float(rng.uniform(30, 120)), 0, 0, 0))
+    return lib
+
+
+_M29 = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=4)
+_REAL = SafetyConfig(stock=True, max_injections_stock=6, max_snacks_per_day=3, snacks_exclude_rescues=True)
+_SMART3 = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}
+
+
+# ---------------------------------------------------------------------------- cohorte de pacientes virtuales
+PROFILES = {   # perfil de ejercicio: probabilidad de cada tipo de día
+    "sedentario": {"none": 1.0},
+    "moderado": {"none": 0.5, "aerobic_low": 0.25, "aerobic_high": 0.1, "intervals": 0.05, "strength": 0.1},
+    "activo": {"none": 0.15, "aerobic_low": 0.25, "aerobic_high": 0.25, "intervals": 0.15, "strength": 0.2},
+}
+
+
+class CohortWorld(DeichmannWorld):
+    """Cohorte grande: pacientes sorteados alrededor de los seis de siempre, en tres perfiles de ejercicio.
+
+    El paciente ``i`` parte del paciente base ``i % 6`` y cambia su sensibilidad (p1, p3), peso, basal, glucosa
+    basal y carbohidratos diarios; su perfil es el ``i % 3``. El mundo «real» de cada día se sortea igual que en
+    :class:`DeichmannWorld` (efectos ocultos, otro sensor). Las calculadoras se calibran por paciente.
+    """
+
+    name = "cohorte"
+    bases = {TUNE: 30_000_000, EVAL: 50_000_000}
+    legacy = False
+
+    def __init__(self, n=300):
+        from .virtual_patients import sampled_patient
+        super().__init__()
+        base = self.patients
+        self.profiles = [list(PROFILES)[(i // len(base)) % 3] for i in range(n)]   # cada base, en los tres perfiles
+        self.patients = [sampled_patient(base[i % len(base)], i) for i in range(n)]
+        self.calib_path = OUT / "calibracion_cohorte.json"
+
+    def label(self, k):
+        return f"v{k:04d}", self.profiles[k]
+
+    def days(self, k, n_days, seeds, sessions=None):
+        """[(sesión, día, semilla)]: ``n_days`` días con el tipo de sesión sorteado según el perfil."""
+        weights = PROFILES[self.profiles[k]]
+        out = []
+        for day in range(n_days):
+            seed = self.bases[seeds] + 1000 * k + day
+            session = str(np.random.default_rng([seed, 9]).choice(list(weights), p=list(weights.values())))
+            if sessions is None or session in sessions:
+                out.append((session, day, seed))
+        return out
+
+
+# ---------------------------------------------------------------------------- mundo UVA/Padova
+class UVAWorld:
+    """Personas del simulador UVA/Padova (simglucose): otro modelo que el del gemelo, sin ejercicio.
+
+    De cada persona solo se conoce su historial (28 días con la terapia habitual): con él se ajusta el gemelo de
+    Deichmann y se calibran las calculadoras (``mpc/practice.py``). Esa preparación tarda y queda en
+    ``datos_locales/uva_gemelo`` (caché local, se regenera sola).
+    """
+
+    name = "uva"
+    bases = {EVAL: 730_000, TUNE: 760_000}       # evaluación: las de scripts/uva_gemelo.py
+    sessions = ("none",)
+
+    def __init__(self, per_group=5):
+        from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN
+        self.names = [n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]]
+        self.cache = LOCAL / "uva_gemelo"
+        self._prep, self._calcs, self._persons = {}, {}, {}
+
+    def subjects(self):
+        return list(self.names)
+
+    def _person(self, name):
+        if name not in self._persons:
+            from .practice import uva_persons
+            self._persons[name] = uva_persons([name])[0]
+        return self._persons[name]
+
+    def label(self, name):
+        return self._person(name).name, name.split("#")[0]
+
+    def days(self, name, n_days, seeds, sessions=None):
+        index = self._person(name).index
+        return [("none", day, self.bases[seeds] + 1000 * index + day) for day in range(n_days)]
+
+    def _file(self, name, prefix=""):
+        return self.cache / f"{prefix}{name.replace('#', '_')}.pkl"
+
+    def prep(self, name):
+        """Titulación, historial, gemelo ajustado y calculadoras de la práctica (cacheado en disco)."""
+        if name not in self._prep:
+            from .practice import PracticeSettings, prepare, uva_persons
+            old, new = self._file(name), self._file(name, "prep_")
+            if old.exists():      # caché de scripts/uva_gemelo.py: (Prepared, extras)
+                self._prep[name] = pickle.loads(old.read_bytes())[0]
+            elif new.exists():
+                self._prep[name] = pickle.loads(new.read_bytes())
+            else:
+                self._prep[name] = prepare(uva_persons([name])[0], PracticeSettings())
+                self.cache.mkdir(parents=True, exist_ok=True)
+                new.write_bytes(pickle.dumps(self._prep[name]))
+        return self._prep[name]
+
+    def _calc_cache(self, name):
+        if name not in self._calcs:
+            path = self._file(name, "calcs_")
+            self._calcs[name] = pickle.loads(path.read_bytes()) if path.exists() else {}
+            old = self._file(name)
+            if old.exists():
+                extra = pickle.loads(old.read_bytes())[1]
+                if "stock_calc" in extra:
+                    self._calcs[name].setdefault(self._key("calibrada_stock", {}, _M29, None), extra["stock_calc"])
+            smart = self._file(name, "smart3_")
+            if smart.exists():
+                self._calcs[name].setdefault(self._key("inteligente", _SMART3, _REAL, REAL_RESCUES),
+                                             pickle.loads(smart.read_bytes()))
+        return self._calcs[name]
+
+    @staticmethod
+    def _key(source, calc_over, safety, rescue_max, sensor=None):
+        if source == "calibrada_stock":
+            return f"calibrada_stock|{_digest(_default_safety(safety))}"
+        return f"inteligente|{_digest(calc_over, _default_safety(safety), rescue_max, sensor and asdict(sensor))}"
+
+    def calc_key(self, name, v):
+        _, _, safety, calc_over, source = resolve(v)
+        if source not in ("calibrada_stock", "inteligente"):
+            return None           # reglas, habitual y la calibrada del gemelo salen de la preparación
+        sensor = sensor_of(v) if dict(v.world).get("sensor") else None
+        return f"{name}|" + self._key(source, calc_over, safety, v.rescue_max, sensor)
+
+    def calibrate(self, name, v):
+        _, _, safety, calc_over, source = resolve(v)
+        key = self.calc_key(name, v).split("|", 1)[1]
+        if key not in self._calc_cache(name):
+            self._calcs.pop(name, None)           # otro proceso pudo haberla calibrado: se relee del disco
+        cache = self._calc_cache(name)
+        if key not in cache:
+            twin = self.prep(name).twin
+            if source == "calibrada_stock":
+                calc, _ = calibrate_calculator(twin, safety=safety)
+            else:
+                twin = twin.with_calc(replace(twin.calc, **calc_over))
+                calc, _ = calibrate_calculator(twin, safety=safety, sensor=sensor_of(v), rescue_max=v.rescue_max)
+            self._calcs.pop(name, None)           # se relee antes de escribir para no pisar lo de otros procesos
+            cache = self._calc_cache(name)
+            cache[key] = calc
+            self.cache.mkdir(parents=True, exist_ok=True)
+            tmp = self._file(name, f"calcs_{os.getpid()}_")
+            tmp.write_bytes(pickle.dumps(cache))
+            tmp.replace(self._file(name, "calcs_"))
+        return {"icr": cache[key].icr, "cf": cache[key].cf}
+
+    def has_calc(self, name, v):
+        key = self.calc_key(name, v)
+        return key is None or key.split("|", 1)[1] in self._calc_cache(name)
+
+    def store_calc(self, key, value):
+        pass                                      # ya quedó en el disco
+
+    def strategy(self, name, v):
+        kind, cfg, safety, calc_over, source = resolve(v)
+        prep = self.prep(name)
+        if kind == "mpc":
+            twin = prep.twin
+            return MPCStrategy(twin.with_calc(replace(twin.calc, **calc_over)), cfg=cfg, safety=safety)
+        if source in ("calibrada_stock", "inteligente"):
+            self.calibrate(name, v)
+            base = self._calc_cache(name)[self.calc_key(name, v).split("|", 1)[1]]
+        else:
+            base = prep.calculators[{"reglas_1800": "reglas 500/1800", "reglas_1500": "reglas 500/1500",
+                                     "habitual": "habitual (titulada)", "calibrada": "calibrada en el gemelo"}[source]]
+        return CalculatorStrategy(prep.person.patient(replace(base, **calc_over)), safety=safety)
+
+    def run(self, name, v, session, seed):
+        from .practice import PracticeSettings, practice_day
+        from .uva_padova import UVAPadovaWorld
+        settings = PracticeSettings()
+        person = self.prep(name).person
+        plan = practice_day(person, "none", seed, settings)
+        world = UVAPadovaWorld(person.uva, plan, np.random.default_rng([plan.seed, 1]), settings.p3_day_sd,
+                               sensor=sensor_of(v))
+        return run_day(person.base, None, self.strategy(name, v), plan, world=world,
+                       quiet_night=bool(dict(v.world).get("quiet_night")))
+
+
+WORLDS = {"deichmann": DeichmannWorld, "cohorte": CohortWorld, "uva": UVAWorld}
+_world_cache = {}
+
+
+def get_world(name, **kwargs):
+    key = (name, tuple(sorted(kwargs.items())))
+    if key not in _world_cache:
+        _world_cache[key] = WORLDS[name](**kwargs)
+    return _world_cache[key]
+
+
+# ---------------------------------------------------------------------------- tareas (en procesos aparte)
+def _calibrate_task(task):
+    world_name, world_kw, subject, v = task
+    return get_world(world_name, **world_kw).calibrate(subject, v)
+
+
+def _prepare_task(task):
+    world_name, world_kw, subject = task
+    get_world(world_name, **world_kw).prep(subject)
+    return subject
+
+
+def _night(out):
+    """La noche (22:30 a 6:00): alarmas que despiertan a la persona, la decisión de la hora de dormir y la glucosa."""
+    night = BEDTIME_TOD - DAY_START_TOD
+    bed = [d for d in out.decisions if d["evento"] == "bedtime"]
+    G = np.asarray(out.G)[int(night):]
+    return {"alarmas_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["t"] > night),
+            "dosis_dormir": float(sum(d["dosis"] or 0.0 for d in bed)),
+            "colacion_dormir": float(sum(d["carbohidratos"] or 0.0 for d in bed)),
+            "tbr70_noche": float(100 * np.mean(G < 70)) if G.size else float("nan"),
+            "gmin_noche": float(G.min()) if G.size else float("nan")}
+
+
+def _day_task(task):
+    """Un día de un paciente con una estrategia → una fila de resultados."""
+    world_name, world_kw, subject, v, session, day, seeds, seed, calib = task
+    world = get_world(world_name, **world_kw)
+    if calib is not None:
+        world._calib = calib      # las calculadoras ya calibradas por el proceso principal
+    out = world.run(subject, v, session, seed)
+    m = out.metrics
+    secs = [d["segundos"] for d in out.decisions] or [0.0]
+    cert = [d["certificada"] for d in out.decisions] if v.kind == "mpc" else []
+    name, group = world.label(subject)
+    return {"mundo": world_name, "variante": v.name, "paciente": name, "grupo": group, "sesion": session, "dia": day,
+            "semillas": seeds, "seed": seed, "tir": m["tir_pct"], "tbr70": m["tbr70_pct"], "tbr54": m["tbr54_pct"],
+            "tar180": m["tar180_pct"], "tar250": m["tar250_pct"], "cv": m["cv_pct"], "insulina": out.insulin_bolus,
+            "carbs": out.carbs_extra, "inyecciones": out.injections, "ingestas": out.intakes,
+            "rescates": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0),
+            "rescates_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0
+                                  and d["t"] > BEDTIME_TOD - DAY_START_TOD),
+            **_night(out),
+            "decisiones": len(out.decisions), "certificadas": float(np.mean(cert)) if cert else float("nan"),
+            "seg_mediana": float(np.median(secs)), "seg_max": float(np.max(secs))}
+
+
+# ---------------------------------------------------------------------------- guardar y leer
+def runs_path(experiment):
+    return OUT / experiment / "runs.csv"
+
+
+def load_runs(experiment):
+    path = runs_path(experiment)
+    if not path.exists():
+        return []
+    with open(path, newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    for r in rows:
+        for k in FIELDS:
+            if k not in TEXT:
+                r[k] = float(r[k]) if r.get(k) not in ("", None) else float("nan")   # columnas nuevas: nan
+        r["seed"], r["dia"] = int(r["seed"]), int(r["dia"])
+    return rows
+
+
+def _append(experiment, row):
+    path = runs_path(experiment)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new = not path.exists()
+    fields = FIELDS
+    if not new:   # un CSV anterior conserva sus columnas
+        with open(path, newline="", encoding="utf-8") as fh:
+            fields = next(csv.reader(fh), FIELDS)
+    with open(path, "a", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerow({k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()})
+
+
+def _key(row):
+    return tuple(row[k] for k in KEYS)
+
+
+# ---------------------------------------------------------------------------- orquestación
+def run_experiment(experiment, world_name, variants, n_days, seeds=EVAL, subjects=None, sessions=None, processes=None,
+                   minutes=None, world_kw=None, log=print):
+    """Simula lo que falta de ``variants`` × pacientes × días en ``world_name`` y lo agrega al CSV del experimento.
+
+    Recorre por día primero y por estrategia después: si se corta (``minutes``), todas las estrategias quedan con
+    los mismos días. Devuelve todas las filas del experimento.
+    """
+    world_kw = dict(world_kw or {})
+    world = get_world(world_name, **world_kw)
+    subjects = list(subjects) if subjects is not None else world.subjects()
+    rows = load_runs(experiment)
+    done = {_key(r) for r in rows}
+    t0 = time.time()
+
+    def say(msg):
+        log(f"[{(time.time() - t0) / 60:5.1f} min] {msg}")
+
+    todo = []
+    per_subject = {s: world.days(s, n_days, seeds, sessions) for s in subjects}
+    labels = {s: world.label(s)[0] for s in subjects}
+    for i in range(max((len(d) for d in per_subject.values()), default=0)):
+        for s in subjects:
+            if i < len(per_subject[s]):
+                session, day, seed = per_subject[s][i]
+                for v in variants:
+                    if (world_name, v.name, labels[s], seed) not in done:
+                        todo.append((s, v, session, day, seed))
+    if not todo:
+        say(f"{experiment} · {world_name}: nada que simular")
+        return rows
+
+    pool = ProcessPoolExecutor(max_workers=processes or os.cpu_count(), mp_context=multiprocessing.get_context("spawn"))
+    try:
+        # 1. preparación por persona (mundo UVA/Padova: gemelo ajustado al historial)
+        if hasattr(world, "prep"):
+            need = sorted({s for s, *_ in todo})
+            say(f"preparando {len(need)} personas (se guarda en datos_locales/)")
+            for f in as_completed([pool.submit(_prepare_task, (world_name, world_kw, s)) for s in need]):
+                f.result()
+        # 2. calculadoras que faltan
+        need = {}
+        for s, v, *_ in todo:
+            if not world.has_calc(s, v):
+                need.setdefault(world.calc_key(s, v), (s, v))
+        if need:
+            say(f"calibrando {len(need)} calculadoras")
+            futs = {pool.submit(_calibrate_task, (world_name, world_kw, s, v)): key for key, (s, v) in need.items()}
+            for f in as_completed(futs):
+                world.store_calc(futs[f], f.result())
+        calib = dict(world.calib) if hasattr(world, "calib") else None
+        # 3. días
+        say(f"{experiment} · {world_name}: {len(todo)} días simulados por hacer ({len(variants)} estrategias)")
+        deadline = t0 + 60 * minutes if minutes else None
+        futs = [pool.submit(_day_task, (world_name, world_kw, s, v, session, day, seeds, seed, calib))
+                for s, v, session, day, seed in todo]
+        n = 0
+        for f in as_completed(futs):
+            try:
+                row = f.result()
+            except Exception as exc:      # un día que falla no detiene el resto
+                say(f"  error: {exc!r}")
+                continue
+            _append(experiment, row)
+            rows.append(row)
+            n += 1
+            if n % 100 == 0:
+                say(f"  {n}/{len(todo)}")
+            if deadline and time.time() > deadline:
+                pending = [x for x in futs if not x.done()]
+                for x in pending:
+                    x.cancel()
+                say(f"tiempo agotado: quedan {len(pending)} días (vuelva a correr el mismo comando para seguir)")
+                break
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
+    say("listo")
+    return rows
+
+
+# ---------------------------------------------------------------------------- resúmenes
+NUM = ("tir", "tbr70", "tbr54", "tar180", "tar250", "insulina", "carbs", "inyecciones", "ingestas", "rescates")
+
+
+def select(rows, world, seeds=EVAL, names=None):
+    """{variante: {(paciente, semilla): fila}} de un mundo, solo en los días que tienen **todas** las variantes."""
+    table = {}
+    for r in rows:
+        if r["mundo"] == world and r["semillas"] == seeds and (names is None or r["variante"] in names):
+            table.setdefault(r["variante"], {})[(r["paciente"], r["seed"])] = r
+    if not table:
+        return {}, 0
+    shared = set.intersection(*(set(v) for v in table.values()))
+    return {n: {k: v[k] for k in shared} for n, v in table.items()}, len(shared)
+
+
+def stats(day_rows):
+    """Promedios por día, peor paciente y peor 10 % de los pacientes; metas clínicas y carga realista."""
+    rs = list(day_rows.values())
+    s = {k: float(np.mean([r[k] for r in rs])) for k in NUM}
+    by_p = {}
+    for (p, _), r in day_rows.items():
+        by_p.setdefault(p, []).append(r)
+    tbr = np.array([np.mean([r["tbr70"] for r in v]) for v in by_p.values()])
+    tir = np.array([np.mean([r["tir"] for r in v]) for v in by_p.values()])
+    s.update(n=len(rs), pacientes=len(by_p), tbr70_peor=float(tbr.max()), tir_peor=float(tir.min()),
+             tbr70_p90=float(np.percentile(tbr, 90)), tir_p10=float(np.percentile(tir, 10)),
+             colaciones=s["ingestas"] - s["rescates"], rescates_p90=float(np.percentile([r["rescates"] for r in rs], 90)),
+             pac_metas=float(np.mean([(np.mean([r["tbr70"] for r in v]) <= GOALS["tbr70"])
+                                      and (np.mean([r["tbr54"] for r in v]) <= GOALS["tbr54"]) for v in by_p.values()]))
+             * 100)
+    s["metas"] = bool(s["tbr70"] <= GOALS["tbr70"] and s["tbr54"] <= GOALS["tbr54"])
+    s["metas_todos"] = bool(s["metas"] and s["tbr70_peor"] <= GOALS["tbr70"])
+    s["carga"] = bool(s["rescates"] <= LOAD["rescates"] and s["inyecciones"] <= LOAD["inyecciones"]
+                      and s["colaciones"] <= LOAD["colaciones"])
+    return s
+
+
+def paired(day_rows, ref_rows, metric="tir", n_boot=4000):
+    """Diferencia media pareada (mismos días) e IC 95 % remuestreando pacientes completos."""
+    groups = {}
+    for k, r in day_rows.items():
+        if k in ref_rows:
+            groups.setdefault(k[0], []).append(r[metric] - ref_rows[k][metric])
+    G = [np.array(v) for v in groups.values()]
+    if not G:
+        return None
+    rng = np.random.default_rng(0)
+    boot = [np.concatenate([G[i] for i in rng.integers(len(G), size=len(G))]).mean() for _ in range(n_boot)]
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    return float(np.concatenate(G).mean()), float(lo), float(hi)
+
+
+def best_calculator(table, candidates=None):
+    """La calculadora contra la que se compara: la de más tiempo en rango entre las que cumplen las metas de
+    hipoglicemia en promedio (bajo 70 ≤ 4 % y bajo 54 ≤ 1 %); si ninguna cumple, la de menos tiempo bajo 70.
+
+    Se elige en los mismos días en que se compara. Eso favorece a la calculadora (se queda con la que tuvo mejor
+    suerte en esos días), no al MPC: es el lado prudente del sesgo.
+    """
+    names = [n for n in table if (candidates is None and _is_calc(n)) or (candidates and n in candidates)]
+    if not names:
+        return None
+    st = {n: stats(table[n]) for n in names}
+    ok = [n for n in names if st[n]["metas"]]
+    if ok:
+        return max(ok, key=lambda n: st[n]["tir"])
+    return min(names, key=lambda n: st[n]["tbr70"])
+
+
+def _is_calc(name):
+    try:
+        return get_preset(name).kind == "calc"
+    except KeyError:
+        return False
+
+
+def fmt_diff(d):
+    return "—" if d is None else f"{d[0]:+.1f} [{d[1]:+.1f}; {d[2]:+.1f}]"
+
+
+def markdown_table(table, calculators=None):
+    """Tabla en Markdown de un mundo: cada estrategia contra la mejor calculadora (marcada con ★)."""
+    best = best_calculator(table, calculators)
+    lines = ["| Estrategia | TIR | Bajo 70 (peor paciente) | Bajo 54 | Sobre 180 | Rescates/día | Colaciones/día | "
+             "Bolos/día | Δ TIR vs mejor calculadora [IC 95 %] | Metas | Carga realista |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for name, rows in table.items():
+        s = stats(rows)
+        d = paired(rows, table[best]) if best and name != best else None
+        lines.append(f"| {name}{' ★' if name == best else ''} | {s['tir']:.1f} % | {s['tbr70']:.1f} % "
+                     f"({s['tbr70_peor']:.1f}) | {s['tbr54']:.2f} % | {s['tar180']:.1f} % | {s['rescates']:.1f} | "
+                     f"{s['colaciones']:.1f} | {s['inyecciones']:.1f} | {fmt_diff(d)} | "
+                     f"{'sí' if s['metas_todos'] else ('promedio' if s['metas'] else 'no')} | "
+                     f"{'sí' if s['carga'] else 'no'} |")
+    return lines, best
+
+
+def calculator_variants(world_name):
+    """Todas las calculadoras del mundo (la habitual solo existe donde hay historial)."""
+    return [variant(n) for n in CALCULATORS if world_name == "uva" or n != "Habitual (titulada)"]
+
+
+# ---------------------------------------------------------------------------- resultados anteriores
+# Estrategia con nombre → (etapa, variante) en docs/experimentos_mpc/runs.csv y estrategia en docs/uva_gemelo/runs.csv.
+# El corredor reproduce esas simulaciones día por día (tests/test_bench.py), así que se pueden reutilizar.
+LEGACY = {
+    "Reglas 500/1800": (("rescates_conf", "reglas 500/1800"), "reglas 500/1800"),
+    "Reglas 500/1500": (("rescates_conf", "reglas 500/1500"), "reglas 500/1500"),
+    "Calculadora calibrada + stock": (("rescates_conf", "calc + stock + regla"), "calibrada + stock + regla"),
+    "Calculadora inteligente": (("realista_conf", "calc inteligente, 3 lecturas"), "calc inteligente (3 lecturas)"),
+    "Habitual (titulada)": (None, "habitual (titulada)"),
+    "MPC R1 (M30)": (("rescates_conf", "R1 + rescates ≤ 3"), "MPC ajuste actual"),
+    "MPC R1 realista": (("realista_conf", "R1 realista, 3 lecturas"), "MPC R1 realista (3 lecturas)"),
+    "MPC conservadora realista": (("realista_conf", "conservadora realista, 3 lecturas"),
+                                  "MPC conservadora realista (3 lecturas)"),
+    "MPC mejor": (("grilla_conf", "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"),
+                  "MPC realista · sin presupuesto TBR · rescates ≤ 1,5 · colaciones ≤ 2"),
+}
+
+
+def import_legacy(experiment="base"):
+    """Copia al experimento las simulaciones de evaluación ya hechas por los scripts anteriores. Devuelve cuántas."""
+    def read(path):
+        return list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if path.exists() else []
+
+    done = {_key(r) for r in load_runs(experiment)}
+    d_old = read(ROOT / "docs" / "experimentos_mpc" / "runs.csv")
+    u_old = read(ROOT / "docs" / "uva_gemelo" / "runs.csv")
+    base = DeichmannWorld.bases[EVAL]
+    n = 0
+    for name, (d_key, u_key) in LEGACY.items():
+        new = []
+        if d_key:
+            for r in d_old:
+                seed = int(float(r["seed"]))
+                if (r["etapa"], r["variante"]) == d_key and base <= seed < base + 100_000:
+                    new.append({**r, "mundo": "deichmann", "grupo": "deichmann"})
+        for r in u_old:
+            if r["estrategia"] == u_key:
+                new.append({**r, "mundo": "uva", "paciente": r["persona"], "sesion": "none"})
+        for r in new:
+            row = {k: r.get(k, "") for k in FIELDS}
+            row.update(variante=name, semillas=EVAL, seed=int(float(r["seed"])), dia=int(float(r["dia"])))
+            for k in FIELDS:
+                if k not in TEXT + ("seed", "dia") and row[k] != "":
+                    row[k] = float(row[k])
+            if _key(row) not in done:
+                _append(experiment, row)
+                done.add(_key(row))
+                n += 1
+    return n

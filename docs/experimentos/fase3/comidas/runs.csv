@@ -1,0 +1,541 @@
+mundo,variante,paciente,grupo,sesion,dia,semillas,seed,tir,tbr70,tbr54,tar180,tar250,cv,insulina,carbs,inyecciones,ingestas,rescates,decisiones,certificadas,seg_mediana,seg_max
+deichmann,Reglas 500/1800,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0,42.0541,28.4525,54.1982,15.0,0.0,4,0,0,50,,0.0003,0.0087
+deichmann,Reglas 500/1500,niño 1,deichmann,none,0,ajuste,310000,57.9459,0.0,0.0,42.0541,28.4525,54.1982,15.0,0.0,4,0,0,50,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,0,ajuste,310000,64.9549,0.0,0.0,35.0451,21.5822,49.618,23.0,15.0,4,1,1,51,,0.0003,0.0009
+deichmann,Calculadora inteligente,niño 1,deichmann,none,0,ajuste,310000,64.8161,0.0,0.0,35.1839,21.5822,49.3793,23.0,15.0,4,1,1,51,,0.0003,0.0035
+deichmann,Reglas 500/1800,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,,0.0003,0.0014
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,0,ajuste,320000,81.4712,0.0,0.0,18.5288,0.0,29.3539,13.0,45.0,3,3,3,52,,0.0003,0.0012
+deichmann,Calculadora inteligente,niño 2,deichmann,none,0,ajuste,320000,78.3484,0.0,0.0,21.6516,1.8043,33.1757,7.0,0.0,3,0,0,50,,0.0003,0.0123
+deichmann,Reglas 500/1800,niño 3,deichmann,none,0,ajuste,330000,79.0423,0.0,0.0,20.9577,15.1284,58.2426,19.0,0.0,3,0,0,49,,0.0003,0.0026
+deichmann,Reglas 500/1500,niño 3,deichmann,none,0,ajuste,330000,78.0708,0.0,0.0,21.9292,15.8223,60.1039,19.0,0.0,3,0,0,49,,0.0003,0.0009
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,0,ajuste,330000,79.0423,0.0,0.0,20.9577,15.1284,55.7555,20.0,15.0,3,1,0,49,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,none,0,ajuste,330000,67.245,0.0,0.0,32.755,19.3616,54.7024,13.0,0.0,3,0,0,49,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,49,,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,49,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,0,ajuste,340000,70.0902,1.8737,0.0,28.0361,20.1249,59.0703,16.0,30.0,3,2,2,51,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,none,0,ajuste,340000,62.2484,0.0,0.0,37.7516,27.4809,57.5833,9.0,0.0,3,0,0,49,,0.0003,0.0004
+deichmann,MPC mejor,niño 1,deichmann,none,0,ajuste,310000,56.4192,0.0,0.0,43.5808,26.0236,62.9023,27.0,85.0,5,4,2,52,0.6538,0.9084,1.4839
+deichmann,Reglas 500/1800,niño 5,deichmann,none,0,ajuste,350000,72.8661,0.0,0.0,27.1339,14.018,49.8091,7.0,15.0,3,1,1,50,,0.0003,0.0123
+deichmann,MPC mejor,niño 2,deichmann,none,0,ajuste,320000,70.2984,0.0,0.0,29.7016,5.3435,33.1862,15.0,95.0,6,4,2,52,0.8077,0.9141,1.4975
+deichmann,Reglas 500/1500,niño 5,deichmann,none,0,ajuste,350000,68.4247,0.0,0.0,31.5753,17.3491,51.5748,6.0,15.0,4,1,1,50,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,0,ajuste,350000,72.8661,0.0,0.0,27.1339,14.018,49.8091,7.0,15.0,3,1,1,50,,0.0004,0.0011
+deichmann,Calculadora inteligente,niño 5,deichmann,none,0,ajuste,350000,60.9993,0.0,0.0,39.0007,18.2512,42.2795,4.0,0.0,3,0,0,49,,0.0003,0.0005
+deichmann,MPC mejor,niño 3,deichmann,none,0,ajuste,330000,74.1152,0.0,0.0,25.8848,15.406,52.3904,22.0,35.0,4,3,1,50,0.82,0.9232,1.4916
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,0,ajuste,360000,63.7752,0.0,0.0,36.2248,3.8862,30.1771,15.0,0.0,7,0,0,48,,0.0004,0.0006
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,0,ajuste,360000,66.4122,0.0,0.0,33.5878,1.1103,28.6685,17.0,0.0,7,0,0,48,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,0,ajuste,360000,80.2221,10.8258,0.0,8.9521,0.0,34.037,52.0,75.0,4,5,5,51,,0.0003,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,0,ajuste,360000,71.8945,19.084,0.0,9.0215,0.0,34.916,40.0,15.0,4,1,1,49,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,0,ajuste,310100,62.5954,1.3185,0.0,36.0861,21.2353,50.55,15.0,30.0,4,2,2,53,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,0,ajuste,310100,62.5954,1.3185,0.0,36.0861,21.2353,50.55,15.0,30.0,4,2,2,53,,0.0003,0.0005
+deichmann,MPC mejor,niño 4,deichmann,none,0,ajuste,340000,63.4976,0.0,0.0,36.5024,21.721,55.9612,16.0,35.0,5,3,1,50,0.88,0.9091,1.4485
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.6808,6.8008,0.0,33.5184,18.2512,56.6921,20.0,45.0,4,3,3,54,,0.0003,0.0011
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,0,ajuste,310100,65.9958,7.4948,0.0,26.5094,17.6266,56.6007,16.0,15.0,3,1,1,52,,0.0003,0.0009
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.4087,4.7189,2.7759,23.8723,12.8383,52.4439,25.0,90.0,3,6,6,55,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,0,ajuste,320100,66.9674,9.7155,2.8452,23.3171,12.3525,52.391,26.0,90.0,3,6,6,55,,0.0003,0.0008
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,0,ajuste,320100,68.7023,4.9965,0.0,26.3012,16.3081,55.1253,18.0,90.0,3,6,6,55,,0.0003,0.0013
+deichmann,MPC mejor,niño 5,deichmann,none,0,ajuste,350000,69.0493,0.0,0.0,30.9507,14.4344,47.8544,8.0,30.0,4,3,1,50,0.72,0.9043,2.3228
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,0,ajuste,320100,71.3393,0.0,0.0,28.6607,13.0465,51.3859,9.0,15.0,4,1,1,50,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,0,ajuste,330100,64.4691,3.6086,2.4289,31.9223,16.0305,61.8001,25.0,65.0,3,4,3,53,,0.0003,0.0006
+deichmann,MPC mejor,HUPA-0027,deichmann,none,0,ajuste,360000,69.7432,12.7689,0.0,17.4879,5.6211,43.3709,42.0,80.0,6,4,2,50,0.7,0.9047,1.5812
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,0,ajuste,330100,65.6489,3.678,2.4983,30.6731,15.8223,62.9965,26.0,65.0,3,4,3,53,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,0,ajuste,330100,65.9958,0.0,0.0,34.0042,18.3206,54.9564,15.0,30.0,3,2,2,52,,0.0003,0.0025
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,0,ajuste,330100,60.0278,0.0,0.0,39.9722,20.4025,55.6043,12.0,15.0,4,1,1,51,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,0,ajuste,340100,60.7911,0.0,0.0,39.2089,19.7779,40.1865,14.0,30.0,4,2,2,52,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,0,ajuste,340100,60.7911,0.0,0.0,39.2089,19.7779,40.1865,14.0,30.0,4,2,2,52,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,0,ajuste,340100,68.9105,0.0,0.0,31.0895,12.2137,44.8254,20.0,30.0,4,2,2,53,,0.0003,0.0006
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.5283,0.9075,2.7455
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,0,ajuste,340100,61.1381,0.0,0.0,38.8619,22.6232,45.5943,10.0,0.0,3,0,0,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,0,ajuste,350100,74.4622,4.5108,0.0,21.0271,10.2706,47.886,11.0,65.0,3,4,3,52,,0.0003,0.0125
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,0,ajuste,350100,74.4622,4.5108,0.0,21.0271,10.2706,47.886,11.0,65.0,3,4,3,52,,0.0003,0.0006
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,0,ajuste,320100,63.8446,0.0,0.0,36.1554,23.8029,52.8909,11.0,70.0,5,4,2,49,0.6327,0.9115,3.2449
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,0,ajuste,350100,75.7113,0.0,0.0,24.2887,12.1443,56.8686,7.0,25.0,3,2,1,50,,0.0004,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,0,ajuste,350100,71.4087,0.0,0.0,28.5913,16.6551,50.7864,5.0,15.0,3,1,1,50,,0.0004,0.0007
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,53.7821,0.0,0.0,46.2179,12.6995,32.765,13.0,0.0,5,0,0,51,,0.0004,0.0014
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,55.3088,0.0,0.0,44.6912,12.2831,33.295,14.0,0.0,5,0,0,51,,0.0003,0.001
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,0,ajuste,330100,70.5066,2.0125,0.0,27.4809,16.3081,62.1152,27.0,65.0,5,3,1,51,0.5882,0.9134,1.9469
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,85.8432,0.0,0.0,14.1568,2.1513,34.1335,34.0,15.0,3,1,1,52,,0.0004,0.0021
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,81.61,0.0,0.0,18.39,3.9556,33.2967,30.0,15.0,4,1,1,52,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,0,ajuste,310200,45.5933,3.4004,1.8737,51.0062,27.3421,52.7835,24.0,120.0,4,8,8,59,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,0,ajuste,310200,46.2179,3.4004,1.8737,50.3817,27.0645,53.8249,25.0,120.0,4,8,8,59,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,0,ajuste,340100,55.3088,0.0,0.0,44.6912,29.2852,64.5628,11.0,55.0,6,2,0,51,0.8824,0.9307,1.8217
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,0,ajuste,310200,57.5295,6.0375,2.3595,36.433,23.8029,57.9748,30.0,150.0,3,10,10,59,,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,0,ajuste,310200,60.5829,6.1763,2.7065,33.2408,17.5573,56.9545,29.0,120.0,3,8,8,59,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,0,ajuste,320200,86.7453,11.728,2.1513,1.5267,0.0,28.4158,16.0,195.0,3,13,12,59,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,0,ajuste,320200,88.1332,10.34,2.1513,1.5267,0.0,28.9219,15.0,180.0,3,12,11,58,,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,0,ajuste,350100,62.1096,0.0,0.0,37.8904,24.2887,53.399,4.0,25.0,3,2,0,50,0.62,0.9397,2.7102
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,0,ajuste,320200,85.4268,12.6301,2.2207,1.9431,0.0,31.0847,17.0,165.0,3,11,11,62,,0.0003,0.0011
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,0,ajuste,320200,90.0069,9.9931,2.0125,0.0,0.0,29.6686,8.0,105.0,3,7,6,56,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.0618,4.8577,1.7349,24.0805,16.1693,57.4102,29.0,135.0,3,9,9,58,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,0,ajuste,330200,69.535,6.0375,2.0819,24.4275,16.5163,57.7193,29.0,135.0,3,9,9,57,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.7557,4.1638,1.7349,24.0805,16.1693,57.0382,29.0,135.0,3,9,9,57,,0.0003,0.0123
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,78.0014,0.0,0.0,21.9986,3.7474,37.3029,43.0,60.0,6,3,1,52,0.5577,0.9502,1.915
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,0,ajuste,330200,64.7467,7.7724,0.0,27.4809,19.084,60.1768,20.0,80.0,3,5,4,54,,0.0003,0.0009
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.535,3.8168,0.0,26.6482,20.4025,62.1874,11.0,45.0,4,3,3,51,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,0,ajuste,340200,65.9958,3.8168,0.0,30.1874,20.4025,61.2127,12.0,60.0,4,4,4,52,,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,0,ajuste,340200,63.1506,8.7439,1.3185,28.1055,14.1568,54.2922,21.0,105.0,4,7,7,56,,0.0003,0.0005
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,0,ajuste,310200,39.4865,2.0819,0.5552,58.4316,42.0541,60.2039,16.0,140.0,3,5,3,54,0.5926,0.9215,2.5169
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,0,ajuste,340200,68.8411,4.4414,0.0,26.7176,20.4719,62.4353,11.0,45.0,4,3,3,53,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,0,ajuste,350200,76.9604,7.1478,2.3595,15.8917,6.3151,46.8355,10.0,170.0,3,11,10,57,,0.0003,0.014
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,0,ajuste,350200,76.9604,7.1478,2.3595,15.8917,6.3151,46.8355,10.0,170.0,3,11,10,57,,0.0003,0.0004
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,0,ajuste,320200,78.626,4.5802,0.0,16.7939,7.4254,53.6907,4.0,165.0,2,5,3,53,0.3208,0.8996,2.4127
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,0,ajuste,350200,75.5725,8.5357,2.3595,15.8917,6.3151,47.1543,10.0,165.0,3,11,11,58,,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,0,ajuste,350200,78.5566,4.7883,2.6371,16.6551,5.6211,46.6789,7.0,95.0,3,6,5,53,,0.0003,0.0006
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,45.2464,0.0,0.0,54.7536,21.721,37.1875,12.0,0.0,5,0,0,51,,0.0003,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,44.4136,0.0,0.0,55.5864,21.9986,38.6418,14.0,0.0,6,0,0,51,,0.0003,0.0007
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,0,ajuste,330200,71.8251,0.0,0.0,28.1749,19.2228,54.834,17.0,65.0,4,4,2,53,0.7358,0.9234,1.6786
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,70.7148,3.8862,2.1513,25.399,5.3435,39.3297,43.0,75.0,3,5,5,54,,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,69.8126,2.4983,0.0,27.6891,9.6461,37.1626,31.0,45.0,3,3,3,54,,0.0004,0.0011
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,0,ajuste,310300,53.7821,3.8862,0.6246,42.3317,25.1214,61.7226,25.0,45.0,4,3,3,54,,0.0003,0.0013
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,0,ajuste,340200,69.882,0.0,0.0,30.118,22.9702,72.6911,11.0,65.0,5,5,3,53,0.6792,0.8789,1.9718
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,0,ajuste,310300,53.5045,1.8737,0.0,44.6218,25.3296,61.751,25.0,45.0,4,3,3,54,,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,0,ajuste,310300,62.526,9.1603,0.0,28.3137,21.9292,67.6473,33.0,60.0,3,4,4,55,,0.0003,0.0123
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,0,ajuste,310300,59.1256,3.4698,0.0,37.4046,26.3706,64.8776,35.0,90.0,4,6,6,56,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,0,ajuste,320300,80.1527,2.984,0.0,16.8633,4.7189,43.378,23.0,135.0,3,9,9,58,,0.0003,0.0019
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,0,ajuste,320300,80.1527,2.984,0.0,16.8633,4.7189,43.378,23.0,135.0,3,9,9,58,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,0,ajuste,320300,80.1527,2.984,0.0,16.8633,4.7189,43.378,23.0,135.0,3,9,9,58,,0.0004,0.0044
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,0,ajuste,350200,64.2609,3.6086,0.0,32.1305,13.7405,42.3809,4.0,110.0,2,4,2,50,0.42,0.9235,1.8873
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,0,ajuste,320300,76.7523,1.0409,0.0,22.2068,12.9077,50.0476,12.0,60.0,3,4,4,53,,0.0004,0.0009
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,0,ajuste,330300,75.8501,0.4164,0.0,23.7335,9.9237,38.9647,20.0,65.0,3,4,3,54,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,0,ajuste,330300,75.8501,0.4164,0.0,23.7335,9.9237,38.9647,20.0,65.0,3,4,3,54,,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,0,ajuste,330300,75.8501,0.4164,0.0,23.7335,9.9237,38.9647,20.0,65.0,3,4,3,54,,0.0003,0.001
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,57.8765,0.0,0.0,42.1235,15.3366,40.3662,35.0,85.0,6,4,2,53,0.8868,0.9276,1.6299
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,0,ajuste,330300,71.6169,0.0,0.0,28.3831,14.2262,45.6479,14.0,20.0,3,1,0,51,,0.0003,0.0009
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,0,ajuste,340300,78.0014,1.3879,0.0,20.6107,9.6461,52.1705,14.0,95.0,3,6,5,54,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,0,ajuste,340300,78.0014,1.3879,0.0,20.6107,9.6461,52.1705,14.0,95.0,3,6,5,54,,0.0003,0.0007
+deichmann,MPC mejor,niño 1,deichmann,intervals,0,ajuste,310300,55.7946,1.7349,0.0,42.4705,30.465,65.49,25.0,75.0,4,4,2,53,0.5283,0.8922,2.3925
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,0,ajuste,340300,79.8057,7.9806,1.8043,12.2137,5.1353,49.2724,28.0,165.0,3,11,11,59,,0.0003,0.0043
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,0,ajuste,340300,77.932,3.4698,0.0,18.5982,9.5073,52.149,13.0,65.0,3,4,3,52,,0.0004,0.0009
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,0,ajuste,350300,67.245,8.4663,2.0125,24.2887,9.7155,62.1591,13.0,165.0,4,11,11,59,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,0,ajuste,350300,67.245,9.6461,2.4289,23.109,11.9362,74.8488,11.0,150.0,4,10,10,60,,0.0003,0.0004
+deichmann,MPC mejor,niño 2,deichmann,intervals,0,ajuste,320300,68.2165,0.0,0.0,31.7835,16.5163,55.6037,10.0,120.0,5,4,2,51,0.7451,0.9131,2.1029
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,0,ajuste,350300,65.1631,9.9237,2.7065,24.9133,9.9237,64.445,12.0,150.0,4,10,10,59,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,0,ajuste,350300,70.1596,5.7599,3.331,24.0805,11.8668,70.6831,8.0,105.0,3,7,7,55,,0.0003,0.0006
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,0,ajuste,360300,50.6593,0.0,0.0,49.3407,13.1159,40.0267,11.0,0.0,5,0,0,50,,0.0003,0.001
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,0,ajuste,360300,54.4067,0.0,0.0,45.5933,12.9077,42.433,13.0,0.0,5,0,0,50,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,0,ajuste,360300,85.9126,3.678,0.0,10.4094,5.2741,40.0108,40.0,45.0,3,3,3,52,,0.0003,0.0005
+deichmann,MPC mejor,niño 3,deichmann,intervals,0,ajuste,330300,68.7023,0.0,0.0,31.2977,12.8383,39.9757,17.0,75.0,3,4,2,53,0.717,0.9526,1.7621
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,0,ajuste,360300,89.7988,0.0,0.0,10.2012,6.1069,39.3832,31.0,15.0,3,1,1,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,0,ajuste,310400,44.6218,9.2991,0.0,46.0791,29.9792,55.2968,17.0,30.0,5,2,2,50,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,0,ajuste,310400,41.8459,10.8952,0.0,47.2588,31.2977,54.9616,17.0,30.0,5,2,2,51,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,53,0.7547,0.8837,1.863
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,0,ajuste,310400,61.1381,1.7349,0.0,37.127,19.1534,48.3138,21.0,50.0,5,3,2,51,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,0,ajuste,310400,64.3997,4.5108,0.0,31.0895,19.2922,54.54,19.0,30.0,4,2,2,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,0,ajuste,320400,90.2845,0.6246,0.0,9.0909,0.0,31.7537,21.0,80.0,4,5,4,54,,0.0003,0.0005
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,0,ajuste,320400,90.2845,0.6246,0.0,9.0909,0.0,31.7537,21.0,80.0,4,5,4,54,,0.0003,0.0008
+deichmann,MPC mejor,niño 5,deichmann,intervals,0,ajuste,350300,53.7821,7.4254,0.0,38.7925,23.5253,68.7227,4.0,120.0,2,7,5,54,0.5741,0.9003,2.1062
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,0,ajuste,320400,85.288,5.6211,0.0,9.0909,0.0,32.4312,21.0,75.0,4,5,5,55,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,0,ajuste,320400,77.4462,4.025,0.0,18.5288,0.0,37.0071,10.0,30.0,3,2,2,51,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,0,ajuste,330400,75.4337,0.0694,0.0,24.4969,12.2137,47.3691,19.0,30.0,3,2,2,51,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,0,ajuste,330400,75.4337,0.0694,0.0,24.4969,12.2137,47.3691,19.0,30.0,3,2,2,51,,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,0,ajuste,360300,79.5281,0.0,0.0,20.4719,9.0215,48.1711,36.0,50.0,5,3,1,51,0.7451,0.9036,2.2917
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,0,ajuste,330400,75.4337,0.0694,0.0,24.4969,12.2137,47.3691,19.0,30.0,3,2,2,51,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,0,ajuste,330400,63.1506,0.0,0.0,36.8494,17.5573,50.2852,14.0,15.0,4,1,1,50,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,0,ajuste,340400,66.8286,6.7314,0.0,26.44,20.4719,65.8645,10.0,45.0,3,3,3,51,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,0,ajuste,340400,66.8286,6.7314,0.0,26.44,20.4719,65.8645,10.0,45.0,3,3,3,51,,0.0003,0.0004
+deichmann,MPC mejor,niño 1,deichmann,strength,0,ajuste,310400,56.2804,0.0,0.0,43.7196,24.2193,62.4039,15.0,50.0,5,3,1,51,0.5882,0.9074,1.975
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,0,ajuste,340400,65.7876,11.3116,0.8328,22.9008,14.5038,61.8531,21.0,105.0,3,7,7,56,,0.0003,0.0006
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,0,ajuste,340400,65.3713,7.2172,0.0,27.4115,21.3046,69.2804,9.0,30.0,3,2,2,51,,0.0003,0.0009
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,0,ajuste,350400,58.9174,2.7065,0.0,38.3761,18.6676,59.3792,11.0,105.0,5,7,7,58,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,0,ajuste,350400,58.9174,2.7065,0.0,38.3761,18.6676,59.3792,11.0,105.0,5,7,7,58,,0.0003,0.0008
+deichmann,MPC mejor,niño 2,deichmann,strength,0,ajuste,320400,77.5156,0.0,0.0,22.4844,2.4983,42.2812,11.0,55.0,4,4,2,50,0.54,0.9174,1.714
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,0,ajuste,350400,65.1631,1.7349,0.0,33.102,17.6266,55.5902,11.0,75.0,5,5,5,56,,0.0003,0.001
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,0,ajuste,350400,62.4566,4.8577,0.0,32.6856,22.4844,59.5805,7.0,60.0,3,4,4,54,,0.0003,0.0005
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,0,ajuste,360400,70.6454,0.0,0.0,29.3546,3.4004,33.269,10.0,15.0,4,1,1,51,,0.0003,0.0007
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,0,ajuste,360400,68.6329,0.0,0.0,31.3671,2.7759,34.0618,10.0,15.0,4,1,1,51,,0.0003,0.0009
+deichmann,MPC mejor,niño 3,deichmann,strength,0,ajuste,330400,66.0652,0.0,0.0,33.9348,17.2797,44.1655,22.0,80.0,5,5,3,53,0.7736,0.9077,1.8106
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,0,ajuste,360400,84.8022,5.9681,0.0,9.2297,0.0,32.7931,41.0,105.0,3,7,7,56,,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,0,ajuste,360400,85.0104,5.2047,0.0,9.7849,0.0,34.4089,31.0,45.0,3,3,3,53,,0.0003,0.001
+deichmann,Reglas 500/1800,niño 1,deichmann,none,1,ajuste,310001,45.8015,6.1069,0.0,48.0916,24.9827,59.1223,26.0,45.0,5,3,3,51,,0.0003,0.0005
+deichmann,MPC mejor,niño 4,deichmann,strength,0,ajuste,340400,67.3838,5.4823,0.0,27.1339,20.4719,62.1046,10.0,45.0,4,4,2,51,0.8627,0.9189,1.959
+deichmann,Reglas 500/1500,niño 1,deichmann,none,1,ajuste,310001,46.2179,6.662,0.0,47.1201,24.0805,59.1952,27.0,45.0,5,3,3,51,,0.0003,0.0026
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,1,ajuste,310001,54.5455,10.687,1.3879,34.7675,21.721,64.5084,35.0,90.0,4,6,6,55,,0.0003,0.0014
+deichmann,Calculadora inteligente,niño 1,deichmann,none,1,ajuste,310001,51.492,11.9362,0.4164,36.5718,20.4719,60.1003,34.0,60.0,4,4,4,53,,0.0003,0.0007
+deichmann,Reglas 500/1800,niño 2,deichmann,none,1,ajuste,320001,67.6613,0.0,0.0,32.3387,3.5392,36.7729,21.0,150.0,4,10,10,57,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 2,deichmann,none,1,ajuste,320001,67.6613,0.0,0.0,32.3387,3.5392,36.7729,21.0,150.0,4,10,10,57,,0.0003,0.0012
+deichmann,MPC mejor,niño 5,deichmann,strength,0,ajuste,350400,58.0153,0.0,0.0,41.9847,30.5344,73.2848,4.0,80.0,3,4,2,53,0.6604,0.9361,1.864
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,1,ajuste,320001,70.0902,0.0,0.0,29.9098,3.5392,38.6786,21.0,135.0,4,9,9,56,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,none,1,ajuste,320001,73.7682,0.0,0.0,26.2318,3.5392,32.2845,9.0,60.0,3,4,4,52,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 3,deichmann,none,1,ajuste,330001,68.0083,0.7634,0.0,31.2283,17.1409,47.2068,20.0,30.0,3,2,2,51,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 3,deichmann,none,1,ajuste,330001,68.0083,0.7634,0.0,31.2283,17.1409,47.2068,20.0,30.0,3,2,2,51,,0.0003,0.0044
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,1,ajuste,330001,68.0083,0.7634,0.0,31.2283,17.1409,47.2068,20.0,30.0,3,2,2,51,,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,0,ajuste,360400,73.4212,4.2332,0.0,22.3456,0.9022,39.9504,31.0,75.0,6,4,2,53,0.6038,0.9555,3.6901
+deichmann,Calculadora inteligente,niño 3,deichmann,none,1,ajuste,330001,63.9833,0.0,0.0,36.0167,22.2068,44.7734,15.0,15.0,4,1,1,50,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 4,deichmann,none,1,ajuste,340001,70.4372,0.0,0.0,29.5628,12.3525,42.5284,12.0,15.0,3,1,0,50,,0.0003,0.0008
+deichmann,MPC mejor,niño 1,deichmann,none,1,ajuste,310001,55.17,1.0409,0.0,43.789,28.3137,60.0044,26.0,85.0,5,5,3,52,0.4231,0.8917,1.5695
+deichmann,Reglas 500/1500,niño 4,deichmann,none,1,ajuste,340001,70.4372,0.0,0.0,29.5628,12.3525,42.5284,12.0,15.0,3,1,0,50,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,1,ajuste,340001,81.61,0.0,0.0,18.39,5.6905,41.1059,25.0,75.0,3,5,5,54,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 4,deichmann,none,1,ajuste,340001,70.4372,0.0,0.0,29.5628,12.3525,42.5284,12.0,15.0,3,1,0,50,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 5,deichmann,none,1,ajuste,350001,68.9105,0.0,0.0,31.0895,21.3046,53.5444,6.0,30.0,3,2,2,52,,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 5,deichmann,none,1,ajuste,350001,68.9105,0.0,0.0,31.0895,21.3046,53.5444,6.0,30.0,3,2,2,52,,0.0003,0.0005
+deichmann,MPC mejor,niño 2,deichmann,none,1,ajuste,320001,59.4032,0.0,0.0,40.5968,10.8258,39.675,20.0,200.0,6,6,4,53,0.6038,0.8844,1.5578
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,1,ajuste,350001,70.923,0.0,0.0,29.077,19.7085,54.0869,7.0,30.0,3,2,2,52,,0.0003,0.0043
+deichmann,Calculadora inteligente,niño 5,deichmann,none,1,ajuste,350001,57.9459,0.0,0.0,42.0541,25.2602,52.8031,5.0,30.0,4,2,2,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,1,ajuste,360001,54.7536,0.0,0.0,45.2464,7.5642,24.8204,15.0,0.0,6,0,0,50,,0.0003,0.0004
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,1,ajuste,360001,54.7536,0.0,0.0,45.2464,7.5642,24.8204,15.0,0.0,6,0,0,50,,0.0003,0.0007
+deichmann,MPC mejor,niño 3,deichmann,none,1,ajuste,330001,64.7467,4.3026,0.0,30.9507,17.9736,52.5985,23.0,50.0,6,3,1,51,0.902,0.9038,1.5296
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,1,ajuste,360001,91.1867,0.0,0.0,8.8133,0.0,30.2295,44.0,30.0,3,2,1,51,,0.0003,0.0004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,1,ajuste,360001,88.2026,0.0,0.0,11.7974,0.0,29.11,35.0,15.0,3,1,0,50,,0.0003,0.001
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,1,ajuste,310101,64.6773,2.2207,0.0,33.102,10.34,53.3441,23.0,60.0,5,4,4,53,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.7547,0.8809,1.423
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,1,ajuste,310101,64.6773,2.2207,0.0,33.102,10.34,53.3437,24.0,60.0,5,4,4,53,,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,1,ajuste,310101,73.2824,0.0,0.0,26.7176,8.9521,45.2431,21.0,45.0,3,3,3,53,,0.0003,0.001
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,1,ajuste,310101,70.2984,1.8043,0.0,27.8973,9.7155,50.2711,21.0,45.0,3,3,3,54,,0.0003,0.003
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,1,ajuste,320101,85.9126,5.7599,0.0,8.3276,1.2491,36.3016,20.0,90.0,3,6,5,54,,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,1,ajuste,320101,85.9126,5.7599,0.0,8.3276,1.2491,37.5282,21.0,90.0,3,6,5,54,,0.0003,0.0008
+deichmann,MPC mejor,niño 5,deichmann,none,1,ajuste,350001,66.1346,0.0,0.0,33.8654,23.3865,52.7126,5.0,30.0,3,3,1,50,0.9,0.9401,1.6606
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,1,ajuste,320101,84.4552,4.372,0.0,11.1728,4.3026,45.1053,16.0,70.0,3,5,4,54,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,1,ajuste,320101,82.6509,6.5232,0.0,10.8258,4.3026,41.031,9.0,25.0,3,2,0,50,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,1,ajuste,330101,65.1631,8.3969,0.0,26.44,12.6301,45.1753,19.0,90.0,3,6,6,53,,0.0003,0.0004
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,1,ajuste,330101,65.4407,8.3969,0.0,26.1624,12.3525,45.5806,20.0,95.0,3,6,5,53,,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8167,43.0,50.0,5,3,1,51,0.6078,0.9118,1.6241
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,1,ajuste,330101,72.4497,0.0,0.0,27.5503,14.365,44.373,15.0,60.0,3,4,4,52,,0.0003,0.0594
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,1,ajuste,330101,69.1187,0.0,0.0,30.8813,16.0305,43.829,11.0,30.0,3,2,2,52,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,1,ajuste,340101,62.2484,9.3685,0.0,28.3831,14.4344,62.2567,16.0,90.0,4,6,6,55,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,1,ajuste,340101,62.2484,9.3685,0.0,28.3831,14.4344,62.2567,16.0,90.0,4,6,6,55,,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,1,ajuste,340101,67.6613,9.1603,1.6655,23.1783,10.6176,61.4409,26.0,150.0,4,10,10,60,,0.0003,0.0007
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,1,ajuste,310101,56.1416,0.0,0.0,43.8584,30.8813,61.2536,12.0,60.0,4,3,1,52,0.6538,0.888,2.6009
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,1,ajuste,340101,60.6523,11.381,1.1103,27.9667,15.7529,68.4684,14.0,45.0,4,3,3,53,,0.0003,0.0011
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,1,ajuste,350101,79.8057,3.4004,0.0,16.7939,12.0749,56.5962,7.0,50.0,3,3,2,52,,0.0003,0.0011
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,1,ajuste,320101,79.5975,0.0,0.0,20.4025,11.2422,65.4781,7.0,75.0,4,3,1,51,0.6471,0.8715,2.642
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,1,ajuste,350101,79.8057,3.4004,0.0,16.7939,12.0749,56.5962,7.0,50.0,3,3,2,52,,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,1,ajuste,350101,76.4053,3.678,0.0,19.9167,12.9771,57.2848,5.0,30.0,3,2,2,52,,0.0003,0.0015
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,1,ajuste,350101,64.8161,8.1888,0.0,26.9951,12.9771,61.1518,4.0,15.0,3,1,1,52,,0.0003,0.0016
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,71.6169,0.0,0.0,28.3831,0.0,29.0162,12.0,0.0,4,0,0,51,,0.0003,0.0007
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,71.7557,0.0,0.0,28.2443,0.0,30.0606,13.0,0.0,4,0,0,51,,0.0003,0.0005
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,1,ajuste,330101,76.4747,0.0,0.0,23.5253,5.8293,38.4695,18.0,65.0,6,5,3,53,0.717,0.9038,1.873
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,85.4962,3.2616,0.0,11.2422,0.0,28.8179,42.0,105.0,3,7,7,57,,0.0003,0.0128
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,87.8557,3.331,0.0,8.8133,0.0,26.6708,32.0,50.0,3,3,2,53,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,1,ajuste,310201,61.6239,8.3969,0.0,29.9792,20.6107,72.3846,16.0,60.0,3,4,4,53,,0.0003,0.0028
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,1,ajuste,310201,61.6239,8.3969,0.0,29.9792,20.6107,72.3846,16.0,60.0,3,4,4,53,,0.0003,0.0011
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,1,ajuste,340101,69.0493,0.0,0.0,30.9507,22.6232,77.1141,7.0,30.0,4,3,1,51,0.8824,0.9157,2.0847
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,1,ajuste,310201,64.5385,10.8258,0.347,24.6357,16.6551,70.1719,24.0,100.0,3,7,6,55,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,1,ajuste,310201,66.3428,9.1603,0.2082,24.4969,16.2387,60.9891,23.0,75.0,3,5,3,53,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,1,ajuste,320201,70.4372,10.7564,4.0944,18.8064,7.5642,52.1978,23.0,110.0,3,7,6,56,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,1,ajuste,320201,70.4372,10.7564,4.0944,18.8064,7.5642,52.1978,23.0,110.0,3,7,6,56,,0.0003,0.0103
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,1,ajuste,320201,69.0493,12.1443,4.9965,18.8064,7.5642,49.738,23.0,120.0,3,8,8,58,,0.0003,0.0028
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,1,ajuste,320201,72.5191,4.372,2.0819,23.109,9.4379,49.4423,12.0,35.0,3,2,1,52,,0.0003,0.0004
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,1,ajuste,350101,57.5989,2.3595,0.0,40.0416,20.4719,73.9604,2.0,60.0,1,2,0,51,0.6078,0.9344,2.6104
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,1,ajuste,330201,77.4462,0.8328,0.0,21.721,3.6086,39.4415,21.0,125.0,3,8,7,57,,0.0003,0.0008
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.6078,0.9272,3.5034
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,1,ajuste,330201,77.4462,0.8328,0.0,21.721,3.6086,39.4415,21.0,125.0,3,8,7,57,,0.0003,0.0008
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,1,ajuste,330201,75.9195,2.4983,0.0,21.5822,3.6086,39.8567,21.0,120.0,3,8,8,59,,0.0003,0.0011
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,1,ajuste,330201,72.8661,1.3879,0.0,25.746,8.05,42.4204,15.0,75.0,3,5,5,55,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,1,ajuste,340201,78.9035,4.1638,1.1103,16.9327,8.2582,46.7057,8.0,75.0,3,5,5,55,,0.0003,0.0093
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,1,ajuste,340201,72.2415,4.1638,1.1103,23.5947,9.6461,49.1366,9.0,90.0,4,6,6,56,,0.0003,0.0004
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,1,ajuste,310201,62.3872,0.5552,0.0,37.0576,19.2922,60.4368,16.0,60.0,4,4,2,52,0.4038,0.9218,1.6182
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,1,ajuste,340201,70.8536,18.4594,3.1922,10.687,5.4129,47.3311,17.0,150.0,3,10,10,58,,0.0003,0.0011
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,1,ajuste,340201,82.3734,5.3435,1.4573,12.2831,7.356,48.3946,9.0,60.0,3,4,3,52,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,1,ajuste,350201,78.9729,6.3151,2.6371,14.712,3.5392,46.1602,11.0,95.0,3,6,5,55,,0.0003,0.0007
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,1,ajuste,350201,78.9729,6.3151,2.6371,14.712,3.5392,46.1602,11.0,95.0,3,6,5,55,,0.0003,0.0012
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,1,ajuste,350201,75.9195,9.3685,2.6371,14.712,3.5392,46.6548,11.0,90.0,3,6,6,56,,0.0003,0.0006
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,1,ajuste,320201,73.2824,0.0,0.0,26.7176,14.0874,51.6702,10.0,65.0,4,3,1,52,0.5769,0.9397,1.6988
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,1,ajuste,350201,74.4622,7.009,1.8043,18.5288,7.2172,53.0741,7.0,45.0,3,3,1,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,55.7252,0.0,0.0,44.2748,11.1034,33.3475,13.0,0.0,4,0,0,50,,0.0003,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,55.7252,0.0,0.0,44.2748,11.1034,33.3475,13.0,0.0,4,0,0,50,,0.0003,0.0004
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,1,ajuste,330201,75.9195,0.0,0.0,24.0805,8.1888,41.3,14.0,65.0,4,5,3,54,0.7593,0.9049,1.8348
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,71.4087,8.3969,2.2901,20.1943,0.0,35.5661,56.0,105.0,3,7,7,56,,0.0003,0.0016
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,79.4587,3.6086,1.7349,16.9327,0.0,35.399,40.0,45.0,3,3,3,53,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,1,ajuste,310301,55.4476,11.381,0.0,33.1714,17.2103,56.9639,14.0,45.0,5,3,3,54,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,1,ajuste,310301,56.9743,11.728,0.0,31.2977,12.6301,54.4853,14.0,30.0,5,2,2,53,,0.0003,0.0008
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,1,ajuste,340201,80.0833,1.8737,0.0,18.043,14.0874,84.7685,6.0,85.0,4,5,3,53,0.7358,0.9155,1.6253
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,1,ajuste,310301,61.6239,13.5323,2.4983,24.8439,10.7564,50.8461,18.0,45.0,4,3,3,54,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,1,ajuste,310301,64.9549,12.6301,0.0,22.415,7.356,49.1337,18.0,30.0,4,2,2,53,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,1,ajuste,320301,79.8057,1.1103,0.0,19.084,6.3151,45.1706,19.0,80.0,3,5,4,54,,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,1,ajuste,320301,79.8057,1.1103,0.0,19.084,6.3151,45.1706,19.0,80.0,3,5,4,54,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,1,ajuste,320301,73.907,9.0215,0.0,17.0715,2.3595,40.8441,20.0,60.0,3,4,4,54,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,1,ajuste,320301,73.9764,3.1228,0.0,22.9008,10.2012,46.3164,11.0,30.0,3,2,2,52,,0.0003,0.0006
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,1,ajuste,350201,63.0812,4.5802,0.0,32.3387,18.3206,47.1238,5.0,90.0,2,4,2,53,0.3774,0.9675,1.737
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,1,ajuste,330301,74.3234,5.9681,0.0,19.7085,8.8827,48.2268,23.0,105.0,3,7,7,57,,0.0003,0.0011
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,1,ajuste,330301,74.3234,5.9681,0.0,19.7085,8.8827,48.2268,23.0,105.0,3,7,7,57,,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,73.6988,0.0,0.0,26.3012,9.1603,41.3193,35.0,50.0,6,3,1,51,0.6863,0.9394,1.7753
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,1,ajuste,330301,74.3234,5.9681,0.0,19.7085,8.8827,48.2268,23.0,105.0,3,7,7,57,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,1,ajuste,330301,71.5475,4.9965,0.0,23.4559,13.8099,50.0904,17.0,60.0,3,4,4,55,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,1,ajuste,340301,75.1561,1.6655,0.0,23.1783,13.4629,48.4686,12.0,30.0,3,2,2,52,,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,1,ajuste,340301,76.1277,0.5552,0.0,23.3171,12.2137,46.9064,10.0,15.0,3,1,1,52,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,1,ajuste,340301,74.3928,7.9806,0.0,17.6266,6.8008,41.1408,23.0,105.0,4,7,7,57,,0.0003,0.0087
+deichmann,MPC mejor,niño 1,deichmann,intervals,1,ajuste,310301,71.0618,3.0534,0.0,25.8848,11.381,54.5911,12.0,30.0,4,3,1,52,0.5769,0.91,3.0316
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,1,ajuste,340301,74.3234,2.3595,0.0,23.3171,14.9202,49.8103,12.0,30.0,3,2,2,52,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,53,,0.0003,0.0123
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,53,,0.0003,0.0005
+deichmann,MPC mejor,niño 2,deichmann,intervals,1,ajuste,320301,77.4462,0.0,0.0,22.5538,10.6176,44.3514,9.0,35.0,3,3,1,52,0.75,0.9169,1.6653
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,1,ajuste,350301,70.6454,0.0,0.0,29.3546,11.1034,50.3686,10.0,65.0,4,4,3,53,,0.0003,0.0019
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,1,ajuste,350301,74.1152,0.0,0.0,25.8848,15.7529,55.8796,7.0,15.0,3,1,1,52,,0.0003,0.0015
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,1,ajuste,360301,67.8695,0.0,0.0,32.1305,9.7849,46.7372,8.0,0.0,3,0,0,50,,0.0003,0.0008
+deichmann,MPC mejor,niño 3,deichmann,intervals,1,ajuste,330301,76.8217,0.0,0.0,23.1783,14.712,47.6375,14.0,40.0,4,3,1,51,0.8039,0.9006,1.9624
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,1,ajuste,360301,67.8695,0.0,0.0,32.1305,9.7849,46.7372,8.0,0.0,3,0,0,50,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,1,ajuste,360301,89.7988,1.6655,0.0,8.5357,3.678,38.071,45.0,115.0,3,8,7,55,,0.0003,0.0025
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,1,ajuste,360301,87.5087,0.0,0.0,12.4913,4.372,45.5054,33.0,70.0,3,5,4,54,,0.0003,0.0124
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,1,ajuste,310401,50.6593,0.5552,0.0,48.7856,34.6981,62.9392,22.0,30.0,3,2,2,53,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,1,ajuste,310401,50.6593,0.5552,0.0,48.7856,34.6981,62.9392,22.0,30.0,3,2,2,53,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,1,ajuste,310401,61.0687,0.0,0.0,38.9313,25.3296,62.7048,29.0,15.0,4,1,1,52,,0.0003,0.0006
+deichmann,MPC mejor,niño 4,deichmann,intervals,1,ajuste,340301,74.601,0.0,0.0,25.399,13.1853,42.4898,11.0,30.0,5,3,1,52,0.9423,0.9694,1.9648
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,1,ajuste,310401,60.0278,0.8328,0.0,39.1395,25.5378,62.7119,29.0,15.0,4,1,1,52,,0.0003,0.0007
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,1,ajuste,320401,69.882,0.0,0.0,30.118,14.4344,52.7808,17.0,45.0,4,3,3,52,,0.0003,0.0014
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,1,ajuste,320401,65.9958,0.0,0.0,34.0042,15.8917,53.3992,17.0,60.0,4,4,4,52,,0.0003,0.0009
+deichmann,MPC mejor,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.8039,0.9223,2.3848
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,1,ajuste,320401,68.7717,0.0,0.0,31.2283,16.1693,52.9928,17.0,55.0,4,4,3,53,,0.0003,0.0207
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,1,ajuste,320401,62.2484,0.0,0.0,37.7516,18.8064,47.3073,9.0,10.0,4,1,0,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,1,ajuste,330401,73.6294,2.7759,0.0,23.5947,14.4344,50.0588,22.0,75.0,3,5,5,52,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,1,ajuste,330401,72.7273,2.7759,0.0,24.4969,15.1284,49.5764,21.0,75.0,3,5,5,52,,0.0003,0.0012
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,1,ajuste,360301,74.8092,0.0,0.0,25.1908,8.8133,43.7108,26.0,75.0,4,5,3,53,0.566,0.9076,1.7881
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,1,ajuste,330401,73.6294,2.7759,0.0,23.5947,14.4344,50.0588,22.0,75.0,3,5,5,52,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,1,ajuste,330401,68.9799,0.7634,0.0,30.2568,16.8633,49.5609,16.0,45.0,3,3,3,51,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,1,ajuste,340401,63.7752,3.1228,0.0,33.102,19.8473,57.2598,15.0,45.0,4,3,3,50,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,1,ajuste,340401,63.7752,3.1228,0.0,33.102,19.8473,57.2599,16.0,45.0,4,3,3,50,,0.0003,0.0004
+deichmann,MPC mejor,niño 1,deichmann,strength,1,ajuste,310401,47.6752,0.9715,0.0,51.3532,37.1964,73.1042,24.0,75.0,4,3,1,52,0.6346,0.9106,1.8369
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,1,ajuste,340401,69.882,5.6211,0.0694,24.4969,10.687,52.7874,29.0,105.0,5,7,7,56,,0.0003,0.0022
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,1,ajuste,340401,67.592,3.8168,0.0,28.5913,19.9861,59.5176,14.0,30.0,3,2,2,52,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,1,ajuste,350401,72.8661,4.5108,0.0,22.6232,14.0874,66.5769,10.0,125.0,3,8,7,57,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,1,ajuste,350401,72.8661,4.5108,0.0,22.6232,14.0874,66.5769,10.0,125.0,3,8,7,57,,0.0003,0.0124
+deichmann,MPC mejor,niño 2,deichmann,strength,1,ajuste,320401,74.5316,0.0,0.0,25.4684,14.9896,55.3359,19.0,30.0,6,3,1,51,0.549,0.8916,1.761
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,1,ajuste,350401,73.1437,4.7883,0.0,22.068,13.3935,63.0323,11.0,150.0,3,10,10,61,,0.0003,0.0007
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,1,ajuste,350401,72.4497,5.8293,0.6246,21.721,12.6301,55.9668,7.0,65.0,3,4,3,54,,0.0003,0.0017
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,1,ajuste,360401,35.3227,0.0,0.0,64.6773,23.8029,35.4675,17.0,0.0,6,0,0,51,,0.0003,0.0078
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,1,ajuste,360401,37.8904,0.0,0.0,62.1096,21.8598,34.0575,18.0,0.0,5,0,0,51,,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,1,ajuste,360401,72.0333,0.1388,0.0,27.8279,5.8987,41.4079,54.0,30.0,3,2,2,53,,0.0003,0.0009
+deichmann,MPC mejor,niño 3,deichmann,strength,1,ajuste,330401,68.6329,0.0,0.0,31.3671,16.3081,43.8627,16.0,65.0,4,4,2,51,0.9608,0.9313,1.6421
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,1,ajuste,360401,70.923,0.0,0.0,29.077,6.5232,40.9758,42.0,0.0,3,0,0,51,,0.0003,0.0061
+deichmann,Reglas 500/1800,niño 1,deichmann,none,2,ajuste,310002,45.6627,0.0,0.0,54.3373,38.1679,59.6569,19.0,30.0,6,2,2,51,,0.0003,0.0012
+deichmann,Reglas 500/1500,niño 1,deichmann,none,2,ajuste,310002,44.8994,1.2491,0.0,53.8515,39.0701,64.3569,20.0,45.0,6,3,3,53,,0.0003,0.0006
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,none,2,ajuste,310002,52.9493,1.9431,0.0,45.1076,30.9507,66.6764,22.0,45.0,5,3,3,51,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,strength,1,ajuste,340401,56.9049,2.9146,0.0,40.1804,29.4934,56.5197,15.0,95.0,6,4,2,52,0.8077,0.9209,1.7583
+deichmann,Calculadora inteligente,niño 1,deichmann,none,2,ajuste,310002,51.4226,0.7634,0.0,47.814,33.6572,67.8624,21.0,45.0,6,3,3,52,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 2,deichmann,none,2,ajuste,320002,87.8557,6.3845,0.0,5.7599,0.0,31.3427,17.0,120.0,3,8,7,56,,0.0003,0.002
+deichmann,Reglas 500/1500,niño 2,deichmann,none,2,ajuste,320002,87.4393,6.3845,0.0,6.1763,0.0,29.6124,16.0,105.0,3,7,6,54,,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,strength,1,ajuste,350401,69.1187,2.6371,0.0,28.2443,16.6551,53.1194,4.0,65.0,3,4,2,52,0.7692,0.9387,1.969
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,none,2,ajuste,320002,87.8557,6.3845,0.0,5.7599,0.0,29.9563,17.0,105.0,3,7,7,55,,0.0003,0.0008
+deichmann,Calculadora inteligente,niño 2,deichmann,none,2,ajuste,320002,84.5246,0.0,0.0,15.4754,0.0,37.3736,9.0,60.0,3,4,3,52,,0.0003,0.0009
+deichmann,Reglas 500/1800,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,51,,0.0003,0.0124
+deichmann,Reglas 500/1500,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,51,,0.0003,0.0024
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,1,ajuste,360401,65.7876,0.0,0.0,34.2124,7.9112,37.1291,49.0,20.0,6,2,0,51,0.7843,0.9615,1.7315
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,none,2,ajuste,330002,72.3803,4.1638,0.0,23.4559,15.1284,60.4801,25.0,45.0,3,3,3,51,,0.0003,0.0043
+deichmann,Calculadora inteligente,niño 3,deichmann,none,2,ajuste,330002,73.4212,0.0,0.0,26.5788,17.2103,59.4582,18.0,0.0,3,0,0,49,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,49,,0.0003,0.0092
+deichmann,MPC mejor,niño 1,deichmann,none,2,ajuste,310002,54.6149,0.8328,0.0,44.5524,33.7266,56.9682,26.0,75.0,6,4,2,51,0.7059,0.9107,1.374
+deichmann,Reglas 500/1500,niño 4,deichmann,none,2,ajuste,340002,67.5226,0.0,0.0,32.4774,16.3775,39.3145,9.0,0.0,3,0,0,49,,0.0003,0.007
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,none,2,ajuste,340002,78.7647,2.2207,0.0,19.0146,5.1353,42.4035,19.0,30.0,3,2,2,50,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 4,deichmann,none,2,ajuste,340002,70.7842,0.0,0.0,29.2158,13.3241,40.7408,10.0,0.0,3,0,0,49,,0.0003,0.0008
+deichmann,Reglas 500/1800,niño 5,deichmann,none,2,ajuste,350002,57.8765,9.1603,0.0,32.9632,22.5538,54.9674,8.0,45.0,4,3,3,53,,0.0003,0.0125
+deichmann,Reglas 500/1500,niño 5,deichmann,none,2,ajuste,350002,51.2144,11.6586,0.0,37.127,22.5538,56.6574,10.0,60.0,5,4,4,53,,0.0003,0.0007
+deichmann,MPC mejor,niño 2,deichmann,none,2,ajuste,320002,79.5281,4.7883,0.0,15.6836,4.8577,41.6821,12.0,130.0,4,6,4,53,0.7358,0.8677,1.4838
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,none,2,ajuste,350002,57.8765,9.1603,0.0,32.9632,22.5538,54.9674,8.0,45.0,4,3,3,53,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 5,deichmann,none,2,ajuste,350002,61.9709,0.0,0.0,38.0291,25.399,50.6606,5.0,15.0,4,1,1,51,,0.0003,0.013
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,none,2,ajuste,360002,41.6378,0.0,0.0,58.3622,14.4344,23.6932,18.0,0.0,6,0,0,49,,0.0003,0.0008
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,none,2,ajuste,360002,41.3602,0.0,0.0,58.6398,15.6142,24.4008,18.0,0.0,6,0,0,49,,0.0003,0.0004
+deichmann,MPC mejor,niño 3,deichmann,none,2,ajuste,330002,73.56,0.0,0.0,26.44,17.3491,54.8826,18.0,25.0,4,2,0,49,0.9592,0.908,1.4074
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,none,2,ajuste,360002,81.7488,0.0,0.0,18.2512,4.8577,40.3567,68.0,45.0,3,3,3,51,,0.0003,0.004
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,none,2,ajuste,360002,82.4427,0.0,0.0,17.5573,3.5392,35.3635,53.0,15.0,3,1,1,50,,0.0004,0.0009
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.7502,3.4698,0.0,36.78,20.4719,56.7295,15.0,105.0,4,7,7,57,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_low,2,ajuste,310102,62.9424,3.9556,0.0,33.102,19.9167,56.9559,16.0,105.0,4,7,7,56,,0.0003,0.0005
+deichmann,MPC mejor,niño 4,deichmann,none,2,ajuste,340002,75.9889,0.0,0.0,24.0111,10.5482,49.443,15.0,55.0,4,2,0,49,0.8776,0.9233,1.9009
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_low,2,ajuste,310102,51.9778,6.9396,0.0,41.0826,15.9611,57.5279,24.0,135.0,6,9,9,58,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_low,2,ajuste,310102,66.2734,8.3969,0.0,25.3296,15.6836,70.0178,19.0,90.0,3,6,6,56,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_low,2,ajuste,320102,88.4108,5.0659,2.984,6.5232,0.0,32.9567,25.0,180.0,3,12,12,59,,0.0003,0.0165
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_low,2,ajuste,320102,88.4108,5.0659,2.984,6.5232,0.0,32.9567,25.0,180.0,3,12,12,59,,0.0003,0.001
+deichmann,MPC mejor,niño 5,deichmann,none,2,ajuste,350002,67.1756,0.0694,0.0,32.755,19.7085,48.1648,7.0,35.0,5,3,1,51,0.8431,0.8955,1.5392
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_low,2,ajuste,320102,83.9001,6.1069,2.7065,9.9931,0.0,38.5525,20.0,120.0,3,8,8,54,,0.0003,0.0022
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_low,2,ajuste,320102,80.569,2.4983,0.0,16.9327,2.0819,37.3304,10.0,80.0,3,5,4,54,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_low,2,ajuste,330102,67.8001,8.05,1.3879,24.1499,9.9931,41.2673,18.0,110.0,3,7,6,55,,0.0003,0.001
+deichmann,MPC mejor,HUPA-0027,deichmann,none,2,ajuste,360002,81.5406,0.0,0.0,18.4594,8.05,39.1889,47.0,20.0,4,2,0,49,0.6735,0.8833,2.0369
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_low,2,ajuste,330102,70.0208,8.05,1.3879,21.9292,10.4094,42.6614,17.0,90.0,3,6,6,55,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_low,2,ajuste,330102,74.7398,0.0,0.0,25.2602,10.4788,38.5036,14.0,80.0,3,5,4,54,,0.0003,0.0007
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_low,2,ajuste,330102,70.2984,0.0,0.0,29.7016,13.4629,40.9969,11.0,45.0,4,3,3,54,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_low,2,ajuste,340102,59.8196,3.4698,0.0,36.7106,21.5822,53.0805,12.0,60.0,4,4,4,54,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_low,2,ajuste,340102,60.4441,3.5392,0.0,36.0167,21.374,54.2739,13.0,60.0,4,4,4,54,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_low,2,ajuste,340102,62.526,3.9556,0.0,33.5184,14.5038,51.3411,17.0,90.0,4,6,6,56,,0.0004,0.001
+deichmann,MPC mejor,niño 1,deichmann,aerobic_low,2,ajuste,310102,54.0597,0.5552,0.0,45.3851,33.102,68.3189,11.0,120.0,4,6,4,54,0.4074,0.9361,1.797
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_low,2,ajuste,340102,66.898,2.0125,0.0,31.0895,19.5697,60.0969,8.0,15.0,3,1,1,52,,0.0003,0.0007
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.9639,8.3276,0.0,19.7085,10.1319,57.5924,13.0,75.0,4,5,4,54,,0.0003,0.0042
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.9639,8.3276,0.0,19.7085,10.1319,57.5924,13.0,75.0,4,5,4,54,,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_low,2,ajuste,350102,75.9889,4.025,0.0,19.9861,12.0056,60.1717,12.0,75.0,4,5,5,53,,0.0003,0.0005
+deichmann,MPC mejor,niño 2,deichmann,aerobic_low,2,ajuste,320102,69.3963,0.0,0.0,30.6037,5.2047,39.3366,7.0,125.0,2,5,3,53,0.3585,0.9729,2.5814
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_low,2,ajuste,350102,71.6169,3.4004,0.0,24.9827,13.6711,62.5831,8.0,45.0,4,3,3,52,,0.0003,0.0004
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,73.4906,0.0,0.0,26.5094,6.4539,31.1529,9.0,0.0,4,0,0,51,,0.0003,0.0004
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,74.8786,0.0,0.0,25.1214,4.9271,30.0142,10.0,0.0,4,0,0,51,,0.0003,0.0005
+deichmann,MPC mejor,niño 3,deichmann,aerobic_low,2,ajuste,330102,79.0423,0.0,0.0,20.9577,9.2297,38.0901,13.0,70.0,6,4,2,54,0.9259,0.9351,1.7911
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,90.1457,2.2901,0.0,7.5642,2.1513,35.111,34.0,60.0,3,4,4,54,,0.0003,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,89.313,2.9146,0.0,7.7724,0.0,28.3458,25.0,30.0,3,2,2,53,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 1,deichmann,aerobic_high,2,ajuste,310202,32.1999,6.8008,0.0,60.9993,42.3317,60.2483,27.0,15.0,6,1,1,51,,0.0003,0.0013
+deichmann,Reglas 500/1500,niño 1,deichmann,aerobic_high,2,ajuste,310202,35.4615,4.9271,0.0,59.6114,40.9438,60.4934,28.0,15.0,6,1,1,51,,0.0003,0.0032
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.8709,3.0534,0.0,51.0756,36.7106,63.5725,29.0,15.0,5,1,1,52,,0.0003,0.001
+deichmann,MPC mejor,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,53,0.7547,0.9372,1.698
+deichmann,Calculadora inteligente,niño 1,deichmann,aerobic_high,2,ajuste,310202,45.177,3.7474,0.0,51.0756,36.7106,63.1931,29.0,15.0,5,1,1,52,,0.0003,0.0011
+deichmann,Reglas 500/1800,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,15.9611,7.2866,16.5857,4.372,44.4536,24.0,150.0,3,10,10,58,,0.0003,0.0123
+deichmann,Reglas 500/1500,niño 2,deichmann,aerobic_high,2,ajuste,320202,69.6044,13.3935,7.2866,17.0021,4.7189,43.9081,23.0,150.0,3,10,10,58,,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,aerobic_low,2,ajuste,350102,49.2019,1.3879,0.0,49.4101,31.3671,74.6508,4.0,90.0,3,3,1,51,0.6078,0.9193,2.2014
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,aerobic_high,2,ajuste,320202,66.8286,17.2103,7.356,15.9611,4.372,44.9967,24.0,135.0,3,9,9,57,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 2,deichmann,aerobic_high,2,ajuste,320202,73.3518,7.1478,0.8328,19.5003,4.9271,44.0561,12.0,60.0,3,4,4,54,,0.0003,0.001
+deichmann,Reglas 500/1800,niño 3,deichmann,aerobic_high,2,ajuste,330202,75.9195,6.0375,2.7065,18.043,9.7155,49.8633,28.0,125.0,3,8,7,57,,0.0003,0.0004
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,82.0264,0.0,0.0,17.9736,0.0,29.2122,24.0,55.0,5,3,1,52,0.7692,0.8655,1.8031
+deichmann,Reglas 500/1500,niño 3,deichmann,aerobic_high,2,ajuste,330202,75.9195,6.0375,2.7065,18.043,9.7155,49.8633,28.0,125.0,3,8,7,57,,0.0003,0.0009
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,aerobic_high,2,ajuste,330202,71.6169,10.34,3.4004,18.043,9.7155,47.79,28.0,135.0,3,9,9,58,,0.0003,0.0012
+deichmann,Calculadora inteligente,niño 3,deichmann,aerobic_high,2,ajuste,330202,73.6294,5.2047,2.984,21.1659,12.3525,50.2981,19.0,65.0,3,4,3,53,,0.0003,0.0118
+deichmann,Reglas 500/1800,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.8286,5.6211,1.8043,27.5503,16.3775,61.2684,13.0,105.0,4,7,7,57,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.8286,5.6211,1.8043,27.5503,16.3775,61.2684,13.0,105.0,4,7,7,57,,0.0003,0.0132
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,aerobic_high,2,ajuste,340202,66.2734,17.2797,3.6086,16.4469,8.9521,61.4356,25.0,165.0,3,11,11,60,,0.0003,0.001
+deichmann,MPC mejor,niño 1,deichmann,aerobic_high,2,ajuste,310202,36.433,7.0784,0.0,56.4885,33.2408,62.7336,30.0,35.0,6,3,1,52,0.5962,0.9579,2.6093
+deichmann,Calculadora inteligente,niño 4,deichmann,aerobic_high,2,ajuste,340202,70.6454,8.7439,2.2207,20.6107,15.406,64.7999,13.0,90.0,3,6,6,57,,0.0003,0.0006
+deichmann,Reglas 500/1800,niño 5,deichmann,aerobic_high,2,ajuste,350202,70.3678,3.8168,1.3185,25.8154,12.3525,54.9051,15.0,140.0,4,9,8,57,,0.0003,0.0035
+deichmann,Reglas 500/1500,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.9105,4.9271,0.9715,26.1624,12.9771,56.4493,14.0,125.0,4,8,7,56,,0.0003,0.001
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,aerobic_high,2,ajuste,350202,72.7273,7.009,2.3595,20.2637,12.2831,53.5767,14.0,120.0,3,8,8,58,,0.0003,0.0015
+deichmann,MPC mejor,niño 2,deichmann,aerobic_high,2,ajuste,320202,67.4532,1.6655,0.0,30.8813,19.2228,65.4154,6.0,120.0,2,4,2,53,0.4906,0.9321,2.5879
+deichmann,Calculadora inteligente,niño 5,deichmann,aerobic_high,2,ajuste,350202,68.0777,7.4254,1.2491,24.4969,16.1693,56.3496,10.0,80.0,3,5,4,53,,0.0003,0.001
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,66.2734,0.0,0.0,33.7266,11.1034,38.5345,9.0,30.0,3,2,2,52,,0.0003,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,66.2734,0.0,0.0,33.7266,11.1034,38.5345,9.0,30.0,3,2,2,52,,0.0003,0.0005
+deichmann,MPC mejor,niño 3,deichmann,aerobic_high,2,ajuste,330202,67.3144,0.0,0.0,32.6856,17.9736,55.1208,15.0,115.0,4,4,2,52,0.6346,0.9268,1.7471
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,90.2845,6.1069,0.0,3.6086,0.0,28.1952,48.0,165.0,3,11,11,60,,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,93.2686,3.8168,0.0,2.9146,0.0,28.3903,32.0,75.0,3,5,4,53,,0.0003,0.0032
+deichmann,Reglas 500/1800,niño 1,deichmann,intervals,2,ajuste,310302,57.0437,8.8827,0.347,34.0736,20.4025,59.9369,15.0,95.0,4,6,5,54,,0.0003,0.0019
+deichmann,Reglas 500/1500,niño 1,deichmann,intervals,2,ajuste,310302,57.5989,10.6176,0.347,31.7835,19.9167,60.6555,16.0,95.0,4,6,5,54,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,aerobic_high,2,ajuste,340202,65.7183,5.2741,0.0,29.0076,20.5413,72.6793,8.0,55.0,4,5,3,53,0.8113,0.9238,1.8659
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,intervals,2,ajuste,310302,59.3338,11.728,2.4289,28.9382,18.4594,62.7121,24.0,135.0,4,9,9,57,,0.0003,0.0018
+deichmann,Calculadora inteligente,niño 1,deichmann,intervals,2,ajuste,310302,59.8196,15.4754,5.8987,24.7051,16.7245,62.267,22.0,110.0,3,7,6,55,,0.0003,0.0125
+deichmann,Reglas 500/1800,niño 2,deichmann,intervals,2,ajuste,320302,84.1083,7.7724,0.0,8.1194,0.9022,34.6663,24.0,165.0,3,11,10,56,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 2,deichmann,intervals,2,ajuste,320302,84.1083,7.7724,0.0,8.1194,0.9022,34.6663,24.0,165.0,3,11,10,56,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,intervals,2,ajuste,320302,82.8591,8.8827,0.0,8.2582,0.9022,34.8923,24.0,180.0,3,12,12,58,,0.0004,0.0005
+deichmann,Calculadora inteligente,niño 2,deichmann,intervals,2,ajuste,320302,73.56,16.7939,0.0,9.6461,1.5267,40.2535,13.0,45.0,3,3,3,53,,0.0003,0.0005
+deichmann,MPC mejor,niño 5,deichmann,aerobic_high,2,ajuste,350202,58.2929,0.0,0.0,41.7071,30.465,75.9689,2.0,70.0,2,3,1,51,0.8431,0.9541,3.257
+deichmann,Reglas 500/1800,niño 3,deichmann,intervals,2,ajuste,330302,64.3997,10.687,1.1103,24.9133,14.5732,49.677,21.0,125.0,3,8,7,57,,0.0003,0.0009
+deichmann,MPC mejor,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,73.6988,0.0,0.0,26.3012,9.9931,42.6216,24.0,95.0,5,4,2,51,0.6471,0.9158,2.3208
+deichmann,Reglas 500/1500,niño 3,deichmann,intervals,2,ajuste,330302,66.1346,10.8258,1.2491,23.0396,13.1159,48.7894,22.0,125.0,3,8,7,57,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,intervals,2,ajuste,330302,61.6933,13.3935,2.2901,24.9133,14.5732,50.5918,21.0,120.0,3,8,8,57,,0.0003,0.0029
+deichmann,Calculadora inteligente,niño 3,deichmann,intervals,2,ajuste,330302,59.3338,12.9077,4.3026,27.7585,16.0305,52.7997,15.0,60.0,3,4,4,55,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 4,deichmann,intervals,2,ajuste,340302,58.7786,0.0694,0.0,41.152,28.6607,58.9176,14.0,45.0,4,3,3,51,,0.0003,0.0008
+deichmann,Reglas 500/1500,niño 4,deichmann,intervals,2,ajuste,340302,60.8605,0.4164,0.0,38.7231,26.6482,58.7021,15.0,45.0,4,3,3,51,,0.0003,0.0124
+deichmann,MPC mejor,niño 1,deichmann,intervals,2,ajuste,310302,66.7592,3.6086,0.0,29.6322,22.6926,61.0278,12.0,65.0,2,4,2,51,0.549,0.9118,1.7329
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,intervals,2,ajuste,340302,63.9139,4.5802,0.0,31.5059,18.8758,62.1089,28.0,90.0,3,6,6,55,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 4,deichmann,intervals,2,ajuste,340302,61.6933,0.8328,0.0,37.474,26.3012,60.9852,13.0,30.0,3,2,2,52,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 5,deichmann,intervals,2,ajuste,350302,78.7647,6.8702,0.0,14.365,1.5961,42.873,10.0,80.0,4,5,4,52,,0.0003,0.0006
+deichmann,Reglas 500/1500,niño 5,deichmann,intervals,2,ajuste,350302,78.7647,6.8702,0.0,14.365,1.5961,42.873,10.0,80.0,4,5,4,52,,0.0003,0.002
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,intervals,2,ajuste,350302,78.6954,6.9396,0.0,14.365,1.5961,42.1598,9.0,60.0,4,4,4,52,,0.0003,0.0006
+deichmann,MPC mejor,niño 2,deichmann,intervals,2,ajuste,320302,79.2505,0.0,0.0,20.7495,8.6051,54.6462,7.0,105.0,4,4,2,53,0.7358,0.908,3.1865
+deichmann,Calculadora inteligente,niño 5,deichmann,intervals,2,ajuste,350302,77.0298,1.9431,0.0,21.0271,5.9681,47.7164,7.0,55.0,4,4,3,52,,0.0003,0.0007
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,intervals,2,ajuste,360302,40.805,0.0,0.0,59.195,19.7779,28.4373,15.0,0.0,7,0,0,50,,0.0003,0.0009
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,intervals,2,ajuste,360302,44.3442,0.0,0.0,55.6558,18.043,28.3744,16.0,0.0,7,0,0,50,,0.0003,0.0044
+deichmann,MPC mejor,niño 3,deichmann,intervals,2,ajuste,330302,69.6738,7.356,1.1103,22.9702,11.3116,46.0061,17.0,90.0,4,4,2,53,0.6415,0.9675,1.7542
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,intervals,2,ajuste,360302,75.9889,0.0,0.0,24.0111,2.0125,30.8971,47.0,45.0,3,3,3,52,,0.0003,0.0005
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,intervals,2,ajuste,360302,76.5441,0.0,0.0,23.4559,3.2616,34.8042,36.0,15.0,3,1,1,50,,0.0003,0.0012
+deichmann,Reglas 500/1800,niño 1,deichmann,strength,2,ajuste,310402,46.2179,0.9715,0.0,52.8105,37.3352,66.1563,21.0,45.0,5,3,3,54,,0.0003,0.013
+deichmann,MPC mejor,niño 4,deichmann,intervals,2,ajuste,340302,57.8765,2.2207,0.0,39.9028,24.3581,63.0078,15.0,50.0,4,3,1,51,0.8039,0.9167,1.8336
+deichmann,Reglas 500/1500,niño 1,deichmann,strength,2,ajuste,310402,45.6627,1.7349,0.0,52.6024,38.2373,66.7111,21.0,30.0,4,2,2,52,,0.0003,0.0005
+deichmann,Calculadora calibrada + stock,niño 1,deichmann,strength,2,ajuste,310402,43.3033,2.5677,0.0,54.1291,34.6287,59.749,25.0,45.0,4,3,3,53,,0.0003,0.0004
+deichmann,Calculadora inteligente,niño 1,deichmann,strength,2,ajuste,310402,41.9847,2.9146,0.0694,55.1006,34.6981,60.1794,26.0,45.0,5,3,3,54,,0.0003,0.0004
+deichmann,Reglas 500/1800,niño 2,deichmann,strength,2,ajuste,320402,82.0958,9.0215,1.0409,8.8827,0.0,35.4368,32.0,135.0,3,9,8,59,,0.0003,0.001
+deichmann,Reglas 500/1500,niño 2,deichmann,strength,2,ajuste,320402,80.1527,11.2422,1.1797,8.6051,0.0,36.4034,34.0,150.0,3,10,9,60,,0.0003,0.0007
+deichmann,Calculadora calibrada + stock,niño 2,deichmann,strength,2,ajuste,320402,79.6669,11.728,1.1797,8.6051,0.0,36.1053,34.0,150.0,3,10,10,61,,0.0003,0.0011
+deichmann,MPC mejor,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.8431,0.9276,1.8063
+deichmann,Calculadora inteligente,niño 2,deichmann,strength,2,ajuste,320402,80.0833,6.4539,2.7065,13.4629,4.5108,41.3986,16.0,45.0,3,3,2,53,,0.0003,0.001
+deichmann,Reglas 500/1800,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,59,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,59,,0.0003,0.001
+deichmann,MPC mejor,HUPA-0027,deichmann,intervals,2,ajuste,360302,65.9264,0.0,0.0,34.0736,10.4094,36.1942,29.0,20.0,6,2,0,50,0.88,0.8911,4.9548
+deichmann,Calculadora calibrada + stock,niño 3,deichmann,strength,2,ajuste,330402,80.4303,9.0909,0.0,10.4788,1.5961,36.0771,28.0,150.0,3,10,10,59,,0.0003,0.0011
+deichmann,Calculadora inteligente,niño 3,deichmann,strength,2,ajuste,330402,80.7772,5.2741,0.0,13.9486,2.2207,36.8829,20.0,80.0,3,5,4,54,,0.0003,0.0005
+deichmann,Reglas 500/1800,niño 4,deichmann,strength,2,ajuste,340402,67.1756,2.2207,0.0,30.6037,22.2762,57.7662,9.0,30.0,3,2,2,53,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 4,deichmann,strength,2,ajuste,340402,67.1756,2.2207,0.0,30.6037,22.2762,57.7662,9.0,30.0,3,2,2,53,,0.0003,0.0004
+deichmann,Calculadora calibrada + stock,niño 4,deichmann,strength,2,ajuste,340402,75.1561,1.5267,0.0,23.3171,15.406,51.4003,18.0,90.0,3,6,6,55,,0.0003,0.0004
+deichmann,MPC mejor,niño 1,deichmann,strength,2,ajuste,310402,49.2713,1.8737,0.0,48.855,36.5718,62.5511,31.0,75.0,5,4,2,53,0.6038,0.9425,2.515
+deichmann,Calculadora inteligente,niño 4,deichmann,strength,2,ajuste,340402,67.8001,2.9146,0.0,29.2852,19.084,56.8534,9.0,15.0,3,1,1,52,,0.0003,0.0007
+deichmann,Reglas 500/1800,niño 5,deichmann,strength,2,ajuste,350402,71.8945,5.7599,0.0,22.3456,12.4219,52.0293,8.0,60.0,3,4,4,54,,0.0003,0.0009
+deichmann,Reglas 500/1500,niño 5,deichmann,strength,2,ajuste,350402,71.8945,5.7599,0.0,22.3456,12.4219,52.0293,8.0,60.0,3,4,4,54,,0.0003,0.003
+deichmann,MPC mejor,niño 2,deichmann,strength,2,ajuste,320402,70.5066,2.5677,0.0,26.9257,13.4629,59.8339,9.0,100.0,4,4,2,53,0.6792,0.8951,3.4486
+deichmann,Calculadora calibrada + stock,niño 5,deichmann,strength,2,ajuste,350402,75.6419,4.9965,1.9431,19.3616,7.4948,48.3938,9.0,70.0,3,5,4,54,,0.0003,0.0005
+deichmann,Calculadora inteligente,niño 5,deichmann,strength,2,ajuste,350402,70.7842,6.1069,0.0,23.109,11.728,56.5876,6.0,40.0,3,3,2,52,,0.0004,0.0005
+deichmann,Reglas 500/1800,HUPA-0027,deichmann,strength,2,ajuste,360402,69.6738,0.0,0.0,30.3262,5.8293,33.7698,12.0,15.0,3,1,1,51,,0.0003,0.001
+deichmann,Reglas 500/1500,HUPA-0027,deichmann,strength,2,ajuste,360402,70.5066,0.0,0.0,29.4934,5.8293,34.2001,13.0,15.0,4,1,1,52,,0.0003,0.0007
+deichmann,MPC mejor,niño 3,deichmann,strength,2,ajuste,330402,80.569,0.0,0.0,19.431,7.9112,40.61,14.0,90.0,5,4,2,52,0.8077,0.9398,1.7704
+deichmann,Calculadora calibrada + stock,HUPA-0027,deichmann,strength,2,ajuste,360402,73.6988,19.9167,3.7474,6.3845,0.0,35.7957,66.0,105.0,3,7,7,57,,0.0004,0.0006
+deichmann,Calculadora inteligente,HUPA-0027,deichmann,strength,2,ajuste,360402,71.3393,19.2922,1.3185,9.3685,0.0,38.1306,50.0,60.0,3,4,4,54,,0.0003,0.0004
+deichmann,MPC mejor,niño 4,deichmann,strength,2,ajuste,340402,66.9674,0.0,0.0,33.0326,18.2512,51.6977,12.0,45.0,5,4,2,53,0.9811,0.9448,1.7029
+deichmann,MPC mejor,niño 5,deichmann,strength,2,ajuste,350402,58.0847,0.0,0.0,41.9153,27.8279,55.0834,2.0,70.0,2,3,1,51,0.9216,0.9073,1.9377
+deichmann,MPC mejor,HUPA-0027,deichmann,strength,2,ajuste,360402,64.8855,0.694,0.0,34.4205,5.5517,39.8615,34.0,95.0,5,4,2,53,0.7736,0.9202,1.987
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,none,0,ajuste,310000,57.2519,0.0,0.0,42.7481,24.6357,64.1378,28.0,85.0,6,4,2,52,0.6346,0.9061,1.6219
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,none,0,ajuste,320000,66.4122,0.0,0.0,33.5878,11.4504,35.899,16.0,130.0,6,5,3,53,0.6981,0.9037,1.5528
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,none,0,ajuste,330000,72.1027,0.0,0.0,27.8973,16.0999,57.4237,23.0,40.0,4,3,1,50,0.56,0.9139,1.7837
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,none,0,ajuste,340000,63.0812,0.0,0.0,36.9188,21.7904,55.058,16.0,35.0,5,3,1,50,0.76,0.9394,1.5663
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,none,0,ajuste,350000,73.3518,0.0,0.0,26.6482,12.6301,43.3311,8.0,20.0,5,2,0,49,0.7551,0.9193,2.5113
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,none,0,ajuste,360000,68.8411,11.381,0.0,19.7779,7.5642,49.349,44.0,95.0,6,4,2,50,0.58,0.8848,1.618
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_low,0,ajuste,310100,59.4032,0.0,0.0,40.5968,25.6766,59.7302,16.0,85.0,4,4,2,53,0.4528,0.9117,2.6885
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_low,0,ajuste,320100,60.3747,0.0,0.0,39.6253,24.9133,57.2458,17.0,135.0,6,5,3,50,0.54,0.9221,2.4538
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_low,0,ajuste,330100,66.204,1.8737,0.0,31.9223,19.9167,78.5014,24.0,105.0,6,3,1,51,0.5098,0.9803,3.8197
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_low,0,ajuste,340100,60.0278,0.0,0.0,39.9722,27.4809,62.7239,13.0,55.0,5,2,0,51,0.4902,0.9155,5.3068
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_low,0,ajuste,350100,64.4691,0.0,0.0,35.5309,23.6641,53.8033,5.0,30.0,4,2,0,50,0.48,0.9099,2.7029
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_low,0,ajuste,360100,77.8626,0.0,0.0,22.1374,4.1638,38.2008,43.0,60.0,6,3,1,52,0.3846,0.9384,7.4902
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,0,ajuste,310200,42.8869,2.0819,0.6246,55.0312,38.7925,59.3763,17.0,125.0,3,5,3,54,0.5556,0.9307,2.4656
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,0,ajuste,320200,87.3005,4.0944,0.0,8.6051,5.7599,51.3077,3.0,150.0,3,5,3,53,0.4528,0.8846,7.5829
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,0,ajuste,330200,65.857,0.9022,0.0,33.2408,21.5128,59.3784,19.0,125.0,5,4,2,53,0.4528,0.9674,3.2966
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,0,ajuste,340200,70.6454,0.0,0.0,29.3546,22.6232,64.2091,10.0,45.0,6,4,2,52,0.6731,0.915,2.0592
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,0,ajuste,360200,57.0437,0.0,0.0,42.9563,15.7529,43.3424,36.0,95.0,6,4,2,52,0.7115,0.9187,1.6641
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,0,ajuste,320300,72.2415,0.0,0.0,27.7585,15.3366,53.0601,10.0,95.0,6,5,3,52,0.4808,0.9169,2.2961
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,0,ajuste,350200,68.9799,3.9556,0.0,27.0645,14.0874,44.7925,5.0,110.0,3,4,2,51,0.3529,0.9443,1.9139
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,0,ajuste,310300,53.9903,1.7349,0.0,44.2748,32.3387,66.452,25.0,105.0,5,3,1,52,0.6346,0.9722,2.9713
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,0,ajuste,330300,66.7592,0.0,0.0,33.2408,15.1978,57.1457,18.0,115.0,3,4,2,52,0.5577,0.8968,3.7293
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,0,ajuste,340300,77.0992,1.5267,0.0,21.374,14.8508,56.1486,11.0,70.0,3,5,3,53,0.5472,0.9235,1.8306
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,0,ajuste,360300,57.3907,0.0,0.0,42.6093,26.3012,63.8395,38.0,130.0,6,4,2,51,0.4706,0.9144,5.3388
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,0,ajuste,350300,63.7058,2.6371,0.9022,33.6572,14.0874,68.7818,5.0,105.0,3,6,4,55,0.4,0.9039,2.556
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,0,ajuste,320400,78.3484,0.0,0.0,21.6516,4.6495,40.4991,11.0,60.0,4,4,2,52,0.5769,0.9194,1.6232
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,0,ajuste,340400,66.898,6.0375,0.0,27.0645,20.4719,62.2958,10.0,45.0,4,4,2,51,0.6078,0.9438,2.4935
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,0,ajuste,310400,53.7821,3.4004,0.0,42.8175,25.9542,58.8032,12.0,20.0,4,2,0,49,0.551,0.9479,7.8553
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,0,ajuste,330400,65.3019,1.2491,0.0,33.449,12.0056,44.8821,27.0,125.0,6,5,3,52,0.4808,0.9015,3.012
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,none,1,ajuste,310001,52.8799,2.9146,0.0,44.2054,28.1055,58.0082,28.0,85.0,6,5,3,52,0.3462,0.8836,1.55
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,none,1,ajuste,320001,62.179,0.0,0.0,37.821,10.687,40.8685,21.0,190.0,6,6,4,53,0.5472,0.9035,1.4654
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,0,ajuste,350400,51.492,1.7349,0.0,46.7731,31.6447,61.2308,6.0,125.0,3,5,3,54,0.4815,0.9281,3.6146
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,0,ajuste,360400,73.6294,4.0944,0.0,22.2762,0.6246,39.4323,32.0,75.0,6,4,2,53,0.4717,0.8881,2.1107
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,none,1,ajuste,330001,64.8855,4.9271,0.0,30.1874,17.9736,55.0247,26.0,75.0,6,4,2,51,0.5686,0.908,3.5967
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,none,1,ajuste,340001,73.4906,0.0,0.0,26.5094,13.5323,51.8324,16.0,45.0,5,3,1,53,0.6038,0.9001,3.1919
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,none,1,ajuste,350001,65.5101,0.0,0.0,34.4899,24.1499,54.5681,5.0,35.0,3,3,1,51,0.8039,0.9239,1.4041
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,none,1,ajuste,360001,91.8112,0.0,0.0,8.1888,0.0,32.8065,44.0,50.0,5,3,1,51,0.5098,0.9286,1.5742
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_low,1,ajuste,310101,57.5989,0.0,0.0,42.4011,30.8119,68.0563,13.0,65.0,4,3,1,52,0.5385,0.8965,1.9478
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_low,1,ajuste,320101,84.4552,0.0,0.0,15.5448,3.8168,38.1391,6.0,25.0,4,2,0,50,0.56,0.9033,2.0244
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_low,1,ajuste,340101,59.8196,8.3969,0.0,31.7835,24.4275,98.6185,12.0,135.0,4,5,3,53,0.4151,0.9056,2.9699
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_low,1,ajuste,330101,66.6204,0.0,0.0,33.3796,17.4185,54.7857,20.0,205.0,5,6,4,54,0.463,0.8997,3.5276
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_low,1,ajuste,360101,91.2561,0.0,0.0,8.7439,0.0,29.4604,26.0,20.0,4,2,0,51,0.4902,0.9534,2.7738
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_low,1,ajuste,350101,62.5954,1.1797,0.0,36.2248,17.1409,74.8306,2.0,50.0,1,2,0,51,0.6275,0.9309,4.3807
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,1,ajuste,310201,65.9264,0.5552,0.0,33.5184,19.2228,61.0858,16.0,55.0,4,4,2,52,0.4038,0.9227,1.9384
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,1,ajuste,320201,77.238,0.0,0.0,22.762,11.5892,48.6677,10.0,40.0,4,3,1,52,0.4808,0.9336,1.7054
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,1,ajuste,330201,74.4622,0.0,0.0,25.5378,10.34,46.5798,15.0,80.0,4,6,4,55,0.5091,0.9211,1.6706
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,1,ajuste,340201,82.7203,1.8737,0.0,15.406,11.1728,66.2218,7.0,80.0,4,5,3,53,0.4717,0.9105,2.2661
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,1,ajuste,360201,80.3609,0.0,0.0,19.6391,3.331,38.6737,36.0,40.0,6,3,1,51,0.5098,0.9126,1.8544
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,1,ajuste,350201,64.1221,4.372,0.0,31.5059,17.0715,47.4838,5.0,80.0,3,4,2,53,0.3774,0.9457,1.6858
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,1,ajuste,320301,77.7238,0.0,0.0,22.2762,10.2706,45.2772,9.0,30.0,3,3,1,52,0.6731,0.8827,2.4659
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,1,ajuste,310301,68.7023,0.0,0.0,31.2977,12.4913,54.6187,11.0,30.0,4,3,1,52,0.5,0.8993,3.2014
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,1,ajuste,330301,74.1152,0.0,0.0,25.8848,17.8348,60.0945,14.0,70.0,4,3,1,51,0.5294,0.8883,3.8183
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,1,ajuste,340301,75.5031,0.0,0.0,24.4969,11.7974,39.196,12.0,35.0,6,3,1,52,0.5385,0.8832,3.8554
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,1,ajuste,350301,70.3678,0.0,0.0,29.6322,19.8473,52.9834,4.0,20.0,2,2,0,51,0.7255,0.9006,2.5157
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,1,ajuste,360301,75.6419,0.0,0.0,24.3581,10.9646,46.4116,27.0,80.0,4,5,3,53,0.4528,0.8969,2.0054
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,1,ajuste,310401,48.9938,0.7634,0.0,50.2429,36.0167,74.0007,24.0,70.0,5,3,1,52,0.6154,0.8761,2.2219
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,1,ajuste,320401,74.4622,0.0,0.0,25.5378,15.1978,52.3656,21.0,40.0,6,3,1,53,0.5849,0.9269,1.8092
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,1,ajuste,330401,66.204,0.0,0.0,33.796,17.1409,44.1948,16.0,70.0,4,4,2,51,0.7255,0.9123,1.7336
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,1,ajuste,340401,60.3053,1.3185,0.0,38.3761,27.4809,56.8805,17.0,95.0,6,4,2,52,0.5577,0.9188,1.6408
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,1,ajuste,350401,68.5635,2.6371,0.0,28.7994,16.6551,52.4371,4.0,65.0,3,4,2,52,0.5962,0.9364,3.0766
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,1,ajuste,360401,66.2734,0.0,0.0,33.7266,5.9681,35.9493,50.0,20.0,5,2,0,51,0.6471,0.9363,2.8417
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,none,2,ajuste,310002,49.8959,2.984,0.0,47.1201,23.5253,49.4684,35.0,85.0,6,4,2,51,0.6471,0.8971,1.5083
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,none,2,ajuste,320002,79.3893,6.2457,0.0,14.365,1.0409,36.9093,12.0,100.0,4,6,4,52,0.5192,0.9012,1.5748
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,none,2,ajuste,330002,73.4906,0.0,0.0,26.5094,17.3491,60.548,20.0,55.0,4,2,0,49,0.6531,0.8838,3.911
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,none,2,ajuste,340002,78.626,0.0,0.0,21.374,2.6371,35.7802,15.0,20.0,5,2,0,49,0.6531,0.9041,4.0444
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,none,2,ajuste,350002,62.4566,5.2741,0.0,32.2693,20.0555,46.8488,9.0,45.0,6,4,2,52,0.7692,0.8982,1.7048
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,none,2,ajuste,360002,79.8057,0.0,0.0,20.1943,7.7724,35.8535,47.0,20.0,4,2,0,49,0.6735,0.9155,2.3501
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_low,2,ajuste,310102,59.195,1.1797,0.0,39.6253,28.5913,70.7213,14.0,130.0,5,6,4,55,0.3818,0.9202,2.2221
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_low,2,ajuste,320102,67.7307,0.0,0.0,32.2693,8.1888,39.9688,7.0,135.0,2,5,3,53,0.3962,0.8822,2.5019
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_low,2,ajuste,330102,72.1027,0.0,0.0,27.8973,9.9931,40.8675,15.0,80.0,6,4,2,54,0.5556,0.9268,3.9142
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_low,2,ajuste,340102,65.7876,0.9715,0.0,33.2408,15.3366,52.7794,12.0,70.0,3,4,2,53,0.5283,0.9176,2.6025
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_low,2,ajuste,350102,52.0472,1.3879,0.0,46.5649,34.2124,75.4662,3.0,75.0,3,3,1,51,0.4902,0.9013,4.4488
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_low,2,ajuste,360102,63.9833,0.9715,0.0,35.0451,9.7849,41.8924,24.0,135.0,6,4,2,53,0.4906,0.898,5.9974
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,aerobic_high,2,ajuste,310202,37.127,8.2582,0.0,54.6149,34.143,65.1492,34.0,70.0,6,3,1,52,0.5962,0.9472,1.5283
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,aerobic_high,2,ajuste,320202,68.6329,3.331,0.0,28.0361,18.1818,64.7099,7.0,130.0,2,4,2,52,0.4038,0.9113,1.9214
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,aerobic_high,2,ajuste,330202,59.6808,8.4663,0.0,31.8529,16.7939,51.9646,17.0,135.0,5,5,3,53,0.3962,0.9287,2.6544
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,aerobic_high,2,ajuste,340202,71.27,4.1638,0.0,24.5663,17.6266,70.8147,10.0,100.0,4,5,3,53,0.4906,0.8961,3.5359
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,aerobic_high,2,ajuste,360202,74.254,0.0,0.0,25.746,9.9237,43.4434,23.0,90.0,4,4,2,51,0.451,0.8957,2.8509
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,aerobic_high,2,ajuste,350202,59.6114,0.0,0.0,40.3886,28.2443,76.6915,2.0,60.0,2,2,0,50,0.68,0.8933,3.6738
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,intervals,2,ajuste,310302,61.9709,3.331,0.0,34.6981,20.6801,61.862,13.0,95.0,3,6,4,52,0.4423,0.9173,2.2666
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,intervals,2,ajuste,320302,79.5281,7.2172,0.0,13.2547,5.0659,46.5529,11.0,110.0,5,4,2,53,0.4151,0.8818,7.1602
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,intervals,2,ajuste,330302,65.857,7.356,1.1797,26.787,17.8348,57.4482,17.0,115.0,4,5,3,54,0.4259,0.9367,1.7593
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,intervals,2,ajuste,340302,66.6204,0.0,0.0,33.3796,25.8154,63.9123,13.0,20.0,4,2,0,50,0.66,0.9486,5.5524
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,intervals,2,ajuste,350302,67.9389,0.0,0.0,32.0611,19.2922,52.7457,3.0,115.0,2,4,2,51,0.7059,0.9305,1.8226
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,intervals,2,ajuste,360302,60.8605,0.0,0.0,39.1395,22.5538,56.495,55.0,100.0,5,3,1,51,0.4706,0.9224,2.0902
+deichmann,MPC mejor · comidas anticipadas,niño 1,deichmann,strength,2,ajuste,310402,45.6627,1.8737,0.0,52.4636,42.1929,66.297,32.0,110.0,6,4,2,53,0.6038,0.9237,1.8588
+deichmann,MPC mejor · comidas anticipadas,niño 2,deichmann,strength,2,ajuste,320402,73.6294,3.1228,0.0,23.2477,13.8793,65.1385,8.0,55.0,3,2,0,51,0.5294,0.9165,5.5847
+deichmann,MPC mejor · comidas anticipadas,niño 3,deichmann,strength,2,ajuste,330402,73.0049,0.0,0.0,26.9951,13.7405,48.2875,15.0,135.0,5,4,2,52,0.3846,0.9415,3.2533
+deichmann,MPC mejor · comidas anticipadas,niño 4,deichmann,strength,2,ajuste,340402,66.9674,0.0,0.0,33.0326,18.2512,51.8248,13.0,45.0,6,4,2,53,0.7925,0.9167,2.177
+deichmann,MPC mejor · comidas anticipadas,niño 5,deichmann,strength,2,ajuste,350402,56.6967,0.0,0.0,43.3033,30.5344,55.8039,2.0,85.0,2,3,1,51,0.7647,0.3997,1.9542
+deichmann,MPC mejor · comidas anticipadas,HUPA-0027,deichmann,strength,2,ajuste,360402,62.2484,5.0659,0.0,32.6856,7.0784,42.3517,35.0,95.0,4,4,2,53,0.5472,0.3685,2.1571

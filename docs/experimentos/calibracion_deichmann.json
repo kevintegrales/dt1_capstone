@@ -1,0 +1,314 @@
+{
+ "0|calibrada": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|calibrada_stock|ba3cbe1c27": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|inteligente|0cace33e9f": {
+  "cf": 97.7,
+  "icr": 9.5
+ },
+ "0|inteligente|2a754c6390": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|inteligente|2ac5601322": {
+  "cf": 97.7,
+  "icr": 9.5
+ },
+ "0|inteligente|314e83093a": {
+  "cf": 136.8,
+  "icr": 27.1
+ },
+ "0|inteligente|4bd1d0d8c9": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|inteligente|56d688adeb": {
+  "cf": 97.7,
+  "icr": 9.5
+ },
+ "0|inteligente|83a7e626b8": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|inteligente|943b6b12b5": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "0|inteligente|af8d280818": {
+  "cf": 68.4,
+  "icr": 27.1
+ },
+ "0|inteligente|c4b812d8a7": {
+  "cf": 68.4,
+  "icr": 13.6
+ },
+ "0|inteligente|f9817053d5": {
+  "cf": 48.8,
+  "icr": 9.5
+ },
+ "1|calibrada": {
+  "cf": 31.5,
+  "icr": 8.7
+ },
+ "1|calibrada_stock|ba3cbe1c27": {
+  "cf": 31.5,
+  "icr": 8.7
+ },
+ "1|inteligente|0cace33e9f": {
+  "cf": 63.0,
+  "icr": 12.2
+ },
+ "1|inteligente|2a754c6390": {
+  "cf": 63.0,
+  "icr": 17.5
+ },
+ "1|inteligente|2ac5601322": {
+  "cf": 44.1,
+  "icr": 17.5
+ },
+ "1|inteligente|314e83093a": {
+  "cf": 88.2,
+  "icr": 17.5
+ },
+ "1|inteligente|4bd1d0d8c9": {
+  "cf": 44.1,
+  "icr": 17.5
+ },
+ "1|inteligente|56d688adeb": {
+  "cf": 88.2,
+  "icr": 17.5
+ },
+ "1|inteligente|83a7e626b8": {
+  "cf": 31.5,
+  "icr": 12.2
+ },
+ "1|inteligente|943b6b12b5": {
+  "cf": 88.2,
+  "icr": 17.5
+ },
+ "1|inteligente|af8d280818": {
+  "cf": 88.2,
+  "icr": 17.5
+ },
+ "1|inteligente|c4b812d8a7": {
+  "cf": 31.5,
+  "icr": 12.2
+ },
+ "1|inteligente|f9817053d5": {
+  "cf": 88.2,
+  "icr": 17.5
+ },
+ "2|calibrada": {
+  "cf": 124.3,
+  "icr": 8.6
+ },
+ "2|calibrada_stock|ba3cbe1c27": {
+  "cf": 44.4,
+  "icr": 12.3
+ },
+ "2|inteligente|0cace33e9f": {
+  "cf": 44.4,
+  "icr": 12.3
+ },
+ "2|inteligente|2a754c6390": {
+  "cf": 44.4,
+  "icr": 24.7
+ },
+ "2|inteligente|2ac5601322": {
+  "cf": 44.4,
+  "icr": 17.3
+ },
+ "2|inteligente|314e83093a": {
+  "cf": 44.4,
+  "icr": 17.3
+ },
+ "2|inteligente|4bd1d0d8c9": {
+  "cf": 124.3,
+  "icr": 24.7
+ },
+ "2|inteligente|56d688adeb": {
+  "cf": 62.2,
+  "icr": 17.3
+ },
+ "2|inteligente|83a7e626b8": {
+  "cf": 62.2,
+  "icr": 17.3
+ },
+ "2|inteligente|943b6b12b5": {
+  "cf": 62.2,
+  "icr": 17.3
+ },
+ "2|inteligente|af8d280818": {
+  "cf": 44.4,
+  "icr": 17.3
+ },
+ "2|inteligente|c4b812d8a7": {
+  "cf": 88.8,
+  "icr": 17.3
+ },
+ "2|inteligente|f9817053d5": {
+  "cf": 44.4,
+  "icr": 12.3
+ },
+ "3|calibrada": {
+  "cf": 68.5,
+  "icr": 9.5
+ },
+ "3|calibrada_stock|ba3cbe1c27": {
+  "cf": 68.5,
+  "icr": 9.5
+ },
+ "3|inteligente|0cace33e9f": {
+  "cf": 47.9,
+  "icr": 13.3
+ },
+ "3|inteligente|2a754c6390": {
+  "cf": 136.9,
+  "icr": 26.6
+ },
+ "3|inteligente|2ac5601322": {
+  "cf": 95.8,
+  "icr": 19.0
+ },
+ "3|inteligente|314e83093a": {
+  "cf": 95.8,
+  "icr": 19.0
+ },
+ "3|inteligente|4bd1d0d8c9": {
+  "cf": 191.7,
+  "icr": 19.0
+ },
+ "3|inteligente|56d688adeb": {
+  "cf": 95.8,
+  "icr": 19.0
+ },
+ "3|inteligente|83a7e626b8": {
+  "cf": 191.7,
+  "icr": 19.0
+ },
+ "3|inteligente|943b6b12b5": {
+  "cf": 136.9,
+  "icr": 19.0
+ },
+ "3|inteligente|af8d280818": {
+  "cf": 136.9,
+  "icr": 19.0
+ },
+ "3|inteligente|c4b812d8a7": {
+  "cf": 68.5,
+  "icr": 19.0
+ },
+ "3|inteligente|f9817053d5": {
+  "cf": 47.9,
+  "icr": 13.3
+ },
+ "4|calibrada": {
+  "cf": 112.8,
+  "icr": 22.4
+ },
+ "4|calibrada_stock|ba3cbe1c27": {
+  "cf": 112.8,
+  "icr": 22.4
+ },
+ "4|inteligente|0cace33e9f": {
+  "cf": 225.5,
+  "icr": 44.7
+ },
+ "4|inteligente|2a754c6390": {
+  "cf": 112.8,
+  "icr": 31.3
+ },
+ "4|inteligente|2ac5601322": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
+ "4|inteligente|314e83093a": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
+ "4|inteligente|4bd1d0d8c9": {
+  "cf": 112.8,
+  "icr": 31.3
+ },
+ "4|inteligente|56d688adeb": {
+  "cf": 161.1,
+  "icr": 44.7
+ },
+ "4|inteligente|83a7e626b8": {
+  "cf": 112.8,
+  "icr": 31.3
+ },
+ "4|inteligente|943b6b12b5": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
+ "4|inteligente|af8d280818": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
+ "4|inteligente|c4b812d8a7": {
+  "cf": 225.5,
+  "icr": 44.7
+ },
+ "4|inteligente|f9817053d5": {
+  "cf": 161.1,
+  "icr": 31.3
+ },
+ "5|calibrada": {
+  "cf": 23.7,
+  "icr": 2.6
+ },
+ "5|calibrada_stock|ba3cbe1c27": {
+  "cf": 23.7,
+  "icr": 2.6
+ },
+ "5|inteligente|0cace33e9f": {
+  "cf": 47.4,
+  "icr": 2.6
+ },
+ "5|inteligente|2a754c6390": {
+  "cf": 94.7,
+  "icr": 3.3
+ },
+ "5|inteligente|2ac5601322": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|314e83093a": {
+  "cf": 47.4,
+  "icr": 6.6
+ },
+ "5|inteligente|4bd1d0d8c9": {
+  "cf": 94.7,
+  "icr": 3.3
+ },
+ "5|inteligente|56d688adeb": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|83a7e626b8": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|943b6b12b5": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|af8d280818": {
+  "cf": 66.3,
+  "icr": 4.6
+ },
+ "5|inteligente|c4b812d8a7": {
+  "cf": 16.6,
+  "icr": 3.3
+ },
+ "5|inteligente|f9817053d5": {
+  "cf": 16.6,
+  "icr": 3.3
+ }
+}

@@ -187,10 +187,15 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         carb_log.append((t, grams.copy(), 1.0, cfg.extra_carbs_tau))
 
     meals = {int(t): (g, red) for t, g, red in plan.meals if 0 < t < H}
+    expected = {}   # comidas habituales aún no anunciadas: minuto -> gramos anunciados por fila (0 = no es su hora)
+    if base_policy:
+        for t_m, grams in getattr(scen, "expected", ()):
+            for tt in np.unique(t_m[(t_m > 0) & (t_m < H)]):
+                expected[int(tt)] = expected.get(int(tt), 0.0) + np.tile(np.where(t_m == tt, grams, 0.0), A)
     reviews = {int(t) for t in plan.reviews if 0 < t < H} if (base_policy and cfg.base_corrections) else set()
     pre = {int(t) for t in plan.pre_exercise if 0 < t < H} if base_policy else set()
     bedtime = plan.bedtime if (base_policy and plan.bedtime is not None and 0 < plan.bedtime < H) else None
-    checkpoints = set(range(cfg.chunk, H, cfg.chunk)) | reviews | pre | set(meals) if base_policy else set()
+    checkpoints = set(range(cfg.chunk, H, cfg.chunk)) | reviews | pre | set(meals) | set(expected) if base_policy else set()
     if bedtime is not None:
         checkpoints.add(bedtime)
     rescue_shape = gamma_ra(np.arange(H), calc.rescue_grams * 1e3, 1.0, calc.rescue_tau)
@@ -224,6 +229,9 @@ def rollout(actions, scen, problem, calc, cfg, config=VANILLA, carbs_tau=None, b
         if t in meals:
             grams, reduction = meals[t]
             give_bolus(t, bolus_units(grams, sensor, iob(t), calc, reduction))
+        if t in expected:   # al llegar la comida esperada, la política base pone el bolo de la calculadora
+            grams = expected[t]
+            give_bolus(t, np.where(grams > 0, bolus_units(grams, sensor, iob(t), calc), 0.0))
         if t in reviews:
             now_iob = iob(t)
             want = (sensor > calc.correction_threshold) & (t - last_bolus >= calc.correction_min_gap)

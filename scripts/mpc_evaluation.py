@@ -263,7 +263,7 @@ def write_report(args, patients, runs, calib, elapsed):
     lines += ["", "![Ejemplo](figuras/mpc_ejemplo.png)", "", "![Por paciente](figuras/mpc_pacientes.png)", ""]
     if any(n.endswith(PREBOLUS) for n in strat_names):
         lines += ["![Con pre-bolo](figuras/mpc_prebolo.png)", ""]
-    DOC.write_text("\n".join(lines))
+    DOC.write_text("\n".join(lines), encoding="utf-8")
     print(f"  {DOC.relative_to(ROOT)}")
 
 

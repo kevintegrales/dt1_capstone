@@ -1,0 +1,9 @@
+{
+ "codigo": "HUPA-0004",
+ "dias": 12,
+ "validos": 3,
+ "bomba": true,
+ "unidad_carbohidratos": "gramos",
+ "basal_u_dia": 20.929999999999986,
+ "omitida": "0 días de prueba (se piden 2)"
+}

@@ -178,15 +178,12 @@ def fig_r1_pacientes():
 
 
 def fig_dia_ejercicio():
-    """Por qué importa el ejercicio: el mismo día con y sin un trote a las 17:00 (sin reducir la insulina)."""
-    tod0, n = 6 * 60, 24 * 60
-    meals = [(60, 50, 4.0), (420, 70, 5.0), (840, 60, 5.0)]
+    """Por qué importa el ejercicio: sin comidas ni bolos (solo la basal), con y sin un trote de 1 h a las 17:00."""
+    tod0, n = 12 * 60, 20 * 60          # de 12:00 a 8:00 del día siguiente
+    t_ex = 5 * 60                       # 17:00
     out = {}
-    for key, ex in {"sin": None, "con": (660, 720, 4317.0)}.items():
+    for key, ex in {"sin": None, "con": (t_ex, t_ex + 60, 4317.0)}.items():
         sim = Simulator(default_params(), horizon=n, tod0=tod0)
-        for t, g, u in meals:
-            sim.add_meal(t, g)
-            sim.add_bolus(t, u)
         if ex:
             sim.add_exercise(*ex)
         sim.advance(n)
@@ -195,27 +192,29 @@ def fig_dia_ejercicio():
     fig, ax = plt.subplots(figsize=(10, 4.4))
     ax.axhspan(70, 180, color=RANGE, lw=0, zorder=0)
     ax.axhspan(40, 70, color=HYPO, lw=0, zorder=0)
-    ax.axvspan(660, 720, color="#e6e6e6", lw=0, zorder=0)
-    ax.text(690, 268, "trote 1 h\n(60 % VO₂máx)", ha="center", va="top", fontsize=12, color=INK2)
-    for tm, _, _ in meals:
-        ax.axvline(tm, color=MEAL, lw=2.2)
-    ax.text(64, 268, "comidas\ncon su bolo", fontsize=12, color=INK2, va="top")
+    ax.axvspan(t_ex, t_ex + 60, color="#e6e6e6", lw=0, zorder=0)
+    ax.text(t_ex + 30, 158, "trote 1 h\n(60 % VO₂máx)", ha="center", va="top", fontsize=12.5, color=INK2)
     ax.plot(t, out["sin"], color=GRAY, label="sin ejercicio")
     ax.plot(t, out["con"], color=BLUE, label="con trote a las 17:00")
-    i = int(np.argmin(out["con"][600:900])) + 600
-    ax.annotate("baja durante\nel trote", xy=(i, out["con"][i]), xytext=(i - 470, 52), fontsize=12.5, color=INK,
-                arrowprops=dict(arrowstyle="-", color=GRAY_D, lw=1))
-    j = 1080
-    ax.annotate("y sigue más baja toda la noche\n(más sensibilidad a la insulina, Z)", xy=(j, out["con"][j]),
-                xytext=(1010, 215), fontsize=12.5, color=INK, arrowprops=dict(arrowstyle="-", color=GRAY_D, lw=1))
-    ticks = np.arange(0, n + 1, 180)
+    i = int(np.argmin(out["con"]))
+    ax.annotate(f"baja durante el trote\n(mínimo {out['con'][i]:.0f} mg/dL)", xy=(i, out["con"][i]), xytext=(i + 70, 62),
+                fontsize=12.5, color=INK, va="center", arrowprops=dict(arrowstyle="-", color=GRAY_D, lw=1))
+    j = 15 * 60                         # 3:00
+    d = out["sin"][j] - out["con"][j]
+    ax.annotate("", xy=(j, out["con"][j]), xytext=(j, out["sin"][j]),
+                arrowprops=dict(arrowstyle="<->", color=GRAY_D, lw=1.2))
+    ax.text(j + 10, 141, f"a las 3:00 sigue {d:.0f} mg/dL más baja\n(más sensibilidad a la insulina, Z)",
+            fontsize=12.5, color=INK, va="center", ha="right")
+    ax.plot([j, j], [123, 133], color=GRAY_D, lw=1)
+    ticks = np.arange(0, n + 1, 120)
     ax.set_xticks(ticks)
     ax.set_xticklabels([f"{((tod0 + x) // 60) % 24}:00" for x in ticks])
     ax.set_xlim(0, n)
-    ax.set_ylim(40, 270)
+    ax.set_ylim(50, 160)
     ax.set_ylabel("glucosa [mg/dL]")
     ax.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.13))
-    note(fig, "Simulación con el modelo de Deichmann (paciente estándar). Líneas rojas: comidas. Franja rosada: bajo 70 mg/dL.")
+    note(fig, "Simulación con el modelo de Deichmann (paciente estándar), sin comidas ni bolos: solo la insulina basal. "
+              "Franja rosada: bajo 70 mg/dL.")
     save(fig, "dia_ejercicio.png")
 
 

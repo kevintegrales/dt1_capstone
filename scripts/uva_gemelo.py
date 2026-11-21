@@ -48,7 +48,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(ROOT))
 
 from mpc.calibration import calibrate_calculator  # noqa: E402
-from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY, MPCConfig, SafetyConfig  # noqa: E402
+from mpc.config import R1_CALC as CURRENT_CALC, R1_MPC as CURRENT_MPC, R1_SAFETY as CURRENT_SAFETY  # noqa: E402
+from mpc.config import MPCConfig, SafetyConfig  # noqa: E402
 from t1dsim.test_world import TEST_SENSOR  # noqa: E402
 from mpc.forecast import ukf_forecast  # noqa: E402
 from mpc.practice import (EVALUATION_SEED, FIT_START, PracticeSettings, fit_twin, practice_day, prepare,  # noqa: E402
@@ -279,7 +280,7 @@ def loop_task(task):
 def load_runs():
     if not RUNS.exists():
         return []
-    rows = list(csv.DictReader(open(RUNS, newline="")))
+    rows = list(csv.DictReader(open(RUNS, newline="", encoding="utf-8")))
     for r in rows:
         for k in FIELDS:
             if k not in ("persona", "grupo", "estrategia"):
@@ -289,7 +290,7 @@ def load_runs():
 
 def append_run(row):
     new = not RUNS.exists()
-    with open(RUNS, "a", newline="") as fh:
+    with open(RUNS, "a", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()

@@ -26,7 +26,7 @@ from .controller import Decision, MPCController
 from .estimation import StateEstimator
 from .events import horizon_for
 from .record import PatientRecord
-from .scenarios import PlanningProblem
+from .scenarios import ExpectedMeal, PlanningProblem
 from .rollout import BasePlan
 from .shield import apply_shield, closest_allowed, iob_cap, snack_room
 
@@ -84,6 +84,15 @@ class BaseStrategy:
         return bool(last and t - max(last) < c.rescue_episode_wait
                     and self.record.cgm_slope(t, c.rescue_every) > c.rescue_rising_slope)
 
+    def missing_record_alarm(self, t):
+        return False
+
+    def report_late(self, t, meal):
+        """La persona registra tarde una comida (y el bolo que se puso por su cuenta, si lo hubo)."""
+        self.announce_meal(t, meal.grams_announced, t_meal=meal.t)
+        if meal.own_bolus > 0:
+            self.record.add_bolus(meal.t, meal.own_bolus)
+
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         """Comida anunciada en ``t`` que se come en ``t_meal`` (por defecto, al anunciarla).
 
@@ -128,7 +137,7 @@ class MPCStrategy(BaseStrategy):
     name = "MPC"
 
     def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None,
-                 model_config=None):
+                 model_config=None, meal_slots=()):
         """``model_config``: módulos del modelo con que planifica el gemelo (por defecto, el del
         artículo, ``VANILLA``); el oráculo usa los del mundo de prueba."""
         super().__init__(patient, safety)
@@ -138,10 +147,13 @@ class MPCStrategy(BaseStrategy):
         self.anaerobic = anaerobic
         self.fit = fit
         self.model_config = model_config or VANILLA
+        self.meal_slots = list(meal_slots)   # MealSlot del historial (comidas anticipadas)
         self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
         self.base_cfg = self.cfg
         self.estimator = None
         self.alarm_streak = 0
+        self.missing_streak = 0
+        self.last_missing = -np.inf
 
     def start(self, tod0, sessions=(), G0=None):
         super().start(tod0, sessions)
@@ -175,6 +187,28 @@ class MPCStrategy(BaseStrategy):
         G, _ = self.estimator.forecast(cfg.alarm_lookahead, cfg.tau_d)
         self.alarm_streak = self.alarm_streak + 1 if np.min(G) < self.calc.rescue_threshold else 0
         return self.alarm_streak >= cfg.alarm_confirm
+
+    def missing_record_alarm(self, t):
+        """Alarma de registro faltante: la perturbación d del filtro se mantiene alta sin una comida que la explique."""
+        cfg = self.cfg
+        if cfg.missing_d_min is None:
+            return False
+        self.missing_streak = self.missing_streak + 1 if self.estimator.d >= cfg.missing_d_min else 0
+        if self.missing_streak < cfg.missing_confirm or t - self.last_missing < cfg.missing_refractory:
+            return False
+        if any(kind == "meal" and abs(t - tm) < cfg.missing_after_meal for tm, _, kind in self.record.carbs):
+            return False
+        g = self.record.cgm_now(t)
+        if not (np.isfinite(g) and g >= cfg.missing_cgm_min):
+            return False
+        self.last_missing, self.missing_streak = t, 0
+        return True
+
+    def report_late(self, t, meal):
+        super().report_late(t, meal)
+        if meal.own_bolus > 0:
+            self.estimator.add_bolus(meal.t, meal.own_bolus)
+        self.estimator.resync()
 
     def announce_meal(self, t, grams, t_meal=None, f=None, tau=None):
         super().announce_meal(t, grams, t_meal)
@@ -210,7 +244,29 @@ class MPCStrategy(BaseStrategy):
                                base_inputs=base, meals=meals,
                                sessions=[s for s in sessions if s.t_start < t + H], boluses=list(rec.boluses),
                                fit=self.fit, anaerobic=self.anaerobic, tau_d=self.cfg.tau_d,
-                               base_plan=self.base_plan(event, H))
+                               base_plan=self.base_plan(event, H), expected_meals=self.expected_meals(t, H))
+
+    def expected_meals(self, t, H):
+        """Comidas habituales que aún no se anuncian y caen en el horizonte (``MPCConfig.anticipate_meals``)."""
+        if not (self.cfg.anticipate_meals and self.meal_slots):
+            return []
+        rec, out = self.record, []
+        now = rec.tod(t)
+        for s in self.meal_slots:
+            if any(kind == "meal" and t - 600 <= tm and s.contains(rec.tod(tm)) for tm, _, kind in rec.carbs):
+                continue                                   # la comida de esta ventana ya se anunció
+            width = max(s.tod_hi - s.tod_lo, 30.0)
+            delta, left = (s.tod_median - now) % 1440, (s.tod_hi - now) % 1440
+            if s.contains(now) and delta > 720:            # dentro de la ventana y pasada la hora típica
+                mid, sd, prob = left / 2, left / 4, s.prob * min(1.0, left / width)
+            elif delta < H:
+                mid, sd, prob = delta, width / 2.56, s.prob
+            else:
+                continue
+            out.append(ExpectedMeal(t=float(mid), t_sd=float(sd), t_max=float(left if left >= mid else mid + width / 2),
+                                    grams=s.grams, grams_log_sd=s.grams_log_sd, prob=float(prob),
+                                    f=self.patient.meal_f, tau=self.patient.meal_tau))
+        return out
 
     def base_plan(self, event, H):
         """Cuándo vuelve a decidir la política base (la calculadora) dentro del horizonte."""
@@ -272,5 +328,12 @@ class MPCStrategy(BaseStrategy):
             changes["tbr70_max"] = self.tbr_limit(event.t)
         if cfg.rescue_budget is not None:
             changes["rescue_limit"] = self.rescue_limit(event.t, problem.horizon)
+        bedtime = event.kind == "bedtime"
+        if bedtime and cfg.rescue_limit_night is not None:   # un rescate de noche despierta a la persona
+            current = changes.get("rescue_limit", cfg.rescue_limit)
+            changes["rescue_limit"] = min(cfg.rescue_limit_night, current if current is not None else np.inf)
         self.controller.cfg = replace(cfg, **changes) if changes else cfg
+        # la hora de dormir es la última decisión hasta la mañana: su escudo puede ser otro
+        self.controller.safety = (replace(self.safety, **dict(cfg.bedtime_safety)) if bedtime and cfg.bedtime_safety
+                                  else self.safety)
         return self.controller.decide(event, problem, self.record)

@@ -1,0 +1,9 @@
+{
+ "codigo": "HUPA-0015",
+ "dias": 14,
+ "validos": 0,
+ "bomba": false,
+ "unidad_carbohidratos": "sin comidas",
+ "basal_u_dia": 0.0,
+ "omitida": "0 días de prueba (se piden 2)"
+}

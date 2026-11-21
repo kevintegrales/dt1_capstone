@@ -28,6 +28,8 @@ from t1dsim.params import P, to_matrix
 
 from .estimation import FILTER_STATES
 
+EXPECTED_STEP = 15   # min: las comidas esperadas caen en múltiplos de esto (puntos de revisión del rollout)
+
 
 @dataclass
 class PlanningProblem:
@@ -49,6 +51,21 @@ class PlanningProblem:
     anaerobic: object = None     # AnaerobicLibrary, si existe
     tau_d: float = 60.0
     base_plan: object = None     # BasePlan: decisiones futuras de la política base
+    expected_meals: list = field(default_factory=list)  # comidas habituales aún no anunciadas (ExpectedMeal)
+
+
+@dataclass(frozen=True)
+class ExpectedMeal:
+    """Una comida habitual que aún no se anuncia (habilidad «comidas anticipadas»). Tiempos desde ahora [min]."""
+
+    t: float                     # cuándo se espera
+    t_sd: float                  # dispersión de la hora
+    t_max: float                 # fin de su ventana horaria
+    grams: float                 # gramos típicos (mediana)
+    grams_log_sd: float
+    prob: float                  # probabilidad de que ocurra
+    f: float = 1.0
+    tau: float = 40.0
 
 
 @dataclass
@@ -57,6 +74,7 @@ class ScenarioArrays:
     params: np.ndarray           # (S, N_PARAMS)
     x0: np.ndarray               # (S, N_STATES)
     inputs: np.ndarray           # (S, H, N_INPUTS)
+    expected: list = field(default_factory=list)   # por comida esperada: (minuto por escenario o −1, g anunciados)
 
 
 def gamma_ra(minutes_since, mg, f, tau):
@@ -126,6 +144,21 @@ def sample_scenarios(problem, n, rng, settings, nominal_first=True):
         nominal = gamma_ra(s, grams * 1e3, f, tau)
         inputs[:, :, U["Ra"]] += gamma_ra(s[None], (grams * 1e3 * carb)[:, None], fs[:, None], taus[:, None]) \
             - nominal[None]
+    expected = []
+    for m in problem.expected_meals:   # en cada escenario la comida llega (o no) a su hora, con sus gramos
+        present = rng.random(n) < m.prob
+        t_m = np.clip(m.t + rng.normal(0.0, m.t_sd, n), EXPECTED_STEP, max(m.t_max, EXPECTED_STEP))
+        true = m.grams * np.exp(rng.normal(0.0, m.grams_log_sd, n))
+        announced = true * _lognormal(rng, settings.carb_log_sd, n)
+        fs = np.minimum(m.f * _lognormal(rng, settings.meal_f_log_sd, n), 1.0)
+        taus = m.tau * _lognormal(rng, settings.meal_tau_log_sd, n)
+        if nominal_first:
+            present[0], t_m[0], true[0], announced[0] = m.prob >= 0.5, max(m.t, EXPECTED_STEP), m.grams, m.grams
+        t_m = (EXPECTED_STEP * np.round(t_m / EXPECTED_STEP)).astype(int)
+        present &= t_m < H
+        inputs[:, :, U["Ra"]] += np.where(present[:, None], gamma_ra(np.arange(H)[None] - t_m[:, None],
+                                                                   (true * 1e3)[:, None], fs[:, None], taus[:, None]), 0.0)
+        expected.append((np.where(present, t_m, -1), 5.0 * np.round(announced / 5.0)))
     for sess in problem.sessions:
         _perturb_session(inputs, sess, t0, H, n, rng, settings)
         if problem.anaerobic is not None and sess.kind in ("intervals", "strength"):
@@ -137,7 +170,7 @@ def sample_scenarios(problem, n, rng, settings, nominal_first=True):
     decay = np.exp(-np.arange(H) / problem.tau_d) if problem.tau_d > 0 else np.ones(H)
     inputs[:, :, U["d"]] = d0[:, None] * decay[None]
     np.clip(inputs[:, :, U["Ra"]], 0.0, None, out=inputs[:, :, U["Ra"]])
-    return ScenarioArrays(n=n, params=Pm, x0=x0, inputs=inputs)
+    return ScenarioArrays(n=n, params=Pm, x0=x0, inputs=inputs, expected=expected)
 
 
 def _perturb_session(inputs, sess, t0, H, n, rng, settings):

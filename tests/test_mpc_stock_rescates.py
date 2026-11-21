@@ -192,7 +192,7 @@ def test_rescue_budget_tightens_after_rescues():
 
 
 def test_current_tuning_is_the_confirmed_variant(monkeypatch):
-    """El ajuste actual (CURRENT_*) es la variante «R1 + rescates ≤ 3» confirmada en 300 días."""
+    """El ajuste R1 (R1_*) es la variante «R1 + rescates ≤ 3» confirmada en 300 días."""
     from pathlib import Path
 
     import numba
@@ -200,8 +200,18 @@ def test_current_tuning_is_the_confirmed_variant(monkeypatch):
     monkeypatch.setenv("NUMBA_NUM_THREADS", str(numba.config.NUMBA_NUM_THREADS))
     monkeypatch.syspath_prepend(str(Path(__file__).resolve().parent.parent / "scripts"))
     from mpc_experiments import rescue_specs
-    from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY
+    from mpc.config import R1_CALC as CURRENT_CALC, R1_MPC as CURRENT_MPC, R1_SAFETY as CURRENT_SAFETY
     sp = next(s for s in rescue_specs() if s["name"] == "R1 + rescates ≤ 3")
     assert replace(MPCConfig(), **sp["cfg"]) == CURRENT_MPC
     assert replace(SafetyConfig(), **sp["safety"]) == CURRENT_SAFETY
     assert sp["calc_over"] == CURRENT_CALC
+
+
+def test_current_tuning_is_the_final_preset():
+    """El ajuste actual (CURRENT_*) es el preset «MPC final»."""
+    from mpc.config import CURRENT_CALC, CURRENT_MPC, CURRENT_SAFETY
+    from mpc.presets import get_preset
+    p = get_preset("MPC final")
+    assert p.mpc_config() == CURRENT_MPC
+    assert p.safety == CURRENT_SAFETY
+    assert p.calc_over == CURRENT_CALC
