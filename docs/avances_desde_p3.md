@@ -2,11 +2,18 @@
 
 Capstone IMT2116 · Asistente digital para la dosificación de insulina en DT1 · estado al 21 de noviembre de 2026.
 
-**Punto de partida.** La P3 (*Modelamiento y Resultados preliminares*) quedó cerrada el 1–2 de noviembre con tres
-materiales: el **resumen de estudio** (`docs/resumen_p3/resumen_p3.md`), las **diapositivas** y el **guion**
-(`docs/resumen_p3/presentacion/`). El Informe de Avance oficial es anterior (16 de octubre;
-`docs/proyecto/Informe_Avance_Oficial.pdf`). Este documento cuenta lo que se hizo **después**, ordenado en fases según
-la fecha de los commits.
+**Punto de partida.** Los dos documentos entregados:
+
+- **Informe de Avance** (16 de octubre de 2026): fija el objetivo, el modelo (Deichmann + cuatro ajustes), el MPC
+  como estrategia principal, el RL como extensión, el criterio de validación y el plan de noviembre.
+- **Presentación 3** (diapositivas 1–36 de *P3 - Capstone Grupo 7*; las siguientes son respaldo y plantillas): datos
+  de P001, gemelo, MPC y resultados preliminares, con el **MPC realista** como resultado principal (+3,2 puntos de TIR
+  contra la calculadora inteligente en el mundo de Deichmann) y los próximos pasos de la diapo 30. Su material de
+  apoyo en el repositorio es `docs/resumen_p3/`.
+
+Este documento cuenta lo que se hizo **después de la P3** (1–2 de noviembre), ordenado en fases según la fecha de los
+commits. Al final se revisa, punto por punto, en qué quedó cada **próximo paso de la diapo 30** y cada **compromiso
+del Informe de Avance**.
 
 Todos los resultados de control son **simulados**. Lo único medido con datos reales es qué tan bien **pronostica** el
 gemelo.
@@ -28,7 +35,8 @@ paciente); Δ TIR = diferencia pareada contra la mejor calculadora, con IC 95 % 
 | **Ejercicio** | Se anunciaba al inicio del día; no se sabía si hacía falta | Medido: el anuncio es **lo que hace seguro al MPC** (2,4 % contra 11,3 % bajo 70 en la ventana del ejercicio), basta con hora y tipo |
 | **RL** | Condicionado a validar el MPC | Hecho: **no le gana al MPC de forma robusta** |
 | **La noche** | No se medía | Medida: se despierta en ~la mitad de las noches. Es el principal pendiente |
-| **Siguiente paso** | Elegir ajuste, corregir insulina, cuándo avisar, detector de registros faltantes | **Pruebas finales** con cientos de pacientes en tres mundos, repartidas en 8 sesiones (plan listo, sin correr) |
+| **Objetivo del Informe** (< 4 % bajo 70 y < 25 % sobre 180) | No se evaluaba explícitamente | Bajo 70: se cumple. **Sobre 180: no en Deichmann** (~29 %); sí en UVA/Padova (11 %) |
+| **Siguiente paso** | Diapo 30: horizontes por franja, ajuste por defecto, ejercicio, robustez a registros, Kalman por paciente, 30 personas de UVA/Padova, prebolo, aviso del ejercicio, detector de registros faltantes | **Pruebas finales** con cientos de pacientes en tres mundos, repartidas en 8 sesiones (plan listo, sin correr) |
 
 ### Línea de tiempo
 
@@ -429,22 +437,49 @@ ejercicio en los mundos externos, calculadora sin alarmas de noche, corredor por
 
 ---
 
-## Estado de los próximos pasos que se anunciaron en la P3
+## Estado de los próximos pasos de la P3 (diapo 30)
 
-| Próximo paso (diapo 14) | Estado | Dónde |
+| Próximo paso | Estado | Dónde |
 |---|---|---|
-| Elegir el ajuste por defecto y unificar los presupuestos | ✅ Hecho: MPC mejor (M33) y luego MPC final | Fases 1 y 5 |
-| Corregir el efecto de la insulina en el gemelo | ⚠️ Diagnosticado, no resuelto. El anclaje lo contiene; el resorte sobre $p_3$ no ayuda; falta probar un factor de tiempo sobre $k_1$–$k_4$ estimado con el historial | Fase 8 |
-| Experimentos sobre cuándo avisar | ✅ Hecho para el ejercicio. Anticipar comidas habituales no aporta | Fases 5 y 7 |
-| Detector de registros faltantes | ✅ Probado: detecta 38–45 %, pero no mejora el control; queda fuera | Fase 5 |
-| RL (condicionado a validar el MPC) | ✅ Hecho: no le gana de forma robusta | Fase 2 |
+| **MPC** · Usar distintos horizontes según la franja horaria | ⚠️ Parcial. Se probó un horizonte único de 3, 4, 5 y 7 h (gana 5 h); a la hora de dormir mira hasta las 7:00 y antes del ejercicio hasta 4 h después de la sesión. No se probó un horizonte distinto por franja | Fases 1 y 5 |
+| **MPC** · Elegir el ajuste por defecto y un presupuesto por persona | ✅ Ajuste por defecto: MPC mejor (M33) y luego **MPC final**. ❌ Presupuesto por persona: aún no; está en la personalización de las pruebas finales | Fases 1, 5 y 9 |
+| **MPC** · Analizar el funcionamiento con ejercicio | ✅ Hecho: anuncio, hora y tipo, franja del día y desvíos (2520 simulaciones), y cohorte de 96 pacientes en tres perfiles de ejercicio | Fases 5 y 7 |
+| **MPC** · Herramientas de robustez frente a registros erróneos | ⚠️ Parcial. El MPC aguanta comidas corridas u omitidas y 6 sensores distintos; el detector de registros faltantes no mejoró el control. Inyecciones no registradas: sin probar | Fase 5 |
+| **Gemelo** · Afinar el filtro de Kalman a cada paciente | ✅ Hecho justo antes de la P3 (31 oct, M29) y usado después en los pronósticos de P001 y HUPA-UCM | Fase 4 |
+| **Gemelo** · Repetir con las 30 personas de UVA/Padova | ⚠️ En el plan. El MPC final se probó con 15 personas; el RL, con 5. Las pruebas finales usan las 30 originales más una cohorte sorteada | Fases 2, 5 y 9 |
+| **Gemelo** · Afinar la simulación con distintas intensidades de ejercicio | ⚠️ Parcial. Se probó el MPC con más incertidumbre en duración e intensidad (no cambia la seguridad). Falta validar la conversión FC → ejercicio con glucosa real | Fase 7 |
+| **Datos** · Revisar con los pacientes los registros faltantes | ❌ No con los pacientes. Se analizaron los bolos sin comida en HUPA-0027 y P001 (imputación), y las preguntas quedaron en `preguntas_doctor.md` | Fases 4 y 9 |
+| **Cuándo avisar** · Prebolo (comida 15–20 min antes) | ❌ No se repitió con la versión final (antes de la P3, anunciar 20 min antes subía todas las estrategias 3–4 puntos). Anticipar las comidas habituales no aporta | Fase 5 |
+| **Cuándo avisar** · Ejercicio: ¿al inicio del día, 45 min antes o no avisar? | ✅ Respondido: al inicio del día (o al menos antes del bolo de la comida previa); 45 min antes equivale a no avisar | Fase 7 |
+| **Propuesta** · Detector de falta de registro ($d$ grande → «¿comiste o te inyectaste?») | ✅ Probado: detecta 38–45 % con 0,28 falsas alarmas al día, pero no mejora el control; queda fuera | Fase 5 |
+| Lo que faltaba por ver (diapo 29): falta de registros de insulina y carbohidratos | ⚠️ Ver las dos filas anteriores | Fases 4 y 5 |
+
+## Estado de los compromisos del Informe de Avance (16 oct)
+
+| Compromiso | Estado hoy |
+|---|---|
+| **Objetivo**: en al menos 5 pacientes simulados, **< 4 % bajo 70** y **< 25 % sobre 180** | ✅ Bajo 70: el MPC final cumple también en el peor paciente del mundo de Deichmann (1,4 %, peor 2,7 %). En UVA/Padova (peor 5,1 %) y en la cohorte (peor 10,3 %) cumple solo en promedio. ❌ **Sobre 180: no se cumple en el mundo de Deichmann** (29,4 % en días de evaluación; 29,1 % en la cohorte). Sí en UVA/Padova (11,0 %). Ninguna calculadora baja de 25 % en Deichmann con carga realista |
+| Criterio de éxito: más TIR que la calculadora y sin más hipoglicemia | UVA/Padova: ✅ (+6,8 puntos). Deichmann y cohorte: empate en TIR, con la mitad de hipoglicemia |
+| Validar el simulador con **RMSD < 25 mg/dL** y MARD < 10 % al predecir el día siguiente | ❌ Con datos reales el día siguiente queda en ~35 mg/dL (el piso de esos registros es ~34). Se cambió el criterio a **ganarle a la persistencia**, que se cumple en las 10 personas de HUPA-UCM a 4 h |
+| Personalizar con 1 día y repetir el ajuste cada 24 h | Cambiado antes de la P3: 1 día da 30 % de error en la sensibilidad; se usan 14 días con absorción común (D11) |
+| Probabilidad de hipoglicemia con cota de Clopper–Pearson como restricción | Cambiado antes de la P3: era demasiado estricta; hoy se restringe el **tiempo bajo 70 ≤ 4 %** con cota t de Student |
+| Mundo de prueba distinto del gemelo (glucagón, sensibilidad que cambia en el día, otro sensor) | ✅ Hecho, y ampliado a UVA/Padova, a una cohorte de 96 pacientes y, en curso, a mGIPsim |
+| Comparar con la calculadora estándar + Riddell y con la práctica actual | ✅ Reglas 500/1800 y 500/1500, titulada (habitual), calibrada e inteligente |
+| Métricas: TIR, TBR 70/54, TAR 180/250, LBGI/HBGI, CV, **por tipo de sesión** | ⚠️ Se reportan TIR, bajo 70/54, sobre 180, rescates, colaciones y bolos; por perfil de ejercicio y por tipo de sesión en los experimentos de ejercicio. LBGI/HBGI están implementados en `t1dsim/metrics.py`, pero no se reportan en los informes |
+| RL como extensión, con **3 recompensas** (binaria, binaria + aviso de Kovatchev, solo Kovatchev) | ✅ Las tres: binaria con multiplicadores de Lagrange, con *shaping* de Kovatchev (v1 a v4) y solo Kovatchev (v1-K). Además, una biblioteca de presets. No le gana al MPC de forma robusta |
+| «Modelo 3» alternativo | ❌ No se desarrolló un tercer enfoque. Lo más cercano son los presets de RL por tipo de paciente |
+| Pacientes: gemelos de P001 y de personas de HUPA-UCM | ⚠️ El mundo de Deichmann tiene a HUPA-0027 y 5 niños del artículo. P001 se usa solo para pronóstico. 10 personas de HUPA-UCM, solo para pronóstico |
+| Reclutar pacientes con la plataforma web | ❌ Solo HUPA-0027 y P001 en la plataforma. Hay una guía para sumar personas de HUPA-UCM |
+| Noviembre: comparar los modelos, seleccionar la metodología final y validar con la contraparte | ✅ Comparación MPC vs RL y metodología final (MPC final). ⏳ Reunión de validación con el doctor: preguntas listas, reunión pendiente |
+| Entregables: repositorio documentado, informe de validación e informe final | ⚠️ Repositorio con código, tests y documentos; `informe_final.md` como borrador del informe de validación. Falta el informe final del curso y la presentación final |
 
 ## Lo que sigue abierto
 
-1. **La noche**: llevar las noches con despertar de ~50 % a ≤ 10 %.
-2. **Correr las pruebas finales** (S0 → S1–S6 → unir y analizar) y el replay con datos reales.
-3. **Validar la conversión FC → ejercicio** con glucosa real (HUPA-UCM con Fitbit, P001).
-4. **El peor paciente de UVA/Padova**: ninguna estrategia cumple la meta de hipoglicemia.
-5. **Personalización por persona** de horarios, tipo de insulina, rescates y topes, con sus riesgos documentados.
-6. **Reuniones con el doctor**: esta semana y la última semana de clases.
-7. **Entrega**: presentación final e informe.
+1. **El objetivo de hiperglicemia** (< 25 % sobre 180) no se cumple en el mundo de Deichmann (~29 %).
+2. **La noche**: llevar las noches con despertar de ~50 % a ≤ 10 %.
+3. **Correr las pruebas finales** (S0 → S1–S6 → unir y analizar) y el replay con datos reales.
+4. **Validar la conversión FC → ejercicio** con glucosa real (HUPA-UCM con Fitbit, P001).
+5. **El peor paciente de UVA/Padova**: ninguna estrategia cumple la meta de hipoglicemia.
+6. **Personalización por persona** de horarios, tipo de insulina, rescates y topes, con sus riesgos documentados.
+7. **Reuniones con el doctor**: esta semana y la última semana de clases.
+8. **Entrega**: presentación final e informe.
