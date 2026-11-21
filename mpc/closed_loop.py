@@ -110,6 +110,28 @@ def make_day_plan(rng, patient, session_type, seed=0, photo_sd=0.25, intensity_s
                    seed=seed)
 
 
+# Sesión típica de cada tipo (punto medio de los rangos de make_day_plan): (%VO2máx o None = intervalos, minutos)
+TYPICAL_SESSION = {"aerobic_low": (55.0, 50), "aerobic_high": (85.0, 37), "intervals": (None, 35),
+                   "strength": (35.0, 52), "aerobic": (70.0, 44)}
+
+
+def _profile(pct, dur):
+    if pct is None:  # 2 min al 90 % y 2 min al 40 %
+        return np.where((np.arange(dur) // 2) % 2 == 0, vo2pct_to_ac(90.0), vo2pct_to_ac(40.0))
+    return np.full(dur, float(vo2pct_to_ac(pct)))
+
+
+def announced_session(session, session_type, info):
+    """Lo que la persona anuncia de la sesión. ``info``: None (todo: hora, duración, tipo e intensidad),
+    ``"hora_tipo"`` (hora y tipo; la duración y la intensidad son las típicas del tipo) o ``"hora_tipo3"`` (hora y
+    solo aeróbico/intervalos/fuerza: del aeróbico no se sabe si es suave o intenso)."""
+    if info is None or session_type == "none":
+        return session
+    key = "aerobic" if info == "hora_tipo3" and session.kind == "aerobic" else session_type
+    pct, dur = TYPICAL_SESSION[key]
+    return PlannedSession(session.t_start, session.t_start + dur, _profile(pct, dur), session.kind)
+
+
 def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
     """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
 
@@ -204,7 +226,7 @@ class SimWorld:
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None):
+            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None, session_info=None):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
@@ -219,7 +241,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
     meals_at = {max(0, m.t - lead): m for m in plan.meals}   # minuto del anuncio -> comida
-    known = plan.actual if oracle_info else plan.planned
+    known = plan.actual if oracle_info else [announced_session(s, plan.session_type, session_info) for s in plan.planned]
     if session_lead is None:
         at_start, later = known, {}
     elif session_lead == "nunca":

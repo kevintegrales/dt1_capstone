@@ -94,7 +94,10 @@ def resolve(v):
     p = get_preset(v.preset)
     safety = replace(p.safety, **dict(v.safety))
     calc_over = {**p.calc_over, **dict(v.calc)}
-    cfg = replace(MPCConfig(), **{**p.cfg, **dict(v.cfg)}) if p.kind == "mpc" else None
+    over = {**p.cfg, **dict(v.cfg)}
+    if isinstance(over.get("scenarios"), tuple):   # cambios a ScenarioSettings: ((campo, valor), ...)
+        over["scenarios"] = replace(MPCConfig().scenarios, **dict(over["scenarios"]))
+    cfg = replace(MPCConfig(), **over) if p.kind == "mpc" else None
     return p.kind, cfg, safety, calc_over, ("calibrada" if p.kind == "mpc" else p.calc_source)
 
 
@@ -250,7 +253,7 @@ class DeichmannWorld:
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
         return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")),
-                       session_lead=dict(v.world).get("session_lead"))
+                       session_lead=dict(v.world).get("session_lead"), session_info=dict(v.world).get("session_info"))
 
 
 def _anaerobic_library(seed):

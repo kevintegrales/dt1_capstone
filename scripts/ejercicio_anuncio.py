@@ -7,6 +7,15 @@ Cuándo se entera la estrategia de la sesión (``run_day(session_lead=...)``):
 * **sin anunciar**: la estrategia solo ve la actividad que mide el reloj mientras ocurre (no hay evento
   «antes del ejercicio» ni reducción del bolo).
 
+Qué se anuncia de la sesión, siempre al inicio del día (``run_day(session_info=...)``):
+
+* **todo** (lo de siempre): hora, duración, tipo e intensidad minuto a minuto;
+* **hora y tipo**: el tipo de los cuatro (aeróbico suave, aeróbico intenso, intervalos, fuerza); la duración y la
+  intensidad son las típicas de ese tipo (``closed_loop.TYPICAL_SESSION``);
+* **hora y aeróbico/intervalos/fuerza**: del aeróbico no se sabe si es suave o intenso (se supone 70 % VO₂máx, 44 min).
+
+«Más incertidumbre»: el MPC sortea la intensidad y la duración de la sesión con desviación 0,30 en vez de 0,15.
+
 Solo días con ejercicio (los cuatro tipos de sesión del mundo de Deichmann). Además de las métricas del día se mide la
 **ventana del ejercicio**: desde que empieza la sesión real hasta 4 h después de que termina.
 
@@ -36,6 +45,10 @@ DOC = ROOT / "docs" / "resultados_ejercicio_anuncio.md"
 STRATEGIES = ("MPC final", "Calculadora inteligente")
 LEADS = (("al inicio del día", None), ("45 min antes", 45), ("sin anunciar", "nunca"))
 SESSIONS = tuple(s for s in SESSION_TYPES if s != "none")
+WIDE = {"scenarios": {"exercise_intensity_log_sd": 0.30, "exercise_duration_log_sd": 0.30}}
+INFO = (("hora y tipo", "hora_tipo", False), ("hora y tipo, más incertidumbre", "hora_tipo", True),
+        ("hora y aeróbico/intervalos/fuerza", "hora_tipo3", False),
+        ("hora y aeróbico/intervalos/fuerza, más incertidumbre", "hora_tipo3", True))
 
 
 def name(strategy, label):
@@ -44,7 +57,9 @@ def name(strategy, label):
 
 def variants():
     return [variant(name(s, label), s, world={"session_lead": lead} if lead is not None else None)
-            for s in STRATEGIES for label, lead in LEADS]
+            for s in STRATEGIES for label, lead in LEADS] + [
+        variant(name(s, label), s, world={"session_info": info}, cfg=WIDE if wide else None)
+        for s in STRATEGIES for label, info, wide in INFO if not (wide and s != "MPC final")]
 
 
 def _mean(rs, k):
