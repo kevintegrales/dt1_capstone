@@ -3,7 +3,6 @@
 Cuándo se entera la estrategia de la sesión (``run_day(session_lead=...)``):
 
 * **al inicio del día** (como en todos los experimentos anteriores): la sesión está planificada desde las 6:00;
-* **2 h antes**: la persona la anuncia al comer (la sesión empieza de 60 a 120 min después de una comida);
 * **45 min antes**: justo a tiempo para el evento «antes del ejercicio», pero después del bolo de la comida;
 * **sin anunciar**: la estrategia solo ve la actividad que mide el reloj mientras ocurre (no hay evento
   «antes del ejercicio» ni reducción del bolo).
@@ -17,6 +16,9 @@ Uso:  python scripts/ejercicio_anuncio.py [--dias 10] [--semillas evaluacion] [-
 
 import argparse
 import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")   # un hilo por proceso: los procesos ya usan todos los núcleos
 import sys
 from pathlib import Path
 
@@ -32,7 +34,7 @@ from mpc.closed_loop import SESSION_LABELS, SESSION_TYPES  # noqa: E402
 EXPERIMENT = "ejercicio/anuncio"
 DOC = ROOT / "docs" / "resultados_ejercicio_anuncio.md"
 STRATEGIES = ("MPC final", "Calculadora inteligente")
-LEADS = (("al inicio del día", None), ("2 h antes", 120), ("45 min antes", 45), ("sin anunciar", "nunca"))
+LEADS = (("al inicio del día", None), ("45 min antes", 45), ("sin anunciar", "nunca"))
 SESSIONS = tuple(s for s in SESSION_TYPES if s != "none")
 
 
@@ -52,7 +54,7 @@ def _mean(rs, k):
 
 def report(seeds):
     rows = bench.load_runs(EXPERIMENT)
-    table, n = bench.select(rows, "deichmann", seeds)
+    table, n = bench.select(rows, "deichmann", seeds, names=[v.name for v in variants()])
     if not table:
         print("sin resultados")
         return
@@ -66,8 +68,8 @@ def report(seeds):
              f"{n} días por estrategia ({', '.join(f'{len(v)} de {SESSION_LABELS[k]}' for k, v in sorted(by_type.items()))}). "
              "Todas las variantes viven los mismos días (mismas comidas, misma sesión real, mismo ruido).", "",
              "Cuándo se entera la estrategia de la sesión: **al inicio del día** (lo de todos los experimentos "
-             "anteriores), **2 h antes** (al comer: la sesión empieza 60 a 120 min después de una comida), **45 min "
-             "antes** (después del bolo de la comida, a tiempo para el evento «antes del ejercicio») y **sin anunciar** "
+             "anteriores; la sesión empieza 60 a 120 min después de una comida, así que el bolo de esa comida ya la "
+             "considera), **45 min antes** (después del bolo de la comida, a tiempo para el evento «antes del ejercicio») y **sin anunciar** "
              "(solo la actividad que mide el reloj mientras ocurre).", "",
              "**Ventana del ejercicio**: desde que empieza la sesión real hasta 4 h después de que termina. Las "
              "diferencias son pareadas contra la misma estrategia con la sesión anunciada al inicio del día; el "
@@ -112,7 +114,7 @@ def report(seeds):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dias", type=int, default=10, help="días por paciente y por tipo de sesión")
+    ap.add_argument("--dias", type=int, default=5, help="días por paciente y por tipo de sesión")
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL)
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--minutos", type=float, default=None, help="corta a los N minutos (se retoma con el mismo comando)")
