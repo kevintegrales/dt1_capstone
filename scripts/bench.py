@@ -27,6 +27,8 @@ sigue donde quedó. El resumen (``resumen.md``) compara cada estrategia contra l
 import os
 
 os.environ.setdefault("NUMBA_NUM_THREADS", "1")   # un proceso por día simulado; numba en un hilo
+for _var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, "1")   # y el álgebra lineal del ajuste del gemelo también (si no, los procesos se pisan)
 
 import argparse  # noqa: E402
 import sys  # noqa: E402

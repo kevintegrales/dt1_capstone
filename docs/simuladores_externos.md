@@ -90,16 +90,52 @@ siempre la misma persona (semilla 740 000 + k).
 | Días de ajuste | 860 000 + … |
 | Titulación e historial | las de `mpc/practice.py` (710 000+, 720 000+) con el índice de la persona |
 
-### Qué mirar en la primera corrida
+### Diagnóstico: el gemelo de Deichmann no logra imitar a las personas de mGIPsim
 
-En una prueba de humo del corredor (una persona, dos días, no guardada) todo el flujo funcionó (titulación,
-historial, ajuste del gemelo, calibración y lazo cerrado; < 3 min), pero el gemelo ajustado quedó con un p3 unas
-10 veces menor que el de la población y la calculadora calibrada en él fue unas 5 veces más agresiva (ICR) que la
-habitual titulada, con mucha hipoglicemia el día sin ejercicio. No es un problema de la copia (verificada contra el
-original); es probable que venga de la **insulina lenta** de mGIPsim (`tmaxI` de 58 a 131 min según el paciente)
-frente a la de Deichmann: el gemelo explica los picos de comida con menos sensibilidad. Es justamente la
-discrepancia entre modelos que esta comparación busca, pero conviene revisarla (ajuste del gemelo, duración de las
-comidas, carbohidratos del día) antes de interpretar resultados.
+En una prueba de humo, la calculadora calibrada en el gemelo fue unas 5 veces más agresiva que la habitual
+titulada y dejó mucha hipoglicemia. Se revisó con 4 personas (insulina lenta y rápida), comparando con lo que de
+verdad funciona en cada persona mGIPsim: un barrido del ICR con la calculadora en 6 días sin ejercicio (semillas
+990 000+, distintas de las de evaluación). Nada de esto quedó en `docs/experimentos/`.
+
+| Persona | `tmaxI` [min] | Caída de glucosa a las 4 h por 1 U (mGIPsim / gemelo) [mg/dL] | ICR titulado | ICR calibrado en el gemelo | Mejor ICR en la persona (TIR / bajo 70) | Calculadora del gemelo en la persona (TIR / bajo 70) |
+|---|---|---|---|---|---|---|
+| mgipsim 1 | 114 | −15,8 / −2,2 | 15,5 | 3,2 | 15 (91 % / 0,6 %) | 32 % / 68 % |
+| mgipsim 3 | 84 | −27,6 / −7,1 | 14,1 | 16,7 | 15–17,5 (89 % / 5 %) | 86 % / 5 % |
+| mgipsim 7 | 122 | −10,6 / −0,7 | 11,5 | 1,8 | 12,5 (97 % / 2,5 %) | 16 % / 84 % |
+| mgipsim 12 | 58 | −22,6 / −9,7 | 16,2 | 9,6 | 17,5 (89 % / 3 %) | 76 % / 23 % |
+
+**Qué pasa.** No es un error de la copia del simulador (coincide con el original hasta 1e-15) ni del código del
+MPC: el MPC y la calculadora confían en un gemelo que está mal ajustado. Los dos modelos son estructuralmente
+distintos y el historial no alcanza para separar los efectos:
+
+1. **La insulina de mGIPsim es lenta, larga y fuerte**: el efecto de 1 U llega a su máximo entre las 4 y las 6 h y
+   sigue a las 8 h. En Deichmann (población) llega a su máximo cerca de las 3 h y se acaba a las 8 h.
+2. **mGIPsim casi no tiene efectividad de la glucosa**: sin bolo, una comida de 50 g sigue 43–71 mg/dL arriba a
+   las 8 h, porque la glucosa baja casi solo por la insulina. En Deichmann, `p1` la devuelve sola a Gb en 4–8 h.
+3. **Identificabilidad**: en el historial el bolo siempre es proporcional a la comida. El ajuste puede explicar
+   las curvas con comidas «chicas» (f ≈ 0,45–0,65) y una insulina débil (p3 3 a 30 veces menor que en la
+   población, con Gb de 69 a 103 en vez de 108). Con un gemelo en el que la insulina casi no actúa, la calibración
+   pide dosis enormes.
+
+**Correcciones probadas** (mismas 4 personas):
+
+- Ajustar el gemelo con `p1` fijo, con un resorte más fuerte sobre las comidas (f ≈ 0,9 ± 0,1), o con ambos, **no
+  lo resuelve de forma pareja**: la respuesta a 1 U del gemelo sigue siendo de 3 a 18 veces más débil. Ayuda en una
+  persona y empeora otra.
+- **Acotar la calibración alrededor de la terapia titulada** (ICR y CF del gemelo recortados a × [0,8; 1,25] de la
+  habitual) **funciona en las 4**: TIR de 84 a 93 % y bajo 70 de 4 a 10 %, en vez de 16–86 % y 5–84 %.
+
+**Qué se puede hacer** (de más simple a más profundo):
+
+1. **Anclar a lo observado**: que la calculadora calibrada y la política base del MPC no se alejen más de un
+   margen de la terapia titulada, que sí se probó en la persona; y un tope de dosis del MPC relativo a esa terapia.
+   Es barato y es lo que haría un equipo clínico.
+2. **Validar el gemelo antes de usarlo**: pronóstico en días del historial que no se usaron para ajustar, y
+   comparar el ICR y el CF que implica el gemelo con los titulados. Si se alejan demasiado, volver a la habitual.
+3. **Dar al gemelo una insulina que se pueda ajustar**: un factor de tiempo sobre `k1`–`k4` (duración de la acción)
+   ajustado con el historial, o tomado del tipo de insulina de la persona. Ataca la causa principal; falta probarlo.
+4. **No ajustar mGIPsim para que se parezca al gemelo**: justamente sirve para medir qué pasa cuando el modelo del
+   MPC está mal especificado.
 
 ## Correr las simulaciones
 
