@@ -34,7 +34,8 @@ Repetimos con **muchos más pacientes** las pruebas que hicimos con 6 a 96 pacie
 Para cada prueba se pregunta lo mismo, en este orden:
 1. **Hipoglucemia**: ¿bajo 70 ≤ 4 % y bajo 54 ≤ 1 %, también en el peor 10 % de los pacientes?
 2. **Carga realista**: ¿≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día? Y ahora también: **¿cuántas noches
-   despierta a la persona?** La meta es menos de 10 % de las noches, o la cifra que fije la literatura o el doctor.
+   despierta a la persona?** **Meta: a lo más 10 % de las noches con algún despertar.** El doctor dijo que despertar
+   «solo a veces ocurre», sin dar un porcentaje, y el equipo fijó 10 %.
 3. **Tiempo en rango** contra la mejor calculadora de ese mundo: diferencia pareada, con intervalo de 95 % que
    remuestrea pacientes completos.
 
@@ -70,6 +71,12 @@ Para cada prueba se pregunta lo mismo, en este orden:
 - [x] `pruebas_finales/correr_tramo.sh` (prioridades A, B y C en orden) y `pruebas_finales/unir.py` (junta los
       tramos y revisa que no haya días repetidos).
 - [x] Pruebas en `tests/test_pruebas_finales.py`.
+- [x] Fusionada también `claude/peaceful-meitner-7eyf7a`: revisión de mGIPsim, cohorte sorteada con basal plausible
+      (8–60 U/día) y replays del gemelo por perfil (`docs/replay_perfiles_mgipsim.md`). El gemelo le gana a la
+      persistencia en mGIPsim solo por poco: 5–15 %.
+- [ ] `docs/rangos_parametros.md`: rangos de la literatura para los parámetros personalizables y una prueba rápida
+      de si un ajuste del gemelo informado por la literatura mejora el replay de mGIPsim. Lo prepara un subagente en
+      la rama `rangos-parametros`; S0 lo usa en 2.3.
 - [ ] Piloto con días de ajuste: verificar el anclaje en mGIPsim y medir tiempos. **No se corrió**: lo hace S0
       (paso 3).
 
@@ -107,9 +114,10 @@ Ideas que ya se discutieron (`docs/tareas_pendientes.md`, sección 1):
 4. **Más varianza de noche** en los escenarios (sensibilidad nocturna). Primero hay que medir la calibración: la
    probabilidad de alarma que predice el gemelo a las 22:30 contra lo que pasa. Con el tope de 0,1 rescates
    esperados ocurren ~0,6.
-5. **Umbral de la alarma nocturna** distinto (por ejemplo 70 en vez de 75), **solo como variante de sensibilidad**:
-   es la alarma que protege de una hipoglucemia peligrosa y hay que consultarlo con el doctor. No entra en la
-   versión principal sin esa consulta.
+5. **Umbral de la alarma nocturna más bajo**: **el equipo aprobó** bajarlo un poco de noche para priorizar el sueño.
+   Candidatos: CGM < 70 y < 65 mg/dL, con 3 lecturas, solo después de la hora de dormir; durante el día sigue < 75.
+   Antes de elegirlo hay que mirar el bajo 54 nocturno: no puede subir sobre 1 %. Los umbrales defendibles salen de
+   `docs/rangos_parametros.md`.
 
 ### 2.3 Personalización
 
@@ -130,7 +138,8 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > 1. Implementa 2.1, 2.2 y 2.3 sin cambiar el comportamiento por defecto: todas las pruebas existentes deben seguir
 >    pasando y `MPC final` debe dar exactamente los mismos resultados que antes. Agrega pruebas nuevas.
 > 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte, 2 días cada uno, con
->    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight` y colación reservada sí o no.
+>    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight`, colación reservada sí o no y umbral nocturno
+>    75, 70 y 65.
 >    Criterio, en orden: bajo 70 del día ≤ 4 %, noches con algún despertar lo más bajo posible, y TIR. Repite con
 >    10 personas de mGIPsim para verificar que la elección se sostiene. Escribe la elección y la tabla en la
 >    bitácora y congélala como preset **`MPC noche`**.
@@ -149,7 +158,20 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA: N = …» y avisa a Kevin para
 >    que se lancen S1 a S6.
 
-### 2.4 Qué tareas pendientes cubren estas pruebas
+### 2.4 Decisiones ya tomadas por el equipo
+
+- **Meta de noche**: a lo más 10 % de las noches con algún despertar.
+- **Umbral nocturno**: se puede bajar un poco (2.2.5).
+- **Reducir el bolo antes del aeróbico intenso**: no se agrega como regla. El MPC lo debe deducir de sus
+  predicciones, porque el anuncio trae el tipo de sesión. Las calculadoras mantienen su regla actual (Riddell).
+- **Rangos de los parámetros personalizables**: de la literatura (`docs/rangos_parametros.md`).
+- **Mejor calculadora (★)**: se reportan **dos referencias**. La mejor calculadora con alarmas nocturnas, como hasta
+  ahora, y la **mejor calculadora realista**: sin alarmas de noche, que es lo que hace la gente. La pregunta
+  principal de la noche es contra la realista.
+- **Cuál MPC es el final**: si `MPC noche` cumple la meta de hipoglucemia y la de ≤ 10 % de noches con despertar en
+  los tres mundos, pasa a ser la versión final. Si no, se reportan los dos y se explica el costo en TIR de dormir.
+
+### 2.5 Qué tareas pendientes cubren estas pruebas
 
 Relación con `docs/tareas_pendientes.md`. Al terminar, márcalas allí con el documento de resultados.
 
