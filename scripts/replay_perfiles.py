@@ -20,6 +20,12 @@ CGM, comidas anotadas, bolos, reloj). Luego, para cada día de prueba d+1 se aju
 
 Uso:  python scripts/replay_perfiles.py [--por-perfil 2] [--dias 28] [--procesos 4]
 Salida: docs/experimentos/replay_perfiles/, docs/figuras/replay_perfiles_*.png y docs/resultados_replay_perfiles.md.
+
+Prueba reducida con ajuste informado por la literatura (docs/rangos_parametros.md):
+      python scripts/replay_perfiles.py --solo-mgipsim --por-perfil 1 --dias-prueba 4 --variante p3
+  ``--variante``: "base" (como siempre), "p3" (resorte log-normal sobre p3, ``FitSettings.p3_prior_sd``) o
+  "lit" (p3 y además resorte de comidas f ≈ 1 ± 0,15). Con cualquiera de estas opciones solo se escribe
+  docs/experimentos/rangos_parametros/<variante>.json (no se tocan las figuras ni el informe).
 """
 
 import os
@@ -69,7 +75,7 @@ def profile_sessions(index, profile, n_days):
     return tuple(str(s) for s in rng.choice(list(w), size=n_days, p=list(w.values())))
 
 
-def make_subjects(per_profile, n_days):
+def make_subjects(per_profile, n_days, only_mgipsim=False):
     """[(mundo, perfil, Person)]: ``per_profile`` personas por perfil en cada mundo."""
     out = []
     n = per_profile * len(PROFILE_NAMES)
@@ -77,6 +83,8 @@ def make_subjects(per_profile, n_days):
         profile = PROFILE_NAMES[i % len(PROFILE_NAMES)]
         p = mgipsim_person(20 + i)                                   # cohorte sorteada (bases Patient_1, 2, …)
         out.append(("mgipsim", profile, replace(p, sessions=profile_sessions(p.index, profile, n_days))))
+    if only_mgipsim:
+        return out
     bases = cohort()
     for i in range(n):
         profile = PROFILE_NAMES[i % len(PROFILE_NAMES)]
@@ -93,9 +101,32 @@ def _history_job(job):
     settings = replace(PracticeSettings(), history_days=n_days)
     calc, visits = titrate(person, settings)
     hist = history(person, calc, settings)
+    drop = person_drop_4h(person) if world == "mgipsim" else float("nan")
     return {"world": world, "profile": profile, "name": person.name, "index": person.index,
             "basal": person.base.basal_u_per_day, "days": hist.days, "tdd": hist.tdd,
-            "metrics": hist.metrics, "visits": len(visits)}
+            "metrics": hist.metrics, "visits": len(visits), "icr": float(calc.icr), "cf": float(calc.cf),
+            "caida_1U_4h": drop}
+
+
+def person_drop_4h(person, t0=30):
+    """Cambio de glucosa a las 4 h tras 1 U en ayunas en la persona de mGIPsim (como mgipsim_compatibilidad.py)."""
+    from mpc.mgipsim import MGIPsimPatient
+    pt = MGIPsimPatient(person.ext["params"], person.ext["basal_u_per_h"])
+    g0 = pt.blood_glucose
+    for k in range(t0 + 240):
+        pt.step(0.0, 0.0, None, 1.0 if k == t0 else 0.0)
+    return float(pt.blood_glucose - g0)
+
+
+def twin_drop_4h(params, ub, t0=30):
+    """Lo mismo en el gemelo ajustado."""
+    from t1dsim.simulator import Simulator
+    sim = Simulator(params, horizon=t0 + 241, tod0=480.0)
+    sim.reset(ub=ub)
+    sim.add_bolus(t0, 1.0)
+    sim.advance_to(t0 + 240)
+    G = sim.G_hist[0]
+    return float(G[t0 + 240] - G[0])
 
 
 # ---------------------------------------------------------------------------- ajuste, replay y pronóstico
@@ -116,16 +147,22 @@ def known_future(day, f, tau, h_max):
     return known
 
 
-def fit_settings():
-    return FitSettings(**{**PREDICTION_SETTINGS.__dict__, "n_starts": 3})
+VARIANTS = {"base": {},
+            "p3": {"p3_prior_sd": 0.5},
+            "lit": {"p3_prior_sd": 0.5, "meal_prior_sd": (0.15, 0.4)}}
+
+
+def fit_settings(variant="base"):
+    return FitSettings(**{**PREDICTION_SETTINGS.__dict__, "n_starts": 3, **VARIANTS[variant]})
 
 
 def _test_job(job):
-    key, days, d = job
+    key, days, d = job[:3]
+    variant = job[3] if len(job) > 3 else "base"
     base = load_original("T1D-V1")
     window = days[max(0, d - PREDICTION_WINDOW_DAYS + 1):d + 1]
     target = days[d + 1]
-    multi = fit_days(window, base, fit_settings(), share_meals=True, share_Gb=True)
+    multi = fit_days(window, base, fit_settings(variant), share_meals=True, share_Gb=True)
     params = multi.days[-1].params
     f, tau = multi.shared("f", DEFAULT_MEAL_F), multi.shared("tau", DEFAULT_MEAL_TAU)
     rep = predict_day(target, params, f, tau)
@@ -136,6 +173,7 @@ def _test_job(job):
     return {"key": key, "d": d + 1, "session": target.info.get("tipo_de_sesion"), "fit_rmsd": float(multi.rmsd),
             "replay_rmsd": float(rep.rmsd), "p1": float(params["p1"]), "p3": float(params["p3"]),
             "Gb": float(params["Gb"]), "f": float(f), "tau": float(tau), "rows": out,
+            "caida_1U_4h": twin_drop_4h(params, float(target.ub_series[0])),
             "trace": {"cgm_t": target.cgm_t.tolist(), "cgm": target.cgm.tolist(),
                       "replay": rep.Gcgm[:target.n_minutes + 1].tolist(), "meals": target.meals,
                       "boluses": target.boluses, "sessions": target.sessions, "tod0": target.tod0},
@@ -173,6 +211,8 @@ def summarize(results, subjects):
     summary = {"mundos": {}, "perfiles": {}, "personas": {}}
     for world in ("mgipsim", "deichmann"):
         keys = [k for k in by_key if info[k]["world"] == world]
+        if not keys:
+            continue
         summary["mundos"][world] = table(keys)
         for prof in PROFILE_NAMES:
             ks = [k for k in keys if info[k]["profile"] == prof]
@@ -348,26 +388,36 @@ def main():
     ap.add_argument("--dias", type=int, default=28, help="días de historial por persona")
     ap.add_argument("--procesos", type=int, default=os.cpu_count() or 1)
     ap.add_argument("--solo-reporte", action="store_true")
+    ap.add_argument("--solo-mgipsim", action="store_true", help="sin el mundo de control de Deichmann")
+    ap.add_argument("--dias-prueba", type=int, default=None, help="solo los últimos N días de prueba por persona")
+    ap.add_argument("--variante", choices=tuple(VARIANTS), default=None, help="ajuste informado por la literatura")
     args = ap.parse_args()
+    quick = args.solo_mgipsim or args.dias_prueba is not None or args.variante is not None
+    variant = args.variante or "base"
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     CACHE.mkdir(parents=True, exist_ok=True)
     raw = CACHE / f"resultados_{args.por_perfil}_{args.dias}.pkl"
+    if quick:
+        raw = CACHE / f"rapida_{variant}_{args.por_perfil}_{args.dias}_{args.dias_prueba}_{int(args.solo_mgipsim)}.pkl"
     t0 = time.time()
     if args.solo_reporte:
         subjects, results, minutes = pickle.loads(raw.read_bytes())
     else:
         ctx = multiprocessing.get_context("spawn")
         with ProcessPoolExecutor(max_workers=args.procesos, mp_context=ctx) as pool:
-            jobs = [(w, prof, p, args.dias) for w, prof, p in make_subjects(args.por_perfil, args.dias)]
+            jobs = [(w, prof, p, args.dias) for w, prof, p in make_subjects(args.por_perfil, args.dias, args.solo_mgipsim)]
             hists = list(pool.map(_history_job, jobs))
             print(f"[{(time.time() - t0) / 60:4.1f} min] historiales listos", flush=True)
             subjects = []
             for h in hists:
                 h["key"] = f"{h['world']}#{h['index']}"
                 subjects.append({k: v for k, v in h.items() if k != "days"})
-            tests = [(h["key"], h["days"], d) for h in hists for d in range(PREDICTION_WINDOW_DAYS - 1, args.dias - 1)]
+            first = PREDICTION_WINDOW_DAYS - 1
+            if args.dias_prueba is not None:
+                first = max(first, args.dias - 1 - args.dias_prueba)
+            tests = [(h["key"], h["days"], d, variant) for h in hists for d in range(first, args.dias - 1)]
             results = []
             for i, r in enumerate(pool.map(_test_job, tests, chunksize=1)):
                 results.append(r)
@@ -376,6 +426,20 @@ def main():
         minutes = (time.time() - t0) / 60
         raw.write_bytes(pickle.dumps((subjects, results, minutes)))
     summary = summarize(results, subjects)
+    if quick:
+        quick_out = ROOT / "docs" / "experimentos" / "rangos_parametros"
+        quick_out.mkdir(parents=True, exist_ok=True)
+        for k, p in summary["personas"].items():
+            s = next(x for x in subjects if x["key"] == k)
+            rs = [r for r in results if r["key"] == k]
+            p.update(icr_titulado=s.get("icr"), cf_titulado=s.get("cf"), caida_1U_persona=s.get("caida_1U_4h"),
+                     caida_1U_gemelo=float(np.median([r["caida_1U_4h"] for r in rs])),
+                     f_mediana=float(np.median([r["f"] for r in rs])))
+        summary["meta"] = {"variante": variant, "ajuste": VARIANTS[variant], "minutos": minutes,
+                           "por_perfil": args.por_perfil, "dias": args.dias, "dias_prueba": args.dias_prueba}
+        (quick_out / f"{variant}.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+        print(f"[{(time.time() - t0) / 60:4.1f} min] listo: docs/experimentos/rangos_parametros/{variant}.json")
+        return
     (OUT / "resumen.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
     figures(results, subjects, summary)
     report(summary, {"minutos": minutes, "personas": len(subjects), "dias": args.dias})
