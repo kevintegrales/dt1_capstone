@@ -1,0 +1,77 @@
+% Preámbulo común de los dos resúmenes (corto y detallado).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2212}{\textminus}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{mathptmx}\usepackage[scaled=0.92]{helvet}}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{caption}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=azul,citecolor=azul}
+
+\graphicspath{{../figuras/}{../resumen_p3/figuras/}{../resumen_p3/presentacion/figuras/}}
+
+\definecolor{azul}{HTML}{2A78D6}
+\definecolor{litc}{HTML}{1B7F3B}
+\definecolor{nuec}{HTML}{2A5DB0}
+\definecolor{medc}{HTML}{C0392B}
+\definecolor{fondo}{HTML}{EEF4FB}
+\definecolor{fondoamarillo}{HTML}{FFF6DA}
+\definecolor{gris}{HTML}{666666}
+
+% Etiquetas de respaldo de cada decisión
+\newcommand{\lit}{\textcolor{litc}{\textsf{\textbf{[Lit]}}}}
+\newcommand{\nuestro}{\textcolor{nuec}{\textsf{\textbf{[Datos]}}}}
+\newcommand{\medico}{\textcolor{medc}{\textsf{\textbf{[Médico]}}}}
+\newcommand{\rama}{\textcolor{gris}{\textsf{\textbf{[Rama sin fusionar]}}}}
+
+\newtcolorbox{idea}[1][En simple]{colback=fondo,colframe=azul,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title=#1}
+\newtcolorbox{aviso}[1][Ojo]{colback=fondoamarillo,colframe=orange!70!black,boxrule=0.6pt,arc=2pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,fonttitle=\bfseries\small,title=#1}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.22}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% Línea de tiempo del proyecto (se usa en las dos versiones)
+\newcommand{\lineadetiempo}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+  \draw[-{Stealth[length=3mm]},thick,gris] (0,0) -- (16.4,0);
+  \foreach \x/\f/\t in {
+    0.4/24-oct/{Simulador de\\Deichmann listo\\(10 fases)},
+    3.1/25-oct/{Datos reales HUPA-0027\\primer MPC, pronóstico\\de 14 días, «práctica»},
+    6.1/26-oct/{Ajustes de\\figuras},
+    8.4/31-oct/{Oráculo, stock,\\rescates: R1\\(300 días)},
+    11.1/1-nov/{UVA/Padova (15),\\versión realista,\\«MPC mejor», P3},
+    13.6/2-nov/{Retoques P3\\(rama aparte)},
+    15.7/13-nov/{Pruebas de RL\\(rama aparte)}}{
+    \fill[azul] (\x,0) circle (2.2pt);
+    \node[above=3pt,font=\scriptsize\bfseries] at (\x,0) {\f};
+    \node[below=3pt,align=center,text width=2.3cm] at (\x,0) {\t};
+  }
+\end{tikzpicture}}

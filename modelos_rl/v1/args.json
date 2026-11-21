@@ -1,0 +1,34 @@
+{
+ "nombre": "v1",
+ "pasos": 2500000,
+ "envs": 4,
+ "semilla": 0,
+ "lambdas": [
+  4.0,
+  10.0,
+  0.5
+ ],
+ "etas": [
+  0.03,
+  0.15,
+  0.02
+ ],
+ "meta_tbr70": 3.0,
+ "meta_tbr54": 0.5,
+ "meta_rescates": 1.5,
+ "ventana": 200,
+ "shaping": 0.02,
+ "gamma": 0.99,
+ "ancho_ini": 0.5,
+ "ancho_fin": 1.5,
+ "lr": 0.0003,
+ "ent": 0.01,
+ "n_steps": 512,
+ "red": [
+  256,
+  256
+ ],
+ "checkpoint": 250000,
+ "imitacion": 60000,
+ "desde": null
+}

@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\input{comun}
+
+\title{\textbf{Cómo sumar más personas de HUPA-UCM a la plataforma}\\[2pt]
+\large Guía para quien administra la base de datos de dm1lab.cl}
+\author{Asistente digital para la dosificación de insulina en DT1 · IMT2116}
+\date{14 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\vspace{-6mm}
+
+\begin{idea}[Qué necesitamos y por qué]
+Hoy la plataforma autoriza para IA solo a dos personas: \textbf{HUPA-0027} y \textbf{P001} (revisado con
+\texttt{listar\_pacientes} el 14 de noviembre de 2026). Todo lo que dice «datos reales HUPA» en el proyecto viene de
+una sola persona. El conjunto HUPA-UCM tiene \textbf{25 personas}; queremos sumar las que sirven para el proyecto, para
+validar el gemelo digital con varias personas reales y, si se puede, probar el ejercicio con su frecuencia cardíaca.
+\end{idea}
+
+\section{Descargar el conjunto}
+
+\begin{enumerate}
+\item Entrar a \textbf{Mendeley Data}: \url{https://data.mendeley.com/datasets/3hbcscwz44/1}
+  (DOI \texttt{10.17632/3hbcscwz44.1}) y descargar todo (botón \emph{Download All}). No pide cuenta.
+\item \textbf{Licencia CC BY 4.0}: se puede usar y subir a la plataforma, siempre que se cite. Usar la misma
+  atribución que ya tiene HUPA-0027 en la plataforma:
+
+  \begin{quote}\small
+  Hidalgo, J. I., Alvarado, J., Botella, M., Aramendi, A., Velasco, J. M., \& Garnica, O. (2024). HUPA-UCM Diabetes
+  Dataset (V1). Mendeley Data. \url{https://doi.org/10.17632/3hbcscwz44.1}
+  \end{quote}
+\item \textbf{Qué trae} (según el artículo que lo describe, Hidalgo et al., 2024, \emph{Data in Brief} 55:110559): un
+  CSV por persona, con columnas separadas por punto y coma y una fila cada 5 minutos (glucosa del FreeStyle Libre 2,
+  insulina de bolo y basal, carbohidratos, y del reloj Fitbit: pasos, calorías, frecuencia cardíaca y sueño). Además
+  vienen los datos crudos, por si hace falta reconstruir algo.
+\item Antes de nada, \textbf{abrir el CSV de HUPA-0027} y compararlo con lo que ya está en la plataforma (una comida y
+  un bolo cualquiera). Así se sabe exactamente qué transformaciones se hicieron al importarla, y se repiten
+  \textbf{iguales} con las demás personas.
+\end{enumerate}
+
+\section{Qué personas conservar}
+
+Se conserva una persona si cumple los dos primeros criterios. El tercero es deseable.
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{3.3cm} Y Y@{}}
+\toprule
+Criterio & Por qué & Cómo revisarlo \\
+\midrule
+\textbf{1. Usa lápiz (inyecciones), no bomba} & Nuestro simulador supone bolos con lápiz y una basal fija al día & La basal: con lápiz aparece como una o dos dosis de insulina lenta al día; con bomba es una tasa que cambia durante el día. Si en el CSV la basal varía hora a hora, es bomba: \textbf{descartar} \\
+\textbf{2. Suficientes días válidos} & Para ajustar el gemelo usamos 14 días y necesitamos otros para probar & Contar días válidos (definición abajo). Conservar si tiene \textbf{al menos 28}; ideal 60 o más \\
+3. Tiene frecuencia cardíaca (deseable) & Primera prueba del ejercicio con datos reales & Que la columna de frecuencia cardíaca tenga datos en buena parte de los días \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Día válido} (el mismo criterio que usa nuestro código con HUPA-0027, en la hora local de Madrid):
+\begin{itemize}
+\item glucosa en al menos el \textbf{70\,\%} de las casillas de 15 minutos del día (el Libre 2 guarda una lectura cada
+  15 min; contar solo lecturas \textbf{medidas}, no interpoladas);
+\item ningún hueco sin lecturas de más de \textbf{3 horas};
+\item al menos \textbf{2 comidas con gramos} y al menos \textbf{2 bolos} ese día.
+\end{itemize}
+
+\textbf{Candidatas.} Nuestro plan de trabajo proponía \textbf{HUPA-0017, 0023, 0026 y 0028} (además de 0027, que ya está),
+y el Informe de Avance contaba unas 12 personas con inyecciones, de las cuales 5 tenían días suficientes. Hay que
+confirmarlo con los criterios; si alguna otra persona los cumple, también sirve.
+
+\textbf{Pedido:} devolvernos esta tabla llena (solo números, sin datos de las personas):
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Código & ¿Lápiz? & Días con datos & Días válidos & ¿Tiene FC? & ¿Se subió? \\
+\midrule
+HUPA-0017 & & & & & \\
+HUPA-0023 & & & & & \\
+HUPA-0026 & & & & & \\
+HUPA-0028 & & & & & \\
+Otras que cumplan & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Los carbohidratos: ¿multiplicar por 10?}
+
+Según el artículo, los carbohidratos del CSV vienen en \textbf{raciones}, y \textbf{1 ración = 10\,g}. La plataforma y
+nuestro código trabajan en \textbf{gramos}. Entonces:
+
+\begin{enumerate}
+\item \textbf{Mirar los valores del CSV antes de convertir.} Si son números chicos (por ejemplo 0,5; 1; 2; 4; 6),
+  están en raciones: \textbf{multiplicar por 10}. Si ya son del orden de 10 a 150, ya están en gramos: \textbf{no}
+  multiplicar.
+\item \textbf{Comprobarlo con HUPA-0027.} En la plataforma, sus 2.327 comidas van de 5 a 140\,g, todas son múltiplos
+  de 5 y el 90\,\% son múltiplos de 10 (lo más común: 40, 10, 20, 50, 30 y 60\,g). Eso calza con raciones
+  multiplicadas por 10 (media ración = 5\,g). Si en su CSV aparece «4» donde la plataforma dice «40\,g», la importación
+  multiplicó por 10: hacer lo mismo con las demás personas.
+\item \textbf{Nunca multiplicar dos veces.} Revisar después de subir: la comida típica de un adulto debería quedar
+  entre 20 y 80\,g, no entre 200 y 800.
+\item \textbf{Comidas con 0 o vacías}: no subirlas como comida de 0\,g; dejarlas fuera. Nuestro código las ignora
+  igual.
+\item \textbf{No imputar comidas al importar.} Si parece que faltan comidas (bolos grandes sin comida cerca), eso lo
+  tratamos nosotros en el análisis, marcando lo imputado. La base debe quedar con lo que la persona registró.
+\end{enumerate}
+
+\section{El resto de los datos}
+
+Hacer todo \textbf{igual que con HUPA-0027}:
+\begin{itemize}
+\item \textbf{Zona horaria} Europe/Madrid; eventos en su hora real.
+\item \textbf{Glucosa}: distinguir las lecturas medidas de las interpoladas (nuestro código usa solo las medidas).
+\item \textbf{Insulina}: separar bolos (insulina rápida) de basal (insulina lenta), con sus unidades.
+\item \textbf{Frecuencia cardíaca} (nuevo, si se puede): a HUPA-0027 no se le importó la del Fitbit. Subirla para las
+  nuevas personas (y, si es posible, para HUPA-0027) como serie de ejercicio cada 5 min. Con ella podemos detectar
+  sesiones de ejercicio.
+\item \textbf{Peso}: el conjunto no lo trae; queda vacío (usamos 70\,kg).
+\item \textbf{Códigos}: mantener el formato \texttt{HUPA-00XX} y el mismo número del conjunto original.
+\item \textbf{Autorizar para IA} a cada persona nueva, con la atribución y la licencia de arriba.
+\end{itemize}
+
+\section{Cómo comprobaremos que quedó bien}
+
+Cuando avises, revisamos desde nuestro lado con las herramientas de la plataforma:
+\begin{enumerate}
+\item \texttt{listar\_pacientes}: que aparezcan los nuevos códigos con su atribución.
+\item \texttt{calidad\_dias}: que el número de días válidos se parezca al de la tabla que nos enviaste.
+\item \texttt{tratamientos}: que las comidas estén en gramos razonables (no \(\times\)10 de más) y que haya bolos y
+  basal.
+\item Comparar una persona contra su CSV original en un par de días al azar.
+\end{enumerate}
+
+\begin{aviso}[Privacidad y credenciales]
+Los datos de HUPA-UCM son públicos y con licencia abierta, pero igual seguimos la regla del proyecto: no se suben datos
+de personas al repositorio de código, solo resultados agregados. Las credenciales de la plataforma no deben
+compartirse en documentos ni en el repositorio.
+\end{aviso}
+
+\end{document}
