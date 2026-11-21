@@ -28,6 +28,11 @@ Todo lo que se compara usa los mismos días (misma semilla) para todas las estra
 
 Con :func:`uva_persons` (decisión M28) las personas son adultos del simulador UVA/Padova
 (:mod:`mpc.uva_padova`): otro modelo, sin ejercicio; el gemelo se ajusta igual.
+
+Con :func:`mgipsim_persons` las personas son del Hovorka extendido de py-mgipsim (:mod:`mpc.mgipsim`): otro
+modelo **con** ejercicio (por frecuencia cardíaca), así que viven los cinco tipos de día. Cualquier otro modelo
+se agrega igual: una función que arme sus :class:`Person` con ``external`` y ``ext``, y su mundo en
+:data:`EXTERNAL_WORLDS` (ver ``docs/simuladores_externos.md``).
 """
 
 from dataclasses import dataclass, field, replace
@@ -44,6 +49,9 @@ from .calibration import calibrate_calculator
 from .closed_loop import SESSION_TYPES, TICK, SimWorld, make_day_plan, run_day
 from .config import CalculatorSettings
 from .strategies import CalculatorStrategy
+from .mgipsim import DAILY_CARBS_PER_KG, PATIENTS as MGIPSIM_PATIENTS, MGIPsimWorld, basal_equilibrium
+from .mgipsim import basal_u_per_h as mgipsim_basal, load_demographics as mgipsim_demographics
+from .mgipsim import load_params as mgipsim_params
 from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN, UVAPadovaWorld, basal_u_per_min, load_params, load_quest
 from .virtual_patients import VirtualPatient, _consistent, real_patient
 
@@ -87,20 +95,34 @@ class Person:
     index: int               # identifica a la persona en las semillas
     uva: dict | None = None  # si la persona es del modelo UVA/Padova: sus parámetros (``params`` no se usa)
     sessions: tuple = SESSION_TYPES   # tipos de sesión de sus días
+    external: str | None = None       # otro modelo (clave de EXTERNAL_WORLDS, p. ej. "mgipsim"); ``params`` no se usa
+    ext: dict | None = None           # lo que necesita el mundo de ese modelo (sus parámetros, su basal…)
+
+    @property
+    def model(self):
+        """Modelo de la persona: "deichmann", "uva" o la clave de su modelo externo."""
+        if self.uva is not None:
+            return "uva"
+        return getattr(self, "external", None) or "deichmann"     # getattr: personas guardadas antes del campo
 
     @property
     def truth(self):
         """p1, p3 y Gb verdaderos (solo si la persona es del modelo de Deichmann)."""
-        if self.uva is not None:
+        if self.model != "deichmann":
             return None
         return {k: float(self.params[k]) for k in ("p1", "p3", "Gb")}
 
-    def world(self, plan, settings):
-        """La persona viviendo el día ``plan`` (sus parámetros del día salen de la semilla del plan)."""
+    def world(self, plan, settings, sensor=None):
+        """La persona viviendo el día ``plan`` (sus parámetros del día salen de la semilla del plan).
+
+        ``sensor``: otro sensor (por defecto el del mundo de prueba)."""
         rng = np.random.default_rng([plan.seed, 1])
+        kw = {} if sensor is None else {"sensor": sensor}
         if self.uva is not None:
-            return UVAPadovaWorld(self.uva, plan, rng, settings.p3_day_sd)
-        return SimWorld(self.base, self.day_params(rng, settings.p3_day_sd), plan)
+            return UVAPadovaWorld(self.uva, plan, rng, settings.p3_day_sd, **kw)
+        if self.model != "deichmann":
+            return EXTERNAL_WORLDS[self.model](self.ext, plan, rng, settings.p3_day_sd, **kw)
+        return SimWorld(self.base, self.day_params(rng, settings.p3_day_sd), plan, **kw)
 
     def day_params(self, rng, sd):
         """Parámetros de un día: la sensibilidad cambia un poco de un día a otro."""
@@ -146,6 +168,63 @@ def uva_persons(names=ADULTS):
                               info={"fuente": f"simglucose {name}", "quest": quest})
         persons.append(Person(name=base.name, base=base, params=params, index=offset + i, uva=p, sessions=("none",)))
     return persons
+
+
+def _mgipsim_world(ext, plan, rng, sensitivity_sd, sensor=None):
+    kw = {} if sensor is None else {"sensor": sensor}
+    return MGIPsimWorld(ext["params"], ext["basal_u_per_h"], plan, rng, sensitivity_sd, **kw)
+
+
+# Mundo «real» de cada modelo externo: (ext, plan, rng, sd de la sensibilidad día a día, sensor=) → mundo con la
+# interfaz de SimWorld. Para agregar un simulador: su módulo, su entrada aquí y una función que arme sus personas.
+EXTERNAL_WORLDS = {"mgipsim": _mgipsim_world}
+
+MGIPSIM_OFFSET = 200                 # índices de las personas de mGIPsim en las semillas (UVA usa 100–149)
+MGIPSIM_SAMPLE_SEED = 740_000        # sorteo de la cohorte ampliada de mGIPsim
+MGIPSIM_SAMPLE_SD = {"kb": 0.3, "EGP0": 0.15, "tmaxI": 0.15, "tmaxG": 0.15}
+
+
+def mgipsim_sampled_params(base_name, k, sd=MGIPSIM_SAMPLE_SD):
+    """Paciente ``k`` de la cohorte ampliada: el de ``base_name`` con otra sensibilidad, producción de glucosa y
+    tiempos de absorción (× e^{N(0, sd²)}; la misma ``k`` da el mismo paciente). La basal se recalcula para que
+    el equilibrio siga en 6 mmol/L, como en las fichas del original."""
+    rng = np.random.default_rng([MGIPSIM_SAMPLE_SEED, k])
+    p = mgipsim_params(base_name)
+    kb = float(np.exp(rng.normal(0.0, sd["kb"])))
+    p.update(kb1=p["kb1"] * kb, kb2=p["kb2"] * kb, kb3=p["kb3"] * kb,
+             **{n: p[n] * float(np.exp(rng.normal(0.0, sd[n]))) for n in ("EGP0", "tmaxI", "tmaxG")})
+    return p, basal_equilibrium(p) * 60.0 / 1000.0
+
+
+def mgipsim_person(k, n_native=len(MGIPSIM_PATIENTS)):
+    """Persona ``k`` de mGIPsim: las 20 primeras son los pacientes del original (``Patient_{k+1}``); desde la 21
+    se sortean alrededor del paciente ``k % 20`` (:func:`mgipsim_sampled_params`).
+
+    Como en UVA/Padova, su paciente base solo da lo que se sabría de ella: peso, basal (la de su ficha, que es la
+    del equilibrio a 6 mmol/L = 108 mg/dL) y carbohidratos del día (``DAILY_CARBS_PER_KG`` × peso). Los
+    parámetros del modelo de Deichmann del paciente base son los de la población (el gemelo se ajusta igual).
+    """
+    base_name = MGIPSIM_PATIENTS[k % n_native]
+    demo = mgipsim_demographics(base_name)
+    if k < n_native:
+        p, basal_h = mgipsim_params(base_name), mgipsim_basal(base_name)
+        name = f"mgipsim {k + 1}"
+    else:
+        p, basal_h = mgipsim_sampled_params(base_name, k)
+        name = f"mgipsim v{k:04d} (de {base_name})"
+    basal = 24.0 * basal_h
+    params = _consistent(update(POPULATION, BW=p["BW"], Gb=108.0), basal)
+    base = VirtualPatient(name=name, params=params, basal_u_per_day=basal,
+                          daily_carbs=float(round(DAILY_CARBS_PER_KG * p["BW"])),
+                          info={"fuente": f"py-mgipsim {base_name}" + ("" if k < n_native else f", sorteado ({k})"),
+                                "ficha": demo})
+    return Person(name=name, base=base, params=params, index=MGIPSIM_OFFSET + k, sessions=SESSION_TYPES,
+                  external="mgipsim", ext={"params": p, "basal_u_per_h": basal_h, "base": base_name})
+
+
+def mgipsim_persons(n=len(MGIPSIM_PATIENTS)):
+    """Las ``n`` primeras personas de mGIPsim (20 del original y, si ``n > 20``, la cohorte ampliada)."""
+    return [mgipsim_person(k) for k in range(n)]
 
 
 def practice_day(person, session_type, seed, settings=PracticeSettings()):

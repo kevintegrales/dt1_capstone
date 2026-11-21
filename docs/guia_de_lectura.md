@@ -153,6 +153,7 @@ Hay dos evaluaciones. Conviene leerlas en este orden: la segunda corrige lo opti
 | 3 | `mpc_explicado.md`, secc. 10 | **Validación «como en la práctica».** Personas fijas con historial; el gemelo se ajusta solo con ese historial; calculadoras de uso común (reglas del 500/1800) y titulada; frontera TIR–TBR. | `mpc/practice.py`, `scripts/mpc_validacion_practica.py` |
 | 4 | [`resultados_mpc_practica.md`](resultados_mpc_practica.md) | Sus números (generado) | — |
 | 5 | [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md) | Lo mismo con personas de **otro modelo** (UVA/Padova): el MPC planifica con un modelo distinto del que lo evalúa | `mpc/uva_padova.py` |
+| 5b | [`simuladores_externos.md`](simuladores_externos.md) | Un tercer modelo, **con ejercicio**: el Hovorka extendido de py-mgipsim, en el corredor común (`--mundo mgipsim`) | `mpc/mgipsim.py`, `mpc/bench.py` |
 | 6 | `mpc_explicado.md`, secc. 11 y 12 | Decisiones y limitaciones | — |
 | 7 | [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) | Qué falta para ganarle a las calculadoras con una carga parecida, y cómo probarlo | — |
 
@@ -180,6 +181,7 @@ UVA/Padova contra simglucose).
 | `test_mpc_estimation.py` | Reconstrucción y filtro de Kalman |
 | `test_mpc_controller.py` | Decisiones del MPC, pre-bolo, restricción en TBR, un día completo |
 | `test_mpc_practice.py` | Validación «como en la práctica» y persona UVA/Padova |
+| `test_mgipsim.py` | Persona de py-mgipsim (copia verificada contra el original) y su mundo en el corredor |
 
 **Scripts** (`scripts/`):
 
@@ -227,6 +229,8 @@ mpc/
   virtual_patients.py       cohorte de evaluación
   practice.py               validación «como en la práctica»
   uva_padova.py, data/      persona del modelo UVA/Padova (simglucose, MIT)
+  mgipsim.py, data/         persona del Hovorka extendido de py-mgipsim (GPL-3.0), con ejercicio por FC
+  bench.py                  corredor común: cualquier estrategia en cualquier mundo
 scripts/                    reportes, figuras y PDF
 tests/                      pruebas automáticas
 reference/                  código y datos públicos del artículo

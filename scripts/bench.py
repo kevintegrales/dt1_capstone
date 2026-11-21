@@ -11,6 +11,12 @@ Ejemplos:
     # solo el resumen de lo ya simulado
     python scripts/bench.py --experimento base --reporte
 
+    # personas del Hovorka extendido de py-mgipsim (con ejercicio): los 20 pacientes del original, 2 días por tipo
+    python scripts/bench.py --experimento mgipsim --mundo mgipsim --estrategias "calculadoras;MPC mejor" --dias 2
+
+    # cohorte ampliada de mGIPsim: 20 del original + 80 sorteados alrededor de ellos
+    python scripts/bench.py --experimento mgipsim_cohorte --mundo mgipsim --cohorte-mgipsim 100 --dias 1
+
     # reutilizar lo ya simulado por scripts/mpc_experiments.py y scripts/uva_gemelo.py (300 y 150 días)
     python scripts/bench.py --experimento base --importar
 
@@ -32,7 +38,8 @@ sys.path.insert(0, str(ROOT))
 from mpc import bench  # noqa: E402
 from mpc.bench import EVAL, TUNE  # noqa: E402
 
-WORLD_TITLE = {"deichmann": "Mundo de Deichmann", "uva": "UVA/Padova"}
+WORLD_TITLE = {"deichmann": "Mundo de Deichmann", "cohorte": "Cohorte de Deichmann", "uva": "UVA/Padova",
+               "mgipsim": "mGIPsim (Hovorka extendido)"}
 
 
 def parse_variants(text, world):
@@ -55,7 +62,7 @@ def report(experiment, seeds=EVAL):
         if not table:
             continue
         patients = len({k[0] for k in next(iter(table.values()))})
-        lines += [f"## {WORLD_TITLE[world]}", "", f"{n} días de {seeds} en {patients} pacientes.", ""]
+        lines += [f"## {WORLD_TITLE.get(world, world)}", "", f"{n} días de {seeds} en {patients} pacientes.", ""]
         lines += bench.markdown_table(table)[0] + [""]
     path = bench.OUT / experiment / "resumen.md"
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -73,10 +80,12 @@ def main():
     ap.add_argument("--mundo", choices=list(bench.WORLDS), default="deichmann")
     ap.add_argument("--estrategias", default="calculadoras;MPC mejor",
                     help="nombres de mpc/presets.py separados por «;» («calculadoras» = todas las calculadoras)")
-    ap.add_argument("--dias", type=int, default=2, help="días por paciente (y por tipo de sesión en deichmann)")
+    ap.add_argument("--dias", type=int, default=2, help="días por paciente (y por tipo de sesión en deichmann y mgipsim)")
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL, help="días de ajuste o de evaluación")
     ap.add_argument("--pacientes", type=int, default=None, help="solo los primeros N (prueba rápida)")
     ap.add_argument("--por-grupo", type=int, default=5, help="uva: personas por grupo de edad (máx. 10)")
+    ap.add_argument("--cohorte-mgipsim", type=int, default=20,
+                    help="mgipsim: personas (las 20 del original; más de 20 agrega una cohorte sorteada)")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--minutos", type=float, default=None, help="cortar la simulación tras este tiempo")
     ap.add_argument("--reporte", action="store_true", help="no simular: solo escribir el resumen")
@@ -86,7 +95,7 @@ def main():
     if args.importar:
         print(f"{bench.import_legacy(args.experimento)} días importados")
     elif not args.reporte:
-        world_kw = {"per_group": args.por_grupo} if args.mundo == "uva" else {}
+        world_kw = {"uva": {"per_group": args.por_grupo}, "mgipsim": {"n": args.cohorte_mgipsim}}.get(args.mundo, {})
         subjects = bench.get_world(args.mundo, **world_kw).subjects()[:args.pacientes]
         bench.run_experiment(args.experimento, args.mundo, parse_variants(args.estrategias, args.mundo), args.dias,
                              seeds=args.semillas, subjects=subjects, processes=args.procesos, minutes=args.minutos,

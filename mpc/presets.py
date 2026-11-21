@@ -69,8 +69,8 @@ PRESETS = {p.name: p for p in [
     _mpc("MPC final", "TBR ≤ 4 % en cada decisión, 3 lecturas, ≤ 1,5 rescates, rescate fijo de 15 g en la alarma, "
          "≤ 6 bolos y ≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True},
          safety=replace(REAL_STOCK, max_snacks_per_day=2)),
-    Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (solo en el "
-           "mundo UVA/Padova, donde hay historial)", calc_source="habitual"),
+    Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (solo en los "
+           "mundos de otros modelos, UVA/Padova y mGIPsim, donde hay historial)", calc_source="habitual"),
 ]}
 CALCULATORS = tuple(p.name for p in PRESETS.values() if p.kind == "calc")
 
