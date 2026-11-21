@@ -87,6 +87,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
 | [`docs/simuladores_externos.md`](docs/simuladores_externos.md) | **Otros simuladores** como persona «real»: UVA/Padova y mGIPsim (py-mgipsim, con ejercicio), cómo se verificaron, sus supuestos y cómo agregar otro |
+| [`docs/compatibilidad_mpc_mgipsim.pdf`](docs/compatibilidad_mpc_mgipsim.pdf) | **Por qué el MPC falla con personas de py-mgipsim** (2 páginas): el gemelo no logra imitarlas, por qué y qué se puede hacer |
 | [`reference/README.md`](reference/README.md) | Código y datos públicos del artículo, y sus salidas de referencia |
 
 ## Estructura

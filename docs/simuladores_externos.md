@@ -92,6 +92,8 @@ siempre la misma persona (semilla 740 000 + k).
 
 ### Diagnóstico: el gemelo de Deichmann no logra imitar a las personas de mGIPsim
 
+Resumen de 2 páginas con figura: [`compatibilidad_mpc_mgipsim.pdf`](compatibilidad_mpc_mgipsim.pdf) (fuente en `compatibilidad_mpc_mgipsim.md`, figura con `scripts/mgipsim_compatibilidad.py`).
+
 En una prueba de humo, la calculadora calibrada en el gemelo fue unas 5 veces más agresiva que la habitual
 titulada y dejó mucha hipoglicemia. Se revisó con 4 personas (insulina lenta y rápida), comparando con lo que de
 verdad funciona en cada persona mGIPsim: un barrido del ICR con la calculadora en 6 días sin ejercicio (semillas
