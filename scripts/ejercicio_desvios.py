@@ -71,6 +71,10 @@ def load_table():
                 out[(label, dev)] = table[name(label, dev)]
     if not out:
         return {}, 0
+    for rs in out.values():   # el experimento anterior no guardó «sobre 180»: es lo que queda fuera de 70–180 y bajo 70
+        for r in rs.values():
+            if r["tar180_ej"] != r["tar180_ej"]:
+                r["tar180_ej"] = 100.0 - r["tir_ej"] - r["tbr70_ej"]
     shared = set.intersection(*(set(v) for v in out.values()))
     return {k: {d: v[d] for d in shared} for k, v in out.items()}, len(shared)
 
@@ -122,12 +126,45 @@ def report():
     print(f"→ {DOC.relative_to(ROOT)}")
 
 
+def figure():
+    """Bajo 70 y sobre 180 en la ventana del ejercicio, por desvío y anuncio."""
+    import _style as st
+    st.setup()
+    plt = st.plt
+    table, _ = load_table()
+    devs = [OK] + [d for d, _ in DEVIATIONS]
+    colors = (st.SEQ[11], st.SEQ[7], st.SEQ[2])
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.8))
+    w, x = 0.26, np.arange(len(devs))
+    for ax, (key, title) in zip(axes, (("tbr70_ej", "Bajo 70 mg/dL en la ventana (%)"),
+                                       ("tar180_ej", "Sobre 180 mg/dL en la ventana (%)"))):
+        for i, ((label, _, _), c) in enumerate(zip(ANNOUNCE, colors)):
+            vals = [_mean(table[(label, d)].values(), key) for d in devs]
+            ax.bar(x + (i - 1) * w, vals, w * 0.92, color=c, label=label, zorder=2)
+            for xi, v in zip(x + (i - 1) * w, vals):
+                ax.text(xi, v + 0.5, f"{v:.0f}", ha="center", va="bottom", fontsize=6.5, color=st.INK2)
+        ax.set_title(title, loc="left")
+        ax.set_xticks(x)
+        ax.set_xticklabels(["se cumple", "no ocurre", "se atrasa\n1–2 h", "se adelanta\n45–75 min"])
+        ax.margins(y=0.12)
+        ax.grid(axis="x", visible=False)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, title="Anuncio a las 6:00:", title_fontsize=7.5, loc="lower center", ncol=3,
+               bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    st.save(fig, "ejercicio_desvios.png")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dias", type=int, default=5, help="días por paciente y por tipo de sesión")
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--reporte", action="store_true")
+    ap.add_argument("--figura", action="store_true")
     args = ap.parse_args()
+    if args.figura:
+        figure()
+        return
     if not args.reporte:
         bench.run_experiment(EXPERIMENT, "deichmann", variants(), args.dias, seeds=EVAL, sessions=A.SESSIONS,
                              processes=args.procesos, log=lambda m: print(m, flush=True))
