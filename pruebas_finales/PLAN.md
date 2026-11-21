@@ -133,6 +133,29 @@ esa tarjeta suele tener entre 16 y 96 núcleos.
 > 5. No escribas código para la GPU. Si el usuario insiste, primero mide con el piloto (paso 5) cuánto tiempo se va
 >    en integrar escenarios y cuánto en el resto. Si integrar no supera el 70 % del tiempo, la GPU no vale la pena.
 
+### 4.1 Repartir entre varias máquinas
+
+Las máquinas disponibles son una de 4 núcleos con 32 GB, la sesión en la nube de Claude Code (4 núcleos Xeon a
+2,1 GHz, 15 GB) y un portátil i5-12500H, que tiene 12 núcleos: 4 de rendimiento y 8 de eficiencia, más lentos.
+Se reparte **por mundo**, no por paciente: así todas las estrategias de un mismo paciente y día corren en la misma
+máquina, la comparación pareada no depende del procesador y cada máquina tiene su propia carpeta de resultados, sin
+conflictos.
+
+| Máquina | Capacidad aproximada en 48 h | Mundo |
+|---|---|---|
+| Portátil i5-12500H, `--procesos 10` | ≈ 300 núcleo·horas, si no se calienta | `mgipsim`: el más caro, 5 tipos de día y las pruebas de ejercicio |
+| Escritorio de 4 núcleos, `--procesos 4` | ≈ 160 | `cohorte` (Deichmann) |
+| Sesión en la nube de Claude Code, `--procesos 4` | hasta ≈ 160, pero se puede reiniciar o cerrar por inactividad | `uva`: el más barato, sin ejercicio y 3 días |
+
+> **Para la IA**
+> - Cada máquina corre el piloto (paso 5) **en su propio mundo** y elige su N con sus propios tiempos.
+> - Portátil: enchufado, plan de energía de máximo rendimiento, suspensión desactivada y bien ventilado. Revisa cada
+>   2 horas que la velocidad no caiga por temperatura.
+> - Cada máquina hace commit y push solo de su carpeta (`docs/experimentos/final_*` de su mundo), en su propia rama
+>   (`pruebas-finales-<mundo>`). Al final se fusionan las tres ramas: no tocan los mismos archivos.
+> - La sesión en la nube debe relanzar su corrida si el contenedor se reinicia. Es reanudable, pero no corre mientras
+>   está cerrada, así que su mundo debe ser el que más fácil se recorta.
+
 ---
 
 ## 5. Piloto: medir y elegir cuántos pacientes
