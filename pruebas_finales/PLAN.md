@@ -156,6 +156,45 @@ conflictos.
 > - La sesión en la nube debe relanzar su corrida si el contenedor se reinicia. Es reanudable, pero no corre mientras
 >   está cerrada, así que su mundo debe ser el que más fácil se recorta.
 
+### 4.2 Alternativa recomendada: varias sesiones de Claude Code en la nube
+
+Cada sesión en la nube es una máquina de 4 núcleos independiente. Con varias sesiones en paralelo, cada una a cargo de
+**un mundo y un tramo de pacientes**, la capacidad crece con el número de sesiones. Por ejemplo, 12 sesiones son unos
+48 núcleos: ≈ 1.900 núcleo·horas en 48 h, suficiente para unos 600 pacientes por mundo con la batería completa.
+
+**Cómo se reparte.** Por paciente dentro de cada mundo: la sesión `mgipsim-2` corre los pacientes 100 a 199 de
+mGIPsim, con **todas** las estrategias de la batería. Así cada paciente y día queda entero en una sola máquina y la
+comparación pareada no se mezcla. El paciente `k` es siempre el mismo, sin importar qué sesión lo corra, porque su
+semilla depende solo de `k`.
+
+> **Para la IA (preparación, una sola vez, en una sesión)**
+> 1. Haz los pasos 1, 2, 3 y 6.1 en la rama `pruebas-finales` y haz push.
+> 2. Agrega a `scripts/bench.py` las opciones `--desde K --hasta M`, para correr solo los pacientes `K ≤ k < M`
+>    de un mundo, y guarda cada tramo en su propia carpeta:
+>    `docs/experimentos/final_TX/<mundo>_<K>-<M>/runs.csv`.
+> 3. Escribe `pruebas_finales/unir.py`, que junte los `runs.csv` de todos los tramos de una prueba en
+>    `docs/experimentos/final_TX/runs.csv`. Antes de juntar, debe revisar que no haya pacientes repetidos ni
+>    encabezados distintos. `--reporte` trabaja sobre el archivo unido.
+> 4. Escribe `pruebas_finales/correr_tramo.sh <mundo> <K> <M>`, que corra toda la batería (en el orden de
+>    prioridad del paso 7) para ese tramo.
+>
+> **Para la IA (cada sesión trabajadora)**
+> 1. Crea la rama `pruebas-finales/<mundo>-<K>-<M>` desde `pruebas-finales` y corre el piloto solo si es la primera
+>    sesión de su mundo.
+> 2. Lanza `setsid nohup bash pruebas_finales/correr_tramo.sh <mundo> <K> <M> > ... 2>&1 &`. Deja una espera en
+>    segundo plano de a lo más 2 horas que despierte a la sesión, y repítela: eso mantiene la sesión activa y permite
+>    relanzar si el contenedor se reinicia.
+> 3. Cada vez que despierte: revisa el log, haz commit y push de la carpeta de su tramo y vuelve a lanzar la espera.
+>    Si el proceso murió, relánzalo: reanuda donde quedó.
+> 4. Al terminar, haz push y deja un resumen de una línea: tramo, días simulados y errores.
+>
+> **Al final**: en una sesión, fusiona todas las ramas de tramo en `pruebas-finales`, sin conflictos porque cada una
+> tiene sus propias carpetas, corre `unir.py` y sigue con el paso 8.
+
+Precauciones: cada sesión consume uso de la cuenta, aunque esperar cuesta poco; puede haber un límite de sesiones
+simultáneas; y un contenedor puede reiniciarse. Empieza con pocas sesiones (por ejemplo, una por mundo), revisa que
+avancen bien durante las primeras 2 horas y recién entonces agrega más.
+
 ---
 
 ## 5. Piloto: medir y elegir cuántos pacientes
