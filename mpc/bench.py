@@ -17,6 +17,11 @@ Mundos (:data:`WORLDS`):
   5 tipos de día. Usa las mismas semillas que ``scripts/mpc_experiments.py``: un mismo día da el mismo resultado.
 * ``uva``: personas del simulador UVA/Padova (simglucose), sin ejercicio, con el gemelo ajustado a 28 días de
   historial. Usa las semillas de ``scripts/uva_gemelo.py``.
+* ``mgipsim``: personas del Hovorka extendido de py-mgipsim, **con** ejercicio (por FC), con el gemelo ajustado a
+  28 días de historial como en ``uva``. Las 20 del original y, si se pide, una cohorte sorteada alrededor de ellas.
+
+Los mundos de otros modelos comparten :class:`ExternalWorld`: para agregar otro simulador basta su mundo «real»
+(``mpc/<modelo>.py``), sus personas (``mpc/practice.py``) y una subclase aquí (``docs/simuladores_externos.md``).
 
 Una :class:`Variant` es una estrategia con nombre más cambios puntuales: al MPC (``cfg``), al escudo (``safety``),
 a la calculadora (``calc``) o al mundo (``world``: por ejemplo otro sensor). Así un barrido es una lista de variantes.
@@ -213,7 +218,7 @@ class DeichmannWorld:
         if source.startswith("reglas"):
             base = rules_calculator(2.0 * p.basal_u_per_day, 500.0, float(source.split("_")[1]))
         elif source == "habitual":
-            raise ValueError("la calculadora habitual (titulada) solo existe en el mundo UVA/Padova")
+            raise ValueError("la calculadora habitual (titulada) solo existe en los mundos de otros modelos (uva, mgipsim)")
         else:
             base = CalculatorSettings(**self.calib[self.calc_key(k, v)])
         p = p.with_calc(patient_calc(base, calc_over, p.weight))
@@ -310,72 +315,88 @@ class CohortWorld(DeichmannWorld):
         return out
 
 
-# ---------------------------------------------------------------------------- mundo UVA/Padova
-class UVAWorld:
-    """Personas del simulador UVA/Padova (simglucose): otro modelo que el del gemelo, sin ejercicio.
+# ---------------------------------------------------------------------------- mundos de otros modelos
+class ExternalWorld:
+    """Base de los mundos cuyas personas son de **otro modelo** que el gemelo (UVA/Padova, mGIPsim, …).
 
     De cada persona solo se conoce su historial (28 días con la terapia habitual): con él se ajusta el gemelo de
     Deichmann y se calibran las calculadoras (``mpc/practice.py``). Esa preparación tarda y queda en
-    ``datos_locales/uva_gemelo`` (caché local, se regenera sola).
+    ``datos_locales/<cache_name>`` (caché local, se regenera sola).
+
+    Una subclase define: ``name``, ``bases`` (semillas de ajuste y de evaluación), ``sessions`` (tipos de día que
+    puede vivir la persona), ``cache_name``, la lista de personas (``self.names``) y :meth:`make_person`. Opcional:
+    :meth:`label` y ``uses_anaerobic`` (el MPC recibe la biblioteca anaeróbica si hay sesiones de fuerza o
+    intervalos). Los días, las calculadoras, las estrategias y la simulación son comunes.
     """
 
-    name = "uva"
-    bases = {EVAL: 730_000, TUNE: 760_000}       # evaluación: las de scripts/uva_gemelo.py
+    name = None
+    bases = {}
     sessions = ("none",)
+    cache_name = ""
+    uses_anaerobic = False
 
-    def __init__(self, per_group=5):
-        from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN
-        self.names = [n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]]
-        self.cache = LOCAL / "uva_gemelo"
-        self._prep, self._calcs, self._persons = {}, {}, {}
+    def __init__(self, names):
+        self.names = list(names)
+        self.cache = LOCAL / self.cache_name
+        self._prep, self._calcs, self._persons, self._slots = {}, {}, {}, {}
 
     def subjects(self):
         return list(self.names)
 
+    def make_person(self, name):
+        """La :class:`mpc.practice.Person` del sujeto ``name``."""
+        raise NotImplementedError
+
     def _person(self, name):
         if name not in self._persons:
-            from .practice import uva_persons
-            self._persons[name] = uva_persons([name])[0]
+            self._persons[name] = self.make_person(name)
         return self._persons[name]
 
     def label(self, name):
-        return self._person(name).name, name.split("#")[0]
+        return self._person(name).name, self.name
 
     def days(self, name, n_days, seeds, sessions=None):
+        """[(sesión, día, semilla)]: ``n_days`` días por tipo de sesión (un solo tipo: sin ejercicio)."""
         index = self._person(name).index
-        return [("none", day, self.bases[seeds] + 1000 * index + day) for day in range(n_days)]
+        if len(self.sessions) == 1:
+            return [(self.sessions[0], day, self.bases[seeds] + 1000 * index + day) for day in range(n_days)]
+        if n_days > 100:
+            raise ValueError("a lo más 100 días por tipo de sesión (las semillas no se pueden repetir)")
+        return [(s, day, self.bases[seeds] + 1000 * index + 100 * j + day)
+                for day in range(n_days) for j, s in enumerate(self.sessions) if sessions is None or s in sessions]
 
     def _file(self, name, prefix=""):
         return self.cache / f"{prefix}{name.replace('#', '_')}.pkl"
 
+    def _load_prep(self, name):
+        """Preparación ya guardada (``None`` si no hay)."""
+        path = self._file(name, "prep_")
+        return pickle.loads(path.read_bytes()) if path.exists() else None
+
     def prep(self, name):
         """Titulación, historial, gemelo ajustado y calculadoras de la práctica (cacheado en disco)."""
         if name not in self._prep:
-            from .practice import PracticeSettings, prepare, uva_persons
-            old, new = self._file(name), self._file(name, "prep_")
-            if old.exists():      # caché de scripts/uva_gemelo.py: (Prepared, extras)
-                self._prep[name] = pickle.loads(old.read_bytes())[0]
-            elif new.exists():
-                self._prep[name] = pickle.loads(new.read_bytes())
-            else:
-                self._prep[name] = prepare(uva_persons([name])[0], PracticeSettings())
+            from .practice import PracticeSettings, prepare
+            prepared = self._load_prep(name)
+            if prepared is None:
+                prepared = prepare(self._person(name), PracticeSettings())
                 self.cache.mkdir(parents=True, exist_ok=True)
-                new.write_bytes(pickle.dumps(self._prep[name]))
+                tmp = self._file(name, f"prep_{os.getpid()}_")
+                tmp.write_bytes(pickle.dumps(prepared))
+                tmp.replace(self._file(name, "prep_"))
+            self._prep[name] = prepared
         return self._prep[name]
+
+    def _legacy_calcs(self, name):
+        """Calculadoras calibradas por scripts anteriores (solo UVA/Padova)."""
+        return {}
 
     def _calc_cache(self, name):
         if name not in self._calcs:
             path = self._file(name, "calcs_")
             self._calcs[name] = pickle.loads(path.read_bytes()) if path.exists() else {}
-            old = self._file(name)
-            if old.exists():
-                extra = pickle.loads(old.read_bytes())[1]
-                if "stock_calc" in extra:
-                    self._calcs[name].setdefault(self._key("calibrada_stock", {}, _M29, None), extra["stock_calc"])
-            smart = self._file(name, "smart3_")
-            if smart.exists():
-                self._calcs[name].setdefault(self._key("inteligente", _SMART3, _REAL, REAL_RESCUES),
-                                             pickle.loads(smart.read_bytes()))
+            for key, calc in self._legacy_calcs(name).items():
+                self._calcs[name].setdefault(key, calc)
         return self._calcs[name]
 
     @staticmethod
@@ -420,12 +441,25 @@ class UVAWorld:
     def store_calc(self, key, value):
         pass                                      # ya quedó en el disco
 
+    def meal_slots(self, name):
+        """Patrón de comidas de la persona, aprendido de lo anotado en su historial (comidas anticipadas)."""
+        from .meal_pattern import learn_meal_pattern
+        if name not in self._slots:
+            days = self.prep(name).history.days
+            self._slots[name] = learn_meal_pattern([[(d.tod0 + t, g) for t, g in d.meals] for d in days])
+        return self._slots[name]
+
     def strategy(self, name, v):
         kind, cfg, safety, calc_over, source = resolve(v)
         prep = self.prep(name)
         if kind == "mpc":
             twin = prep.twin
-            return MPCStrategy(twin.with_calc(replace(twin.calc, **calc_over)), cfg=cfg, safety=safety)
+            kw = {}
+            if self.uses_anaerobic:
+                kw["anaerobic"] = _anaerobic_library(1000 + self._person(name).index)
+            if cfg.anticipate_meals:
+                kw["meal_slots"] = self.meal_slots(name)
+            return MPCStrategy(twin.with_calc(replace(twin.calc, **calc_over)), cfg=cfg, safety=safety, **kw)
         if source in ("calibrada_stock", "inteligente"):
             self.calibrate(name, v)
             base = self._calc_cache(name)[self.calc_key(name, v).split("|", 1)[1]]
@@ -436,17 +470,85 @@ class UVAWorld:
 
     def run(self, name, v, session, seed):
         from .practice import PracticeSettings, practice_day
-        from .uva_padova import UVAPadovaWorld
         settings = PracticeSettings()
         person = self.prep(name).person
-        plan = practice_day(person, "none", seed, settings)
-        world = UVAPadovaWorld(person.uva, plan, np.random.default_rng([plan.seed, 1]), settings.p3_day_sd,
-                               sensor=sensor_of(v))
+        plan = practice_day(person, session, seed, settings)
+        meals = dict(v.world).get("meals")
+        if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
+            plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
+        world = person.world(plan, settings, sensor=sensor_of(v))
         return run_day(person.base, None, self.strategy(name, v), plan, world=world,
                        quiet_night=bool(dict(v.world).get("quiet_night")))
 
 
-WORLDS = {"deichmann": DeichmannWorld, "cohorte": CohortWorld, "uva": UVAWorld}
+class UVAWorld(ExternalWorld):
+    """Personas del simulador UVA/Padova (simglucose): otro modelo que el del gemelo, sin ejercicio.
+
+    Reutiliza las cachés de ``scripts/uva_gemelo.py`` (``datos_locales/uva_gemelo``).
+    """
+
+    name = "uva"
+    bases = {EVAL: 730_000, TUNE: 760_000}       # evaluación: las de scripts/uva_gemelo.py
+    sessions = ("none",)
+    cache_name = "uva_gemelo"
+
+    def __init__(self, per_group=5):
+        from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN
+        super().__init__([n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]])
+
+    def make_person(self, name):
+        from .practice import uva_persons
+        return uva_persons([name])[0]
+
+    def label(self, name):
+        return self._person(name).name, name.split("#")[0]
+
+    def _load_prep(self, name):
+        old = self._file(name)
+        if old.exists():      # caché de scripts/uva_gemelo.py: (Prepared, extras)
+            return pickle.loads(old.read_bytes())[0]
+        return super()._load_prep(name)
+
+    def _legacy_calcs(self, name):
+        out = {}
+        old = self._file(name)
+        if old.exists():
+            extra = pickle.loads(old.read_bytes())[1]
+            if "stock_calc" in extra:
+                out[self._key("calibrada_stock", {}, _M29, None)] = extra["stock_calc"]
+        smart = self._file(name, "smart3_")
+        if smart.exists():
+            out[self._key("inteligente", _SMART3, _REAL, REAL_RESCUES)] = pickle.loads(smart.read_bytes())
+        return out
+
+
+class MGIPsimBenchWorld(ExternalWorld):
+    """Personas del Hovorka extendido de py-mgipsim (:mod:`mpc.mgipsim`): otro modelo, **con** ejercicio.
+
+    Las 20 primeras son los pacientes virtuales del original; con ``n > 20`` se agrega una cohorte sorteada
+    alrededor de ellos (:func:`mpc.practice.mgipsim_person`). Viven los cinco tipos de día del mundo de prueba,
+    ``n_days`` de cada uno, como en el mundo de Deichmann. Caché en ``datos_locales/mgipsim_gemelo``.
+    """
+
+    name = "mgipsim"
+    bases = {EVAL: 830_000, TUNE: 860_000}       # distintas de las de UVA/Padova (730 000+) y de Deichmann
+    sessions = SESSION_TYPES
+    cache_name = "mgipsim_gemelo"
+    uses_anaerobic = True
+
+    def __init__(self, n=20):
+        super().__init__([f"mgipsim#{k:04d}" for k in range(n)])
+
+    def make_person(self, name):
+        from .practice import mgipsim_person
+        return mgipsim_person(int(name.split("#")[1]))
+
+    def label(self, name):
+        k = int(name.split("#")[1])
+        return self._person(name).name, "mgipsim" if k < 20 else "mgipsim sorteado"
+
+
+WORLDS = {"deichmann": DeichmannWorld, "cohorte": CohortWorld, "uva": UVAWorld, "mgipsim": MGIPsimBenchWorld}
 _world_cache = {}
 
 
@@ -721,8 +823,9 @@ def markdown_table(table, calculators=None):
 
 
 def calculator_variants(world_name):
-    """Todas las calculadoras del mundo (la habitual solo existe donde hay historial)."""
-    return [variant(n) for n in CALCULATORS if world_name == "uva" or n != "Habitual (titulada)"]
+    """Todas las calculadoras del mundo (la habitual solo existe donde hay historial: los mundos de otros modelos)."""
+    has_history = isinstance(WORLDS.get(world_name), type) and issubclass(WORLDS[world_name], ExternalWorld)
+    return [variant(n) for n in CALCULATORS if has_history or n != "Habitual (titulada)"]
 
 
 # ---------------------------------------------------------------------------- resultados anteriores

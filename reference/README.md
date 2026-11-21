@@ -12,6 +12,7 @@ Esta carpeta guarda la «respuesta correcta» contra la que se compara nuestra r
 | `deichmann2023/data_patients/` | Datos de 5 niños con DT1, 2 días cada uno: CGM, insulina, comidas y acelerómetro | Mismo repositorio. Licencia **CC BY-NC 4.0**: uso no comercial con atribución a Bachmann et al. (2016) y Deichmann et al. (2023) |
 | `deichmann2023/results_validation/` | `BGpred_*.csv`: 261 trayectorias de glucosa por estudio de validación (intervalos de predicción), calculadas por los autores | Mismo repositorio, carpeta `suppl/results_validation` |
 | `outputs/` | Salidas del código original generadas por `make_reference.py` | Generadas por nosotros (ver abajo) |
+| `mgipsim/verificar_port.py` | Compara la copia del Hovorka extendido de py-mgipsim (`mpc/mgipsim.py`) con el código original (se clona aparte; ver [`docs/simuladores_externos.md`](../docs/simuladores_externos.md)) | <https://github.com/illinoistech-itm/py-mgipsim>, commit `b985f8c`. Licencia GPL-3.0 (`mpc/data/mgipsim/LICENSE`) |
 
 Estos datos son públicos y no son de participantes de nuestra plataforma. Los datos de participantes **nunca** se guardan en el repositorio (Informe de Avance, secc. 3.4).
 

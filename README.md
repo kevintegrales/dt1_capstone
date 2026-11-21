@@ -62,6 +62,7 @@ python scripts/tune_estimator.py --codigo … --desde … --hasta …   # filtro
 python scripts/mpc_validacion_practica.py # «como en la práctica»: gemelo ajustado con un historial → docs/resultados_mpc_practica.md
 python scripts/mpc_validacion_practica.py --uva   # lo mismo con personas del modelo UVA/Padova
 python scripts/uva_gemelo.py --personas 5   # gemelo y MPC frente a personas UVA/Padova → docs/resultados_uva_gemelo.md
+python scripts/bench.py --experimento mgipsim --mundo mgipsim   # gemelo y MPC frente a personas de py-mgipsim (con ejercicio)
 python scripts/mpc_experiments.py         # oráculo, stock, rescates y búsqueda de variantes → docs/resultados_experimentos_mpc.md
 python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
@@ -85,6 +86,8 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/pronostico_P001_octubre2026.md`](docs/pronostico_P001_octubre2026.md) | Pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
+| [`docs/simuladores_externos.md`](docs/simuladores_externos.md) | **Otros simuladores** como persona «real»: UVA/Padova y mGIPsim (py-mgipsim, con ejercicio), cómo se verificaron, sus supuestos y cómo agregar otro |
+| [`docs/compatibilidad_mpc_mgipsim.pdf`](docs/compatibilidad_mpc_mgipsim.pdf) | **Por qué el MPC falla con personas de py-mgipsim** (2 páginas): el gemelo no logra imitarlas, por qué y qué se puede hacer |
 | [`reference/README.md`](reference/README.md) | Código y datos públicos del artículo, y sus salidas de referencia |
 
 ## Estructura
@@ -92,7 +95,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 ```
 t1dsim/       paquete del simulador (ecuaciones, integradores, Simulator, sensor, FC, personalización...)
 mpc/          el MPC (eventos, escudo, calculadora, UKF, escenarios, rollout, controlador, lazo cerrado,
-              validación «como en la práctica» y persona del modelo UVA/Padova)
+              validación «como en la práctica» y personas de otros modelos: UVA/Padova y mGIPsim)
 tests/        pruebas automáticas por fase
 scripts/      figuras, reporte de validación y tiempos
 reference/    código original de Deichmann et al., sus datos públicos y salidas de referencia
@@ -103,7 +106,7 @@ Ningún dato de participantes se guarda en este repositorio (Informe de Avance, 
 
 ## Experimentos de lazo cerrado (corredor común)
 
-`scripts/bench.py` simula cualquier estrategia de `mpc/presets.py` en cualquier mundo (`deichmann` o `uva`) con las mismas reglas: mismos días para todas, días de ajuste y de evaluación separados, y cada estrategia comparada contra la **mejor calculadora** de ese mundo.
+`scripts/bench.py` simula cualquier estrategia de `mpc/presets.py` en cualquier mundo (`deichmann`, `cohorte`, `uva` o `mgipsim`; ver [`docs/simuladores_externos.md`](docs/simuladores_externos.md)) con las mismas reglas: mismos días para todas, días de ajuste y de evaluación separados, y cada estrategia comparada contra la **mejor calculadora** de ese mundo.
 
 ```bash
 python scripts/bench.py --experimento base --mundo deichmann --estrategias "calculadoras;MPC mejor" --dias 2
