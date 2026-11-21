@@ -14,7 +14,7 @@ cada una, con un plazo de **48 horas de cómputo**. Hay 8 sesiones en total:
 | **S6 · mGIPsim, tramo 2** | **Vicente** | mGIPsim, personas N/2 a N | ídem |
 | **SR · replay con datos reales** | Kevin | Sección R1: los tres modelos contra datos de la plataforma dm1lab.cl | en paralelo con S1 a S6; necesita las credenciales en el ambiente |
 
-**Vicente: tu parte son las sesiones S4, S5 y S6.** En la sección 5 está el mensaje exacto para pegar al abrir cada
+**Vicente: tu parte son las sesiones S4, S5 y S6.** En `pruebas_finales/PROMPTS.md` está el mensaje exacto para pegar al abrir cada
 una. No necesitas hacer nada más: cada sesión vigila su corrida, la relanza si se cae y sube sus resultados a su
 propia rama.
 
@@ -244,6 +244,20 @@ una limitación que hay que declarar.
 **Cómo**:
 - Personas de la plataforma con suficientes días válidos: las 10 de HUPA-UCM de `docs/experimentos/hupa_ucm/` y P001,
   que trae ejercicio con frecuencia cardíaca.
+- **Primer paso: la frecuencia cardíaca de HUPA-UCM.** La plataforma no tiene la FC del Fitbit de estas personas, y
+  sin ella no hay ejercicio en el replay de HUPA (mGIPsim recibe el ejercicio como FC):
+  1. Revisa con las herramientas de la plataforma si ya está importada.
+  2. Si no, descarga el conjunto público HUPA-UCM (Mendeley Data, doi 10.17632/3hbcscwz44.1, CC BY 4.0) en
+     `datos_locales/` y léelo con `t1dsim/data/hupa.py`, que ya trae la columna `heart_rate`. Únela por hora con los
+     días de la plataforma de cada persona. Antes, comprueba con HUPA-0027 que las horas calzan: compara una comida y un
+     bolo del CSV con los de la plataforma, como dice `guia_datos_hupa.tex` en la rama
+     `claude/intelligent-cannon-egvpft`.
+  3. Detecta las sesiones con `t1dsim/exercise_hr.py: detect_sessions` y estima el perfil de FC de cada persona con
+     `estimate_hr_profile`.
+  4. **Subir la FC a la plataforma es tarea de una persona del equipo**, siguiendo esa guía. SR solo la usa
+     localmente y nunca sube a git las series, solo resultados agregados.
+  5. Si la descarga está bloqueada en la red de la sesión, anótalo en la bitácora y sigue sin FC en HUPA: el
+     ejercicio se evalúa solo con P001.
 - Para cada modelo, ajustar a cada persona unos pocos parámetros con 14 días y predecir los días siguientes:
   - Deichmann: ya existe (`scripts/hupa_pronostico.py`, `scripts/platform_validation.py`).
   - UVA/Padova y mGIPsim: ajustar **pocos** parámetros, una escala de sensibilidad a la insulina, la absorción de las
