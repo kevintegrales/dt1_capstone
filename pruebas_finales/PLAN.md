@@ -95,9 +95,11 @@ Para cada prueba se pregunta lo mismo, en este orden:
 - [x] Fusionada también `claude/peaceful-meitner-7eyf7a`: revisión de mGIPsim, cohorte sorteada con basal plausible
       (8–60 U/día) y replays del gemelo por perfil (`docs/replay_perfiles_mgipsim.md`). El gemelo le gana a la
       persistencia en mGIPsim solo por poco: 5–15 %.
-- [ ] `docs/rangos_parametros.md`: rangos de la literatura para los parámetros personalizables y una prueba rápida
-      de si un ajuste del gemelo informado por la literatura mejora el replay de mGIPsim. Lo prepara un subagente en
-      la rama `rangos-parametros`; S0 lo usa en 2.3.
+- [x] `docs/rangos_parametros.md`: rangos de la literatura (26 fuentes) para los parámetros personalizables, y una
+      prueba rápida en 9 personas de mGIPsim de un resorte sobre p3 (`FitSettings.p3_prior_sd`, apagado por defecto).
+      **Veredicto: no ayuda.** Con ~4.000 lecturas los datos dominan cualquier prior razonable, y con la cinética fija
+      de Deichmann el ajuste sigue eligiendo insulina débil y comidas chicas. Lo que sí funciona es el anclaje, y la
+      literatura respalda su ancho: × [0,8; 1,25] equivale a 1–2 pasos clínicos de titulación.
 - [ ] Piloto con días de ajuste: verificar el anclaje en mGIPsim y medir tiempos. **No se corrió**: lo hace S0
       (paso 3).
 
@@ -178,6 +180,22 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > 5. Corre el **piloto** (paso 3) y fija N. Actualiza la tabla de la sección 5 con los tramos exactos.
 > 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA: N = …» y avisa a Kevin para
 >    que se lancen S1 a S6.
+
+### 2.3b Qué usar de la literatura (`docs/rangos_parametros.md`)
+
+| Parámetro | Valor elegido | Variantes de sensibilidad (T12) |
+|---|---|---|
+| Umbral de la alarma nocturna | candidatos 75, 70 y 65 mg/dL; 70 es el de fábrica de los sensores y 65 el mínimo con respaldo | — (se elige en la validación) |
+| Colación al dormir (regla de la calculadora) | si la glucosa al dormir es < 120 mg/dL, 15 g | 100 y 130 mg/dL |
+| Rescate | 15 g en adultos; 0,3 g/kg en niños | 20 g |
+| Tope de rescates al día | 1,5 esperados (2 en la práctica, 3 como máximo tolerable) | 1,0 y 2,0 |
+| Colaciones al día | 2, más la reservada para dormir | 1 y 3 |
+| Comidas al día | 3 | 4 |
+| Anclaje | × [0,8; 1,25] | × [0,7; 1,4] |
+
+Nota: el paso de titulación de la terapia habitual del proyecto (× 1,3 por visita) es más grande que el clínico, que
+cambia el ICR o el CF un 10–20 % por ajuste. No se cambia ahora, porque movería todas las calculadoras «habituales»,
+pero hay que declararlo como limitación.
 
 ### 2.4 Decisiones ya tomadas por el equipo
 
