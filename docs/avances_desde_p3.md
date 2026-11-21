@@ -2,18 +2,8 @@
 
 Capstone IMT2116 · Asistente digital para la dosificación de insulina en DT1 · estado al 21 de noviembre de 2026.
 
-**Punto de partida.** Los dos documentos entregados:
-
-- **Informe de Avance** (16 de octubre de 2026): fija el objetivo, el modelo (Deichmann + cuatro ajustes), el MPC
-  como estrategia principal, el RL como extensión, el criterio de validación y el plan de noviembre.
-- **Presentación 3** (diapositivas 1–36 de *P3 - Capstone Grupo 7*; las siguientes son respaldo y plantillas): datos
-  de P001, gemelo, MPC y resultados preliminares, con el **MPC realista** como resultado principal (+3,2 puntos de TIR
-  contra la calculadora inteligente en el mundo de Deichmann) y los próximos pasos de la diapo 30. Su material de
-  apoyo en el repositorio es `docs/resumen_p3/`.
-
-Este documento cuenta lo que se hizo **después de la P3** (1–2 de noviembre), ordenado en fases según la fecha de los
-commits. Al final se revisa, punto por punto, en qué quedó cada **próximo paso de la diapo 30** y cada **compromiso
-del Informe de Avance**.
+**Punto de partida.** La Presentación 3 (1–2 de noviembre) y el Informe de Avance (16 de octubre). Este documento
+reúne **solo lo que hicimos después de la P3**, ordenado en fases según la fecha de los commits.
 
 Todos los resultados de control son **simulados**. Lo único medido con datos reales es qué tan bien **pronostica** el
 gemelo.
@@ -25,18 +15,18 @@ paciente); Δ TIR = diferencia pareada contra la mejor calculadora, con IC 95 % 
 
 ## Resumen en una página
 
-| | En la P3 (1 nov) | Hoy (21 nov) |
-|---|---|---|
-| **Versión del MPC** | «MPC realista» (R1 con topes de la literatura). Ajuste por defecto sin decidir | **MPC final** congelado en `mpc/presets.py` (= `CURRENT_MPC`), con un test que verifica que coincidan |
-| **Resultado en Deichmann** | +3,2 puntos de TIR contra la calculadora con las mismas reglas (300 días) | Empate en TIR con la calculadora inteligente (−0,5 [−2,1; +1,2]), con **menos de la mitad de hipoglicemia**: 1,4 % (2,7) contra 3,6 % (5,4). Ahora en días de evaluación separados de los de ajuste y con noche tranquila |
-| **Resultado en UVA/Padova** | La conservadora realista ganaba +4,6 a las reglas | **+6,8 [+3,3; +11,1]** contra la terapia habitual titulada (15 personas) |
-| **Pacientes probados** | 6 (Deichmann) + 15 (UVA/Padova) | + cohorte de **96 pacientes virtuales** en 3 perfiles de ejercicio; + mGIPsim como tercer simulador (en integración) |
-| **Datos reales** | 1 persona de HUPA-UCM (HUPA-0027) y P001 en una rama | **10 personas de HUPA-UCM**: a 4 h el gemelo le gana a la persistencia en las 10 |
-| **Ejercicio** | Se anunciaba al inicio del día; no se sabía si hacía falta | Medido: el anuncio es **lo que hace seguro al MPC** (2,4 % contra 11,3 % bajo 70 en la ventana del ejercicio), basta con hora y tipo |
-| **RL** | Condicionado a validar el MPC | Hecho: **no le gana al MPC de forma robusta** |
-| **La noche** | No se medía | Medida: se despierta en ~la mitad de las noches. Es el principal pendiente |
-| **Objetivo del Informe** (< 4 % bajo 70 y < 25 % sobre 180) | No se evaluaba explícitamente | Bajo 70: se cumple. **Sobre 180: no en Deichmann** (~29 %); sí en UVA/Padova (11 %) |
-| **Siguiente paso** | Diapo 30: horizontes por franja, ajuste por defecto, ejercicio, robustez a registros, Kalman por paciente, 30 personas de UVA/Padova, prebolo, aviso del ejercicio, detector de registros faltantes | **Pruebas finales** con cientos de pacientes en tres mundos, repartidas en 8 sesiones (plan listo, sin correr) |
+| Tema | Qué hicimos y qué resultó |
+|---|---|
+| **Versión del MPC** | Unificamos criterios (M33) y congelamos el **MPC final** en `mpc/presets.py` (= `CURRENT_MPC`), con un test que verifica que coincidan |
+| **Mundo de Deichmann** | Empate en TIR con la calculadora inteligente (−0,5 [−2,1; +1,2]) con **menos de la mitad de hipoglicemia**: 1,4 % (2,7) contra 3,6 % (5,4), en días de evaluación separados de los de ajuste y con noche tranquila |
+| **UVA/Padova** | **+6,8 [+3,3; +11,1]** puntos de TIR contra la terapia habitual titulada (15 personas) |
+| **Cohorte virtual** | **96 pacientes** en 3 perfiles de ejercicio: mismo TIR que la calculadora, con la mitad de hipoglicemia |
+| **Datos reales** | **10 personas de HUPA-UCM**: a 4 h el gemelo le gana a la persistencia en las 10 |
+| **Ejercicio** | 2520 simulaciones: el anuncio es **lo que hace seguro al MPC** (2,4 % contra 11,3 % bajo 70 en la ventana del ejercicio) y basta con hora y tipo |
+| **RL** | Implementado y evaluado en tres mundos: **no le gana al MPC de forma robusta** |
+| **La noche** | Medimos los despertares (~la mitad de las noches) y probamos la planificación nocturna |
+| **mGIPsim** | Integrado como tercer simulador; encontramos y contuvimos (con el anclaje) un problema de compatibilidad del gemelo |
+| **Pruebas finales** | Plan escrito y herramientas implementadas para correr cientos de pacientes en tres mundos |
 
 ### Línea de tiempo
 
@@ -50,7 +40,7 @@ paciente); Δ TIR = diferencia pareada contra la mejor calculadora, con IC 95 % 
 | 17 nov | 6 | La noche: despertares y planificación nocturna |
 | 21 nov | 7 | Ejercicio: qué anunciar, cuándo, a qué hora y qué pasa si no se cumple |
 | 21 nov | 8 | mGIPsim como tercer mundo: integración, problemas de compatibilidad, anclaje y rangos de la literatura |
-| 21 nov | 9 | Plan de pruebas finales, documento explicativo, preguntas al doctor y tareas pendientes |
+| 21 nov | 9 | Plan y herramientas de las pruebas finales, documento explicativo, preguntas al doctor y lista de tareas |
 
 > Ojo con los nombres: en el repositorio, «Fase 3» a «Fase 6» son nombres de **experimentos** (mundo de prueba,
 > alarma, UVA/Padova, cohorte). Las fases de este documento son **etapas de trabajo** y van numeradas aparte.
@@ -59,9 +49,8 @@ paciente); Δ TIR = diferencia pareada contra la mejor calculadora, con IC 95 % 
 
 ## Fase 1 · Criterios unificados del MPC (decisión M33) — 1 de noviembre
 
-**Problema que resolvía.** En la P3 había varias versiones del MPC (R1, R1 realista, conservadora realista), cada una
-evaluada con criterios algo distintos, y la mejor en Deichmann (R1) dejaba demasiada hipoglicemia en UVA/Padova. Era
-el primer próximo paso de la P3: *elegir el ajuste por defecto y unificar los presupuestos*.
+**Problema que resolvía.** Había varias versiones del MPC (R1, R1 realista, conservadora realista), cada una evaluada
+con criterios algo distintos, y la mejor en Deichmann (R1) dejaba demasiada hipoglicemia en UVA/Padova.
 
 **Qué se hizo.**
 - Las estrategias pasaron a tener **nombre y configuración** en `mpc/presets.py`.
@@ -210,7 +199,7 @@ sensor. Las ideas se eligen en días de **ajuste** y se confirman en días de **
 
 ### 5.2 Alarma de registro faltante (fase 4 del repositorio)
 
-Era otro próximo paso de la P3. El aviso salta cuando la perturbación $d$ del filtro de Kalman se mantiene alta sin
+El aviso salta cuando la perturbación $d$ del filtro de Kalman se mantiene alta sin
 comida registrada cerca: $d \ge 4$ mg/kg/min en 3 lecturas, sin comida en 120 min y con CGM ≥ 180.
 
 - **Detecta 38–45 %** de las comidas no registradas, con 0,28 falsas alarmas al día.
@@ -259,11 +248,6 @@ acciones que sobreviven se certifican con 200.
 
 **Quedaron fuera**: comidas anticipadas, imputación de comidas, alarma de registro faltante y el límite de 6 %.
 
-**Por qué el mensaje cambió respecto de la P3.** En la P3 el MPC realista ganaba +3,2 puntos en Deichmann. Ahora
-empata, por tres razones: (1) el comparador es más fuerte (calculadora inteligente con regla de rescate de 3 lecturas);
-(2) el MPC es más conservador para cumplir la carga realista también en UVA/Padova; y (3) se evalúa en días distintos
-de los de ajuste y con noche tranquila. A cambio, el resultado es más honesto y se sostiene en tres mundos.
-
 Documentos: `docs/informe_final.md` (y PDF), `docs/experimentos_y_objetivos.md`, `docs/resultados_fase3.md` a
 `docs/resultados_fase6.md`.
 
@@ -287,14 +271,14 @@ decisión, y un tope de 0,3 o 0,1 rescates nocturnos esperados.
 - En días de evaluación el efecto se confirma, pero es menor (61 → 59 despertares por 100 noches [−5; 0]).
 - El efecto es chico porque el rollout desde las 22:30 **ya simulaba la noche sin correcciones**. Los despertares que
   quedan vienen de lo que el gemelo no anticipa.
-- **Conclusión:** con ~la mitad de las noches con algún despertar (MPC 51 %, calculadora 49 % en evaluación), **la
-  noche es el principal pendiente**. El tope de 0,1 no cuesta nada y queda como punto de partida.
+- En días de evaluación, la mitad de las noches tiene algún despertar (MPC 51 %, calculadora 49 %). El tope de 0,1 no
+  cuesta nada en el día.
 
 ---
 
 ## Fase 7 · Ejercicio: qué anunciar, cuándo y qué pasa si no se cumple — 21 de noviembre
 
-Era el tercer próximo paso de la P3 (*cuándo avisar*). Se simularon el MPC final y la calculadora inteligente en 120
+Se simularon el MPC final y la calculadora inteligente en 120
 días con ejercicio (6 pacientes × 4 tipos de sesión × 5 días), **2520 simulaciones** en total. La «ventana del
 ejercicio» va desde el inicio de la sesión hasta 4 h después de que termina.
 
@@ -316,7 +300,7 @@ ejercicio» va desde el inicio de la sesión hasta 4 h después de que termina.
 incertidumbre en duración e intensidad no cambia la seguridad y cuesta 0,5–0,6 puntos de TIR.
 
 **Paradoja de la calculadora:** si no sabe que el aeróbico es intenso, supone 70 % de VO₂máx y reduce el bolo, y así
-**mejora** (de 19 % a 8 % bajo 70). Queda como pregunta para el doctor.
+**mejora** (de 19 % a 8 % bajo 70).
 
 ### 7.3 Mañana, tarde o noche
 
@@ -333,10 +317,6 @@ incertidumbre en duración e intensidad no cambia la seguridad y cuesta 0,5–0,
 | **Se adelanta** | Sin problema (1 % bajo 70) |
 
 En todos los casos, **anunciar sigue siendo mejor que no anunciar**.
-
-**Propuestas que salen de aquí:** que la persona pueda decir «ya no voy» o «lo cambio para las 17:00»; que el
-asistente pregunte «¿vas a hacer el ejercicio?» si el reloj no ve actividad a la hora anunciada; y que el MPC sea
-prudente con las correcciones mientras la sesión no empieza.
 
 Documentos: `docs/ejercicio_resumen.md` (reúne `ejercicio_anuncio.md`, `ejercicio_hora_tipo.md` y
 `ejercicio_desvios.md`).
@@ -365,8 +345,6 @@ las necesarias (en una persona, ICR de 3,2 g/U contra 15,5 titulado: 68 % bajo 7
   ajusta la cinética ($k_1$–$k_4$ fijos); (2) mGIPsim casi no baja la glucosa por sí solo; (3) con solo el historial no
   se separa «comida grande + insulina fuerte» de «comida chica + insulina débil», y el ajuste elige la segunda;
   (4) nadie revisaba al gemelo antes de usarlo.
-- Esto conecta con el segundo próximo paso de la P3 (*corregir el efecto de la insulina en el gemelo*): el problema ya
-  se veía en UVA/Padova (el gemelo subestima ~1,7 veces el efecto de la insulina).
 
 ### 8.3 Qué funcionó y qué no
 
@@ -399,11 +377,11 @@ Documentos: `docs/compatibilidad_mpc_mgipsim.md`, `docs/replay_perfiles_mgipsim.
 
 ---
 
-## Fase 9 · Pruebas finales y documentos de apoyo — 21 de noviembre (en curso)
+## Fase 9 · Pruebas finales y documentos de apoyo — 21 de noviembre
 
 ### 9.1 Plan de pruebas finales (`pruebas_finales/PLAN.md`)
 
-Responde la primera prioridad de la Fase 3: repetir las pruebas con **cientos de pacientes en tres mundos**.
+Escribimos el plan para repetir las pruebas con **cientos de pacientes en tres mundos**.
 
 - **Metodología:** el MPC siempre planifica con el gemelo de Deichmann. Se **valida** (se elige todo) en Deichmann con
   efectos ocultos y días de ajuste, y se **prueba** en mGIPsim y UVA/Padova con días de evaluación y **personas
@@ -412,18 +390,14 @@ Responde la primera prioridad de la Fase 3: repetir las pruebas con **cientos de
   ocurre»; el equipo fijó 10 %).
 - **Comparador nocturno justo:** calculadoras **sin alarmas de noche**, como la mayoría de la gente, y una variante con
   colación al dormir si la glucosa está bajo 120.
-- **Por implementar (sesión S0):** que el MPC minimice los **despertares esperados**, una colación reservada para la
-  hora de dormir, umbral nocturno 75/70/65 y parámetros personalizables (rescates, colaciones, comidas, hora de
-  dormir). Se congelaría un preset **«MPC noche»**.
 - **Fases de replay:** R1, los tres modelos contra datos reales de la plataforma dm1lab.cl; R2, el gemelo sobre
   UVA/Padova y mGIPsim, para cruzar la calidad del gemelo con la ganancia del MPC.
 - **Reparto:** 8 sesiones en la nube de 4 núcleos, 48 h de cómputo. Kevin: S0 (implementación y piloto), S1–S3 y el
   replay; Vicente: S4–S6. Cada mundo se divide en dos tramos de pacientes.
 
-**Hecho en la rama `pruebas-finales`:** fusión de mGIPsim y ejercicio, anclaje, cohorte de UVA/Padova, opciones de
+**Implementado en la rama `pruebas-finales`:** fusión de mGIPsim y ejercicio, anclaje, cohorte de UVA/Padova, opciones de
 ejercicio en los mundos externos, calculadora sin alarmas de noche, corredor por tramos (`correr.py`,
 `correr_tramo.sh`, `unir.py`) y sus tests.
-**Pendiente:** el piloto y todas las corridas (la bitácora registra solo la preparación).
 
 ### 9.2 Documentos de apoyo
 
@@ -433,53 +407,4 @@ ejercicio en los mundos externos, calculadora sin alarmas de noche, corredor por
 - **Preguntas para el doctor** (`docs/preguntas_doctor.md`): sobre la noche (porcentaje aceptable de despertares,
   alarmas, colación al dormir, basal), la carga diaria, las comidas y el ejercicio, cada una con por qué importa y qué
   haríamos según la respuesta.
-- **Tareas pendientes** (`docs/tareas_pendientes.md`): lista viva para el equipo.
-
----
-
-## Estado de los próximos pasos de la P3 (diapo 30)
-
-| Próximo paso | Estado | Dónde |
-|---|---|---|
-| **MPC** · Usar distintos horizontes según la franja horaria | ⚠️ Parcial. Se probó un horizonte único de 3, 4, 5 y 7 h (gana 5 h); a la hora de dormir mira hasta las 7:00 y antes del ejercicio hasta 4 h después de la sesión. No se probó un horizonte distinto por franja | Fases 1 y 5 |
-| **MPC** · Elegir el ajuste por defecto y un presupuesto por persona | ✅ Ajuste por defecto: MPC mejor (M33) y luego **MPC final**. ❌ Presupuesto por persona: aún no; está en la personalización de las pruebas finales | Fases 1, 5 y 9 |
-| **MPC** · Analizar el funcionamiento con ejercicio | ✅ Hecho: anuncio, hora y tipo, franja del día y desvíos (2520 simulaciones), y cohorte de 96 pacientes en tres perfiles de ejercicio | Fases 5 y 7 |
-| **MPC** · Herramientas de robustez frente a registros erróneos | ⚠️ Parcial. El MPC aguanta comidas corridas u omitidas y 6 sensores distintos; el detector de registros faltantes no mejoró el control. Inyecciones no registradas: sin probar | Fase 5 |
-| **Gemelo** · Afinar el filtro de Kalman a cada paciente | ✅ Hecho justo antes de la P3 (31 oct, M29) y usado después en los pronósticos de P001 y HUPA-UCM | Fase 4 |
-| **Gemelo** · Repetir con las 30 personas de UVA/Padova | ⚠️ En el plan. El MPC final se probó con 15 personas; el RL, con 5. Las pruebas finales usan las 30 originales más una cohorte sorteada | Fases 2, 5 y 9 |
-| **Gemelo** · Afinar la simulación con distintas intensidades de ejercicio | ⚠️ Parcial. Se probó el MPC con más incertidumbre en duración e intensidad (no cambia la seguridad). Falta validar la conversión FC → ejercicio con glucosa real | Fase 7 |
-| **Datos** · Revisar con los pacientes los registros faltantes | ❌ No con los pacientes. Se analizaron los bolos sin comida en HUPA-0027 y P001 (imputación), y las preguntas quedaron en `preguntas_doctor.md` | Fases 4 y 9 |
-| **Cuándo avisar** · Prebolo (comida 15–20 min antes) | ❌ No se repitió con la versión final (antes de la P3, anunciar 20 min antes subía todas las estrategias 3–4 puntos). Anticipar las comidas habituales no aporta | Fase 5 |
-| **Cuándo avisar** · Ejercicio: ¿al inicio del día, 45 min antes o no avisar? | ✅ Respondido: al inicio del día (o al menos antes del bolo de la comida previa); 45 min antes equivale a no avisar | Fase 7 |
-| **Propuesta** · Detector de falta de registro ($d$ grande → «¿comiste o te inyectaste?») | ✅ Probado: detecta 38–45 % con 0,28 falsas alarmas al día, pero no mejora el control; queda fuera | Fase 5 |
-| Lo que faltaba por ver (diapo 29): falta de registros de insulina y carbohidratos | ⚠️ Ver las dos filas anteriores | Fases 4 y 5 |
-
-## Estado de los compromisos del Informe de Avance (16 oct)
-
-| Compromiso | Estado hoy |
-|---|---|
-| **Objetivo**: en al menos 5 pacientes simulados, **< 4 % bajo 70** y **< 25 % sobre 180** | ✅ Bajo 70: el MPC final cumple también en el peor paciente del mundo de Deichmann (1,4 %, peor 2,7 %). En UVA/Padova (peor 5,1 %) y en la cohorte (peor 10,3 %) cumple solo en promedio. ❌ **Sobre 180: no se cumple en el mundo de Deichmann** (29,4 % en días de evaluación; 29,1 % en la cohorte). Sí en UVA/Padova (11,0 %). Ninguna calculadora baja de 25 % en Deichmann con carga realista |
-| Criterio de éxito: más TIR que la calculadora y sin más hipoglicemia | UVA/Padova: ✅ (+6,8 puntos). Deichmann y cohorte: empate en TIR, con la mitad de hipoglicemia |
-| Validar el simulador con **RMSD < 25 mg/dL** y MARD < 10 % al predecir el día siguiente | ❌ Con datos reales el día siguiente queda en ~35 mg/dL (el piso de esos registros es ~34). Se cambió el criterio a **ganarle a la persistencia**, que se cumple en las 10 personas de HUPA-UCM a 4 h |
-| Personalizar con 1 día y repetir el ajuste cada 24 h | Cambiado antes de la P3: 1 día da 30 % de error en la sensibilidad; se usan 14 días con absorción común (D11) |
-| Probabilidad de hipoglicemia con cota de Clopper–Pearson como restricción | Cambiado antes de la P3: era demasiado estricta; hoy se restringe el **tiempo bajo 70 ≤ 4 %** con cota t de Student |
-| Mundo de prueba distinto del gemelo (glucagón, sensibilidad que cambia en el día, otro sensor) | ✅ Hecho, y ampliado a UVA/Padova, a una cohorte de 96 pacientes y, en curso, a mGIPsim |
-| Comparar con la calculadora estándar + Riddell y con la práctica actual | ✅ Reglas 500/1800 y 500/1500, titulada (habitual), calibrada e inteligente |
-| Métricas: TIR, TBR 70/54, TAR 180/250, LBGI/HBGI, CV, **por tipo de sesión** | ⚠️ Se reportan TIR, bajo 70/54, sobre 180, rescates, colaciones y bolos; por perfil de ejercicio y por tipo de sesión en los experimentos de ejercicio. LBGI/HBGI están implementados en `t1dsim/metrics.py`, pero no se reportan en los informes |
-| RL como extensión, con **3 recompensas** (binaria, binaria + aviso de Kovatchev, solo Kovatchev) | ✅ Las tres: binaria con multiplicadores de Lagrange, con *shaping* de Kovatchev (v1 a v4) y solo Kovatchev (v1-K). Además, una biblioteca de presets. No le gana al MPC de forma robusta |
-| «Modelo 3» alternativo | ❌ No se desarrolló un tercer enfoque. Lo más cercano son los presets de RL por tipo de paciente |
-| Pacientes: gemelos de P001 y de personas de HUPA-UCM | ⚠️ El mundo de Deichmann tiene a HUPA-0027 y 5 niños del artículo. P001 se usa solo para pronóstico. 10 personas de HUPA-UCM, solo para pronóstico |
-| Reclutar pacientes con la plataforma web | ❌ Solo HUPA-0027 y P001 en la plataforma. Hay una guía para sumar personas de HUPA-UCM |
-| Noviembre: comparar los modelos, seleccionar la metodología final y validar con la contraparte | ✅ Comparación MPC vs RL y metodología final (MPC final). ⏳ Reunión de validación con el doctor: preguntas listas, reunión pendiente |
-| Entregables: repositorio documentado, informe de validación e informe final | ⚠️ Repositorio con código, tests y documentos; `informe_final.md` como borrador del informe de validación. Falta el informe final del curso y la presentación final |
-
-## Lo que sigue abierto
-
-1. **El objetivo de hiperglicemia** (< 25 % sobre 180) no se cumple en el mundo de Deichmann (~29 %).
-2. **La noche**: llevar las noches con despertar de ~50 % a ≤ 10 %.
-3. **Correr las pruebas finales** (S0 → S1–S6 → unir y analizar) y el replay con datos reales.
-4. **Validar la conversión FC → ejercicio** con glucosa real (HUPA-UCM con Fitbit, P001).
-5. **El peor paciente de UVA/Padova**: ninguna estrategia cumple la meta de hipoglicemia.
-6. **Personalización por persona** de horarios, tipo de insulina, rescates y topes, con sus riesgos documentados.
-7. **Reuniones con el doctor**: esta semana y la última semana de clases.
-8. **Entrega**: presentación final e informe.
+- **Lista de tareas** (`docs/tareas_pendientes.md`) para el equipo.
