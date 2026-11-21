@@ -55,13 +55,37 @@ Ideas para lograrlo:
 - [ ] Identificabilidad: agregar perfiles de verosimilitud de $p_3$ (barato, con el mismo código de ajuste) y,
       opcionalmente, un análisis estructural formal.
 
-## 5. Preguntas abiertas para el asesor
+## 5. Parámetros de entrada por persona
+
+- [ ] **Permitir configurar por persona los parámetros de entrada del asistente**, en vez de dejarlos fijos en el
+      código. Cada uno con un valor por defecto, su rango permitido y una advertencia cuando se elige un valor riesgoso:
+  - **Horas de las comidas**: un horario inicial que se reajuste solo a medida que lleguen datos de la persona.
+  - **Horas de dormir y despertar**: hoy son fijas, de 22:30 a 7:00, y definen la última decisión del día y la
+        noche tranquila.
+  - **Tipo de insulina**: rápida, por ejemplo lispro, aspart o fiasp, con su curva de acción, y basal, por ejemplo
+        glargina o degludec, con su dosis y hora.
+  - **Tipo de rescate**: cantidad fija (10, 15 o 20 g) o por peso, tipo de carbohidrato (rápido o lento) y cuántas
+        lecturas confirman la alarma.
+  - **Tope de rescates al día**: hoy 1,5 rescates esperados.
+  - **Tope de colaciones al día**: hoy 2, más la posible colación especial de la noche.
+- [ ] **Documentar los riesgos de cada parámetro** y mostrarlos al configurar. Por ejemplo:
+  - Topes altos de rescates o colaciones dejan que el MPC «gane comiendo». Sube el tiempo en rango, pero también los
+        carbohidratos y las calorías del día, con riesgo de aumento de peso. La persona termina comiendo sin hambre y se
+        acerca a la hiperglucemia, y la carga se vuelve poco realista: el primer MPC llegaba a 4 o más rescates al día.
+  - Topes muy bajos dejan al MPC sin forma de evitar una hipoglucemia que ya viene, salvo esperar.
+  - Un horario de comidas o de sueño equivocado hace que el MPC planifique para comidas que no llegan, o que deje la
+        noche sin cubrir.
+  - Un tipo de insulina mal declarado cambia la curva de acción. El modelo creería que la insulina actúa más rápido o
+        más lento de lo real, con riesgo de dosis acumuladas.
+- [ ] Revisar con el doctor los rangos permitidos y los valores por defecto.
+
+## 6. Preguntas abiertas para el asesor
 
 - [ ] La cota de t de Student sobre una variable con mucha masa en cero: ¿hay una cota mejor?
 - [ ] La restricción es por decisión y la meta clínica es por día: ¿cómo componerlas sin sobreajustar a un simulador?
 - [ ] ¿Vale la pena un método de aprendizaje reforzado sobre el mismo gemelo?
 
-## 6. Entrega
+## 7. Entrega
 
 - [ ] Presentación final y su orden.
 - [ ] Plantilla del informe, si falta.
