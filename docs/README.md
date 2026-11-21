@@ -25,6 +25,12 @@
 - [`plan_mpc.md`](plan_mpc.md): plan del MPC desde la Propuesta y el Informe, con sus decisiones.
 - [`plan_mejoras_mpc.md`](plan_mejoras_mpc.md) ([PDF](plan_mejoras_mpc.pdf)): mejoras propuestas para ganarle a las calculadoras con una carga parecida (inyecciones y carbohidratos), cada una con su experimento y una estimación del resultado.
 
+
+## RL (aprendizaje reforzado)
+
+- [`resumen_rl.md`](resumen_rl.md): **resumen corto**: metodología, flujo, tiempo y resultados.
+- [`resultados_rl.md`](resultados_rl.md): informe completo del RL frente al MPC (cohorte del MPC, 60 pacientes nuevos en Deichmann original y modificado, UVA/Padova) y qué atributos fisiológicos explican dónde gana o pierde.
+- [`rl_explicado.md`](rl_explicado.md): cómo está hecho (semi-MDP por eventos, acción residual, escudo como máscara, PPO-Lagrangiano) y cómo reproducirlo.
 ## `referencias/` — literatura base
 
 | Archivo | Qué es |
