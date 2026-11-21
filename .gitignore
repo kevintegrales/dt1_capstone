@@ -13,3 +13,4 @@ MCP_claude*.txt
 
 # Instalación local del paquete
 *.egg-info/
+pruebas_finales/logs/

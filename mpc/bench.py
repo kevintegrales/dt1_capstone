@@ -260,7 +260,18 @@ class DeichmannWorld:
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
         plan = deviate_session(plan, dict(v.world).get("deviation"), np.random.default_rng([seed, 4]))
         return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")),
-                       session_lead=dict(v.world).get("session_lead"), session_info=dict(v.world).get("session_info"))
+                       session_lead=dict(v.world).get("session_lead"), session_info=dict(v.world).get("session_info"),
+                       night_alarms=dict(v.world).get("night_alarms", True))
+
+
+def anchored(calc, ref, bounds):
+    """``calc`` con su ICR y su CF recortados a ``bounds`` × los de ``ref`` (la terapia titulada de la persona).
+
+    Corrige el gemelo mal especificado de mGIPsim (docs/compatibilidad_mpc_mgipsim.md): la calculadora calibrada en
+    el gemelo no puede alejarse de lo que ya se probó en la persona."""
+    lo, hi = bounds
+    return replace(calc, icr=round(float(np.clip(calc.icr, lo * ref.icr, hi * ref.icr)), 2),
+                   cf=round(float(np.clip(calc.cf, lo * ref.cf, hi * ref.cf)), 2))
 
 
 def _anaerobic_library(seed):
@@ -299,13 +310,25 @@ class CohortWorld(DeichmannWorld):
     bases = {TUNE: 30_000_000, EVAL: 50_000_000}
     legacy = False
 
-    def __init__(self, n=300):
+    def __init__(self, n=300, calib_file=None):
         from .virtual_patients import sampled_patient
         super().__init__()
         base = self.patients
         self.profiles = [list(PROFILES)[(i // len(base)) % 3] for i in range(n)]   # cada base, en los tres perfiles
         self.patients = [sampled_patient(base[i % len(base)], i) for i in range(n)]
         self.calib_path = OUT / "calibracion_cohorte.json"
+        if calib_file:   # archivo propio (p. ej. un tramo de pacientes de las pruebas finales); parte de las ya hechas
+            self.shared_calib, self.calib_path = self.calib_path, OUT / calib_file
+
+    @property
+    def calib(self):
+        if self._calib is None:
+            self._calib = json.loads(self.calib_path.read_text(encoding="utf-8")) if self.calib_path.exists() else {}
+            shared = getattr(self, "shared_calib", None)
+            if shared is not None and shared.exists():
+                for key, value in json.loads(shared.read_text(encoding="utf-8")).items():
+                    self._calib.setdefault(key, value)
+        return self._calib
 
     def label(self, k):
         return f"v{k:04d}", self.profiles[k]
@@ -459,8 +482,11 @@ class ExternalWorld:
     def strategy(self, name, v):
         kind, cfg, safety, calc_over, source = resolve(v)
         prep = self.prep(name)
+        anchor = dict(v.world).get("anchor")
         if kind == "mpc":
             twin = prep.twin
+            if anchor:   # la política base del MPC no se aleja de la terapia titulada (pruebas finales, paso 2)
+                twin = twin.with_calc(anchored(twin.calc, prep.habitual, anchor))
             kw = {}
             if self.uses_anaerobic:
                 kw["anaerobic"] = _anaerobic_library(1000 + self._person(name).index)
@@ -473,6 +499,8 @@ class ExternalWorld:
         else:
             base = prep.calculators[{"reglas_1800": "reglas 500/1800", "reglas_1500": "reglas 500/1500",
                                      "habitual": "habitual (titulada)", "calibrada": "calibrada en el gemelo"}[source]]
+        if anchor and source in ("calibrada", "calibrada_stock", "inteligente"):
+            base = anchored(base, prep.habitual, anchor)
         return CalculatorStrategy(prep.person.patient(replace(base, **calc_over)), safety=safety)
 
     def run(self, name, v, session, seed):
@@ -483,9 +511,12 @@ class ExternalWorld:
         meals = dict(v.world).get("meals")
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
+        plan = deviate_session(plan, dict(v.world).get("deviation"), np.random.default_rng([seed, 4]))
         world = person.world(plan, settings, sensor=sensor_of(v))
+        w = dict(v.world)
         return run_day(person.base, None, self.strategy(name, v), plan, world=world,
-                       quiet_night=bool(dict(v.world).get("quiet_night")))
+                       quiet_night=bool(w.get("quiet_night")), session_lead=w.get("session_lead"),
+                       session_info=w.get("session_info"), night_alarms=w.get("night_alarms", True))
 
 
 class UVAWorld(ExternalWorld):
@@ -499,15 +530,24 @@ class UVAWorld(ExternalWorld):
     sessions = ("none",)
     cache_name = "uva_gemelo"
 
-    def __init__(self, per_group=5):
+    def __init__(self, per_group=5, n=None):
         from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN
-        super().__init__([n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]])
+        if n is None:
+            super().__init__([n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]])
+        else:   # cohorte: las 30 del original (con sus nombres y cachés de siempre) y desde la 30, sorteadas
+            from .practice import UVA_ORDER
+            super().__init__([UVA_ORDER[k] if k < len(UVA_ORDER) else f"uva#{k:04d}" for k in range(n)])
 
     def make_person(self, name):
-        from .practice import uva_persons
+        from .practice import uva_person, uva_persons
+        if name.startswith("uva#"):
+            return uva_person(int(name.split("#")[1]))
         return uva_persons([name])[0]
 
     def label(self, name):
+        if name.startswith("uva#"):
+            from .practice import UVA_ORDER
+            return self._person(name).name, UVA_ORDER[int(name.split("#")[1]) % len(UVA_ORDER)].split("#")[0]
         return self._person(name).name, name.split("#")[0]
 
     def _load_prep(self, name):

@@ -1,0 +1,162 @@
+"""Pruebas finales: corre la batería de pruebas (pruebas_finales/PLAN.md, paso 6) en un tramo de pacientes de un mundo.
+
+Todas las estrategias de la batería viven los mismos días; un día de una estrategia se simula una sola vez aunque
+sirva a varias pruebas (T1 a T10 son agrupaciones para el análisis). Los resultados quedan en
+
+    docs/experimentos/final/<mundo>_<desde>-<hasta>/runs.csv
+
+y se reanudan si la corrida se corta. Primero se corre toda la prioridad A del tramo, después la B y al final la C.
+
+Uso:
+    python pruebas_finales/correr.py --mundo mgipsim --desde 0 --hasta 100            # A, B y C
+    python pruebas_finales/correr.py --mundo uva --desde 0 --hasta 5 --prioridades A --semillas ajuste   # piloto
+    python pruebas_finales/correr.py --listar --mundo cohorte                         # solo muestra la batería
+"""
+
+import argparse
+import os
+
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+    os.environ.setdefault(_v, "1")   # un hilo por proceso: los procesos ya usan todos los núcleos
+import sys  # noqa: E402
+import time  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from mpc import bench  # noqa: E402
+from mpc.bench import EVAL, TUNE, variant  # noqa: E402
+
+EXTERNAL = ("uva", "mgipsim")
+EXERCISE_WORLDS = ("cohorte", "mgipsim")
+EXERCISE_DAYS = ("aerobic_low", "aerobic_high", "intervals", "strength")
+ANCHOR = (0.8, 1.25)                 # paso 2: ICR y CF dentro de × [0,8; 1,25] de la terapia titulada
+DAYS = {"cohorte": 5, "uva": 3, "mgipsim": 1}   # cohorte: días con el tipo de su perfil; mgipsim: por tipo (×5)
+SMART = "Calculadora inteligente"
+IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como scripts/fase3.py
+WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de scripts/fase3.py
+
+
+def world_opts(world, **extra):
+    """Noche tranquila siempre; en los mundos de otros modelos, además, el anclaje a la terapia titulada."""
+    w = {"quiet_night": True, **extra}
+    if world in EXTERNAL:
+        w["anchor"] = ANCHOR
+    return w
+
+
+def main_mpc(mundo, name="MPC final", preset="MPC final", world=None, **kw):
+    label = name.replace(preset, preset + " anclado", 1) if mundo in EXTERNAL else name
+    return variant(label, preset, world=world_opts(mundo, **(world or {})), **kw)
+
+
+def calc(mundo, preset=SMART, suffix="", **world_extra):
+    """La calculadora de referencia; en los mundos de otros modelos, anclada a la terapia titulada."""
+    w = {"quiet_night": True, **world_extra}
+    name = preset
+    if mundo in EXTERNAL:
+        w["anchor"] = ANCHOR
+        name += " anclada"
+    return variant(name + suffix, preset, world=w)
+
+
+def battery(world):
+    """[(prueba, prioridad, solo días con ejercicio, [variantes])]. Nombres únicos y estables entre mundos."""
+    tests = []
+    # T1 · base: todas las calculadoras del mundo (sin anclar, como se usan hoy) + la inteligente anclada + el MPC
+    t1 = [variant(v.name, v.preset, world={"quiet_night": True}) for v in bench.calculator_variants(world)]
+    if world in EXTERNAL:
+        t1.append(calc(world))
+    t1.append(main_mpc(world))
+    tests.append(("T1", "A", False, t1))
+    tests.append(("T2", "A", False, [main_mpc(world, "MPC mejor", "MPC mejor")]))
+    tests.append(("T3", "A", False, [main_mpc(world, f"MPC final · ≤ 0,1 rescates nocturnos", "MPC final",
+                                              cfg={"rescue_limit_night": 0.1})]))
+    if world in EXERCISE_WORLDS:
+        t4 = []
+        for label, lead in (("45 min antes", 45), ("sin anunciar", "nunca")):
+            t4.append(main_mpc(world, f"MPC final · ejercicio {label}", "MPC final", world={"session_lead": lead}))
+            t4.append(calc(world, suffix=f" · ejercicio {label}", session_lead=lead))
+        tests.append(("T4", "A", True, t4))
+        tests.append(("T5", "B", True, [main_mpc(world, f"MPC final · ejercicio solo hora y tipo", "MPC final",
+                                                 world={"session_info": "hora_tipo"})]))
+        t6 = []
+        for label, dev in (("no ocurre", "no_ocurre"), ("se atrasa", "se_atrasa")):
+            t6.append(main_mpc(world, f"MPC final · sesión {label}", "MPC final", world={"deviation": dev}))
+            t6.append(calc(world, suffix=f" · sesión {label}", deviation=dev))
+        tests.append(("T6", "B", True, t6))
+    tests.append(("T7", "B", False, [main_mpc(world, f"MPC final · TBR ≤ 6 %", "MPC final", cfg={"tbr70_max": 0.06})]))
+    if world != "mgipsim":
+        tests.append(("T8", "B", False, [main_mpc(world, f"MPC final · comidas irregulares", "MPC final", world=IRREGULAR),
+                                         calc(world, suffix=" · comidas irregulares", **IRREGULAR)]))
+    if world == "cohorte":
+        tests.append(("T9", "C", False, [main_mpc(world, f"MPC final · sensor peor", "MPC final", world=WORSE_SENSOR),
+                                         calc(world, suffix=" · sensor peor", **WORSE_SENSOR)]))
+    tests.append(("T10", "C", False, [calc(world, suffix=" · sin alarmas de noche", night_alarms=False),
+                                      variant("Reglas 500/1800 · sin alarmas de noche", "Reglas 500/1800",
+                                              world={"quiet_night": True, "night_alarms": False})]))
+    return tests
+
+
+def world_kw(world, desde, hasta):
+    if world == "cohorte":
+        return {"n": hasta, "calib_file": f"final/calibracion_cohorte_{desde}-{hasta}.json"}
+    if world == "uva":
+        return {"n": hasta}
+    if world == "mgipsim":
+        return {"n": hasta}
+    raise ValueError(world)
+
+
+def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mundo", choices=("cohorte", "uva", "mgipsim"), required=True)
+    ap.add_argument("--desde", type=int, default=0, help="primer paciente del tramo (incluido)")
+    ap.add_argument("--hasta", type=int, default=100, help="último paciente del tramo (excluido)")
+    ap.add_argument("--prioridades", default="ABC", help="qué prioridades correr, en orden (p. ej. A o AB)")
+    ap.add_argument("--pruebas", default=None, help="solo estas pruebas, p. ej. T1,T3")
+    ap.add_argument("--dias", type=int, default=None, help=f"días por paciente (por defecto {DAYS})")
+    ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL)
+    ap.add_argument("--procesos", type=int, default=os.cpu_count())
+    ap.add_argument("--experimento", default=None, help="por defecto final/<mundo>_<desde>-<hasta>")
+    ap.add_argument("--listar", action="store_true", help="solo mostrar la batería")
+    args = ap.parse_args()
+
+    tests = battery(args.mundo)
+    if args.pruebas:
+        keep = set(args.pruebas.split(","))
+        tests = [t for t in tests if t[0] in keep]
+    if args.listar:
+        for tid, prio, ex, vs in tests:
+            print(f"{tid} [{prio}]{' (solo días con ejercicio)' if ex else ''}")
+            for v in vs:
+                print(f"    {v.name}")
+        return
+
+    experiment = args.experimento or f"final/{args.mundo}_{args.desde}-{args.hasta}"
+    if args.semillas == TUNE and args.experimento is None:
+        experiment = f"final_ajuste/{args.mundo}_{args.desde}-{args.hasta}"
+    kw = world_kw(args.mundo, args.desde, args.hasta)
+    subjects = bench.get_world(args.mundo, **kw).subjects()[args.desde:args.hasta]
+    n_days = args.dias or DAYS[args.mundo]
+    t0 = time.time()
+    print(f"{experiment}: {len(subjects)} pacientes, {n_days} días, prioridades {args.prioridades}", flush=True)
+    for prio in args.prioridades:
+        for exercise_only in (False, True):
+            variants = [v for tid, p, ex, vs in tests if p == prio and ex == exercise_only for v in vs]
+            if not variants:
+                continue
+            print(f"== prioridad {prio}{' · días con ejercicio' if exercise_only else ''}: {len(variants)} "
+                  f"estrategias", flush=True)
+            bench.run_experiment(experiment, args.mundo, variants, n_days, seeds=args.semillas, subjects=subjects,
+                                 sessions=EXERCISE_DAYS if exercise_only else None, processes=args.procesos,
+                                 world_kw=kw, log=lambda m: print(m, flush=True))
+    print(f"FIN en {(time.time() - t0) / 3600:.2f} h", flush=True)
+
+
+if __name__ == "__main__":
+    main()

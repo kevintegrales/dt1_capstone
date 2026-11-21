@@ -1,5 +1,8 @@
 # Tareas pendientes
 
+> Las pruebas finales (`pruebas_finales/PLAN.md`, sección 2.4) cubren varias de estas tareas con cientos de
+> pacientes. Las de ejercicio marcadas como hechas se probaron con 6 pacientes en `ejercicio_resumen.md`.
+
 Lista viva de lo que falta, para el equipo. Se actualiza al cerrar cada tarea (marcar con `[x]` y dejar el documento
 donde quedó el resultado). Lo ya hecho y sus resultados están en `experimentos_y_objetivos.md` e `informe_final.md`.
 
@@ -27,9 +30,9 @@ Ideas para lograrlo:
 
 ## 2. Ejercicio
 
-- [ ] **Comprobar que el anuncio planificado del ejercicio tiene un efecto en los resultados del MPC**: mismos días con
+- [x] **Comprobar que el anuncio planificado del ejercicio tiene un efecto en los resultados del MPC**: mismos días con
       la sesión anunciada al inicio del día, anunciada 45 min antes y sin anunciar; comparar TIR, bajo 70 y rescates.
-- [ ] Probar ejercicio **sin anunciar** (según el doctor, la gente no suele planificarlo) y ejercicio que **no ocurre
+- [x] Probar ejercicio **sin anunciar** (según el doctor, la gente no suele planificarlo) y ejercicio que **no ocurre
       tal como se planificó** (otra duración o intensidad).
 - [ ] **Validar la conversión frecuencia cardíaca → ejercicio del modelo** con glucosa real después de sesiones:
       pronóstico de 0 a 6 h con la FC minuto a minuto, con la intensidad promedio y sin ejercicio, contra la

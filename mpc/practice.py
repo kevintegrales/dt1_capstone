@@ -179,6 +179,44 @@ def _mgipsim_world(ext, plan, rng, sensitivity_sd, sensor=None):
 # interfaz de SimWorld. Para agregar un simulador: su módulo, su entrada aquí y una función que arme sus personas.
 EXTERNAL_WORLDS = {"mgipsim": _mgipsim_world}
 
+UVA_COHORT_OFFSET = 3000             # índices de la cohorte sorteada de UVA/Padova (persona k ≥ 30 → 3000 + k)
+UVA_SAMPLE_SEED = 750_000            # sorteo de la cohorte ampliada de UVA/Padova
+UVA_SAMPLE_SD = {"Vmx": 0.3, "kp3": 0.15, "kabs": 0.15, "kmax": 0.15, "BW": 0.1}
+UVA_ORDER = CHILDREN + ADOLESCENTS + ADULTS
+
+
+def uva_sampled_params(base_name, k, sd=UVA_SAMPLE_SD):
+    """Persona ``k`` de la cohorte ampliada de UVA/Padova: la de ``base_name`` con otra sensibilidad a la insulina
+    (``Vmx``: utilización; ``kp3``: producción, sd menor porque mueve el equilibrio), otra absorción de las comidas
+    (``kabs``, ``kmax``; ``kmin`` ≤ ``kmax``) y otro peso. ``Vmx`` y la absorción no cambian el equilibrio en ayunas;
+    ``kp3`` lo mueve poco (como la variación diaria del mundo). La misma ``k`` da la misma persona."""
+    rng = np.random.default_rng([UVA_SAMPLE_SEED, k])
+    p = load_params(base_name)
+    for n in ("Vmx", "kp3", "kabs", "kmax", "BW"):
+        p[n] = p[n] * float(np.exp(rng.normal(0.0, sd[n])))
+    p["kmin"] = min(p["kmin"], p["kmax"])
+    return p
+
+
+def uva_person(k):
+    """Persona ``k`` de UVA/Padova: las 30 primeras son las del original (10 niños, 10 adolescentes, 10 adultos, en
+    ese orden); desde la 30 se sortean alrededor de la ``k % 30`` (:func:`uva_sampled_params`)."""
+    base_name = UVA_ORDER[k % len(UVA_ORDER)]
+    if k < len(UVA_ORDER):
+        return uva_persons([base_name])[0]
+    group, number = base_name.split("#")
+    label, _ = UVA_GROUPS[group]
+    p, quest = uva_sampled_params(base_name, k), load_quest(base_name)
+    basal = basal_u_per_min(p) * 1440.0
+    params = _consistent(update(POPULATION, BW=p["BW"], Gb=p["Gb"]), basal)
+    scale = p["BW"] / load_params(base_name)["BW"]
+    name = f"{label} v{k:04d} (UVA/Padova, de {base_name})"
+    base = VirtualPatient(name=name, params=params, basal_u_per_day=basal,
+                          daily_carbs=float(round((quest["TDI"] - basal / scale) * quest["CR"] * scale)),
+                          info={"fuente": f"simglucose {base_name}, sorteado ({k})", "quest": quest})
+    return Person(name=name, base=base, params=params, index=UVA_COHORT_OFFSET + k, uva=p, sessions=("none",))
+
+
 MGIPSIM_OFFSET = 200                 # índices de las personas de mGIPsim en las semillas (UVA usa 100–149)
 MGIPSIM_SAMPLE_SEED = 740_000        # sorteo de la cohorte ampliada de mGIPsim
 MGIPSIM_SAMPLE_SD = {"kb": 0.3, "EGP0": 0.15, "tmaxI": 0.15, "tmaxG": 0.15}

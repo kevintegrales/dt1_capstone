@@ -244,7 +244,8 @@ class SimWorld:
 
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
-            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None, session_info=None):
+            announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None, session_info=None,
+            night_alarms=True):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
@@ -255,6 +256,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     ``session_lead`` [min]: cuándo se anuncia la sesión de ejercicio. ``None``: al empezar el día (planificada);
     un número: tantos minutos antes de empezar (el evento «antes del ejercicio» ocurre solo si la sesión ya se
     anunció 45 min antes); ``"nunca"``: no se anuncia y la estrategia solo ve la actividad que mide el reloj.
+    ``night_alarms``: con ``False``, después de la hora de dormir no hay alarmas (nadie despierta a la persona).
     """
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
@@ -302,7 +304,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
                 strategy.announce_meal(t, meal.grams_announced, t_meal=meal.t)
             grams = meal.grams_true if oracle_info else meal.grams_announced
             event = Event("meal", t, meal_grams=grams, info={"t_meal": meal.t})
-        elif strategy.wants_alarm(t):
+        elif (night_alarms or t <= plan.bedtime) and strategy.wants_alarm(t):
             event = Event("alarm", t)
         elif strategy.missing_record_alarm(t):   # «¿comiste algo que no registraste?» (fase 4)
             late = [m for m in unlogged if 0 <= t - m.t <= MISSING_RECALL]
