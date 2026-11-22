@@ -1,0 +1,70 @@
+tipo,mundo,sesion,seg
+preparar,uva,,70.19328571999999
+preparar,uva,,148.704160639
+preparar,uva,,106.163127318
+preparar,mgipsim,,149.553766135
+preparar,mgipsim,,80.44701541300002
+preparar,mgipsim,,70.48249717299998
+calibrar · Calculadora calibrada + stock,cohorte,,5.2030450339999845
+calibrar · Calculadora inteligente,cohorte,,4.990278638000007
+calibrar · Calculadora calibrada + stock,cohorte,,5.131487618000023
+calibrar · Calculadora inteligente,cohorte,,5.375663976999988
+día MPC,cohorte,aerobic_high,4.213249947999998
+día calculadora,cohorte,aerobic_high,0.06976159699999585
+día MPC sin anunciar,cohorte,aerobic_high,2.201142003000001
+día MPC,cohorte,none,2.28841829000001
+día calculadora,cohorte,none,0.07229636799999639
+día MPC,cohorte,aerobic_high,3.459583730999981
+día calculadora,cohorte,aerobic_high,0.10623767199999179
+día MPC sin anunciar,cohorte,aerobic_high,3.4165221220000035
+día MPC,cohorte,aerobic_low,4.242518348999994
+día calculadora,cohorte,aerobic_low,0.06913780499999689
+día MPC sin anunciar,cohorte,aerobic_low,2.5008250649999866
+día MPC,cohorte,strength,3.019073244999987
+día calculadora,cohorte,strength,0.06869452899999828
+día MPC sin anunciar,cohorte,strength,2.943130281000009
+día MPC,cohorte,aerobic_low,4.3920772099999965
+día calculadora,cohorte,aerobic_low,0.07109748599998511
+día MPC sin anunciar,cohorte,aerobic_low,2.903460464999995
+día MPC,cohorte,aerobic_low,5.358707455000001
+día calculadora,cohorte,aerobic_low,0.070607721000016
+día MPC sin anunciar,cohorte,aerobic_low,3.027035698999981
+día MPC,cohorte,aerobic_low,3.168838576000013
+día calculadora,cohorte,aerobic_low,0.11156237800000213
+día MPC sin anunciar,cohorte,aerobic_low,2.860655167999994
+día MPC,uva,none,2.7363945760000092
+día calculadora,uva,none,0.6440419380000151
+día MPC,uva,none,3.242071124000006
+día calculadora,uva,none,0.6364162939999858
+día MPC,uva,none,3.2596242099999984
+día calculadora,uva,none,0.7465190220000011
+día MPC,uva,none,2.8923738920000233
+día calculadora,uva,none,0.752040084000015
+día MPC,mgipsim,none,2.672039549999994
+día calculadora,mgipsim,none,0.11200027500001397
+día MPC,mgipsim,aerobic_low,4.113598123000003
+día calculadora,mgipsim,aerobic_low,0.09118614599998409
+día MPC sin anunciar,mgipsim,aerobic_low,3.392437744999995
+día MPC,mgipsim,aerobic_high,5.573485167000001
+día calculadora,mgipsim,aerobic_high,0.11113953599999604
+día MPC sin anunciar,mgipsim,aerobic_high,4.913062338000003
+día MPC,mgipsim,intervals,5.251919660999988
+día calculadora,mgipsim,intervals,0.06271499999999719
+día MPC sin anunciar,mgipsim,intervals,4.46149886500001
+día MPC,mgipsim,strength,4.945822991
+día calculadora,mgipsim,strength,0.09033644899997739
+día MPC sin anunciar,mgipsim,strength,4.400549565000006
+día MPC,mgipsim,none,2.4367497669999807
+día calculadora,mgipsim,none,0.06332739699999479
+día MPC,mgipsim,aerobic_low,6.678028216000001
+día calculadora,mgipsim,aerobic_low,0.0688889099999983
+día MPC sin anunciar,mgipsim,aerobic_low,6.096075894999984
+día MPC,mgipsim,aerobic_high,8.354444056000006
+día calculadora,mgipsim,aerobic_high,0.07089706299998966
+día MPC sin anunciar,mgipsim,aerobic_high,9.099088488999996
+día MPC,mgipsim,intervals,4.634419269999995
+día calculadora,mgipsim,intervals,0.06459656300000916
+día MPC sin anunciar,mgipsim,intervals,2.716089055999987
+día MPC,mgipsim,strength,4.240969349000011
+día calculadora,mgipsim,strength,0.06930290100001457
+día MPC sin anunciar,mgipsim,strength,2.7964152860000127

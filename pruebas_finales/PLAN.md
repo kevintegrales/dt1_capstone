@@ -52,13 +52,15 @@ Repetimos con **muchos más pacientes** las pruebas que hicimos con 6 a 96 pacie
 | `uva` | UVA/Padova 2008 (simglucose): 30 personas originales y una cohorte sorteada alrededor de ellas | **no** | otra fisiología, sin ejercicio |
 | `mgipsim` | Hovorka extendido de py-mgipsim: 20 personas originales y una cohorte sorteada | **sí, por frecuencia cardíaca** | otra fisiología, con ejercicio |
 
-Para cada prueba se pregunta lo mismo, en este orden:
-1. **Hipoglucemia**: ¿bajo 70 ≤ 4 % y bajo 54 ≤ 1 %, también en el peor 10 % de los pacientes?
-2. **Carga realista**: ¿≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día? Y ahora también: **¿cuántas noches
-   despierta a la persona?** **Meta: a lo más 10 % de las noches con algún despertar.** El doctor dijo que despertar
-   «solo a veces ocurre», sin dar un porcentaje, y el equipo fijó 10 %.
-3. **Tiempo en rango** contra la mejor calculadora de ese mundo: diferencia pareada, con intervalo de 95 % que
-   remuestrea pacientes completos.
+Las metas, cómo se miden y qué se concluye en cada caso están en **`pruebas_finales/METAS.md`**, fijadas antes de
+lanzar. En resumen, por mundo y en este orden:
+1. **Seguridad**: bajo 70 ≤ 4 % y bajo 54 ≤ 1 % en promedio; **≥ 95 % de las personas** las cumplen (cota inferior
+   ≥ 90 %); noches con un evento bajo 54 ≤ 8,5 %.
+2. **Carga realista**: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día; ≤ 10 % de las noches con algún despertar.
+3. **Eficacia**: Δ TIR contra la mejor calculadora realista, no inferior (cota inferior > −2 puntos); además, el valor
+   agregado sobre su propia política base anclada.
+
+Cada persona se evalúa en **30 días** (el consenso pide al menos 14).
 
 > **Para la IA (reglas que valen en todas las sesiones)**
 > - Antes de empezar, lee este archivo completo, `docs/experimentos_y_objetivos.md`, `docs/tareas_pendientes.md`,
@@ -160,11 +162,11 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > **Para la IA (S0)**
 > 1. Implementa 2.1, 2.2 y 2.3 sin cambiar el comportamiento por defecto: todas las pruebas existentes deben seguir
 >    pasando y `MPC final` debe dar exactamente los mismos resultados que antes. Agrega pruebas nuevas.
-> 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte, 2 días cada uno, con
+> 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte, 30 días cada uno, con
 >    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight`, colación reservada sí o no y umbral nocturno
 >    75, 70 y 65.
->    Criterio, en orden: bajo 70 del día ≤ 4 %, bajo 54 nocturno ≤ 1 %, noches con algún despertar ≤ 10 % (o lo
->    más bajo posible) y TIR. **Solo en Deichmann**: es la validación. No mires mGIPsim ni UVA/Padova para elegir.
+>    Criterio: las metas de `pruebas_finales/METAS.md` (sección 4, validación), en orden: seguridad, carga
+>    (incluidas las noches con algún despertar ≤ 10 %) y TIR. **Solo en Deichmann**: es la validación. No mires mGIPsim ni UVA/Padova para elegir.
 >    Escribe la elección y la tabla en la bitácora y congélala como preset **`MPC noche`**.
 > 3. Verifica el anclaje en mGIPsim con días de ajuste: personas 0, 2, 6 y 11 (las del diagnóstico de
 >    `docs/compatibilidad_mpc_mgipsim.md`), T1 y T2. Criterio: con `MPC final anclado`, bajo 70 promedio ≤ 4 %. Si no
@@ -297,26 +299,43 @@ Si la ganancia cae cuando el gemelo es malo, el resultado es honesto y explicabl
 introducir errores. Lo que manda es el número de núcleos: 6 sesiones de 4 núcleos son unos 24 núcleos, es decir
 ≈ 960 núcleo·horas en 48 h con 85 % de uso efectivo.
 
-Costos medidos con 4 núcleos:
+**Costos medidos** el 2026-11-22 en un contenedor de la nube de 4 núcleos (69 tareas, núcleo·segundos de CPU,
+`REVISION.md`):
 
-| Qué | Costo |
-|---|---|
-| Un día del MPC final, mundo de Deichmann, noche tranquila | ≈ 50 núcleo·segundos |
-| Un día de una calculadora | unos pocos núcleo·segundos |
-| Calibrar una calculadora de un paciente | ≈ 13 núcleo·minutos |
-| Preparar una persona de UVA/Padova o mGIPsim (titulación, historial de 28 días y ajuste del gemelo) | se mide en el piloto |
+| Qué | Cohorte | UVA/Padova | mGIPsim |
+|---|---|---|---|
+| Un día del MPC (mediana; máximo) | 3,8 s (5,4) | 3,1 s (3,3) | 4,9 s (9,1) |
+| Un día de una calculadora | 0,1 s | 0,7 s | 0,1 s |
+| Preparar una persona nueva (titulación, historial, gemelo) | — (≈ 150 s con la titulación de «anclar todo») | 80–150 s | 80–150 s |
+| Calibrar una calculadora | 5 s | incluida | incluida |
 
-**Estimación**: por paciente y mundo, con unas 15 estrategias del MPC y 5 días, ≈ 1,2 núcleo·horas. Por sesión de
-4 núcleos (≈ 160 núcleo·horas): **≈ 100 pacientes por sesión**, es decir **N ≈ 200 por mundo** con 2 sesiones por
-mundo.
+Son unas 10 veces menos que lo que suponía este plan (50 s por día del MPC). En la Fase 6 se midió ≈ 0,9 s por
+decisión, ≈ 35 s por día, probablemente en otro computador.
+
+**Estimación con 30 días por persona.** Se cuenta la batería después de S0: T11, T12 y las calculadoras sin alarmas
+de noche. Por persona quedan ≈ 330 días del MPC y ≈ 450 de calculadoras en la cohorte, 210 y 340 en UVA/Padova, y
+350 y 480 en mGIPsim. Como `MPC noche` y el arreglo de B1 aún no existen, se usa **el doble** del costo medido del
+MPC:
+
+| Mundo | núcleo·h por persona | 100 personas por sesión: horas de reloj (4 núcleos, 85 % de uso) |
+|---|---|---|
+| Cohorte | 0,81 | ≈ 24 h |
+| UVA/Padova | 0,46 | ≈ 14 h |
+| mGIPsim | 1,04 | ≈ 31 h |
+
+**Decisión: N = 200 por mundo, 100 por sesión, 30 días por persona.** La sesión más lenta, mGIPsim, termina en
+≈ 31 h de 48: una holgura de ≈ 1,5 veces aun con el MPC al doble del costo medido. Con el costo medido, sin
+duplicar, son ≈ 17 h. La prioridad A sola toma ≈ 21 h en la sesión más lenta. N = 300 no deja holgura (≈ 46 h en
+mGIPsim con el MPC al doble). Si sobra tiempo, las sesiones de UVA/Padova, que terminan antes, pueden correr las
+pruebas de robustez nuevas.
 
 > **Para la IA (S0)**
-> 1. Piloto con días de **ajuste**: 4 pacientes por mundo, todas las prioridades, 1 día por tipo:
+> 1. Piloto con días de **ajuste**: 4 pacientes por mundo, todas las prioridades, 30 días:
 >    `python pruebas_finales/correr.py --mundo <mundo> --desde 0 --hasta 4 --semillas ajuste --procesos 4`.
-> 2. Con los tiempos del log (`[x min] k/N`), calcula los núcleo·segundos por día de cada estrategia y el costo de
->    preparar a una persona. Escríbelo en la bitácora.
-> 3. Elige N entre 100, 200, 300 y 400 por mundo: el mayor que deje **25 % de holgura** en 48 h con 2 sesiones por
->    mundo. Si ni 100 cabe, saca primero la prioridad C, después B.
+> 2. Con los tiempos del log (`[x min] k/N`), confirma los núcleo·segundos por día de `MPC noche` y del MPC con el
+>    arreglo de B1. Escríbelos en la bitácora.
+> 3. Si el costo por persona supera la estimación con el doble, baja N a 150 por mundo. No bajes los 30 días:
+>    las metas por persona los necesitan.
 > 4. Escribe los tramos en la sección 5 y haz push.
 
 ---
@@ -348,8 +367,8 @@ intervalos son anchos: se reportan como sensibilidad, no como prueba definitiva.
 | T10 | **Calculadoras sin alarmas de noche** | Comparador | los 3 | C (S0 la sube a A dentro de T1) |
 | T12 | **Personalización**: rescates, colaciones, comidas, hora de dormir (S0 la agrega) | Sensibilidad | los 3, solo 20 personas por tramo | B |
 
-**Días**: cohorte, 5 días por paciente con el tipo que le toca según su perfil; UVA/Padova, 3 días sin ejercicio;
-mGIPsim, 1 día por cada uno de los 5 tipos. T4 a T6 usan solo días con ejercicio.
+**Días**: 30 por persona. Cohorte, 30 días con el tipo que le toca según su perfil; UVA/Padova, 30 días sin
+ejercicio; mGIPsim, 6 días por cada uno de los 5 tipos. T4 a T6 usan solo los días con ejercicio.
 
 **T4, escala de anticipación.** La persona decide cuándo anuncia la sesión. Con 6 pacientes, el anuncio sirvió porque
 el MPC baja el bolo de la comida previa, y avisar 45 min antes dio lo mismo que no avisar
