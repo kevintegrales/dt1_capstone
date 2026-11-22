@@ -77,7 +77,9 @@ def battery(world):
                                               cfg={"rescue_limit_night": 0.1})]))
     if world in EXERCISE_WORLDS:
         t4 = []
-        for label, lead in (("45 min antes", 45), ("sin anunciar", "nunca")):
+        # escala de anticipación del anuncio; «al inicio del día» (6:00, o días antes) es el de T1
+        for label, lead in (("180 min antes", 180), ("90 min antes", 90), ("45 min antes", 45),
+                            ("sin anunciar", "nunca")):
             t4.append(main_mpc(world, f"MPC final · ejercicio {label}", "MPC final", world={"session_lead": lead}))
             t4.append(calc(world, suffix=f" · ejercicio {label}", session_lead=lead))
         tests.append(("T4", "A", True, t4))

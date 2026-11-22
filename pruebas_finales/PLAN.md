@@ -338,7 +338,7 @@ intervalos son anchos: se reportan como sensibilidad, no como prueba definitiva.
 | T1 | **Base**: MPC final contra todas las calculadoras | Desempeño | los 3 | A |
 | T2 | **Rescate fijo** de 15 g (`MPC final`) contra cantidad elegida (`MPC mejor`) | Mejora | los 3 | A |
 | T3 | **Noche**: tope de 0,1 rescates nocturnos esperados | Realismo | los 3 | A |
-| T4 | **Anuncio del ejercicio**: al inicio del día, 45 min antes o sin anunciar | Robustez | cohorte, mgipsim | A |
+| T4 | **Anuncio del ejercicio**: escala de anticipación: al inicio del día (6:00), 180, 90 y 45 min antes, o sin anunciar | Robustez | cohorte, mgipsim | A |
 | T11 | **Noche, versión nueva**: `MPC noche` contra calculadoras que no despiertan (S0 la agrega) | Realismo | los 3 | A |
 | T5 | **Qué anunciar**: solo hora y tipo | Realismo | cohorte, mgipsim | B |
 | T6 | **Desvíos**: la sesión no ocurre o se atrasa | Robustez | cohorte, mgipsim | B |
@@ -350,6 +350,13 @@ intervalos son anchos: se reportan como sensibilidad, no como prueba definitiva.
 
 **Días**: cohorte, 5 días por paciente con el tipo que le toca según su perfil; UVA/Padova, 3 días sin ejercicio;
 mGIPsim, 1 día por cada uno de los 5 tipos. T4 a T6 usan solo días con ejercicio.
+
+**T4, escala de anticipación.** La persona decide cuándo anuncia la sesión. Con 6 pacientes, el anuncio sirvió porque
+el MPC baja el bolo de la comida previa, y avisar 45 min antes dio lo mismo que no avisar
+(`docs/ejercicio_resumen.md`). Las sesiones empiezan 1 a 2 h después de una comida, así que:
+180 min antes llega siempre antes de ese bolo, 90 min antes a veces sí y a veces no, y 45 min antes nunca. La
+pregunta es cuánto antes hay que avisar para que sirva. Anunciar **días antes** se trata como el anuncio de las 6:00:
+ninguna decisión del MPC mira más allá del día (su horizonte más largo termina a las 7:00 desde la hora de dormir).
 
 ---
 
