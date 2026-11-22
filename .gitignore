@@ -15,3 +15,6 @@ MCP_claude*.txt
 *.egg-info/
 pruebas_finales/logs/
 .claude/worktrees/
+
+# Checkpoints intermedios del RL (el modelo final sí se versiona)
+modelos_rl/*/ckpt_*

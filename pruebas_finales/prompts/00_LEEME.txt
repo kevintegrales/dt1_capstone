@@ -1,0 +1,11 @@
+Mensajes para abrir cada sesión de las pruebas finales (repositorio kevintegrales/dt1_capstone, rama pruebas-finales).
+Plan: pruebas_finales/PLAN.md. Metas: pruebas_finales/METAS.md. Guía para correr: pruebas_finales/INSTRUCCIONES.md.
+
+Orden:
+  01 REV    (Kevin)   revisión independiente: hecha (pruebas_finales/REVISION.md)
+  02 S0     (Kevin)   implementación: hecha («S0 TERMINADA» en pruebas_finales/BITACORA.md)
+  03 SR     (Kevin)   replay con datos reales; necesita las credenciales en el ambiente
+  04 FASES  (Vicente) simulaciones por fases en Modal (o en sesiones, una por mundo); leer antes INSTRUCCIONES.md
+  10 SF     (Kevin)   unir y analizar, al terminar la fase 2 (y las opcionales que alcancen) o a las 48 h
+
+Las antiguas sesiones S1 a S6 se reemplazaron por las fases (ver INSTRUCCIONES.md).

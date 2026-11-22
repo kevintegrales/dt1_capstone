@@ -35,8 +35,11 @@ Dos salvedades a declarar en los resultados:
 - **UVA/Padova ya influyó en una decisión**: en la Fase 5 se descartó el límite de 6 % por lo que pasó con las 15
   personas originales. Por eso la prueba usa **personas sorteadas nuevas** (k ≥ 30) y las originales solo se reportan
   aparte.
-- **mGIPsim influyó en el anclaje**: se diseñó mirando 4 personas originales (0, 2, 6 y 11). Por eso la prueba usa
-  **personas sorteadas nuevas** (k ≥ 20).
+- **mGIPsim influyó en el anclaje y en el tope de dosis**: el anclaje se diseñó mirando 4 personas originales (0, 2, 6
+  y 11), y el tope de dosis contra la receta (B1) se eligió con las personas 0–11 de la población amplia, en días de
+  ajuste (BITACORA, S0). La noche (`MPC noche`) se eligió con los pacientes 0–29 de la cohorte amplia, en días de
+  ajuste. Por eso **las fases de prueba empiezan en la persona 30**: ninguna persona usada para elegir aparece en la
+  prueba.
 
 ---
 
@@ -244,6 +247,20 @@ una limitación que hay que declarar.
 **Cómo**:
 - Personas de la plataforma con suficientes días válidos: las 10 de HUPA-UCM de `docs/experimentos/hupa_ucm/` y P001,
   que trae ejercicio con frecuencia cardíaca.
+- **Primer paso: la frecuencia cardíaca de HUPA-UCM.** La plataforma no tiene la FC del Fitbit de estas personas, y
+  sin ella no hay ejercicio en el replay de HUPA (mGIPsim recibe el ejercicio como FC):
+  1. Revisa con las herramientas de la plataforma si ya está importada.
+  2. Si no, descarga el conjunto público HUPA-UCM (Mendeley Data, doi 10.17632/3hbcscwz44.1, CC BY 4.0) en
+     `datos_locales/` y léelo con `t1dsim/data/hupa.py`, que ya trae la columna `heart_rate`. Únela por hora con los
+     días de la plataforma de cada persona. Antes, comprueba con HUPA-0027 que las horas calzan: compara una comida y un
+     bolo del CSV con los de la plataforma, como dice `guia_datos_hupa.tex` en la rama
+     `claude/intelligent-cannon-egvpft`.
+  3. Detecta las sesiones con `t1dsim/exercise_hr.py: detect_sessions` y estima el perfil de FC de cada persona con
+     `estimate_hr_profile`.
+  4. **Subir la FC a la plataforma es tarea de una persona del equipo**, siguiendo esa guía. SR solo la usa
+     localmente y nunca sube a git las series, solo resultados agregados.
+  5. Si la descarga está bloqueada en la red de la sesión, anótalo en la bitácora y sigue sin FC en HUPA: el
+     ejercicio se evalúa solo con P001.
 - Para cada modelo, ajustar a cada persona unos pocos parámetros con 14 días y predecir los días siguientes:
   - Deichmann: ya existe (`scripts/hupa_pronostico.py`, `scripts/platform_validation.py`).
   - UVA/Padova y mGIPsim: ajustar **pocos** parámetros, una escala de sensibilidad a la insulina, la absorción de las

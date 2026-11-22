@@ -36,19 +36,20 @@ from pruebas_finales.correr import DAYS, battery  # noqa: E402
 
 MUNDOS = ("cohorte", "uva", "mgipsim")
 # Cada fase es un bloque nuevo de personas de la población amplia. Los bloques seguidos están equilibrados en edad
-# y ejercicio (mpc/poblacion.py), así que cada fase explora todos los perfiles y las siguientes los «pulen».
+# y ejercicio (mpc/poblacion.py), así que cada fase explora todos los perfiles y las siguientes los «pulen». Las
+# personas 0–29 quedan fuera de la prueba: con ellas se eligió el tope de dosis y la noche (S0, días de ajuste).
 FASES = {
     "0": {"nombre": "piloto", "semillas": TUNE, "personas": (0, 3), "opcional": False,
           "para": "medir el costo real y revisar que todo corra"},
-    "1": {"nombre": "exploración", "semillas": EVAL, "personas": (0, 100), "opcional": False,
+    "1": {"nombre": "exploración", "semillas": EVAL, "personas": (30, 130), "opcional": False,
           "para": "primer resultado de todas las pruebas en 100 personas por mundo"},
-    "2": {"nombre": "pulido", "semillas": EVAL, "personas": (100, 300), "opcional": False,
+    "2": {"nombre": "pulido", "semillas": EVAL, "personas": (130, 330), "opcional": False,
           "para": "300 personas por mundo: el resultado principal (METAS.md)"},
-    "3": {"nombre": "pulido extra 1", "semillas": EVAL, "personas": (300, 500), "opcional": True,
+    "3": {"nombre": "pulido extra 1", "semillas": EVAL, "personas": (330, 530), "opcional": True,
           "para": "500 por mundo: intervalos más angostos y subgrupos más grandes"},
-    "4": {"nombre": "pulido extra 2", "semillas": EVAL, "personas": (500, 700), "opcional": True,
+    "4": {"nombre": "pulido extra 2", "semillas": EVAL, "personas": (530, 730), "opcional": True,
           "para": "700 por mundo"},
-    "5": {"nombre": "pulido extra 3", "semillas": EVAL, "personas": (700, 900), "opcional": True,
+    "5": {"nombre": "pulido extra 3", "semillas": EVAL, "personas": (730, 930), "opcional": True,
           "para": "900 por mundo"},
 }
 PRECIO_NUCLEO_H = 0.055   # USD por núcleo·h en Modal (CPU 0,047 + 1 GiB de memoria 0,008), plan Starter

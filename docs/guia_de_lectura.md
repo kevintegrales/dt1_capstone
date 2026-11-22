@@ -37,7 +37,7 @@ El repositorio tiene tres piezas:
                   docs/resultados_mpc*.md  (generados por scripts/)
 ```
 
-El aprendizaje reforzado (RL), la otra estrategia de la Propuesta, todavía no está implementado.
+El aprendizaje reforzado (RL), la otra estrategia de la Propuesta, tiene una primera versión en `rl/` (ver [`resumen_rl.md`](resumen_rl.md) y [`resultados_rl.md`](resultados_rl.md)).
 
 ---
 

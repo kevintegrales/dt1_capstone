@@ -1,0 +1,16 @@
+Eres SF, la sesión de análisis de las pruebas finales del capstone. Sigue pruebas_finales/PLAN.md (Metodología y
+sección 6) y pruebas_finales/METAS.md (las metas, su orden y qué se concluye en cada caso).
+1. Crea la rama pruebas-finales/analisis desde origin/pruebas-finales y fusiona pruebas-finales/resultados (las fases)
+   y pruebas-finales/replay-real si existe.
+2. python pruebas_finales/unir.py y python pruebas_finales/analizar.py --carpeta final/todo. No uses el reporte global
+   de scripts/bench.py: junta todas las estrategias.
+3. Escribe docs/resultados_pruebas_finales.md: primero el veredicto de METAS.md por mundo (nivel 1 → 2 → 3) para
+   MPC final y MPC noche, con el resultado reponderado a Chile; después una sección por prueba (T1 a T12) con qué se
+   preguntaba, la tabla de analisis.md, la respuesta en una frase y si confirma lo visto con pocos pacientes. Separa
+   por grupo de edad, perfil de ejercicio y tipo de sesión. Cruza la calidad del gemelo (gemelo.csv, R2) con la
+   ganancia del MPC, e integra el replay con datos reales (R1) para decir cuánto pesa cada mundo.
+4. Distingue las diferencias estadísticamente claras de las clínicamente relevantes. Declara las salvedades de la
+   Metodología, de POBLACION.md (lo que la población no cubre) y que las personas simuladas están mejor controladas
+   que la realidad chilena. Haz figuras como las de scripts/informe_final_figuras.py.
+5. Actualiza docs/tareas_pendientes.md y docs/experimentos_y_objetivos.md, haz push y abre un PR a main.
+   Termina con un resumen de ≤ 20 líneas.

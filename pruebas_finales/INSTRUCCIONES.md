@@ -41,9 +41,9 @@ equilibrada de **todos** los perfiles. La primera fase da un resultado prelimina
 | Fase | Personas por mundo | Para qué | Obligatoria | Costo en Modal | Tiempo en Modal |
 |---|---|---|---|---|---|
 | 0 · piloto | 3 (días de ajuste) | revisar que todo corra y medir el costo real | sí | < 1 USD | < 1 h |
-| 1 · exploración | 100 (personas 0–99) | primer resultado de todas las pruebas | sí | 6–12 USD | 1–3 h |
-| 2 · pulido | 200 más (100–299) | resultado principal: 300 por mundo | sí | 12–24 USD | 2,5–5 h |
-| 3 · pulido extra 1 | 200 más (300–499) | intervalos más angostos y subgrupos más grandes | no | 12–24 USD | 2,5–5 h |
+| 1 · exploración | 100 (personas 30–129) | primer resultado de todas las pruebas | sí | 6–12 USD | 1–3 h |
+| 2 · pulido | 200 más (130–329) | resultado principal: 300 por mundo | sí | 12–24 USD | 2,5–5 h |
+| 3 · pulido extra 1 | 200 más (330–529) | intervalos más angostos y subgrupos más grandes | no | 12–24 USD | 2,5–5 h |
 | 4 y 5 | 200 más cada una | ídem | no | 12–24 USD c/u | 2,5–5 h c/u |
 
 Los costos usan los tiempos medidos el 2026-11-22 (0,2–0,4 núcleo·h por persona). El rango alto es por si el MPC
@@ -184,7 +184,7 @@ modal run pruebas_finales/modal_app.py --fase 1 --limite-usd 15 2>&1 | tee prueb
 - `--limite-usd 15`: el programa deja de lanzar personas cuando el costo **estimado** llega a 15 USD. Lo que
   falte se completa relanzando el mismo comando.
 - **Si se corta** (se apagó el computador, se cayó internet): lanza el mismo comando. Solo corre lo que falta.
-- Cada persona que termina se guarda en `docs/experimentos/final/fase1/<mundo>_0-100/runs.csv`.
+- Cada persona que termina se guarda en `docs/experimentos/final/fase1/<mundo>_30-130/runs.csv`.
 
 Al terminar (la última línea dice `FIN FASE 1`):
 
