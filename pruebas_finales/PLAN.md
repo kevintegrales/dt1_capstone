@@ -1,22 +1,20 @@
 # Pruebas finales del MPC: plan paso a paso
 
-Rama de trabajo: **`pruebas-finales`**. Las pruebas corren en **sesiones de Claude Code en la nube**, de 4 núcleos
-cada una, con un plazo de **48 horas de cómputo**. Hay 8 sesiones en total:
+Rama de trabajo: **`pruebas-finales`**. Plazo: **48 horas de reloj**. Las simulaciones corren en **Modal**
+(una persona por contenedor, hasta 100 a la vez), o en sesiones de 4 núcleos si Modal falla. Están organizadas en
+**fases**: bloques de personas nuevas de la **población amplia** (`pruebas_finales/POBLACION.md`).
 
-| Sesión | Quién la lanza | Qué hace | Cuándo |
+| Etapa | Quién | Qué hace | Cuándo |
 |---|---|---|---|
-| **S0 · implementación** | Kevin | Pasos 2 y 3: implementa lo que falta (noche y personalización), verifica, corre el piloto y fija N | primero; las demás esperan a que termine |
-| **S1 · cohorte, tramo 1** | Kevin | Paso 5: cohorte de Deichmann, pacientes 0 a N/2 | cuando S0 avisa que está listo |
-| **S2 · UVA/Padova, tramo 1** | Kevin | UVA/Padova, personas 0 a N/2 | ídem |
-| **S3 · mGIPsim, tramo 1** | Kevin | mGIPsim, personas 0 a N/2 | ídem |
-| **S4 · cohorte, tramo 2** | **Vicente** | cohorte de Deichmann, pacientes N/2 a N | ídem |
-| **S5 · UVA/Padova, tramo 2** | **Vicente** | UVA/Padova, personas N/2 a N | ídem |
-| **S6 · mGIPsim, tramo 2** | **Vicente** | mGIPsim, personas N/2 a N | ídem |
-| **SR · replay con datos reales** | Kevin | Sección R1: los tres modelos contra datos de la plataforma dm1lab.cl | en paralelo con S1 a S6; necesita las credenciales en el ambiente |
+| **S0 · implementación** | Kevin (con IA) | Pasos 2 y 3: noche, personalización, arreglo de B1, anclaje en todos los mundos, T11 y T12; elegir `MPC noche` con días de ajuste | primero; las fases 1 en adelante esperan «S0 TERMINADA» en la bitácora |
+| **Fase 0 · piloto** | Vicente | 3 personas por mundo, días de ajuste: revisa la tubería y mide el costo real | puede ir antes o durante S0 |
+| **Fase 1 · exploración** | Vicente | 100 personas por mundo, todas las pruebas: primer resultado | después de S0 |
+| **Fase 2 · pulido** | Vicente | 200 más por mundo (300 en total): resultado principal | después de revisar la fase 1 |
+| **Fases 3 a 5 · opcionales** | Vicente | 200 más por mundo cada una, mientras alcancen el tiempo y el crédito | si sobra |
+| **SR · replay con datos reales** | Kevin | Sección R1: los tres modelos contra datos de la plataforma dm1lab.cl | en paralelo; necesita las credenciales en el ambiente |
 
-**Vicente: tu parte son las sesiones S4, S5 y S6.** En la sección 5 está el mensaje exacto para pegar al abrir cada
-una. No necesitas hacer nada más: cada sesión vigila su corrida, la relanza si se cae y sube sus resultados a su
-propia rama.
+**Vicente: tu guía es `pruebas_finales/INSTRUCCIONES.md`**: el panorama, los comandos, qué revisar y un mensaje para
+tu IA. Las metas y las reglas para los resultados preliminares están en `pruebas_finales/METAS.md`.
 
 Todo lo que se mide aquí es **simulado**. Ningún resultado de este plan es una prueba clínica.
 
@@ -177,11 +175,11 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 >    - en T1, las calculadoras de reglas y la habitual **sin alarmas de noche** como comparador principal;
 >    - **T11** (prioridad A): `MPC noche` y «calculadora + colación al dormir»;
 >    - **T12** (prioridad B): sensibilidad de los parámetros elegidos. Las variantes de 2.3, de a una, sobre
->      `MPC noche` y sobre la calculadora inteligente, **solo en las primeras 20 personas de cada tramo**. Ya está
->      el mecanismo: las pruebas en `SMALL_TESTS` de `correr.py` usan `SMALL_N = 20` personas.
-> 5. Corre el **piloto** (paso 3) y fija N. Actualiza la tabla de la sección 5 con los tramos exactos.
-> 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA: N = …» y avisa a Kevin para
->    que se lancen S1 a S6.
+>      `MPC noche` y sobre la calculadora inteligente, **solo en el 20 % de las personas** (`k % 5 == 0`). Ya está
+>      el mecanismo: las pruebas en `SMALL_TESTS` de `correr.py` corren solo donde `is_small(k)`.
+> 5. Corre el **piloto** (fase 0, paso 3) y revisa el costo.
+> 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA» y avisa a Kevin para
+>    que se lancen las fases (`INSTRUCCIONES.md`).
 
 ### 2.3b Qué usar de la literatura (`docs/rangos_parametros.md`)
 
@@ -285,9 +283,9 @@ Si la ganancia cae cuando el gemelo es malo, el resultado es honesto y explicabl
 
 > **Para la IA**
 > - **R2** lo implementa S0, porque toca la preparación de las personas: agrega esas métricas a la preparación de
->   `ExternalWorld` y una columna por persona en el CSV o un archivo aparte por tramo. Las sesiones S1 a S6 lo
+>   `ExternalWorld` y una columna por persona en el CSV o un archivo aparte por tramo. Las fases lo
 >   generan solas.
-> - **R1** es una sesión aparte, **SR (Kevin)**, que se puede correr en paralelo con S1 a S6 porque no usa los mismos
+> - **R1** es una sesión aparte, **SR (Kevin)**, que se puede correr en paralelo con las fases porque no usa los mismos
 >   mundos. Necesita las credenciales como variables de entorno. Entregable: `docs/resultados_replay_real.md`, con
 >   una tabla por modelo y persona y una conclusión de qué modelo se parece más a los datos reales y en qué.
 
@@ -323,20 +321,31 @@ MPC:
 | UVA/Padova | 0,46 | ≈ 14 h |
 | mGIPsim | 1,04 | ≈ 31 h |
 
-**Decisión: N = 200 por mundo, 100 por sesión, 30 días por persona.** La sesión más lenta, mGIPsim, termina en
-≈ 31 h de 48: una holgura de ≈ 1,5 veces aun con el MPC al doble del costo medido. Con el costo medido, sin
-duplicar, son ≈ 17 h. La prioridad A sola toma ≈ 21 h en la sesión más lenta. N = 300 no deja holgura (≈ 46 h en
-mGIPsim con el MPC al doble). Si sobra tiempo, las sesiones de UVA/Padova, que terminan antes, pueden correr las
-pruebas de robustez nuevas.
+**Medición por persona (2026-11-22)**, con la batería actual y la población amplia, contando los días que le tocan
+a cada persona (`pruebas_finales/persona.py: plan_persona`): **0,28 núcleo·h** en la cohorte, **0,20** en
+UVA/Padova y **0,41** en mGIPsim. Es menos que la estimación de arriba, porque las pruebas de ejercicio solo usan los
+días con ejercicio y las de sensibilidad solo el 20 % de las personas.
+
+**Decisión: fases de personas nuevas, 30 días por persona** (`pruebas_finales/fases.py`):
+
+| Fase | Personas por mundo | núcleo·h (medido – doble) | Modal (USD) | Reloj en Modal | Reloj en 4 núcleos, por mundo |
+|---|---|---|---|---|---|
+| 0 · piloto (ajuste) | 3 | 3–5 | < 1 | < 1 h | ≈ 1 h |
+| 1 · exploración | 100 | 89–177 | 6–12 | 1–3 h | 8–24 h |
+| 2 · pulido | 200 más | 177–354 | 12–24 | 2,5–5 h | 16–48 h |
+| 3–5 · opcionales | 200 más c/u | 177–354 c/u | 12–24 c/u | 2,5–5 h c/u | — |
+
+Con Modal, las fases 0 a 2 caben con holgura en las 48 h (≈ 4–9 h de reloj). Lo que limita es el crédito gratuito
+de 30 USD al mes (`INSTRUCCIONES.md`, paso 6). Sin Modal, una sesión de 4 núcleos por mundo hace la fase 1 y, con
+suerte, parte de la 2.
 
 > **Para la IA (S0)**
-> 1. Piloto con días de **ajuste**: 4 pacientes por mundo, todas las prioridades, 30 días:
->    `python pruebas_finales/correr.py --mundo <mundo> --desde 0 --hasta 4 --semillas ajuste --procesos 4`.
-> 2. Con los tiempos del log (`[x min] k/N`), confirma los núcleo·segundos por día de `MPC noche` y del MPC con el
->    arreglo de B1. Escríbelos en la bitácora.
-> 3. Si el costo por persona supera la estimación con el doble, baja N a 150 por mundo. No bajes los 30 días:
->    las metas por persona los necesitan.
-> 4. Escribe los tramos en la sección 5 y haz push.
+> 1. Cuando el MPC final esté listo (noche, B1, anclaje, T11, T12), corre la fase 0 en este computador:
+>    `python pruebas_finales/fases.py --fase 0 --local --procesos 4`.
+> 2. Revisa `docs/experimentos/final_ajuste/fase0/*/personas.csv`. Si la CPU por persona supera el doble de la
+>    medición de arriba, anótalo en la bitácora y ajusta la tabla. No bajes los 30 días: las metas por persona los
+>    necesitan.
+> 3. Escribe «S0 TERMINADA» en la bitácora y haz push a `pruebas-finales`.
 
 ---
 
@@ -379,51 +388,23 @@ ninguna decisión del MPC mira más allá del día (su horizonte más largo term
 
 ---
 
-## 5. Lanzar las sesiones S1 a S6
+## 5. Lanzar las fases
 
-Cuando S0 escriba «S0 TERMINADA» en la bitácora, cada persona abre sus sesiones en
-[claude.ai/code](https://claude.ai/code), con el repositorio `kevintegrales/dt1_capstone`, y pega el mensaje
-correspondiente. **Tramos** (S0 los ajusta según el piloto; por defecto 200 personas por mundo). Empiezan después de
-las personas ya usadas: en la cohorte, después de las 96 de la Fase 6; en UVA/Padova y mGIPsim, después de las
-originales. Las 30 originales de UVA/Padova y las 20 de mGIPsim se pueden correr aparte, solo como referencia:
+Todo está en **`pruebas_finales/INSTRUCCIONES.md`**:
+- la preparación del computador y de Modal;
+- los comandos de cada fase y qué revisar;
+- el calendario de 48 h;
+- qué hacer si Modal falla (`fases.py --local`, una sesión por mundo);
+- un mensaje para la IA que acompaña a quien corre.
 
-| Sesión | Quién | Mundo | Desde | Hasta | Rama de resultados |
-|---|---|---|---|---|---|
-| S1 | Kevin | cohorte | 100 | 200 | `pruebas-finales/cohorte-100-200` |
-| S2 | Kevin | uva | 30 | 130 | `pruebas-finales/uva-30-130` |
-| S3 | Kevin | mgipsim | 20 | 120 | `pruebas-finales/mgipsim-20-120` |
-| S4 | **Vicente** | cohorte | 200 | 300 | `pruebas-finales/cohorte-200-300` |
-| S5 | **Vicente** | uva | 130 | 230 | `pruebas-finales/uva-130-230` |
-| S6 | **Vicente** | mgipsim | 120 | 220 | `pruebas-finales/mgipsim-120-220` |
-
-**Mensaje para pegar** (cambiando `<mundo>`, `<desde>` y `<hasta>` por los de la tabla):
-
-```text
-Eres la sesión trabajadora de las pruebas finales del capstone. Lee pruebas_finales/PLAN.md (secciones 0 y 6) en la
-rama pruebas-finales. Tu tramo: mundo <mundo>, pacientes <desde> a <hasta>.
-1. Crea la rama pruebas-finales/<mundo>-<desde>-<hasta> desde origin/pruebas-finales e instala con pip install -e ".[dev]".
-2. Lanza: setsid nohup bash pruebas_finales/correr_tramo.sh <mundo> <desde> <hasta> 4 > pruebas_finales/logs/<mundo>_<desde>-<hasta>.log 2>&1 &
-3. Vigila la corrida con una espera en segundo plano de a lo más 2 horas, y repítela hasta que el log diga FIN TRAMO.
-   Cada vez que despiertes: revisa el log, haz commit y push solo de docs/experimentos/final/<mundo>_<desde>-<hasta>/
-   (y del archivo de calibración de tu tramo, si existe) y anota el avance en pruebas_finales/BITACORA.md.
-   Si el proceso murió o el contenedor se reinició, relánzalo con el mismo comando: reanuda donde quedó.
-4. No cambies código ni estrategias. Si aparece un error que no se resuelve relanzando, anótalo en la bitácora, haz
-   push y detente.
-5. Al terminar, haz push y responde con una línea: tramo, días simulados, horas y errores.
-```
-
-> **Para la IA (trabajadora)**: el mensaje de arriba es tu tarea completa. Si la hora estimada de término pasa de
-> 44 h desde que empezaste, deja que termine la prioridad en curso y no empieces la siguiente: el script corre A, B y C
-> en ese orden.
-
----
+Resultados: `docs/experimentos/final/fase<N>/<mundo>_<desde>-<hasta>/`, en la rama `pruebas-finales/resultados`.
 
 ## 6. Al final: unir y analizar (una sesión, después de las 48 h)
 
 > **Para la IA**
-> 1. Fusiona en `pruebas-finales` todas las ramas `pruebas-finales/<mundo>-<desde>-<hasta>`. No chocan: cada una
->    tiene su propia carpeta y su propio archivo de calibración.
-> 2. `python pruebas_finales/unir.py` y `python scripts/bench.py --experimento final/todo --reporte`.
+> 1. Fusiona en `pruebas-finales` la rama `pruebas-finales/resultados` (y las de cada mundo, si se corrió sin Modal).
+> 2. `python pruebas_finales/unir.py`. El análisis es **por prueba** y con las metas de `METAS.md`: no uses el
+>    reporte global de `scripts/bench.py`, que junta todas las estrategias (`REVISION.md`, B2).
 > 3. Para cada prueba y mundo: TIR, bajo 70 promedio y del peor 10 % de los pacientes, bajo 54, rescates,
 >    colaciones, bolos, **noches con algún despertar** y despertares por 100 noches, Δ TIR con intervalo de 95 %. En
 >    T4 a T6, además, bajo 70 en la ventana del ejercicio: desde que empieza la sesión hasta 4 h después.
@@ -442,7 +423,7 @@ rama pruebas-finales. Tu tramo: mundo <mundo>, pacientes <desde> a <hasta>.
 - [x] Rama `pruebas-finales` con las tres ramas fusionadas y `pytest` en verde.
 - [x] Anclaje, cohorte de UVA/Padova, corredor por tramos y script de unión.
 - [ ] S0: noche (2.1–2.2), personalización (2.3), `MPC noche` elegido con días de ajuste, piloto y N.
-- [ ] S1 a S6: prioridad A completa en los tres mundos; B y C hasta donde alcance.
+- [ ] Fases 0, 1 y 2 completas en los tres mundos (300 personas por mundo); fases 3 a 5 si alcanzan.
 - [ ] R1: `docs/resultados_replay_real.md` (los tres modelos contra datos reales de la plataforma).
 - [ ] R2: calidad del gemelo por persona de prueba, cruzada con la ganancia del MPC.
 - [ ] `docs/resultados_pruebas_finales.md` con figuras y PR a `main`.

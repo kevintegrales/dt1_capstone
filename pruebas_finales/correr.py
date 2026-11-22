@@ -30,7 +30,7 @@ from mpc.bench import EVAL, TUNE, variant  # noqa: E402
 
 EXTERNAL = ("uva", "mgipsim")
 SMALL_TESTS = ("T7", "T12")          # sensibilidad de parámetros ya elegidos: solo en pocas personas
-SMALL_N = 20
+SMALL_EVERY = 5                      # sensibilidad (T7, T12): personas con k % 5 == 0 (20 %, en cualquier fase)
 EXERCISE_WORLDS = ("cohorte", "mgipsim")
 EXERCISE_DAYS = ("aerobic_low", "aerobic_high", "intervals", "strength")
 ANCHOR = (0.8, 1.25)                 # paso 2: ICR y CF dentro de × [0,8; 1,25] de la terapia titulada
@@ -90,7 +90,7 @@ def battery(world):
             t6.append(main_mpc(world, f"MPC final · sesión {label}", "MPC final", world={"deviation": dev}))
             t6.append(calc(world, suffix=f" · sesión {label}", deviation=dev))
         tests.append(("T6", "B", True, t6))
-    # T7 · sensibilidad del límite por decisión: solo en las primeras SMALL personas del tramo (como T12)
+    # T7 · sensibilidad del límite por decisión: solo en las personas con k % 5 == 0 (como T12)
     tests.append(("T7", "B", False, [main_mpc(world, f"MPC final · TBR ≤ {x} %", "MPC final", cfg={"tbr70_max": x / 100})
                                      for x in (6, 8)]))
     if world != "mgipsim":
@@ -105,14 +105,19 @@ def battery(world):
     return tests
 
 
-def world_kw(world, desde, hasta):
+def world_kw(world, desde, hasta, poblacion="amplia"):
+    """Opciones del mundo para un tramo. ``poblacion``: "amplia" (pruebas finales, mpc/poblacion.py) u "original"."""
+    if world not in ("cohorte", "uva", "mgipsim"):
+        raise ValueError(world)
+    kw = {"n": hasta, "poblacion": poblacion}
     if world == "cohorte":
-        return {"n": hasta, "calib_file": f"final/calibracion_cohorte_{desde}-{hasta}.json"}
-    if world == "uva":
-        return {"n": hasta}
-    if world == "mgipsim":
-        return {"n": hasta}
-    raise ValueError(world)
+        kw["calib_file"] = f"final/calibracion_cohorte_{poblacion}_{desde}-{hasta}.json"
+    return kw
+
+
+def is_small(k):
+    """¿La persona ``k`` corre las pruebas de sensibilidad (T7, T12)?"""
+    return k % SMALL_EVERY == 0
 
 
 def main():
@@ -129,6 +134,8 @@ def main():
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL)
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
     ap.add_argument("--experimento", default=None, help="por defecto final/<mundo>_<desde>-<hasta>")
+    ap.add_argument("--poblacion", choices=("amplia", "original"), default="amplia",
+                    help="amplia: la de las pruebas finales (mpc/poblacion.py); original: la de las fases anteriores")
     ap.add_argument("--listar", action="store_true", help="solo mostrar la batería")
     args = ap.parse_args()
 
@@ -146,7 +153,7 @@ def main():
     experiment = args.experimento or f"final/{args.mundo}_{args.desde}-{args.hasta}"
     if args.semillas == TUNE and args.experimento is None:
         experiment = f"final_ajuste/{args.mundo}_{args.desde}-{args.hasta}"
-    kw = world_kw(args.mundo, args.desde, args.hasta)
+    kw = world_kw(args.mundo, args.desde, args.hasta, args.poblacion)
     subjects = bench.get_world(args.mundo, **kw).subjects()[args.desde:args.hasta]
     n_days = args.dias or DAYS[args.mundo]
     t0 = time.time()
@@ -158,7 +165,7 @@ def main():
                             and (tid in SMALL_TESTS) == small for v in vs]
                 if not variants:
                     continue
-                subj = subjects[:SMALL_N] if small else subjects
+                subj = [s for i, s in enumerate(subjects, start=args.desde) if is_small(i)] if small else subjects
                 print(f"== prioridad {prio}{' · días con ejercicio' if exercise_only else ''}"
                       f"{f' · sensibilidad en {len(subj)} personas' if small else ''}: {len(variants)} estrategias",
                       flush=True)

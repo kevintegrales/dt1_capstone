@@ -7,7 +7,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
-sys.path.insert(0, "/home/user/dt1_capstone")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2]))
 
 KW = {"cohorte": {"n": 300}, "uva": {"n": 240}, "mgipsim": {"n": 240}}
 

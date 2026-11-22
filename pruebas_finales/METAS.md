@@ -32,7 +32,7 @@ orden jerárquico, o *gatekeeping*, que se usa para varias metas sin inflar los 
 | Id | Meta | Respaldo |
 |---|---|---|
 | S1 | En promedio: **bajo 70 ≤ 4 %** y **bajo 54 ≤ 1 %** del tiempo | metas del consenso internacional de tiempo en rango [5] y de la ADA [1] |
-| S2 | **≥ 95 % de las personas** cumplen S1 en sus 30 días, con la **cota inferior del intervalo ≥ 90 %** | el consenso fija las metas por persona [5]. No exigimos el 100 % porque ninguna terapia lo logra en todas las personas. Exigimos la cota inferior para que el 95 % no sea suerte de la muestra (con 200 personas, ±3 puntos) |
+| S2 | **≥ 95 % de las personas** cumplen S1 en sus 30 días, con la **cota inferior del intervalo ≥ 90 %** | el consenso fija las metas por persona [5]. No exigimos el 100 % porque ninguna terapia lo logra en todas las personas. Exigimos la cota inferior para que el 95 % no sea suerte de la muestra (con 300 personas, ±2,5 puntos) |
 | S3 | **Noches con algún evento de nivel 2 ≤ 8,5 %**, y no más que con la ★ realista (margen de +2 puntos porcentuales) | personas reales con CGM tienen bajas ≤ 60 mg/dL en ≈ 8,5 % de las noches [13]. Nuestro umbral, 54, es más estricto. El nivel 2 es clínicamente importante [A] |
 
 ### Nivel 2 · Carga realista (que una persona lo pueda seguir)
@@ -74,11 +74,11 @@ descartan las que no cumplen los niveles 1 y 2 en el promedio y por persona. De 
 TIR. Si ninguna cumple, se elige la que menos se aleja de los niveles 1 y 2, y queda anotado. Con 30 pacientes no se
 exige la cota inferior de S2: eso es para la prueba.
 
-**Prueba** (S1–S6, días de evaluación, 200 personas nuevas por mundo). Se aplica el orden 1 → 2 → 3 en cada mundo
+**Prueba** (fases 1 y 2, días de evaluación, 300 personas nuevas por mundo; las fases opcionales agregan más). Se aplica el orden 1 → 2 → 3 en cada mundo
 por separado. No se juntan los mundos, porque son fisiologías distintas.
 
 **Pruebas exploratorias** (T2–T12 y los subgrupos): tablas con sus intervalos. Si se quiere afirmar una diferencia, se
-corrige con Holm [D]. T7 y T12 son sensibilidad en 40 personas por mundo: no se juzgan con S2.
+corrige con Holm [D]. T7 y T12 son sensibilidad en el 20 % de las personas (las de `k % 5 == 0`, 60 por mundo con las fases 1 y 2): no se juzgan con S2.
 
 ## 5. Qué se concluye en cada caso (declarado antes de ver los resultados)
 
@@ -91,20 +91,40 @@ corrige con Holm [D]. T7 y T12 son sensibilidad en 40 personas por mundo: no se 
 
 ## 6. A quién representan los resultados
 
-Las 600 personas simuladas son un **51 % menores de 20 años**. Las personas con DT1 en Chile son ≈ 83 % adultas:
-42 558 personas, 7 309 menores de 20 [C]. Además, la cohorte de Deichmann sale de 5 niños y 1 adulto, y mGIPsim solo
-tiene adultos de 64–85 kg (`REVISION.md`; gráfico de perfiles).
+La población de las pruebas finales es la **población amplia** (`pruebas_finales/POBLACION.md`): covariables
+parecidas a las de las personas con DT1 en Chile, pero más dispersas, para explorar muchos perfiles. Un tercio de
+las personas de la cohorte y de UVA/Padova son menores de 20; mGIPsim solo tiene adultos. En total, 22 % son menores
+de 20, frente a ≈ 17 % en Chile (42 558 personas con DT1, 7 309 menores de 20 [C]).
 
 Por eso:
 - Se reporta todo **por grupo de edad** (menores de 20 / adultos).
 - Se agrega un **resultado reponderado a la composición de Chile** (83 % adultos, 17 % menores de 20) en S1, S2 y E1.
   Es una postestratificación: no cambia ninguna simulación.
-- Se declara el **dominio de validez**: peso, dosis diaria por kilo y dieta cubiertos (gráfico de perfiles). Lo que
-  queda fuera es velocidad de la insulina distinta en la cohorte, fenómeno del alba, gastroparesia, embarazo, adultos
-  mayores y obesidad severa.
+- Se declara el **dominio de validez**: lo que la población cubre y lo que no (`POBLACION.md`, última sección).
 
-Referencia de adultos chilenos con DT1: edad 33 años, IMC 25,0 ± 3,4 y HbA1c 8,0 ± 1,7 % (205 adultos, centro
-terciario) [E].
+Referencia de adultos chilenos con DT1: edad 33 ± 13 años, IMC 25,0 ± 3,4, HbA1c 8,01 ± 1,67 % y 29 % con
+HbA1c ≤ 7 % (205 adultos, centro terciario) [E].
+
+## 7. Fases y resultados preliminares
+
+Las simulaciones corren por fases (`pruebas_finales/INSTRUCCIONES.md`). Cada fase es un bloque nuevo de personas
+y, por cómo se arma la población, una muestra equilibrada de todos los perfiles. La fase 1 (100 por mundo) da un
+resultado preliminar; la fase 2 (200 más) lo completa; las fases 3 a 5 son opcionales.
+
+Reglas, fijadas antes de ver la fase 1:
+1. **Con la fase 1 solo se puede detener**, y solo por:
+   - un error del código (días que fallan, columnas imposibles);
+   - un problema de seguridad grave: bajo 54 promedio > 3 % o más de 20 % de las personas fuera de S1 en algún
+     mundo.
+
+   No se elige ni se afina nada con la fase 1.
+2. **Si se detiene y se cambia el MPC,** la fase 1 pasa a ser validación y se declara así. La conclusión sale solo de
+   la fase 2 en adelante, con personas que el cambio no vio. La fase 2 sola (200 por mundo) basta para las metas.
+3. **Si no se cambia nada,** todas las fases se juntan y el análisis usa todas las personas.
+4. **Las fases opcionales no cambian la pregunta ni las metas:** solo agregan personas del mismo tipo. Se reporta
+   cuántas fases se corrieron.
+5. **No se agregan personas «donde falla».** Eso cambiaría la población y sesgaría el 95 % de S2. Si se quiere
+   estudiar dónde falla, se hace con un grupo aparte, reportado por separado.
 
 ## Fuentes adicionales
 

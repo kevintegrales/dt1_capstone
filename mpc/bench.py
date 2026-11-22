@@ -310,9 +310,18 @@ class CohortWorld(DeichmannWorld):
     bases = {TUNE: 30_000_000, EVAL: 50_000_000}
     legacy = False
 
-    def __init__(self, n=300, calib_file=None):
+    def __init__(self, n=300, calib_file=None, poblacion="original"):
         from .virtual_patients import sampled_patient
         super().__init__()
+        self.poblacion = poblacion
+        if poblacion == "amplia":   # pruebas finales: mpc/poblacion.py (edades, pesos y dietas variadas)
+            from .poblacion import cohort_patient, covariables
+            self.bases = AMPLIA_BASES
+            self.patients = [cohort_patient(i) for i in range(n)]
+            self.profiles = [covariables(i).perfil for i in range(n)]
+            self.ages = [covariables(i).grupo for i in range(n)]
+            self.calib_path = OUT / (calib_file or "calibracion_cohorte_amplia.json")
+            return
         base = self.patients
         self.profiles = [list(PROFILES)[(i // len(base)) % 3] for i in range(n)]   # cada base, en los tres perfiles
         self.patients = [sampled_patient(base[i % len(base)], i) for i in range(n)]
@@ -331,6 +340,8 @@ class CohortWorld(DeichmannWorld):
         return self._calib
 
     def label(self, k):
+        if self.poblacion == "amplia":
+            return f"c{k:04d}", f"{self.ages[k]} · {self.profiles[k]}"
         return f"v{k:04d}", self.profiles[k]
 
     def days(self, k, n_days, seeds, sessions=None):
@@ -530,9 +541,12 @@ class UVAWorld(ExternalWorld):
     sessions = ("none",)
     cache_name = "uva_gemelo"
 
-    def __init__(self, per_group=5, n=None):
+    def __init__(self, per_group=5, n=None, poblacion="original"):
         from .uva_padova import ADOLESCENTS, ADULTS, CHILDREN
-        if n is None:
+        if poblacion == "amplia":   # pruebas finales: mpc/poblacion.py
+            self.bases = AMPLIA_BASES
+            super().__init__([f"uvaA#{k:04d}" for k in range(n)])
+        elif n is None:
             super().__init__([n for g in (CHILDREN, ADOLESCENTS, ADULTS) for n in g[:per_group]])
         else:   # cohorte: las 30 del original (con sus nombres y cachés de siempre) y desde la 30, sorteadas
             from .practice import UVA_ORDER
@@ -540,11 +554,17 @@ class UVAWorld(ExternalWorld):
 
     def make_person(self, name):
         from .practice import uva_person, uva_persons
+        if name.startswith("uvaA#"):
+            from .poblacion import uva_person_amplia
+            return uva_person_amplia(int(name.split("#")[1]))
         if name.startswith("uva#"):
             return uva_person(int(name.split("#")[1]))
         return uva_persons([name])[0]
 
     def label(self, name):
+        if name.startswith("uvaA#"):
+            from .poblacion import covariables
+            return self._person(name).name, covariables(int(name.split("#")[1])).grupo
         if name.startswith("uva#"):
             from .practice import UVA_ORDER
             return self._person(name).name, UVA_ORDER[int(name.split("#")[1]) % len(UVA_ORDER)].split("#")[0]
@@ -583,17 +603,30 @@ class MGIPsimBenchWorld(ExternalWorld):
     cache_name = "mgipsim_gemelo"
     uses_anaerobic = True
 
-    def __init__(self, n=20):
-        super().__init__([f"mgipsim#{k:04d}" for k in range(n)])
+    def __init__(self, n=20, poblacion="original"):
+        if poblacion == "amplia":   # pruebas finales: mpc/poblacion.py (solo adultos: el modelo es de adultos)
+            self.bases = AMPLIA_BASES
+            super().__init__([f"mgipsimA#{k:04d}" for k in range(n)])
+        else:
+            super().__init__([f"mgipsim#{k:04d}" for k in range(n)])
 
     def make_person(self, name):
+        if name.startswith("mgipsimA#"):
+            from .poblacion import mgipsim_person_amplia
+            return mgipsim_person_amplia(int(name.split("#")[1]))
         from .practice import mgipsim_person
         return mgipsim_person(int(name.split("#")[1]))
 
     def label(self, name):
+        if name.startswith("mgipsimA#"):
+            return self._person(name).name, "adulto"
         k = int(name.split("#")[1])
         return self._person(name).name, "mgipsim" if k < 20 else "mgipsim sorteado"
 
+
+# Semillas de la población amplia (pruebas finales): lejos de todas las anteriores, de la titulación (710 000 + …) y
+# del historial (720 000 + …), y con ajuste y evaluación separados por más que cualquier índice × 1000.
+AMPLIA_BASES = {EVAL: 20_000_000, TUNE: 40_000_000}
 
 WORLDS = {"deichmann": DeichmannWorld, "cohorte": CohortWorld, "uva": UVAWorld, "mgipsim": MGIPsimBenchWorld}
 _world_cache = {}
