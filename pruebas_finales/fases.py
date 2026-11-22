@@ -38,7 +38,7 @@ MUNDOS = ("cohorte", "uva", "mgipsim")
 # y ejercicio (mpc/poblacion.py), así que cada fase explora todos los perfiles y las siguientes los «pulen».
 FASES = {
     "0": {"nombre": "piloto", "semillas": TUNE, "personas": (0, 3), "opcional": False,
-          "para": "medir el costo real y revisar que todo corra; días de ajuste"},
+          "para": "medir el costo real y revisar que todo corra"},
     "1": {"nombre": "exploración", "semillas": EVAL, "personas": (0, 100), "opcional": False,
           "para": "primer resultado de todas las pruebas en 100 personas por mundo"},
     "2": {"nombre": "pulido", "semillas": EVAL, "personas": (100, 300), "opcional": False,
@@ -173,7 +173,8 @@ def _run(task):
 def listar():
     for fase, f in FASES.items():
         print(f"Fase {fase} · {f['nombre']}{' (opcional)' if f['opcional'] else ''}: personas {f['personas'][0]}–"
-              f"{f['personas'][1] - 1} de cada mundo, días de {f['semillas']}. {f['para']}.")
+              f"{f['personas'][1] - 1} de cada mundo, días de {'ajuste' if f['semillas'] == TUNE else 'evaluación'}. "
+              f"{f['para']}.")
         for mundo in MUNDOS:
             hechas = hechas_por_persona(fase, mundo)
             a, b = f["personas"]

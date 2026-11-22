@@ -1,0 +1,91 @@
+mundo,k,grupo,edad,peso,terapia,glucosa_media,gmi,tir,tbr70,tar180,cv
+cohorte,0,menor de 20,16.1,73.9,reglas 500/1800,123.2,6.26,84.1,4.86,11.1,34.9
+uva,0,menor de 20,16.1,73.9,receta titulada,124.3,6.28,93.1,3.06,3.9,25.6
+mgipsim,0,adulto,23.1,77.5,receta titulada,128.0,6.37,87.6,3.39,9.0,29.9
+cohorte,1,adulto,20.0,99.8,reglas 500/1800,112.4,6.0,97.5,2.11,0.4,21.0
+uva,1,adulto,20.0,99.8,receta titulada,119.5,6.17,94.0,2.85,3.2,25.2
+mgipsim,1,adulto,20.0,99.8,receta titulada,129.5,6.41,88.2,2.42,9.4,29.2
+cohorte,2,adulto,34.0,88.4,reglas 500/1800,106.2,5.85,96.2,1.55,2.2,24.5
+uva,2,adulto,34.0,88.4,receta titulada,140.3,6.67,78.9,3.61,17.5,30.6
+mgipsim,2,adulto,34.0,88.4,receta titulada,130.5,6.43,87.7,1.9,10.4,30.8
+cohorte,3,menor de 20,13.6,40.6,reglas 500/1800,127.4,6.36,75.9,7.95,16.2,49.5
+uva,3,menor de 20,13.6,40.6,receta titulada,128.7,6.39,86.9,3.19,9.9,30.5
+mgipsim,3,adulto,38.3,56.5,receta titulada,135.2,6.54,83.6,1.84,14.5,30.4
+cohorte,4,adulto,29.3,48.6,reglas 500/1800,225.6,8.71,41.9,0.0,58.1,42.8
+uva,4,adulto,29.3,48.6,receta titulada,131.3,6.45,84.0,3.55,12.4,32.1
+mgipsim,4,adulto,29.3,48.6,receta titulada,135.7,6.56,87.1,1.21,11.7,28.0
+cohorte,5,adulto,45.7,77.2,reglas 500/1800,128.0,6.37,85.8,1.36,12.8,32.2
+uva,5,adulto,45.7,77.2,receta titulada,143.0,6.73,83.4,1.21,15.3,25.8
+mgipsim,5,adulto,45.7,77.2,receta titulada,130.1,6.42,89.5,1.98,8.5,26.6
+cohorte,6,menor de 20,15.5,56.2,reglas 500/1800,159.9,7.13,68.1,3.96,27.9,69.8
+uva,6,menor de 20,15.5,56.2,receta titulada,173.9,7.47,56.2,2.6,41.2,37.1
+mgipsim,6,adulto,23.2,58.2,receta titulada,112.2,5.99,91.3,5.02,3.7,28.2
+cohorte,7,adulto,49.5,57.8,reglas 500/1800,216.9,8.5,46.6,0.0,53.4,44.4
+uva,7,adulto,49.5,57.8,receta titulada,137.1,6.59,88.1,2.26,9.6,25.3
+mgipsim,7,adulto,49.5,57.8,receta titulada,129.8,6.41,87.3,1.59,11.1,29.8
+cohorte,8,adulto,42.2,75.0,reglas 500/1800,110.0,5.94,91.3,4.77,3.9,31.8
+uva,8,adulto,42.2,75.0,receta titulada,142.7,6.72,82.8,0.99,16.2,26.7
+mgipsim,8,adulto,42.2,75.0,receta titulada,141.5,6.69,76.0,2.77,21.2,32.6
+cohorte,9,menor de 20,8.4,19.2,reglas 500/1800,364.5,12.03,24.7,0.07,75.2,59.1
+uva,9,menor de 20,8.4,19.2,receta titulada,152.9,6.97,76.1,1.45,22.4,33.8
+mgipsim,9,adulto,27.8,44.3,receta titulada,145.0,6.78,76.3,1.92,21.8,29.9
+cohorte,10,adulto,21.8,54.1,reglas 500/1800,155.3,7.02,71.7,0.0,28.3,39.5
+uva,10,adulto,21.8,54.1,receta titulada,165.9,7.28,69.0,0.16,30.8,22.9
+mgipsim,10,adulto,21.8,54.1,receta titulada,143.3,6.74,83.3,0.83,15.9,26.3
+cohorte,11,adulto,21.8,93.9,reglas 500/1800,114.2,6.04,94.9,0.39,4.8,26.3
+uva,11,adulto,21.8,93.9,receta titulada,150.0,6.9,81.4,0.31,18.3,21.8
+mgipsim,11,adulto,21.8,93.9,receta titulada,122.7,6.24,93.8,1.99,4.2,25.1
+cohorte,12,menor de 20,10.0,30.0,reglas 500/1800,159.8,7.13,70.7,3.22,26.1,57.8
+uva,12,menor de 20,10.0,30.0,receta titulada,148.8,6.87,75.0,2.43,22.5,42.6
+mgipsim,12,adulto,45.5,63.8,receta titulada,179.4,7.6,51.8,4.19,44.0,46.5
+cohorte,13,adulto,37.0,47.6,reglas 500/1800,138.5,6.62,80.8,0.69,18.5,41.0
+uva,13,adulto,37.0,47.6,receta titulada,153.1,6.97,76.4,0.57,23.0,26.0
+mgipsim,13,adulto,37.0,47.6,receta titulada,165.5,7.27,57.8,3.76,38.5,41.8
+cohorte,14,adulto,62.6,61.8,reglas 500/1800,125.2,6.3,85.9,1.53,12.6,32.0
+uva,14,adulto,62.6,61.8,receta titulada,147.6,6.84,75.1,3.51,21.4,33.2
+mgipsim,14,adulto,62.6,61.8,receta titulada,118.9,6.16,91.7,4.26,4.0,27.4
+cohorte,15,menor de 20,9.2,22.1,reglas 500/1800,256.5,9.45,41.8,1.85,56.3,65.0
+uva,15,menor de 20,9.2,22.1,receta titulada,184.6,7.73,48.9,4.33,46.8,43.2
+mgipsim,15,adulto,51.3,45.8,receta titulada,136.1,6.57,83.0,2.77,14.2,30.0
+cohorte,16,adulto,57.3,84.5,reglas 500/1800,111.0,5.97,93.0,5.2,1.8,26.5
+uva,16,adulto,57.3,84.5,receta titulada,145.3,6.79,75.6,1.08,23.3,31.0
+mgipsim,16,adulto,57.3,84.5,receta titulada,151.5,6.93,78.1,0.4,21.5,27.3
+cohorte,17,adulto,60.5,66.0,reglas 500/1800,111.6,5.98,89.2,4.89,5.9,31.8
+uva,17,adulto,60.5,66.0,receta titulada,122.4,6.24,91.4,3.16,5.4,28.2
+mgipsim,17,adulto,60.5,66.0,receta titulada,134.6,6.53,81.7,3.57,14.7,32.5
+cohorte,18,menor de 20,17.3,67.1,reglas 500/1800,167.6,7.32,67.7,0.87,31.4,54.9
+uva,18,menor de 20,17.3,67.1,receta titulada,178.7,7.58,53.3,4.56,42.2,44.5
+mgipsim,18,adulto,23.2,88.0,receta titulada,145.8,6.8,77.8,1.06,21.1,30.3
+cohorte,19,adulto,40.6,83.2,reglas 500/1800,117.3,6.12,89.3,2.85,7.9,32.5
+uva,19,adulto,40.6,83.2,receta titulada,138.1,6.61,90.7,1.15,8.1,22.5
+mgipsim,19,adulto,40.6,83.2,receta titulada,140.8,6.68,83.2,1.14,15.6,28.1
+cohorte,20,adulto,52.3,47.6,reglas 500/1800,293.0,10.32,29.1,0.0,70.9,51.5
+uva,20,adulto,52.3,47.6,receta titulada,178.6,7.58,53.9,3.16,42.9,40.9
+mgipsim,20,adulto,52.3,47.6,receta titulada,170.9,7.4,55.3,5.77,38.9,50.0
+cohorte,21,menor de 20,9.4,22.9,reglas 500/1800,215.5,8.47,56.2,4.29,39.5,80.3
+uva,21,menor de 20,9.4,22.9,receta titulada,221.0,8.6,38.1,2.87,59.0,44.6
+mgipsim,21,adulto,52.2,58.2,receta titulada,138.5,6.62,86.5,1.12,12.3,25.4
+cohorte,22,adulto,43.8,52.3,reglas 500/1800,201.0,8.12,58.3,0.62,41.0,58.4
+uva,22,adulto,43.8,52.3,receta titulada,131.0,6.44,83.0,2.78,14.3,36.2
+mgipsim,22,adulto,43.8,52.3,receta titulada,122.2,6.23,86.9,4.45,8.6,30.5
+cohorte,23,adulto,39.3,52.3,reglas 500/1800,467.9,14.5,12.8,0.0,87.2,53.3
+uva,23,adulto,39.3,52.3,receta titulada,168.7,7.35,61.4,2.17,36.5,38.7
+mgipsim,23,adulto,39.3,52.3,receta titulada,153.7,6.99,67.9,2.48,29.6,35.1
+cohorte,24,menor de 20,7.4,27.5,reglas 500/1800,214.1,8.43,53.1,1.96,45.0,64.9
+uva,24,menor de 20,7.4,27.5,receta titulada,143.9,6.75,82.3,2.4,15.3,28.8
+mgipsim,24,adulto,20.0,81.5,receta titulada,159.2,7.12,64.1,2.69,33.2,37.4
+cohorte,25,adulto,35.4,69.2,reglas 500/1800,194.0,7.95,43.2,1.11,55.7,32.0
+uva,25,adulto,35.4,69.2,receta titulada,120.0,6.18,94.2,2.66,3.1,25.5
+mgipsim,25,adulto,35.4,69.2,receta titulada,118.5,6.15,95.6,1.57,2.9,23.5
+cohorte,26,adulto,20.9,61.3,reglas 500/1800,111.6,5.98,87.8,6.34,5.9,32.0
+uva,26,adulto,20.9,61.3,receta titulada,144.6,6.77,78.9,1.95,19.2,28.4
+mgipsim,26,adulto,20.9,61.3,receta titulada,135.7,6.56,76.3,5.1,18.6,38.4
+cohorte,27,menor de 20,12.7,49.5,reglas 500/1800,144.4,6.76,80.1,1.35,18.6,46.4
+uva,27,menor de 20,12.7,49.5,receta titulada,119.2,6.16,90.3,4.42,5.2,29.7
+mgipsim,27,adulto,20.0,84.5,receta titulada,146.1,6.8,67.1,6.38,26.6,42.6
+cohorte,28,adulto,49.9,88.4,reglas 500/1800,211.7,8.37,45.7,0.0,54.3,41.4
+uva,28,adulto,49.9,88.4,receta titulada,152.8,6.97,74.5,0.93,24.6,25.8
+mgipsim,28,adulto,49.9,88.4,receta titulada,137.1,6.59,81.3,2.92,15.8,33.0
+cohorte,29,adulto,53.8,81.0,reglas 500/1800,113.9,6.03,94.0,2.69,3.3,24.8
+uva,29,adulto,53.8,81.0,receta titulada,154.7,7.01,81.0,0.27,18.7,19.1
+mgipsim,29,adulto,53.8,81.0,receta titulada,128.9,6.39,92.4,1.8,5.8,24.0
