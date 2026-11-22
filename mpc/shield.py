@@ -119,8 +119,8 @@ def apply_shield(actions, event, record, safety, calc_settings):
         if why is None and a.carbs > 0 and event.kind != "alarm":
             if extra + a.carbs > safety.extra_carbs_budget_g:
                 why = f"presupuesto diario de carbohidratos extra ({safety.extra_carbs_budget_g:g} g)"
-            elif room < 1:
-                why = f"stock de {safety.max_snacks_per_day} ingestas extra del día"
+            elif room < 1 and not (event.kind == "bedtime" and safety.bedtime_snack_reserved):
+                why = f"stock de {safety.max_snacks_per_day} ingestas extra del día"   # la de dormir puede ir aparte
         if why is None:
             allowed.append(a)
         else:

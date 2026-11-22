@@ -212,7 +212,13 @@ git commit -m "Pruebas finales: fase 1 (exploración, 100 personas por mundo)"
 git push
 ```
 
-**Avisa a Kevin.** Él (o una IA) mira el resultado preliminar. Solo hay dos salidas: seguir con la fase 2, o
+Genera el análisis preliminar (tablas por prueba con las metas) y súbelo junto con los resultados:
+
+```bash
+python pruebas_finales/analizar.py --carpeta final/fase1
+```
+
+**Avisa a Kevin.** Él (o una IA) mira el resultado preliminar en `docs/experimentos/final/fase1/analisis.md`. Solo hay dos salidas: seguir con la fase 2, o
 detenerse por un error o por un problema de seguridad grave (`METAS.md`, sección 7).
 
 ---

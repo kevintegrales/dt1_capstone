@@ -15,7 +15,7 @@ Con ``oracle_info=True`` (experimento del gemelo oráculo) la estrategia recibe 
 pasa: los gramos reales y la absorción de cada comida, y la sesión de ejercicio real.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -27,6 +27,7 @@ from t1dsim.metrics import glycemic_metrics
 from t1dsim.simulator import Simulator
 from t1dsim.test_world import TEST_SENSOR
 
+from .actions import Action
 from .events import Event, PlannedSession
 
 SESSION_TYPES = ("none", "aerobic_low", "aerobic_high", "intervals", "strength")
@@ -149,6 +150,32 @@ def deviate_session(plan, kind, rng):
                    n_minutes=plan.n_minutes, tod0=plan.tod0, bedtime=plan.bedtime)
 
 
+WAKE_BELOW = 54.0      # mg/dL: hipoglucemia de nivel 2…
+WAKE_MINUTES = 20      # …durante 20 min despierta a la persona (pruebas finales; METAS.md, sección 3)
+
+
+def shift_bedtime(plan, bedtime_tod):
+    """El mismo día con otra hora de dormir (minutos desde medianoche, p. ej. 23:30 = 1410)."""
+    return replace(plan, bedtime=int(TICK * round((bedtime_tod - plan.tod0) / TICK)))
+
+
+def add_afternoon_meal(plan, rng, frac=0.12):
+    """El mismo día con una cuarta comida registrada a media tarde (16:30–17:30): se lleva ``frac`` de los
+    carbohidratos del día y las otras tres se achican en la misma proporción (personalización, T12)."""
+    total = sum(m.grams_true for m in plan.meals)
+    if not plan.meals or total <= 0:
+        return plan
+    meals = [replace(m, grams_true=round(m.grams_true * (1 - frac), 1),
+                     grams_announced=max(5.0, 5.0 * round(m.grams_announced * (1 - frac) / 5.0))) for m in plan.meals]
+    grams = frac * total
+    t = _t(rng.uniform(16.5, 17.5))
+    while any(m.t == t for m in meals):
+        t += TICK
+    meals.append(MealPlan(t=t, grams_true=round(grams, 1), grams_announced=max(5.0, 5.0 * round(grams / 5.0)),
+                          f=float(rng.uniform(0.8, 1.0)), tau=float(np.clip(40 * np.exp(rng.normal(0, 0.25)), 20, 90))))
+    return replace(plan, meals=sorted(meals, key=lambda m: m.t))
+
+
 def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
     """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
 
@@ -190,6 +217,7 @@ class DayOutcome:
     missing_alarms: list = field(default_factory=list)   # (minuto, ¿había algo sin registrar?) de la alarma de registro
     ac: np.ndarray | None = None   # counts/min por minuto (lo que mide el reloj)
     planned: list = field(default_factory=list)   # (inicio, fin) de las sesiones anunciadas
+    bedtime: int = int(BEDTIME_TOD - DAY_START_TOD)  # minuto de la hora de dormir del día
 
 
 class SimWorld:
@@ -233,6 +261,11 @@ class SimWorld:
     def add_carbs(self, t, grams, tau, kind):
         self.sim.add_meal(t, grams, f=1.0, tau_m=tau, kind=kind)
 
+    def blood(self, t):
+        """Glucosa en sangre (más el residuo anaeróbico) en el minuto ``t``, ya simulado [mg/dL]."""
+        t = int(t)
+        return float(self.sim.G_hist[0, t] + (self.sim.timeline[0, t - 1, U["ran"]] if t > 0 else 0.0))
+
     def finish(self, n):
         """(glucosa en sangre por minuto, registro de eventos, actividad por minuto) del día."""
         self.sim.advance_to(n)
@@ -245,7 +278,7 @@ class SimWorld:
 
 def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSOR, keep_decisions=False,
             announce_lead=0, world=None, oracle_info=False, quiet_night=False, session_lead=None, session_info=None,
-            night_alarms=True):
+            night_alarms=True, spontaneous_wake=False):
     """Simula un día con ``strategy`` sobre el paciente con parámetros ``real_params``.
 
     ``announce_lead`` [min]: cuánto antes de comer se anuncia cada comida (0 = al comer).
@@ -257,6 +290,8 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     un número: tantos minutos antes de empezar (el evento «antes del ejercicio» ocurre solo si la sesión ya se
     anunció 45 min antes); ``"nunca"``: no se anuncia y la estrategia solo ve la actividad que mide el reloj.
     ``night_alarms``: con ``False``, después de la hora de dormir no hay alarmas (nadie despierta a la persona).
+    ``spontaneous_wake``: de noche, si la glucosa en sangre lleva ``WAKE_MINUTES`` bajo ``WAKE_BELOW`` mg/dL, la
+    persona despierta sola y come el rescate de su regla, con o sin alarma (pruebas finales). Cuenta como alarma.
     """
     world = world or SimWorld(patient, real_params, plan, config, sensor)
     lead = int(TICK * round(announce_lead / TICK))
@@ -285,6 +320,7 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     missing, unlogged = [], list(getattr(plan, "unlogged", ()))
     insulin = carbs = 0.0
     injections = intakes = 0
+    low_minutes, last_wake = 0, -10 ** 6
     for t in range(0, plan.n_minutes + 1, TICK):
         y = world.read(t)
         cgm_t.append(t)
@@ -293,6 +329,20 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
         strategy.observe(t, y, ac)
         if t >= plan.n_minutes:
             break
+        if spontaneous_wake and t > plan.bedtime:
+            low_minutes = low_minutes + TICK if world.blood(t) < WAKE_BELOW else 0
+            if low_minutes >= WAKE_MINUTES and t - last_wake >= WAKE_MINUTES:
+                grams = float(strategy.calc.rescue_grams)
+                a = Action(0.0, grams, 0)
+                world.add_carbs(t, grams, strategy.calc.rescue_tau, "rescue")
+                strategy.applied(Event("alarm", t), a)
+                carbs += grams
+                intakes += 1
+                low_minutes, last_wake = 0, t
+                decisions.append({"t": t, "evento": "alarm", "dosis": 0.0, "carbohidratos": grams, "instante": 0,
+                                  "certificada": None, "respaldo": False, "cota_hipo": None, "segundos": 0.0,
+                                  "espontaneo": True})
+                continue
         if t in later:
             strategy.announce_session(t, later[t])
         event = None
@@ -346,4 +396,5 @@ def run_day(patient, real_params, strategy, plan, config=None, sensor=TEST_SENSO
     return DayOutcome(strategy=strategy.name, session_type=plan.session_type, metrics=glycemic_metrics(G), G=G,
                       cgm_t=np.array(cgm_t), cgm=np.array(cgm), decisions=decisions, insulin_bolus=insulin,
                       carbs_extra=carbs, injections=injections, intakes=intakes, events=events, ac=ac_day,
-                      missing_alarms=missing, planned=[(s.t_start, s.t_end) for s in plan.planned])
+                      missing_alarms=missing, planned=[(s.t_start, s.t_end) for s in plan.planned],
+                      bedtime=plan.bedtime)

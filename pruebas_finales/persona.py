@@ -13,8 +13,9 @@ import sys
 import time
 from pathlib import Path
 
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
+if __name__ in ("__main__", "__mp_main__"):   # un hilo por proceso (solo al correr, no al importar: pytest)
+    for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        os.environ.setdefault(_v, "1")
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -70,7 +71,10 @@ def simular_persona(mundo, k, semillas, dias=None, prioridades="ABC", poblacion=
                 value = world.calibrate(subject, v)
                 if isinstance(world, bench.DeichmannWorld):
                     world.calib[world.calc_key(subject, v)] = value
+        if isinstance(world, bench.CohortWorld) and world.poblacion == "amplia":
+            world.habitual(subject)              # receta titulada (anclaje), antes de copiar las calibraciones
     calib = dict(world.calib) if isinstance(world, bench.DeichmannWorld) else None
+    gemelo = calidad_gemelo(world, subject, name, mundo, k) if tareas else None
     filas = []
     for v, session, day, seed in tareas:
         try:
@@ -78,5 +82,35 @@ def simular_persona(mundo, k, semillas, dias=None, prioridades="ABC", poblacion=
         except Exception as exc:                # noqa: BLE001 — se informa y se sigue
             errores.append({"mundo": mundo, "k": k, "paciente": name, "variante": v.name, "sesion": session,
                             "seed": seed, "error": repr(exc)[:500]})
-    return {"mundo": mundo, "k": k, "paciente": name, "filas": filas, "errores": errores,
+    return {"mundo": mundo, "k": k, "paciente": name, "filas": filas, "errores": errores, "gemelo": gemelo,
             "segundos": time.time() - t0, "cpu_segundos": time.process_time() - c0}
+
+
+def calidad_gemelo(world, subject, name, mundo, k):
+    """R2 (PLAN.md): qué tan bien imita el gemelo a la persona, para cruzarlo con la ganancia del MPC.
+
+    ICR y CF de la calculadora calibrada en el gemelo, divididos por los de la receta titulada (que se probó en la
+    persona): cerca de 1, el gemelo «entiende» la insulina de la persona; muy bajo (como 0,2 en mGIPsim 1), el
+    gemelo cree que la insulina es débil y pediría dosis enormes (B1). En los otros mundos, además, el error del
+    ajuste a los 28 días de historial."""
+    from mpc.poblacion import describe
+    try:
+        if isinstance(world, bench.ExternalWorld):
+            prep = world.prep(subject)
+            twin, hab, rmsd = prep.twin.calc, prep.habitual, prep.fit.get("rmsd")
+            cov = describe(prep.person)
+        else:
+            from mpc.calibration import calibrate_calculator
+            from mpc.config import SafetyConfig
+            key = f"{subject}|calibrada"
+            if key not in world.calib:
+                c, _ = calibrate_calculator(world.patients[subject], safety=SafetyConfig())
+                world.calib[key] = {"icr": c.icr, "cf": c.cf}
+            twin, hab, rmsd = type("C", (), world.calib[key])(), world.habitual(subject), None
+            cov = describe(world.patients[subject])
+        return {"mundo": mundo, "k": k, "paciente": name, "grupo": cov["grupo"], "edad": cov["edad"],
+                "peso": cov["peso"], "tdd_kg": round(cov["tdd_kg_efectiva"], 3),
+                "icr_gemelo_rel": round(twin.icr / hab.icr, 3), "cf_gemelo_rel": round(twin.cf / hab.cf, 3),
+                "rmsd_ajuste": None if rmsd is None else round(float(rmsd), 2)}
+    except Exception as exc:              # noqa: BLE001 — una métrica de diagnóstico no detiene a la persona
+        return {"mundo": mundo, "k": k, "paciente": name, "error": repr(exc)[:200]}

@@ -26,6 +26,7 @@ ALARM3 = {"alarm_cgm_max": 75.0, "alarm_confirm": 3}                            
 TBR_BUDGET = {"tbr_daily_budget": True}                                                   # M29 (3 %, ganancia 3)
 TBR_BUDGET_2 = {"tbr_daily_budget": True, "tbr_daily_target": 0.02, "tbr_budget_gain": 2.0}
 BASE = {"constraint": "tbr", "tbr70_max": 0.04, "tbr54_max": 0.01}                        # M26
+NIGHT = {"rescue_limit_night": 0.1, "alarm_cgm_max_night": 70.0}                          # S0: «MPC noche»
 
 
 @dataclass(frozen=True)
@@ -69,8 +70,18 @@ PRESETS = {p.name: p for p in [
     _mpc("MPC final", "TBR ≤ 4 % en cada decisión, 3 lecturas, ≤ 1,5 rescates, rescate fijo de 15 g en la alarma, "
          "≤ 6 bolos y ≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True},
          safety=replace(REAL_STOCK, max_snacks_per_day=2)),
-    Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (solo en los "
-           "mundos de otros modelos, UVA/Padova y mGIPsim, donde hay historial)", calc_source="habitual"),
+    # Pruebas finales (S0): MPC final que planifica la noche. Parámetros elegidos con días de ajuste en la cohorte amplia
+    # (pruebas_finales/BITACORA.md, «S0 · MPC noche»): tope de rescates esperados al dormir, alarma nocturna más baja y
+    # una colación reservada para la hora de dormir que no gasta el tope de colaciones.
+    _mpc("MPC noche", "MPC final con tope de rescates esperados al dormir, alarma nocturna más baja y colación "
+         "reservada para dormir", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True, **NIGHT},
+         safety=replace(REAL_STOCK, max_snacks_per_day=2, bedtime_snack_reserved=True)),
+    # La política base del MPC final usada sola, como calculadora (METAS.md, E3: ¿cuánto agrega el MPC sobre ella?)
+    Preset("Política base del MPC", "calc", "La calculadora que usa el MPC final para planificar (calibrada en el gemelo, "
+           "regla de rescate con 3 lecturas, ≤ 6 bolos y ≤ 2 colaciones), sin el MPC",
+           safety=replace(REAL_STOCK, max_snacks_per_day=2), calc_over=SMART3, calc_source="calibrada"),
+    Preset("Habitual (titulada)", "calc", "Reglas 500/1800 ajustadas cada semana por el equipo clínico (en UVA/Padova, "
+           "mGIPsim y la cohorte amplia, donde hay titulación)", calc_source="habitual"),
 ]}
 CALCULATORS = tuple(p.name for p in PRESETS.values() if p.kind == "calc")
 

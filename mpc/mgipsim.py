@@ -291,6 +291,10 @@ class MGIPsimWorld:
     def add_carbs(self, t, grams, tau, kind):
         self._carbs(t, grams, RESCUE_DURATION if kind == "rescue" else SNACK_DURATION, kind, slow=False)
 
+    def blood(self, t):
+        """Glucosa en sangre en el minuto ``t`` (ya simulado) [mg/dL]."""
+        return float(self.G[int(t)])
+
     def finish(self, n):
         self._advance(n)
         return self.G[:n + 1].copy(), self.log, self.watch[:n].copy()

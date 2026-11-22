@@ -200,6 +200,10 @@ class UVAPadovaWorld:
     def add_carbs(self, t, grams, tau, kind):
         self._meal(t, grams, kind)
 
+    def blood(self, t):
+        """Glucosa en sangre en el minuto ``t`` (ya simulado) [mg/dL]."""
+        return float(self.G[int(t)])
+
     def finish(self, n):
         self._advance(n)
         return self.G[:n + 1].copy(), self.log, np.zeros(n)

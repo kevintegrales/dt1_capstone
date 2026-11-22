@@ -36,7 +36,7 @@ import numpy as np
 from scipy.stats import beta, t as student_t
 
 from .actions import enumerate_actions
-from .calculator import bolus_units, meal_reduction
+from .calculator import bolus_units, correction_units, meal_reduction
 from .events import is_night
 from .rollout import rollout
 from .scenarios import sample_scenarios
@@ -87,17 +87,27 @@ class MPCController:
         self.safety = safety
         self.calc = calc
         self.config = config or VANILLA
+        self.cap_calc = None   # receta contra la que se mide el tope de dosis (None: la política base)
 
     def _rng(self, t, stage):
         return np.random.default_rng([self.cfg.seed, int(t), stage])
 
     def candidate_actions(self, event, record):
         max_dose = self.cfg.max_dose
+        cap = self.cfg.dose_cap_factor
+        ref = self.cap_calc or self.calc
         if event.kind == "meal":
             reduction, _ = meal_reduction(record, event.t, self.calc)
             calc_dose = float(bolus_units(event.meal_grams, record.cgm_now(event.t), record.iob(event.t), self.calc,
                                           reduction))
             max_dose = max(max_dose, calc_dose + self.cfg.meal_dose_margin)
+            if cap is not None:   # B1: no pasar de lo que daría la receta de la persona
+                ref_red, _ = meal_reduction(record, event.t, ref)
+                ref_dose = float(bolus_units(event.meal_grams, record.cgm_now(event.t), record.iob(event.t), ref, ref_red))
+                max_dose = self.cfg.dose_step * np.ceil(cap * ref_dose / self.cfg.dose_step - 1e-9)
+        elif cap is not None and event.kind != "alarm":
+            corr = float(correction_units(record.cgm_now(event.t), record.iob(event.t), ref))
+            max_dose = self.cfg.dose_step * np.floor(max(cap * corr, 0.0) / self.cfg.dose_step + 1e-9)
         cfg = self.cfg
         if event.kind == "alarm" and cfg.alarm_fixed_rescue:
             cfg = replace(cfg, carb_options=(0.0, float(self.calc.rescue_grams)))

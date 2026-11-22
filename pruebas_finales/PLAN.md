@@ -403,8 +403,9 @@ Resultados: `docs/experimentos/final/fase<N>/<mundo>_<desde>-<hasta>/`, en la ra
 
 > **Para la IA**
 > 1. Fusiona en `pruebas-finales` la rama `pruebas-finales/resultados` (y las de cada mundo, si se corrió sin Modal).
-> 2. `python pruebas_finales/unir.py`. El análisis es **por prueba** y con las metas de `METAS.md`: no uses el
->    reporte global de `scripts/bench.py`, que junta todas las estrategias (`REVISION.md`, B2).
+> 2. `python pruebas_finales/unir.py` y `python pruebas_finales/analizar.py --carpeta final/todo`. El análisis es
+>    **por prueba** y con las metas de `METAS.md`: no uses el reporte global de `scripts/bench.py`, que junta todas
+>    las estrategias (`REVISION.md`, B2).
 > 3. Para cada prueba y mundo: TIR, bajo 70 promedio y del peor 10 % de los pacientes, bajo 54, rescates,
 >    colaciones, bolos, **noches con algún despertar** y despertares por 100 noches, Δ TIR con intervalo de 95 %. En
 >    T4 a T6, además, bajo 70 en la ventana del ejercicio: desde que empieza la sesión hasta 4 h después.

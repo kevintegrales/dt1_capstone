@@ -24,8 +24,9 @@ import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
+if __name__ in ("__main__", "__mp_main__"):   # un hilo por proceso (solo al correr, no al importar: pytest)
+    for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        os.environ.setdefault(_v, "1")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
@@ -142,6 +143,9 @@ def guardar(fase, res):
         bench._append(exp, row)
     base = bench.OUT / exp
     _append_csv(base / "errores.csv", res["errores"], ["mundo", "k", "paciente", "variante", "sesion", "seed", "error"])
+    if res.get("gemelo"):
+        _append_csv(base / "gemelo.csv", [res["gemelo"]], ["mundo", "k", "paciente", "grupo", "edad", "peso", "tdd_kg",
+                                                             "icr_gemelo_rel", "cf_gemelo_rel", "rmsd_ajuste", "error"])
     _append_csv(base / "personas.csv", [{"k": res["k"], "paciente": res["paciente"], "dias": len(res["filas"]),
                                          "errores": len(res["errores"]), "segundos": round(res["segundos"], 1),
                                          "cpu_segundos": round(res["cpu_segundos"], 1),

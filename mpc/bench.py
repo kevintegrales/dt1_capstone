@@ -66,7 +66,8 @@ FIELDS = ["mundo", "variante", "paciente", "grupo", "sesion", "dia", "semillas",
           "tar180", "tar250", "cv", "insulina", "carbs", "inyecciones", "ingestas", "rescates", "decisiones",
           "certificadas", "seg_mediana", "seg_max", "rescates_noche",
           "alarmas_noche", "dosis_dormir", "colacion_dormir", "tbr70_noche", "gmin_noche",
-          "tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej", "tar180_ej"]   # *_ej: ventana del ejercicio   # rescates_noche: CSV nuevos (fase 3, noche)
+          "tir_ej", "tbr70_ej", "tbr54_ej", "gmin_ej", "rescates_ej", "carbs_ej", "tar180_ej",
+          "tbr54_noche", "tar180_noche", "evento54_noche", "despertares_espontaneos"]   # *_ej: ventana del ejercicio   # rescates_noche: CSV nuevos (fase 3, noche)
 TEXT = ("mundo", "variante", "paciente", "grupo", "sesion", "semillas")
 
 
@@ -220,17 +221,28 @@ class DeichmannWorld:
         from .practice import rules_calculator
         kind, cfg, safety, calc_over, source = resolve(v)
         p = self.patients[k]
+        anchor = dict(v.world).get("anchor")
         if source.startswith("reglas"):
             base = rules_calculator(2.0 * p.basal_u_per_day, 500.0, float(source.split("_")[1]))
         elif source == "habitual":
-            raise ValueError("la calculadora habitual (titulada) solo existe en los mundos de otros modelos (uva, mgipsim)")
+            base = self.habitual(k)
         else:
             base = CalculatorSettings(**self.calib[self.calc_key(k, v)])
+        if anchor and source in ("calibrada", "calibrada_stock", "inteligente"):
+            base = anchored(base, self.habitual(k), anchor)   # anclada a la receta titulada, como en los otros mundos
         p = p.with_calc(patient_calc(base, calc_over, p.weight))
         if kind == "calc":
             return p, CalculatorStrategy(p, safety=safety)
         slots = self.meal_slots(k, dict(v.world).get("meals")) if cfg.anticipate_meals else ()
-        return p, MPCStrategy(p, cfg=cfg, safety=safety, anaerobic=_anaerobic_library(1000 + k), meal_slots=slots)
+        cap_calc = (patient_calc(self.habitual(k), calc_over, p.weight)
+                    if cfg.dose_cap_factor is not None and anchor else None)
+        return p, MPCStrategy(p, cfg=cfg, safety=safety, anaerobic=_anaerobic_library(1000 + k), meal_slots=slots,
+                              cap_calc=cap_calc)
+
+    def habitual(self, k):
+        """Receta titulada del paciente ``k`` (solo la cohorte amplia la tiene)."""
+        raise ValueError("la calculadora habitual (titulada) solo existe en la cohorte amplia y en los mundos de otros "
+                         "modelos (uva, mgipsim)")
 
     def meal_slots(self, k, meals=None, history_days=28):
         """Patrón de comidas del paciente, aprendido de un historial de 28 días generado como los días de prueba."""
@@ -259,9 +271,21 @@ class DeichmannWorld:
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
         plan = deviate_session(plan, dict(v.world).get("deviation"), np.random.default_rng([seed, 4]))
+        plan = personal_plan(plan, dict(v.world), seed)
         return run_day(p, real, strat, plan, sensor=sensor_of(v), quiet_night=bool(dict(v.world).get("quiet_night")),
                        session_lead=dict(v.world).get("session_lead"), session_info=dict(v.world).get("session_info"),
-                       night_alarms=dict(v.world).get("night_alarms", True))
+                       night_alarms=dict(v.world).get("night_alarms", True),
+                       spontaneous_wake=bool(dict(v.world).get("spontaneous_wake")))
+
+
+def personal_plan(plan, w, seed):
+    """Personalización del día (T12): otra hora de dormir (``bedtime_tod``) o una cuarta comida (``meals4``)."""
+    from .closed_loop import add_afternoon_meal, shift_bedtime
+    if w.get("meals4"):
+        plan = add_afternoon_meal(plan, np.random.default_rng([seed, 5]))
+    if w.get("bedtime_tod") is not None:
+        plan = shift_bedtime(plan, float(w["bedtime_tod"]))
+    return plan
 
 
 def anchored(calc, ref, bounds):
@@ -338,6 +362,24 @@ class CohortWorld(DeichmannWorld):
                 for key, value in json.loads(shared.read_text(encoding="utf-8")).items():
                     self._calib.setdefault(key, value)
         return self._calib
+
+    def habitual(self, k):
+        """Receta titulada del paciente ``k``: reglas 500/1800 ajustadas cada semana, como en los otros mundos
+        (``mpc/practice.py: titrate``). Se guarda con las calibraciones (clave ``"<k>|habitual"``)."""
+        from .config import CalculatorSettings
+        if self.poblacion != "amplia":
+            return super().habitual(k)
+        key = f"{k}|habitual"
+        if key not in self.calib:
+            from .practice import PERSON_SEED, Person, titrate
+            from .virtual_patients import real_patient
+            p = self.patients[k]
+            index = HABITUAL_INDEX_OFFSET + k
+            person = Person(name=p.name, base=p, params=real_patient(p, np.random.default_rng([PERSON_SEED, index])),
+                            index=index)
+            calc, _ = titrate(person)
+            self.calib[key] = {"icr": calc.icr, "cf": calc.cf}
+        return CalculatorSettings(**self.calib[key])
 
     def label(self, k):
         if self.poblacion == "amplia":
@@ -503,6 +545,8 @@ class ExternalWorld:
                 kw["anaerobic"] = _anaerobic_library(1000 + self._person(name).index)
             if cfg.anticipate_meals:
                 kw["meal_slots"] = self.meal_slots(name)
+            if cfg.dose_cap_factor is not None and anchor:   # el tope se mide contra la receta titulada
+                kw["cap_calc"] = replace(prep.habitual, **calc_over)
             return MPCStrategy(twin.with_calc(replace(twin.calc, **calc_over)), cfg=cfg, safety=safety, **kw)
         if source in ("calibrada_stock", "inteligente"):
             self.calibrate(name, v)
@@ -523,11 +567,13 @@ class ExternalWorld:
         if meals:   # comidas corridas u omitidas (sorteo aparte: el resto del día no cambia)
             plan = irregular_meals(plan, np.random.default_rng([seed, 3]), **dict(meals))
         plan = deviate_session(plan, dict(v.world).get("deviation"), np.random.default_rng([seed, 4]))
-        world = person.world(plan, settings, sensor=sensor_of(v))
         w = dict(v.world)
+        plan = personal_plan(plan, w, seed)
+        world = person.world(plan, settings, sensor=sensor_of(v))
         return run_day(person.base, None, self.strategy(name, v), plan, world=world,
                        quiet_night=bool(w.get("quiet_night")), session_lead=w.get("session_lead"),
-                       session_info=w.get("session_info"), night_alarms=w.get("night_alarms", True))
+                       session_info=w.get("session_info"), night_alarms=w.get("night_alarms", True),
+                       spontaneous_wake=bool(w.get("spontaneous_wake")))
 
 
 class UVAWorld(ExternalWorld):
@@ -624,6 +670,8 @@ class MGIPsimBenchWorld(ExternalWorld):
         return self._person(name).name, "mgipsim" if k < 20 else "mgipsim sorteado"
 
 
+HABITUAL_INDEX_OFFSET = 9000   # índice de semillas de la titulación de la cohorte amplia (9000 + k)
+
 # Semillas de la población amplia (pruebas finales): lejos de todas las anteriores, de la titulación (710 000 + …) y
 # del historial (720 000 + …), y con ajuste y evaluación separados por más que cualquier índice × 1000.
 AMPLIA_BASES = {EVAL: 20_000_000, TUNE: 40_000_000}
@@ -645,22 +693,45 @@ def _calibrate_task(task):
     return get_world(world_name, **world_kw).calibrate(subject, v)
 
 
+def _habitual_task(task):
+    world_name, world_kw, subject = task
+    h = get_world(world_name, **world_kw).habitual(subject)
+    return {"icr": h.icr, "cf": h.cf}
+
+
 def _prepare_task(task):
     world_name, world_kw, subject = task
     get_world(world_name, **world_kw).prep(subject)
     return subject
 
 
+EVENT54_MINUTES = 15   # evento de hipoglucemia de nivel 2: ≥ 15 min seguidos bajo 54 mg/dL (METAS.md)
+
+
+def _longest_run(mask):
+    best = run = 0
+    for v in mask:
+        run = run + 1 if v else 0
+        best = max(best, run)
+    return best
+
+
 def _night(out):
-    """La noche (22:30 a 6:00): alarmas que despiertan a la persona, la decisión de la hora de dormir y la glucosa."""
-    night = BEDTIME_TOD - DAY_START_TOD
+    """La noche (de la hora de dormir a las 6:00): alarmas que despiertan a la persona, la decisión de la hora de
+    dormir, la glucosa y los eventos bajo 54."""
+    night = getattr(out, "bedtime", BEDTIME_TOD - DAY_START_TOD)
     bed = [d for d in out.decisions if d["evento"] == "bedtime"]
     G = np.asarray(out.G)[int(night):]
+    nan = float("nan")
     return {"alarmas_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["t"] > night),
             "dosis_dormir": float(sum(d["dosis"] or 0.0 for d in bed)),
             "colacion_dormir": float(sum(d["carbohidratos"] or 0.0 for d in bed)),
-            "tbr70_noche": float(100 * np.mean(G < 70)) if G.size else float("nan"),
-            "gmin_noche": float(G.min()) if G.size else float("nan")}
+            "tbr70_noche": float(100 * np.mean(G < 70)) if G.size else nan,
+            "gmin_noche": float(G.min()) if G.size else nan,
+            "tbr54_noche": float(100 * np.mean(G < 54)) if G.size else nan,
+            "tar180_noche": float(100 * np.mean(G > 180)) if G.size else nan,
+            "evento54_noche": float(_longest_run(G < 54) >= EVENT54_MINUTES) if G.size else nan,
+            "despertares_espontaneos": sum(1 for d in out.decisions if d.get("espontaneo"))}
 
 
 EXERCISE_AFTER = 240   # min después del fin de la sesión que cuentan como «ventana del ejercicio»
@@ -693,8 +764,9 @@ def _day_task(task):
         world._calib = calib      # las calculadoras ya calibradas por el proceso principal
     out = world.run(subject, v, session, seed)
     m = out.metrics
-    secs = [d["segundos"] for d in out.decisions] or [0.0]
-    cert = [d["certificada"] for d in out.decisions] if v.kind == "mpc" else []
+    own = [d for d in out.decisions if not d.get("espontaneo")]   # los despertares espontáneos no son decisiones
+    secs = [d["segundos"] for d in own] or [0.0]
+    cert = [d["certificada"] for d in own if d["certificada"] is not None] if v.kind == "mpc" else []
     name, group = world.label(subject)
     return {"mundo": world_name, "variante": v.name, "paciente": name, "grupo": group, "sesion": session, "dia": day,
             "semillas": seeds, "seed": seed, "tir": m["tir_pct"], "tbr70": m["tbr70_pct"], "tbr54": m["tbr54_pct"],
@@ -702,7 +774,7 @@ def _day_task(task):
             "carbs": out.carbs_extra, "inyecciones": out.injections, "ingestas": out.intakes,
             "rescates": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0),
             "rescates_noche": sum(1 for d in out.decisions if d["evento"] == "alarm" and d["carbohidratos"] > 0
-                                  and d["t"] > BEDTIME_TOD - DAY_START_TOD),
+                                  and d["t"] > getattr(out, "bedtime", BEDTIME_TOD - DAY_START_TOD)),
             **_night(out), **_exercise(out),
             "decisiones": len(out.decisions), "certificadas": float(np.mean(cert)) if cert else float("nan"),
             "seg_mediana": float(np.median(secs)), "seg_max": float(np.max(secs))}
@@ -796,6 +868,12 @@ def run_experiment(experiment, world_name, variants, n_days, seeds=EVAL, subject
             futs = {pool.submit(_calibrate_task, (world_name, world_kw, s, v)): key for key, (s, v) in need.items()}
             for f in as_completed(futs):
                 world.store_calc(futs[f], f.result())
+        if isinstance(world, CohortWorld) and world.poblacion == "amplia":   # receta titulada (anclaje y habitual)
+            need = sorted({s for s, *_ in todo} - {int(k.split("|")[0]) for k in world.calib if k.endswith("|habitual")})
+            if need:
+                say(f"titulando {len(need)} pacientes")
+                for s, value in zip(need, pool.map(_habitual_task, [(world_name, world_kw, s) for s in need])):
+                    world.calib[f"{s}|habitual"] = value
         calib = dict(world.calib) if hasattr(world, "calib") else None
         # 3. días
         say(f"{experiment} · {world_name}: {len(todo)} días simulados por hacer ({len(variants)} estrategias)")
@@ -879,7 +957,7 @@ def paired(day_rows, ref_rows, metric="tir", n_boot=4000):
     return float(np.concatenate(G).mean()), float(lo), float(hi)
 
 
-def best_calculator(table, candidates=None):
+def best_calculator(table, candidates=None, require_load=False):
     """La calculadora contra la que se compara: la de más tiempo en rango entre las que cumplen las metas de
     hipoglicemia en promedio (bajo 70 ≤ 4 % y bajo 54 ≤ 1 %); si ninguna cumple, la de menos tiempo bajo 70.
 
@@ -890,7 +968,7 @@ def best_calculator(table, candidates=None):
     if not names:
         return None
     st = {n: stats(table[n]) for n in names}
-    ok = [n for n in names if st[n]["metas"]]
+    ok = [n for n in names if st[n]["metas"] and (st[n]["carga"] or not require_load)]
     if ok:
         return max(ok, key=lambda n: st[n]["tir"])
     return min(names, key=lambda n: st[n]["tbr70"])
@@ -926,8 +1004,9 @@ def markdown_table(table, calculators=None):
 
 def calculator_variants(world_name):
     """Todas las calculadoras del mundo (la habitual solo existe donde hay historial: los mundos de otros modelos)."""
-    has_history = isinstance(WORLDS.get(world_name), type) and issubclass(WORLDS[world_name], ExternalWorld)
-    return [variant(n) for n in CALCULATORS if has_history or n != "Habitual (titulada)"]
+    has_history = (isinstance(WORLDS.get(world_name), type) and issubclass(WORLDS[world_name], ExternalWorld)
+                   or world_name == "cohorte")   # la cohorte amplia también tiene receta titulada
+    return [variant(n) for n in CALCULATORS if (has_history or n != "Habitual (titulada)") and n != "Política base del MPC"]
 
 
 # ---------------------------------------------------------------------------- resultados anteriores

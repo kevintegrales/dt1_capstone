@@ -24,7 +24,7 @@ from .calculator import CalculatorPolicy
 from .config import EstimatorSettings, MPCConfig, SafetyConfig
 from .controller import Decision, MPCController
 from .estimation import StateEstimator
-from .events import horizon_for
+from .events import is_night, horizon_for
 from .record import PatientRecord
 from .scenarios import ExpectedMeal, PlanningProblem
 from .rollout import BasePlan
@@ -141,7 +141,7 @@ class MPCStrategy(BaseStrategy):
     name = "MPC"
 
     def __init__(self, patient, cfg=None, safety=None, estimator=None, fallback=None, anaerobic=None, fit=None,
-                 model_config=None, meal_slots=()):
+                 model_config=None, meal_slots=(), cap_calc=None):
         """``model_config``: módulos del modelo con que planifica el gemelo (por defecto, el del
         artículo, ``VANILLA``); el oráculo usa los del mundo de prueba."""
         super().__init__(patient, safety)
@@ -153,6 +153,7 @@ class MPCStrategy(BaseStrategy):
         self.model_config = model_config or VANILLA
         self.meal_slots = list(meal_slots)   # MealSlot del historial (comidas anticipadas)
         self.controller = MPCController(self.cfg, self.safety, self.calc, config=self.model_config)
+        self.controller.cap_calc = cap_calc   # tope de dosis contra la receta titulada (pruebas finales, B1)
         self.base_cfg = self.cfg
         self.estimator = None
         self.alarm_streak = 0
@@ -187,9 +188,12 @@ class MPCStrategy(BaseStrategy):
         if self.rescue_working(t):
             return False
         cfg = self.cfg
-        if cfg.alarm_cgm_max is not None:  # alarma predictiva menos sensible (M30): CGM bajo el tope y bajando
+        cgm_max = cfg.alarm_cgm_max
+        if cfg.alarm_cgm_max_night is not None and is_night(self.record.tod(t), cfg):
+            cgm_max = cfg.alarm_cgm_max_night   # de noche, un umbral más bajo (pruebas finales, «MPC noche»)
+        if cgm_max is not None:  # alarma predictiva menos sensible (M30): CGM bajo el tope y bajando
             g = self.record.cgm_now(t)
-            if not (np.isfinite(g) and g < cfg.alarm_cgm_max and self.record.cgm_slope(t, 15) < 0):
+            if not (np.isfinite(g) and g < cgm_max and self.record.cgm_slope(t, 15) < 0):
                 self.alarm_streak = 0
                 return False
         G, _ = self.estimator.forecast(cfg.alarm_lookahead, cfg.tau_d)
@@ -296,10 +300,12 @@ class MPCStrategy(BaseStrategy):
         snacks = self.safety.max_snacks_per_day
         if snacks is not None:  # la política base no cuenta con ingestas que el stock bloquearía (M29)
             left = snack_room(rec, self.safety, t)
-            planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None else []))
+            reserved = self.safety.bedtime_snack_reserved   # la colación de dormir no gasta el tope
+            planned = sorted([(p, "pre") for p in pre] + ([(bedtime, "bed")] if bedtime is not None and not reserved
+                                                           else []))
             kept = planned[:max(int(left), 0)]
             pre = [p for p, kind in kept if kind == "pre"]
-            if not any(kind == "bed" for _, kind in kept):
+            if not reserved and not any(kind == "bed" for _, kind in kept):
                 bedtime, grams = None, 0.0
         last = max((tb for tb, _ in rec.boluses), default=None)
         return BasePlan(reviews=reviews, pre_exercise=pre, bedtime=bedtime, bedtime_grams=grams,

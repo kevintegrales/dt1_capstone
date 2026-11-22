@@ -74,6 +74,8 @@ class SafetyConfig:
     typical_meal_tods: tuple = (450.0, 810.0, 1200.0)  # horas típicas de las comidas (historial): 7:30, 13:30, 20:00
     meal_reserve_window: int = 90       # min: una comida típica «pendiente» si su hora + esto aún no pasa
     stock_day_start_tod: float = 360.0  # el día del stock empieza a esta hora (6:00), no a medianoche
+    bedtime_snack_reserved: bool = False  # una colación al día reservada para la hora de dormir: no cuenta en el
+                                          # tope de colaciones (pruebas finales, «MPC noche»)
 
 
 @dataclass(frozen=True)
@@ -199,6 +201,11 @@ class MPCConfig:
     bedtime_safety: tuple = ()          # cambios al escudo solo en la decisión de la hora de dormir, la última
                                         # oportunidad de corregir: ((campo, valor), ...), p. ej. corregir desde 130
     alarm_cgm_max: float | None = None  # alarma predictiva solo si el CGM está bajo esto y bajando (None = siempre)
+    alarm_cgm_max_night: float | None = None  # el mismo umbral, pero después de la hora de dormir (None = el de día)
+    # Tope de dosis relativo a la política base (pruebas finales, B1): el bolo de una comida no pasa de este factor
+    # × la dosis de la calculadora, y una corrección no pasa de este factor × la corrección de la calculadora
+    # ((G − meta)/CF − insulina activa). None = como antes (tope fijo de max_dose y el margen de las comidas).
+    dose_cap_factor: float | None = None
     alarm_confirm: int = 1              # lecturas seguidas con pronóstico bajo 70 para disparar la alarma predictiva
     alarm_fixed_rescue: bool = False    # en la alarma, el MPC solo elige entre esperar y el rescate de la regla
                                         # (``CalculatorSettings.rescue_grams``), no la cantidad

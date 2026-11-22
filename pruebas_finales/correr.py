@@ -16,8 +16,9 @@ Uso:
 import argparse
 import os
 
-for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")   # un hilo por proceso: los procesos ya usan todos los núcleos
+if __name__ in ("__main__", "__mp_main__"):   # un hilo por proceso (solo al correr, no al importar: pytest)
+    for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS"):
+        os.environ.setdefault(_v, "1")
 import sys  # noqa: E402
 import time  # noqa: E402
 from pathlib import Path  # noqa: E402
@@ -28,7 +29,6 @@ sys.path.insert(0, str(ROOT))
 from mpc import bench  # noqa: E402
 from mpc.bench import EVAL, TUNE, variant  # noqa: E402
 
-EXTERNAL = ("uva", "mgipsim")
 SMALL_TESTS = ("T7", "T12")          # sensibilidad de parámetros ya elegidos: solo en pocas personas
 SMALL_EVERY = 5                      # sensibilidad (T7, T12): personas con k % 5 == 0 (20 %, en cualquier fase)
 EXERCISE_WORLDS = ("cohorte", "mgipsim")
@@ -40,40 +40,53 @@ IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como scripts/
 WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de scripts/fase3.py
 
 
+DOSE_CAP = 1.25                      # B1: dosis del MPC ≤ 1,25 × la de su política base (S0, BITACORA.md)
+REALISTIC = "sin alarmas de noche"   # calculadoras «realistas»: nadie despierta a la persona (sí el despertar espontáneo)
+BEDTIME_LATE = {"bedtime_tod": 1410.0}                    # T12: dormir 23:30 (en vez de 22:30)
+BEDTIME_LATE_CFG = {"bedtime_tod": 1410.0, "wake_tod": 450.0}   # …y despertar 7:30 en el MPC
+
+
 def world_opts(world, **extra):
-    """Noche tranquila siempre; en los mundos de otros modelos, además, el anclaje a la terapia titulada."""
-    w = {"quiet_night": True, **extra}
-    if world in EXTERNAL:
-        w["anchor"] = ANCHOR
-    return w
+    """Opciones de todas las estrategias: noche tranquila, despertar espontáneo con hipoglucemia severa y anclaje a la
+    receta titulada (en todos los mundos: el MPC no sabe qué modelo es la persona)."""
+    return {"quiet_night": True, "spontaneous_wake": True, "anchor": ANCHOR, **extra}
 
 
-def main_mpc(mundo, name="MPC final", preset="MPC final", world=None, **kw):
-    label = name.replace(preset, preset + " anclado", 1) if mundo in EXTERNAL else name
-    return variant(label, preset, world=world_opts(mundo, **(world or {})), **kw)
+def main_mpc(mundo, name="MPC final", preset="MPC final", world=None, cfg=None, **kw):
+    """Un MPC de la batería: anclado y con el tope de dosis relativo a su política base (B1)."""
+    return variant(name, preset, world=world_opts(mundo, **(world or {})),
+                   cfg={"dose_cap_factor": DOSE_CAP, **(cfg or {})}, **kw)
 
 
 def calc(mundo, preset=SMART, suffix="", **world_extra):
-    """La calculadora de referencia; en los mundos de otros modelos, anclada a la terapia titulada."""
-    w = {"quiet_night": True, **world_extra}
-    name = preset
-    if mundo in EXTERNAL:
-        w["anchor"] = ANCHOR
-        name += " anclada"
-    return variant(name + suffix, preset, world=w)
+    """La calculadora de referencia, anclada a la receta titulada."""
+    return variant(f"{preset} anclada{suffix}", preset, world=world_opts(mundo, **world_extra))
+
+
+def base_policy(mundo):
+    """La política base del MPC final (anclada), sola: E3 de METAS.md."""
+    return variant("Política base del MPC (anclada)", "Política base del MPC", world=world_opts(mundo))
+
+
+def realistic(mundo):
+    """Las calculadoras sin alarmas de noche: la habitual, la inteligente anclada y las reglas 500/1800."""
+    return [variant(f"Habitual (titulada) · {REALISTIC}", "Habitual (titulada)",
+                    world=world_opts(mundo, night_alarms=False)),
+            calc(mundo, suffix=f" · {REALISTIC}", night_alarms=False),
+            variant(f"Reglas 500/1800 · {REALISTIC}", "Reglas 500/1800", world=world_opts(mundo, night_alarms=False))]
 
 
 def battery(world):
     """[(prueba, prioridad, solo días con ejercicio, [variantes])]. Nombres únicos y estables entre mundos."""
     tests = []
-    # T1 · base: todas las calculadoras del mundo (sin anclar, como se usan hoy) + la inteligente anclada + el MPC
-    t1 = [variant(v.name, v.preset, world={"quiet_night": True}) for v in bench.calculator_variants(world)]
-    if world in EXTERNAL:
-        t1.append(calc(world))
-    t1.append(main_mpc(world))
+    # T1 · base: todas las calculadoras (sin anclar, como se usan hoy), la inteligente anclada, las realistas (sin
+    # alarmas de noche: la ★ realista de METAS.md) y el MPC final
+    t1 = [variant(v.name, v.preset, world={k: x for k, x in world_opts(world).items() if k != "anchor"})
+          for v in bench.calculator_variants(world)]
+    t1 += [calc(world), base_policy(world)] + realistic(world) + [main_mpc(world)]
     tests.append(("T1", "A", False, t1))
     tests.append(("T2", "A", False, [main_mpc(world, "MPC mejor", "MPC mejor")]))
-    tests.append(("T3", "A", False, [main_mpc(world, f"MPC final · ≤ 0,1 rescates nocturnos", "MPC final",
+    tests.append(("T3", "A", False, [main_mpc(world, "MPC final · ≤ 0,1 rescates nocturnos", "MPC final",
                                               cfg={"rescue_limit_night": 0.1})]))
     if world in EXERCISE_WORLDS:
         t4 = []
@@ -83,7 +96,7 @@ def battery(world):
             t4.append(main_mpc(world, f"MPC final · ejercicio {label}", "MPC final", world={"session_lead": lead}))
             t4.append(calc(world, suffix=f" · ejercicio {label}", session_lead=lead))
         tests.append(("T4", "A", True, t4))
-        tests.append(("T5", "B", True, [main_mpc(world, f"MPC final · ejercicio solo hora y tipo", "MPC final",
+        tests.append(("T5", "B", True, [main_mpc(world, "MPC final · ejercicio solo hora y tipo", "MPC final",
                                                  world={"session_info": "hora_tipo"})]))
         t6 = []
         for label, dev in (("no ocurre", "no_ocurre"), ("se atrasa", "se_atrasa")):
@@ -94,14 +107,24 @@ def battery(world):
     tests.append(("T7", "B", False, [main_mpc(world, f"MPC final · TBR ≤ {x} %", "MPC final", cfg={"tbr70_max": x / 100})
                                      for x in (6, 8)]))
     if world != "mgipsim":
-        tests.append(("T8", "B", False, [main_mpc(world, f"MPC final · comidas irregulares", "MPC final", world=IRREGULAR),
+        tests.append(("T8", "B", False, [main_mpc(world, "MPC final · comidas irregulares", "MPC final", world=IRREGULAR),
                                          calc(world, suffix=" · comidas irregulares", **IRREGULAR)]))
     if world == "cohorte":
-        tests.append(("T9", "C", False, [main_mpc(world, f"MPC final · sensor peor", "MPC final", world=WORSE_SENSOR),
+        tests.append(("T9", "C", False, [main_mpc(world, "MPC final · sensor peor", "MPC final", world=WORSE_SENSOR),
                                          calc(world, suffix=" · sensor peor", **WORSE_SENSOR)]))
-    tests.append(("T10", "C", False, [calc(world, suffix=" · sin alarmas de noche", night_alarms=False),
-                                      variant("Reglas 500/1800 · sin alarmas de noche", "Reglas 500/1800",
-                                              world={"quiet_night": True, "night_alarms": False})]))
+    # T11 · la noche: MPC noche contra las calculadoras realistas de T1 (que ya dan colación al dormir bajo 120)
+    tests.append(("T11", "A", False, [main_mpc(world, "MPC noche", "MPC noche")]))
+    # T12 · personalización (sensibilidad, k % 5 == 0): de a un parámetro, sobre MPC noche y la calculadora realista
+    night = lambda label, **kw: main_mpc(world, f"MPC noche · {label}", "MPC noche", **kw)   # noqa: E731
+    real = lambda label, **kw: calc(world, suffix=f" · {REALISTIC} · {label}", night_alarms=False, **kw)  # noqa: E731
+    t12 = [night("≤ 1 rescate", cfg={"rescue_budget": 1.0}), night("≤ 2 rescates", cfg={"rescue_budget": 2.0}),
+           night("1 colación", safety={"max_snacks_per_day": 1}), night("3 colaciones", safety={"max_snacks_per_day": 3}),
+           night("4 comidas", world={"meals4": True}),
+           night("dormir 23:30", world=BEDTIME_LATE, cfg=BEDTIME_LATE_CFG),
+           real("colación al dormir bajo 100", calc={"bedtime_threshold": 100.0}),
+           real("colación al dormir bajo 130", calc={"bedtime_threshold": 130.0}),
+           real("4 comidas", meals4=True), real("dormir 23:30", **BEDTIME_LATE)]
+    tests.append(("T12", "B", False, t12))
     return tests
 
 
