@@ -70,9 +70,9 @@ PRESETS = {p.name: p for p in [
     _mpc("MPC final", "TBR ≤ 4 % en cada decisión, 3 lecturas, ≤ 1,5 rescates, rescate fijo de 15 g en la alarma, "
          "≤ 6 bolos y ≤ 2 colaciones", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True},
          safety=replace(REAL_STOCK, max_snacks_per_day=2)),
-    # Pruebas finales (S0): MPC final que planifica la noche. Parámetros elegidos con días de ajuste en la cohorte amplia
-    # (pruebas_finales/BITACORA.md, «S0 · MPC noche»): tope de rescates esperados al dormir, alarma nocturna más baja y
-    # una colación reservada para la hora de dormir que no gasta el tope de colaciones.
+    # Pruebas finales (S0): MPC final que planifica la noche: tope de rescates esperados al dormir, alarma nocturna más
+    # baja y una colación reservada para la hora de dormir que no gasta el tope de colaciones. Los valores son los por
+    # defecto (0,1 rescates, alarma 70); T11 prueba 4 candidatos y la fase 1 elige (pruebas_finales/METAS.md).
     _mpc("MPC noche", "MPC final con tope de rescates esperados al dormir, alarma nocturna más baja y colación "
          "reservada para dormir", {**ALARM3, "rescue_budget": 1.5, "alarm_fixed_rescue": True, **NIGHT},
          safety=replace(REAL_STOCK, max_snacks_per_day=2, bedtime_snack_reserved=True)),

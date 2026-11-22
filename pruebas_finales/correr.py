@@ -40,8 +40,14 @@ IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como scripts/
 WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de scripts/fase3.py
 
 
-DOSE_CAP = 1.25                      # B1: dosis del MPC ≤ 1,25 × la de su política base (S0, BITACORA.md)
+DOSE_CAP = 1.0                       # B1: el MPC nunca pone más insulina que la receta titulada (S0, BITACORA.md)
 REALISTIC = "sin alarmas de noche"   # calculadoras «realistas»: nadie despierta a la persona (sí el despertar espontáneo)
+# Candidatos de la noche (T11): tope de rescates esperados al dormir y umbral de la alarma nocturna; todos con la
+# colación reservada para dormir (preset «MPC noche»). La fase 1 elige uno (METAS.md, sección 7).
+NIGHT_CANDIDATES = (("0,1 rescates · alarma 75", {"rescue_limit_night": 0.1, "alarm_cgm_max_night": 75.0}),
+                    ("0,1 rescates · alarma 70", {"rescue_limit_night": 0.1, "alarm_cgm_max_night": 70.0}),
+                    ("0,1 rescates · alarma 65", {"rescue_limit_night": 0.1, "alarm_cgm_max_night": 65.0}),
+                    ("0,05 rescates · alarma 70", {"rescue_limit_night": 0.05, "alarm_cgm_max_night": 70.0}))
 BEDTIME_LATE = {"bedtime_tod": 1410.0}                    # T12: dormir 23:30 (en vez de 22:30)
 BEDTIME_LATE_CFG = {"bedtime_tod": 1410.0, "wake_tod": 450.0}   # …y despertar 7:30 en el MPC
 
@@ -112,9 +118,12 @@ def battery(world):
     if world == "cohorte":
         tests.append(("T9", "C", False, [main_mpc(world, "MPC final · sensor peor", "MPC final", world=WORSE_SENSOR),
                                          calc(world, suffix=" · sensor peor", **WORSE_SENSOR)]))
-    # T11 · la noche: MPC noche contra las calculadoras realistas de T1 (que ya dan colación al dormir bajo 120)
-    tests.append(("T11", "A", False, [main_mpc(world, "MPC noche", "MPC noche")]))
-    # T12 · personalización (sensibilidad, k % 5 == 0): de a un parámetro, sobre MPC noche y la calculadora realista
+    # T11 · la noche: candidatos de MPC noche contra las calculadoras realistas de T1 (que ya dan colación al dormir
+    # bajo 120). La fase 1 elige uno con la regla de METAS.md (sección 7) y la fase 2 lo evalúa.
+    tests.append(("T11", "A", False, [main_mpc(world, f"MPC noche · {label}", "MPC noche", cfg=c)
+                                      for label, c in NIGHT_CANDIDATES]))
+    # T12 · personalización (sensibilidad, k % 5 == 0): de a un parámetro, sobre MPC noche (con sus valores por defecto,
+    # 0,1 rescates y alarma 70: el valor de fábrica de los sensores) y sobre la calculadora realista
     night = lambda label, **kw: main_mpc(world, f"MPC noche · {label}", "MPC noche", **kw)   # noqa: E731
     real = lambda label, **kw: calc(world, suffix=f" · {REALISTIC} · {label}", night_alarms=False, **kw)  # noqa: E731
     t12 = [night("≤ 1 rescate", cfg={"rescue_budget": 1.0}), night("≤ 2 rescates", cfg={"rescue_budget": 2.0}),

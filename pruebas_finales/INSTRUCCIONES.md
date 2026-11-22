@@ -41,12 +41,12 @@ equilibrada de **todos** los perfiles. La primera fase da un resultado prelimina
 | Fase | Personas por mundo | Para qué | Obligatoria | Costo en Modal | Tiempo en Modal |
 |---|---|---|---|---|---|
 | 0 · piloto | 3 (días de ajuste) | revisar que todo corra y medir el costo real | sí | < 1 USD | < 1 h |
-| 1 · exploración | 100 (personas 30–129) | primer resultado de todas las pruebas | sí | 6–12 USD | 1–3 h |
-| 2 · pulido | 200 más (130–329) | resultado principal: 300 por mundo | sí | 12–24 USD | 2,5–5 h |
-| 3 · pulido extra 1 | 200 más (330–529) | intervalos más angostos y subgrupos más grandes | no | 12–24 USD | 2,5–5 h |
-| 4 y 5 | 200 más cada una | ídem | no | 12–24 USD c/u | 2,5–5 h c/u |
+| 1 · exploración | 100 (personas 30–129) | primer resultado de todas las pruebas; elige la versión de la noche | sí | 10–20 USD | 2–4 h |
+| 2 · pulido | 200 más (130–329) | resultado principal: 300 por mundo | sí | 20–40 USD | 4–8 h |
+| 3 · pulido extra 1 | 200 más (330–529) | intervalos más angostos y subgrupos más grandes | no | 20–40 USD | 4–8 h |
+| 4 y 5 | 200 más cada una | ídem | no | 20–40 USD c/u | 4–8 h c/u |
 
-Los costos usan los tiempos medidos el 2026-11-22 (0,2–0,4 núcleo·h por persona). El rango alto es por si el MPC
+Los costos usan los tiempos medidos el 2026-11-22 con la batería final (0,35–0,63 núcleo·h por persona). El rango alto es por si el MPC
 final (con lo que falta de S0) resulta el doble de lento.
 
 **Por qué Modal.** Modal arrienda computadores por segundo. Cada persona corre en su propio contenedor de 1 núcleo,
@@ -63,10 +63,9 @@ invalida la prueba (`METAS.md`, sección 7).
 
 ## 2. Antes de empezar
 
-- [ ] **Kevin confirmó que S0 está terminada.** S0 es la sesión que termina el MPC final: la versión para la noche,
-      el arreglo de la dosis en mGIPsim, el anclaje en todos los mundos y las pruebas T11 y T12. Aparece en la
-      bitácora como «S0 TERMINADA». **La fase 0 (piloto) se puede correr antes**, para probar la tubería; las fases 1
-      en adelante, **no**.
+- [ ] **S0 está terminada** («S0 TERMINADA» en `pruebas_finales/BITACORA.md`, 2026-11-22): el MPC final, los
+      candidatos de la noche, el arreglo de la dosis en mGIPsim, el anclaje en todos los mundos y las pruebas T11 y
+      T12 ya están en la rama `pruebas-finales`.
 - [ ] Un computador con Python 3.11 o más nuevo, git y conexión estable. En Windows, usa **Git Bash** para que los
       comandos funcionen tal cual. El computador solo coordina: el cómputo
       ocurre en Modal. Si se apaga, se relanza y sigue donde quedó.
@@ -177,11 +176,11 @@ git fetch origin && git merge --no-edit origin/pruebas-finales
 Lanza la fase:
 
 ```bash
-modal run pruebas_finales/modal_app.py --fase 1 --limite-usd 15 2>&1 | tee pruebas_finales/logs/fase1.log
+modal run pruebas_finales/modal_app.py --fase 1 --limite-usd 22 2>&1 | tee pruebas_finales/logs/fase1.log
 ```
 
-- Son 300 personas: 100 por mundo, en tandas de hasta 100 contenedores a la vez. Toma ≈ 1–3 h.
-- `--limite-usd 15`: el programa deja de lanzar personas cuando el costo **estimado** llega a 15 USD. Lo que
+- Son 300 personas: 100 por mundo, en tandas de hasta 100 contenedores a la vez. Toma ≈ 2–4 h.
+- `--limite-usd 22`: el programa deja de lanzar personas cuando el costo **estimado** llega a 22 USD. Lo que
   falte se completa relanzando el mismo comando.
 - **Si se corta** (se apagó el computador, se cayó internet): lanza el mismo comando. Solo corre lo que falta.
 - Cada persona que termina se guarda en `docs/experimentos/final/fase1/<mundo>_30-130/runs.csv`.
@@ -226,11 +225,11 @@ detenerse por un error o por un problema de seguridad grave (`METAS.md`, secció
 ## 6. Fase 2 · pulido (obligatoria)
 
 ```bash
-modal run pruebas_finales/modal_app.py --fase 2 --limite-usd 25 2>&1 | tee pruebas_finales/logs/fase2.log
+modal run pruebas_finales/modal_app.py --fase 2 --limite-usd 45 2>&1 | tee pruebas_finales/logs/fase2.log
 ```
 
-Son 600 personas y ≈ 2,5–5 h. **Sobre el crédito:** las fases 0 a 2 juntas cuestan ≈ 19–37 USD y el plan gratuito
-da 30 USD al mes. Hay tres opciones, de más simple a menos:
+Son 600 personas y ≈ 4–8 h. **Sobre el crédito:** las fases 0 a 2 juntas cuestan ≈ 31–61 USD y el plan gratuito
+da 30 USD al mes, así que la fase 2 casi seguro necesita más crédito. Hay tres opciones, de más simple a menos:
 1. Correr la fase 2 **desde el 1 de diciembre**, con el crédito nuevo.
 2. Agregar un medio de pago en Modal y poner un **límite de gasto** en Settings → Usage/Billing.
 3. Correr la fase 2 sin Modal (sección 9).
@@ -261,10 +260,10 @@ completa. Igual sube lo que haya.
 |---|---|
 | 0 | Preparar el computador y la fase 0 (≈ 1 h) |
 | 1–2 | Revisar el piloto y subirlo. Esperar «S0 TERMINADA» si aún no está |
-| 2–5 | Fase 1 → subir → avisar |
-| 5–6 | Kevin revisa el preliminar |
-| 6–11 | Fase 2 → subir → avisar |
-| 11–48 | Fases 3, 4 y 5 mientras haya crédito y tiempo. Dejar al menos 4 h al final para el análisis |
+| 2–6 | Fase 1 → subir → avisar |
+| 6–7 | Kevin revisa el preliminar y la elección de la noche |
+| 7–15 | Fase 2 → subir → avisar |
+| 15–48 | Fases 3, 4 y 5 mientras haya crédito y tiempo. Dejar al menos 4 h al final para el análisis |
 
 ---
 
@@ -276,7 +275,7 @@ Las mismas fases corren en cualquier computador, con los mismos resultados (son 
 python pruebas_finales/fases.py --fase 1 --mundos mgipsim --local --procesos 4 2>&1 | tee pruebas_finales/logs/fase1_mgipsim.log
 ```
 
-Con 4 núcleos, la fase 1 toma ≈ 8–12 h por mundo, el doble en el peor caso. Conviene una sesión (o un computador)
+Con 4 núcleos, la fase 1 toma ≈ 10–19 h por mundo, el doble en el peor caso. Conviene una sesión (o un computador)
 **por mundo**: `--mundos cohorte`, `--mundos uva` y `--mundos mgipsim`. Cada mundo escribe en su propia carpeta, así
 que las ramas no chocan. No partas un mismo mundo entre dos computadores.
 

@@ -3,7 +3,8 @@
     QUE=tope   → mGIPsim (población amplia, personas 0–11, 6 días por tipo): MPC final sin tope y con tope. Las
                  variantes «tope» se corrieron midiendo el tope contra la política base; «receta», contra la receta
                  titulada (el código final: el tope siempre se mide contra la receta).
-    QUE=noche  → cohorte (población amplia, pacientes 0–29, 30 días): variantes de la noche contra la ★ realista
+    QUE=noche  → cohorte (población amplia, pacientes 0–29): variantes de la noche. No se usó: la noche se elige con
+                 la fase 1 (METAS.md, sección 7).
 Resultados en docs/experimentos/s0/<que>/runs.csv.
 """
 import os

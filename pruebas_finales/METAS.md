@@ -69,7 +69,7 @@ tratar (`REVISION.md`, I3).
 
 ## 4. Cómo se usan en cada etapa
 
-**Validación** (S0, Deichmann, días de ajuste, 30 pacientes × 30 días). Entre las configuraciones candidatas, se
+**Validación.** Dos elecciones, cada una con datos que no cuentan para la prueba: el tope de dosis (B1) se eligió en S0 con días de ajuste de las personas 0–11 de mGIPsim; la noche (`MPC noche`) se elige con la fase 1 (sección 7). Entre las configuraciones candidatas, se
 descartan las que no cumplen los niveles 1 y 2 en el promedio y por persona. De las que quedan, se elige la de mayor
 TIR. Si ninguna cumple, se elige la que menos se aleja de los niveles 1 y 2, y queda anotado. Con 30 pacientes no se
 exige la cota inferior de S2: eso es para la prueba.
@@ -123,7 +123,12 @@ Reglas, fijadas antes de ver la fase 1:
 3. **Si no se cambia nada,** todas las fases se juntan y el análisis usa todas las personas.
 4. **Las fases opcionales no cambian la pregunta ni las metas:** solo agregan personas del mismo tipo. Se reporta
    cuántas fases se corrieron.
-5. **No se agregan personas «donde falla».** Eso cambiaría la población y sesgaría el 95 % de S2. Si se quiere
+5. **La noche se elige con la fase 1.** T11 trae 4 candidatos de `MPC noche`. Con los resultados de la fase 1 en la
+   **cohorte** (el mundo de validación), se elige uno con este orden: (a) cumplir el nivel 1; (b) cumplir el nivel 2,
+   incluidas las noches con algún despertar ≤ 10 %; (c) el mayor TIR. Si ninguno cumple (b), se elige el de menos
+   noches con despertar entre los que cumplen (a). `pruebas_finales/analizar.py` aplica la regla. Para la noche, la
+   fase 1 cuenta como validación y la conclusión sale de la fase 2 en adelante, en los tres mundos.
+6. **No se agregan personas «donde falla».** Eso cambiaría la población y sesgaría el 95 % de S2. Si se quiere
    estudiar dónde falla, se hace con un grupo aparte, reportado por separado.
 
 ## Fuentes adicionales

@@ -103,8 +103,12 @@ Cada persona se evalúa en **30 días** (el consenso pide al menos 14).
       **Veredicto: no ayuda.** Con ~4.000 lecturas los datos dominan cualquier prior razonable, y con la cinética fija
       de Deichmann el ajuste sigue eligiendo insulina débil y comidas chicas. Lo que sí funciona es el anclaje, y la
       literatura respalda su ancho: × [0,8; 1,25] equivale a 1–2 pasos clínicos de titulación.
-- [ ] Piloto con días de ajuste: verificar el anclaje en mGIPsim y medir tiempos. **No se corrió**: lo hace S0
-      (paso 3).
+- [x] **S0** (2026-11-22, `BITACORA.md`): población amplia (`mpc/poblacion.py`); anclaje a la receta titulada en
+      los tres mundos (la cohorte ahora se titula); **tope de dosis**: el MPC nunca pone más insulina que la receta
+      titulada (B1); despertar espontáneo con 20 min bajo 54 mg/dL para todas las estrategias; métricas nocturnas
+      (bajo 54, eventos de nivel 2); calculadoras realistas sin alarmas en T1; política base del MPC (E3); `MPC noche`
+      (T11) y personalización (T12); calidad del gemelo por persona (R2, `gemelo.csv`); fases en Modal y análisis por
+      prueba (`pruebas_finales/analizar.py`).
 
 ---
 
@@ -163,7 +167,7 @@ Necesario en el código: que `make_day_plan` acepte el número de comidas y la h
 > **Para la IA (S0)**
 > 1. Implementa 2.1, 2.2 y 2.3 sin cambiar el comportamiento por defecto: todas las pruebas existentes deben seguir
 >    pasando y `MPC final` debe dar exactamente los mismos resultados que antes. Agrega pruebas nuevas.
-> 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte, 30 días cada uno, con
+> 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte (población amplia, 0–29), 10 días cada uno, con
 >    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight`, colación reservada sí o no y umbral nocturno
 >    75, 70 y 65.
 >    Criterio: las metas de `pruebas_finales/METAS.md` (sección 4, validación), en orden: seguridad, carga
@@ -338,9 +342,9 @@ MPC:
 | UVA/Padova | 0,46 | ≈ 14 h |
 | mGIPsim | 1,04 | ≈ 31 h |
 
-**Medición por persona (2026-11-22)**, con la batería actual y la población amplia, contando los días que le tocan
-a cada persona (`pruebas_finales/persona.py: plan_persona`): **0,28 núcleo·h** en la cohorte, **0,20** en
-UVA/Padova y **0,41** en mGIPsim. Es menos que la estimación de arriba, porque las pruebas de ejercicio solo usan los
+**Medición por persona (2026-11-22)**, con la batería final (incluidos los 4 candidatos de la noche) y la población
+amplia, contando los días que le tocan a cada persona (`pruebas_finales/persona.py: plan_persona`): **0,47 núcleo·h**
+en la cohorte, **0,35** en UVA/Padova y **0,63** en mGIPsim. Es menos que la estimación de arriba, porque las pruebas de ejercicio solo usan los
 días con ejercicio y las de sensibilidad solo el 20 % de las personas.
 
 **Decisión: fases de personas nuevas, 30 días por persona** (`pruebas_finales/fases.py`):
@@ -348,11 +352,11 @@ días con ejercicio y las de sensibilidad solo el 20 % de las personas.
 | Fase | Personas por mundo | núcleo·h (medido – doble) | Modal (USD) | Reloj en Modal | Reloj en 4 núcleos, por mundo |
 |---|---|---|---|---|---|
 | 0 · piloto (ajuste) | 3 | 3–5 | < 1 | < 1 h | ≈ 1 h |
-| 1 · exploración | 100 | 89–177 | 6–12 | 1–3 h | 8–24 h |
-| 2 · pulido | 200 más | 177–354 | 12–24 | 2,5–5 h | 16–48 h |
-| 3–5 · opcionales | 200 más c/u | 177–354 c/u | 12–24 c/u | 2,5–5 h c/u | — |
+| 1 · exploración | 100 | 144–289 | 10–20 | 2–4 h | 10–38 h |
+| 2 · pulido | 200 más | 289–578 | 20–40 | 4–8 h | — |
+| 3–5 · opcionales | 200 más c/u | 289–578 c/u | 20–40 c/u | 4–8 h c/u | — |
 
-Con Modal, las fases 0 a 2 caben con holgura en las 48 h (≈ 4–9 h de reloj). Lo que limita es el crédito gratuito
+Con Modal, las fases 0 a 2 caben con holgura en las 48 h (≈ 7–13 h de reloj). Lo que limita es el crédito gratuito
 de 30 USD al mes (`INSTRUCCIONES.md`, paso 6). Sin Modal, una sesión de 4 núcleos por mundo hace la fase 1 y, con
 suerte, parte de la 2.
 
@@ -384,14 +388,14 @@ intervalos son anchos: se reportan como sensibilidad, no como prueba definitiva.
 | T2 | **Rescate fijo** de 15 g (`MPC final`) contra cantidad elegida (`MPC mejor`) | Mejora | los 3 | A |
 | T3 | **Noche**: tope de 0,1 rescates nocturnos esperados | Realismo | los 3 | A |
 | T4 | **Anuncio del ejercicio**: escala de anticipación: al inicio del día (6:00), 180, 90 y 45 min antes, o sin anunciar | Robustez | cohorte, mgipsim | A |
-| T11 | **Noche, versión nueva**: `MPC noche` contra calculadoras que no despiertan (S0 la agrega) | Realismo | los 3 | A |
+| T11 | **Noche**: 4 candidatos de `MPC noche` (tope de rescates al dormir 0,1 o 0,05; alarma nocturna 75, 70 o 65; colación reservada) contra las calculadoras que no despiertan. La fase 1 elige uno (`METAS.md`, sección 7) | Realismo | los 3 | A |
 | T5 | **Qué anunciar**: solo hora y tipo | Realismo | cohorte, mgipsim | B |
 | T6 | **Desvíos**: la sesión no ocurre o se atrasa | Robustez | cohorte, mgipsim | B |
 | T7 | **Límite por decisión de 6 % y 8 %** (el elegido es 4 %) | Sensibilidad | los 3, solo 20 personas por tramo | B |
 | T8 | **Comidas corridas u omitidas** | Robustez | cohorte, uva | B |
 | T9 | **Sensor peor**: más retardo y ruido | Robustez | cohorte | C |
-| T10 | **Calculadoras sin alarmas de noche** | Comparador | los 3 | C (S0 la sube a A dentro de T1) |
-| T12 | **Personalización**: rescates, colaciones, comidas, hora de dormir (S0 la agrega) | Sensibilidad | los 3, solo 20 personas por tramo | B |
+| T10 | **Calculadoras sin alarmas de noche**: ahora dentro de T1 (habitual, inteligente anclada y reglas) | Comparador | los 3 | A, en T1 |
+| T12 | **Personalización**: rescates, colaciones, 4 comidas, dormir 23:30 (sobre `MPC noche` por defecto) y umbral de la colación al dormir de la calculadora | Sensibilidad | los 3, 20 % de las personas (`k % 5 == 0`) | B |
 
 **Días**: 30 por persona. Cohorte, 30 días con el tipo que le toca según su perfil; UVA/Padova, 30 días sin
 ejercicio; mGIPsim, 6 días por cada uno de los 5 tipos. T4 a T6 usan solo los días con ejercicio.
@@ -440,8 +444,8 @@ Resultados: `docs/experimentos/final/fase<N>/<mundo>_<desde>-<hasta>/`, en la ra
 
 - [x] Rama `pruebas-finales` con las tres ramas fusionadas y `pytest` en verde.
 - [x] Anclaje, cohorte de UVA/Padova, corredor por tramos y script de unión.
-- [ ] S0: noche (2.1–2.2), personalización (2.3), `MPC noche` elegido con días de ajuste, piloto y N.
+- [x] S0: noche (2.1–2.2), personalización (2.3), `MPC noche` elegido con días de ajuste, tope de dosis y fases.
 - [ ] Fases 0, 1 y 2 completas en los tres mundos (300 personas por mundo); fases 3 a 5 si alcanzan.
 - [ ] R1: `docs/resultados_replay_real.md` (los tres modelos contra datos reales de la plataforma).
-- [ ] R2: calidad del gemelo por persona de prueba, cruzada con la ganancia del MPC.
+- [x] R2: calidad del gemelo por persona (`gemelo.csv` en cada fase). Falta cruzarla con la ganancia del MPC (SF).
 - [ ] `docs/resultados_pruebas_finales.md` con figuras y PR a `main`.

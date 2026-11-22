@@ -170,6 +170,21 @@ def verdict(table, star, name):
     return lines + [""]
 
 
+def choose_night(table, cands):
+    """Regla 5 de METAS.md, sección 7: nivel 1, después nivel 2 (con noches con despertar ≤ 10 %) y el mayor TIR."""
+    st = {n: summary(table[n]) for n in cands}
+    safe = [n for n in cands if st[n]["s1"] and st[n]["s2_ok"] and st[n]["s3"]]
+    if not safe:
+        n = min(cands, key=lambda n: st[n]["tbr70"])
+        return n, "ninguno cumple el nivel 1; se informa el de menos tiempo bajo 70 y se declara"
+    load = [n for n in safe if st[n]["carga"] and st[n]["noche"]]
+    if load:
+        n = max(load, key=lambda n: st[n]["tir"])
+        return n, f"cumple los niveles 1 y 2 con el mayor TIR ({st[n]['tir']:.1f} %)"
+    n = min(safe, key=lambda n: st[n]["despertar"])
+    return n, f"ninguno cumple el nivel 2; es el de menos noches con despertar ({st[n]['despertar']:.0f} %)"
+
+
 def comparators(world_tests):
     t1 = next(vs for tid, _, _, vs in world_tests if tid == "T1")
     return [v.name for v in t1 if REALISTIC in v.name or v.name in (MAIN, BASE, SMART_A)]
@@ -191,8 +206,13 @@ def analyze(rows, world, seeds):
         out += table_md(table, star, f"{tid} (prioridad {prio}{', días con ejercicio' if exercise_only else ''})") + [""]
         if tid == "T1" and MAIN in table:
             out += verdict(table, star, MAIN)
-        if tid == "T11" and "MPC noche" in table:
-            out += verdict(table, star, "MPC noche")
+        if tid == "T11":
+            cands = [v.name for v in vs if v.name in table]
+            for name in cands:
+                out += verdict(table, star, name)
+            if world == "cohorte" and cands:
+                chosen, why = choose_night(table, cands)
+                out += [f"**Elección de la noche (METAS.md, sección 7, regla 5): {chosen}** — {why}", ""]
     return out
 
 

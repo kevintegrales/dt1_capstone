@@ -31,7 +31,8 @@ image = (
     .env({**THREADS, "NUMBA_CACHE_DIR": "/tmp/numba_cache", "PYTHONPATH": REMOTE})
     .add_local_dir(ROOT, remote_path=REMOTE,
                    ignore=[".git", "**/.git", "datos_locales", "**/__pycache__", "**/*.pdf", "docs/figuras",
-                           "docs/experimentos/final", "docs/experimentos/final_ajuste", "secrets", ".env", "**/.env"])
+                           "docs/experimentos/final", "docs/experimentos/final_ajuste", "secrets", ".env", "**/.env",
+                           "modelos_rl", "docs/experimentos_rl", "docs/resumen_estado", ".venv"])
 )
 app = modal.App("dt1-pruebas-finales", image=image)
 
