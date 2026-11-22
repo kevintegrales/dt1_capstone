@@ -51,3 +51,9 @@ errores y relanzamientos, avance cada 2 horas. Ver `PLAN.md`.
 Rama `pruebas-finales` lista para las fases (`pruebas_finales/INSTRUCCIONES.md`). Población amplia, 30 días por
 persona, MPC con tope de dosis contra la receta (×1,0), anclaje en todos los mundos, despertar espontáneo, T11 con 4
 candidatos de la noche (los elige la fase 1) y T12. Metas y reglas: `pruebas_finales/METAS.md`.
+
+## 2026-11-22 · decisión sobre el tope de dosis
+
+Se mantiene el tope «nunca más insulina que la receta» (×1,0) en los tres mundos. Costo conocido: donde el gemelo es
+bueno, el MPC se parece a la habitual (cohorte, c0005: TIR 86,5 → 83,0 %; `docs/experimentos/revision/`). Se declara
+en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
