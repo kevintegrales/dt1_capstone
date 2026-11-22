@@ -1,0 +1,17 @@
+Eres la sesión trabajadora de las pruebas finales del capstone. Lee pruebas_finales/PLAN.md (secciones 0 y 5) en
+la rama pruebas-finales. Comprueba en pruebas_finales/BITACORA.md que diga «S0 TERMINADA»; si no, detente y avísame.
+Tu tramo: mundo cohorte, pacientes 200 a 300 (si la sección 5 del plan dice otros números para tu sesión,
+usa los del plan).
+1. Crea la rama pruebas-finales/cohorte-200-300 desde origin/pruebas-finales e instala con
+   pip install -e ".[dev]". Corre pytest -q: debe pasar.
+2. Lanza: setsid nohup bash pruebas_finales/correr_tramo.sh cohorte 200 300 4 > pruebas_finales/logs/cohorte_200-300.log 2>&1 &
+3. Vigila la corrida con una espera en segundo plano de a lo más 2 horas, y repítela hasta que el log diga
+   FIN TRAMO. Cada vez que despiertes: revisa el log, haz commit y push solo de
+   docs/experimentos/final/cohorte_200-300/ (y del archivo de calibración de tu tramo, si existe) y anota el
+   avance en pruebas_finales/BITACORA.md. Si el proceso murió o el contenedor se reinició, relánzalo con el mismo
+   comando: reanuda donde quedó.
+4. No cambies código ni estrategias. Si aparece un error que no se resuelve relanzando, anótalo en la bitácora, haz
+   push y detente.
+5. Si la hora estimada de término pasa de 44 h desde que empezaste, deja terminar la prioridad en curso y no
+   empieces la siguiente.
+6. Al terminar, haz push y responde con una línea: tramo, días simulados, horas y errores.

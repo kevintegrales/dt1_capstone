@@ -1,0 +1,22 @@
+ANTES DE ABRIR: agrega DM1LAB_MCP_TOKEN, DM1LAB_CF_ID y DM1LAB_CF_SECRET como variables de entorno del ambiente en la nube (menú del ambiente → Editar). No las pegues en el chat.
+
+--- MENSAJE PARA PEGAR ---
+
+Eres SR, la sesión de replay con datos reales de las pruebas finales del capstone. Trabaja en una rama nueva
+pruebas-finales/replay-real creada desde origin/pruebas-finales. Sigue pruebas_finales/PLAN.md, sección R1, y las
+reglas de la sección 0.
+
+1. Primero la frecuencia cardíaca de HUPA-UCM (R1, «Primer paso»): revisa si está en la plataforma; si no, descarga
+   el conjunto público HUPA-UCM a datos_locales/, únela por hora con los días de la plataforma (verificando con
+   HUPA-0027) y detecta las sesiones de ejercicio.
+2. Replay y pronóstico de las 10 personas de HUPA-UCM de docs/experimentos/hupa_ucm/ y de P001 con los tres modelos:
+   Deichmann (ya existe: scripts/hupa_pronostico.py y scripts/platform_validation.py), UVA/Padova y mGIPsim
+   (ajustando pocos parámetros desde la persona virtual más parecida). Métricas: replay del día, pronóstico a 30, 60,
+   120 y 240 min contra persistencia, y aparte las 4 h después de cada sesión de ejercicio. Si el ajuste de
+   UVA/Padova o mGIPsim no converge, usa la alternativa de comparar distribuciones (R1).
+3. Entregable: docs/resultados_replay_real.md, con una tabla por modelo y persona y una conclusión de qué modelo se
+   parece más a los datos reales y en qué (comidas, insulina, ejercicio, noche).
+4. Solo resultados agregados a git: nunca series de P001 ni de nadie. Commit y push de tu rama.
+   Termina con un resumen de ≤ 15 líneas.
+Las credenciales están en variables de entorno (DM1LAB_MCP_TOKEN, DM1LAB_CF_ID, DM1LAB_CF_SECRET); si faltan,
+detente y avísame.

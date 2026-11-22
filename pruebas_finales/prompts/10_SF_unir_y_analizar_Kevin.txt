@@ -1,0 +1,14 @@
+Eres SF, la sesión de análisis de las pruebas finales del capstone. Sigue pruebas_finales/PLAN.md, sección 6, y la
+Metodología (validación en Deichmann; prueba en UVA/Padova y mGIPsim con personas nuevas).
+1. Crea la rama pruebas-finales/analisis desde origin/pruebas-finales y fusiona todas las ramas
+   pruebas-finales/<mundo>-<desde>-<hasta>, y también pruebas-finales/replay-real si existe.
+2. python pruebas_finales/unir.py y python scripts/bench.py --experimento final/todo --reporte.
+3. Escribe docs/resultados_pruebas_finales.md: una sección por prueba (T1 a T12) con qué se preguntaba, la tabla
+   (TIR; bajo 70 promedio y del peor 10 %; bajo 54; sobre 180 y sobre 250; rescates, colaciones y bolos; noches con
+   algún despertar; Δ TIR con intervalo de 95 %), la respuesta en una frase y si confirma lo visto con pocos
+   pacientes. Separa por subgrupo. Cruza la calidad del gemelo (R2) con la ganancia del MPC, e integra el replay con
+   datos reales (R1) para decir cuánto pesa cada mundo.
+4. Distingue las diferencias estadísticamente claras de las clínicamente relevantes. Declara las salvedades de la
+   Metodología. Haz figuras como las de scripts/informe_final_figuras.py.
+5. Actualiza docs/tareas_pendientes.md y docs/experimentos_y_objetivos.md, haz push y abre un PR a main.
+   Termina con un resumen de ≤ 20 líneas.

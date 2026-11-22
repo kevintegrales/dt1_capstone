@@ -1,0 +1,21 @@
+Eres S0, la sesión de implementación de las pruebas finales del capstone (asistente de dosificación de insulina en
+DT1: gemelo de Deichmann + MPC, evaluado en simulación). Trabaja en la rama pruebas-finales y sigue
+pruebas_finales/PLAN.md: lee completas la Metodología y las secciones 0, 1, 2, R2 y 3, y ejecuta los recuadros
+«Para la IA (S0)».
+
+En resumen:
+1. Implementa la noche (2.1 calculadoras realistas sin alarmas y «calculadora + colación al dormir»; 2.2 MPC que
+   minimiza despertares esperados, ventana hasta la hora de despertar, colación reservada, umbral nocturno 75/70/65) y
+   la personalización (2.3), sin cambiar el comportamiento por defecto. Usa los valores de 2.3b
+   (docs/rangos_parametros.md). Agrega pruebas.
+2. Implementa R2: guarda por persona de prueba la calidad del gemelo (RMSD del ajuste, pronóstico a 2 h contra
+   persistencia en 3 días del historial no usados, respuesta a 1 U).
+3. Valida SOLO en Deichmann con días de ajuste y congela el preset «MPC noche». Verifica el anclaje en mGIPsim
+   (personas 0, 2, 6 y 11, días de ajuste) y que la cohorte de UVA/Padova sea plausible.
+4. Agrega T11 y T12 a battery() en pruebas_finales/correr.py y deja las calculadoras sin alarmas de noche como
+   comparador principal en T1.
+5. Corre el piloto (4 personas por mundo, días de ajuste), fija N y actualiza los tramos de la sección 5 del plan.
+6. pytest en verde, commit y push a pruebas-finales. Escribe «S0 TERMINADA: N = …» en pruebas_finales/BITACORA.md y
+   dime un resumen de ≤ 15 líneas: qué elegiste para MPC noche y por qué, el resultado del anclaje, N y los tramos.
+Si algo no se cumple (por ejemplo, el anclaje no deja bajo 70 ≤ 4 % en mGIPsim), detente y pregúntame.
+No subas datos_locales/, secrets/, .env ni datos de participantes.

@@ -1,0 +1,12 @@
+Mensajes para abrir cada sesión de las pruebas finales (repositorio kevintegrales/dt1_capstone, rama pruebas-finales).
+Plan completo: pruebas_finales/PLAN.md. Cada archivo trae el mensaje listo para pegar en una sesión nueva de claude.ai/code.
+
+Orden:
+  01 REV  (Kevin)   revisión independiente, primero, en paralelo con S0
+  02 S0   (Kevin)   implementación, primero; las sesiones 04-09 esperan «S0 TERMINADA» en pruebas_finales/BITACORA.md
+  03 SR   (Kevin)   replay con datos reales; necesita las credenciales en el ambiente
+  04-06   (Kevin)   S1, S2, S3: tramo 1 de cohorte, UVA/Padova y mGIPsim
+  07-09   (Vicente) S4, S5, S6: tramo 2 de cohorte, UVA/Padova y mGIPsim
+  10 SF   (Kevin)   unir y analizar, al terminar las seis sesiones o a las 48 h
+
+Si S0 cambia los tramos, manda la tabla de la sección 5 de PLAN.md (los mensajes lo dicen).
