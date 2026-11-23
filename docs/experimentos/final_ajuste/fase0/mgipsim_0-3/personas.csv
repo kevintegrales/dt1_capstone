@@ -1,0 +1,4 @@
+k,paciente,dias,errores,segundos,cpu_segundos,hora
+1,mgipsim a0001 (de Patient_5),822,0,1708.0,1675.5,2026-11-23 19:15:29
+2,mgipsim a0002 (de Patient_9),822,0,1959.3,1927.7,2026-11-23 19:19:40
+0,mgipsim a0000 (de Patient_8),1182,0,2687.0,2636.8,2026-11-23 19:31:48

@@ -1,0 +1,14 @@
+{
+ "fase": "0",
+ "nombre": "piloto",
+ "mundo": "cohorte",
+ "personas": [
+  0,
+  3
+ ],
+ "semillas": "ajuste",
+ "dias": 30,
+ "poblacion": "amplia",
+ "bateria": "0a841326db4f",
+ "commit": "2e92e72fbfa167b9827e9789c298a3a6d7985bd4"
+}

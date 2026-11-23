@@ -1,0 +1,14 @@
+{
+ "fase": "0",
+ "nombre": "piloto",
+ "mundo": "uva",
+ "personas": [
+  0,
+  3
+ ],
+ "semillas": "ajuste",
+ "dias": 30,
+ "poblacion": "amplia",
+ "bateria": "e0627125dc34",
+ "commit": "2e92e72fbfa167b9827e9789c298a3a6d7985bd4"
+}

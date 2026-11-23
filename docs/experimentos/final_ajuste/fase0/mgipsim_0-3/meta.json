@@ -1,0 +1,14 @@
+{
+ "fase": "0",
+ "nombre": "piloto",
+ "mundo": "mgipsim",
+ "personas": [
+  0,
+  3
+ ],
+ "semillas": "ajuste",
+ "dias": 6,
+ "poblacion": "amplia",
+ "bateria": "2dd273b0655f",
+ "commit": "2e92e72fbfa167b9827e9789c298a3a6d7985bd4"
+}

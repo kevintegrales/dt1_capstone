@@ -1,0 +1,4 @@
+k,paciente,dias,errores,segundos,cpu_segundos,hora
+2,"adulto a0002 (UVA/Padova, de adult#001)",570,0,1292.5,1269.8,2026-11-23 19:08:33
+1,"adulto a0001 (UVA/Padova, de adult#003)",570,0,1327.9,1306.4,2026-11-23 19:09:08
+0,"adolescente a0000 (UVA/Padova, de adolescent#010)",930,0,2222.7,2192.1,2026-11-23 19:24:02

@@ -1,0 +1,4 @@
+mundo,k,paciente,grupo,edad,peso,tdd_kg,icr_gemelo_rel,cf_gemelo_rel,rmsd_ajuste,error
+uva,2,"adulto a0002 (UVA/Padova, de adult#001)",adulto,34.0,88.4,0.661,0.909,0.91,17.03,
+uva,1,"adulto a0001 (UVA/Padova, de adult#003)",adulto,20.0,99.8,0.931,1.405,2.802,13.96,
+uva,0,"adolescente a0000 (UVA/Padova, de adolescent#010)",menor de 20,16.1,73.9,0.886,0.771,1.539,12.84,

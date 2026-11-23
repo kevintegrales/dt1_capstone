@@ -57,3 +57,38 @@ candidatos de la noche (los elige la fase 1) y T12. Metas y reglas: `pruebas_fin
 Se mantiene el tope «nunca más insulina que la receta» (×1,0) en los tres mundos. Costo conocido: donde el gemelo es
 bueno, el MPC se parece a la habitual (cohorte, c0005: TIR 86,5 → 83,0 %; `docs/experimentos/revision/`). Se declara
 en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
+
+## 2026-11-23 21:06 UTC · preparación del computador (Vicente)
+
+- Linux, Python 3.14.4, `pip install -e ".[dev]" modal` (modal 1.6.4). `pytest tests/test_poblacion.py
+  tests/test_pruebas_finales.py`: 7 pasan. Modal ya conectado (workspace propio); crédito usado en el mes: 5,99 USD.
+- **Error** al crear la rama de resultados:
+  - Comando: `git checkout -b pruebas-finales/resultados`
+  - Error: `fatal: cannot lock ref 'refs/heads/pruebas-finales/resultados': 'refs/heads/pruebas-finales' exists;
+    cannot create 'refs/heads/pruebas-finales/resultados'`
+  - Causa: git no permite una rama `pruebas-finales/...` si existe la rama `pruebas-finales` (local y en origin), así
+    que el `git push` también fallaría. No afecta código ni simulaciones. Detenido a la espera de qué nombre usar.
+  - Resuelto: la rama de resultados se llama **`resultados-vicenciomf`** (decisión de Vicente).
+
+## 2026-11-23 · fase 0 · error al construir la imagen (Vicente)
+
+- Comando: `modal run pruebas_finales/modal_app.py --fase 0 2>&1 | tee pruebas_finales/logs/fase0.log`
+- Error: `ExecutionError('.../pruebas_finales/logs/fase0.log was modified during build process.')` — se detuvo
+  mientras se construía la imagen, antes de simular a ninguna persona.
+- Causa: `add_local_dir` de `modal_app.py` copia el repositorio y su lista `ignore` no excluye
+  `pruebas_finales/logs/`; `tee` escribe en esa carpeta durante la copia. Relanzar el mismo comando falla igual.
+  No se cambió código. Detenido a la espera de decisión.
+- Resuelto (decisión de Vicente): los registros se guardan **fuera del repositorio** (`../logs/fase<N>.log`). El
+  comando de Modal no cambia.
+
+## 2026-11-23 22:32 UTC · fase 0 · piloto TERMINADO (Vicente)
+
+- Comando: `modal run pruebas_finales/modal_app.py --fase 0 2>&1 | tee ../logs/fase0.log` (21:46–22:31 UTC).
+- 9 personas (0–2 de cada mundo), días de ajuste: 7146 días, **0 errores** (ningún `errores.csv`).
+  `unir.py --carpeta final_ajuste/fase0`: 3 carpetas, 9 personas, 0 días con error.
+- Tiempo: 0,75 h en Modal (las 9 en paralelo; la más lenta, mgipsim a0000, 44,8 min).
+- CPU por persona (núcleo·h): cohorte 0,24 / 0,24 / 0,42; UVA/Padova 0,35 / 0,36 / 0,61; mGIPsim 0,47 / 0,54 / 0,73.
+  Promedio 0,44, bajo el umbral de aviso (≈ 0,8). La persona 0 de cada mundo (k % 5 == 0, con T7 y T12) es la más cara.
+- Costo estimado por el programa: 0,27 USD. **Costo real** (`modal billing summary`, Ephemeral Apps): 0,27 USD.
+  Crédito usado en el mes: 6,26 de 30 USD.
+- Estimado para la fase 1 con estos tiempos (80 % personas normales, 20 % con T7/T12): ≈ 120 núcleo·h ≈ 8–9 USD.

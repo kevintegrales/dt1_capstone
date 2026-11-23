@@ -1,0 +1,4 @@
+mundo,k,paciente,grupo,edad,peso,tdd_kg,icr_gemelo_rel,cf_gemelo_rel,rmsd_ajuste,error
+mgipsim,1,mgipsim a0001 (de Patient_5),adulto,20.0,99.8,1.082,0.587,1.182,16.22,
+mgipsim,2,mgipsim a0002 (de Patient_9),adulto,34.0,88.4,1.031,0.172,0.351,16.09,
+mgipsim,0,mgipsim a0000 (de Patient_8),adulto,23.1,77.5,0.55,0.699,0.499,14.54,

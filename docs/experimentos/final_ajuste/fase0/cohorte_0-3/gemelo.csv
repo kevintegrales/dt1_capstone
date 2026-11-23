@@ -1,0 +1,4 @@
+mundo,k,paciente,grupo,edad,peso,tdd_kg,icr_gemelo_rel,cf_gemelo_rel,rmsd_ajuste,error
+cohorte,1,c0001,adulto,20.0,99.8,0.532,1.537,1.538,,
+cohorte,2,c0002,adulto,34.0,88.4,0.816,0.638,0.159,,
+cohorte,0,c0000,menor de 20,16.1,73.9,1.102,0.59,0.296,,
