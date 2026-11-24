@@ -118,3 +118,24 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   70** (ningún candidato cumple el nivel 2 en la cohorte; es el de menos noches con despertar, 26 %). Ninguna regla
   de detención se activa: bajo 54 del MPC final ≤ 0,56 % en los tres mundos; personas fuera de S1: cohorte 0 %,
   UVA/Padova 4 %, **mGIPsim 18 %** (cerca del umbral de 20 %). Pendiente: revisión de Kevin antes de la fase 2.
+
+## 2026-11-24 03:40 UTC · fase 2 · decisión de dividirla por crédito (Vicente)
+
+- Kevin revisó el análisis preliminar de la fase 1 y aprobó seguir con la fase 2.
+- Crédito restante del mes ≈ 14,7 USD; la fase 2 completa (≈ 18–20 USD) no cabe. Se divide **por mundo** (cada mundo
+  escribe en su propia carpeta, sin cambiar código ni semillas):
+  - **Parte A (ahora):** `modal run pruebas_finales/modal_app.py --fase 2 --mundos cohorte,uva --limite-usd 11`
+    (400 personas, ≈ 12 USD).
+  - **Parte B (desde el 1 de diciembre, con el crédito nuevo):**
+    `modal run pruebas_finales/modal_app.py --fase 2 --mundos mgipsim --limite-usd 15` (200 personas, ≈ 7 USD).
+- `origin/pruebas-finales` sigue en `2e92e72` (mismo código que la fase 1).
+
+## 2026-11-24 04:20 UTC · fase 2 · nuevo reparto: Kevin corre UVA/Padova y mGIPsim (Vicente)
+
+- Cambia el plan anterior: **Vicente corre solo la cohorte** (200 personas, cuenta de Modal de Vicente) y **Kevin
+  corre UVA/Padova y mGIPsim** (400 personas, su cuenta de Modal).
+- La corrida `--mundos cohorte,uva` de Vicente se detiene con Ctrl-C apenas termina la persona 200 de la cohorte,
+  antes de que termine ninguna persona de UVA/Padova (las tareas van en orden: primero las 200 de la cohorte).
+  `fase2/uva_130-330/` quedó solo con un `meta.json` que **no se sube**: la máquina de Kevin empieza UVA desde cero.
+- Comando de Kevin: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim --limite-usd 16 2>&1 |
+  tee ../logs/fase2_kevin.log`. Resultados de la cohorte: rama `resultados-vicenciomf`.
