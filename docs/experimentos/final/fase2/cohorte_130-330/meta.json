@@ -1,0 +1,14 @@
+{
+ "fase": "2",
+ "nombre": "pulido",
+ "mundo": "cohorte",
+ "personas": [
+  130,
+  330
+ ],
+ "semillas": "evaluacion",
+ "dias": 30,
+ "poblacion": "amplia",
+ "bateria": "0a841326db4f",
+ "commit": "115c9cc622336d8bdaf86368ded3188ddc31b71f"
+}

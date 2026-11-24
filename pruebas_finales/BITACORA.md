@@ -140,7 +140,22 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
 - Comando de Kevin: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim --limite-usd 16 2>&1 |
   tee ../logs/fase2_kevin.log`. Resultados de la cohorte: rama `resultados-vicenciomf`.
 
-## 2026-11-24 06:45 UTC · fase 2 · UVA/Padova y mGIPsim: corrida cortada a las 191 de 400 (Kevin)
+## 2026-11-24 06:05 UTC · fase 2 · cohorte TERMINADA (Vicente)
+
+- Comando: `modal run pruebas_finales/modal_app.py --fase 2 --mundos cohorte,uva --limite-usd 11 2>&1 | tee
+  ../logs/fase2a.log` (03:41 → 06:03 UTC, **2,4 h**). Detenido con Ctrl-C (SIGINT) justo después de la persona 200
+  de la cohorte, como estaba acordado: «keyboard interrupt received… App aborted». **0 personas de UVA/Padova
+  terminadas**; `fase2/uva_130-330/` tiene solo `meta.json` (no se sube).
+- `fases.py --listar`: cohorte 200 de 200. `unir.py --carpeta final/fase2`: 1 carpeta, **200 personas, 174 928 días,
+  0 días con error** (ningún `errores.csv`; ninguna persona «falló entera»).
+- CPU por persona: 0,42 núcleo·h promedio, 0,96 máximo; total 83,0 núcleo·h. 8 preemptions (sin efecto en
+  resultados).
+- Costo estimado: ≈ 5,7 USD. **Costo real** (`modal billing summary`): ≈ 5,47 USD. Crédito usado en el mes:
+  20,74 de 30 USD.
+- Resultados solo en el PC de Vicente (sin commit, por decisión de Vicente): `docs/experimentos/final/fase2/
+  cohorte_130-330/` (43 MB). Pendiente: Kevin corre UVA/Padova y mGIPsim (`continuar_fase2_tercios2y3.zip`).
+
+## 2026-11-24 06:45 UTC · fase 2 · UVA/Padova y mGIPsim: corrida cortada a las 191 de 400 (Vicente, segundo PC)
 
 - Cuenta de Modal: `agendavmf` (0 USD gastados en el mes antes de lanzar). Rama local `resultados-kevin` desde
   `origin/resultados-vicenciomf` (`00f3ae8`); `origin/pruebas-finales` sigue en `2e92e72`. 7 de 7 tests pasan.
@@ -154,7 +169,7 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
 - Siguiente paso: relanzar el mismo comando (corre solo las 209 que faltan), fuera de las tareas de fondo de
   Claude Code. Registro de esta primera parte: `../logs/fase2_kevin_parte1.log` (no se sube).
 
-## 2026-11-24 15:40 UTC · fase 2 · UVA/Padova y mGIPsim TERMINADAS (Kevin)
+## 2026-11-24 15:40 UTC · fase 2 · UVA/Padova y mGIPsim TERMINADAS (Vicente, segundo PC)
 
 - Relanzado el mismo comando (sin `--forzar`) a las 12:11 UTC, esta vez en una terminal propia (Git Bash) y no
   como tarea de fondo de Claude Code: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim
@@ -174,3 +189,22 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   todavía**: se decide al juntar con la cohorte (se regenera con `unir.py`).
 - Commit solo local en `resultados-kevin` (sin push). Para juntar: copiar `cohorte_130-330/` de Vicente a
   `docs/experimentos/final/fase2/` y volver a correr `fases.py --listar` y `unir.py --carpeta final/fase2`.
+
+## 2026-11-24 13:50 UTC · fase 2 · TERMINADA: los tres mundos juntos (Vicente)
+
+- **Corrección:** las dos entradas anteriores decían «(Kevin)», pero UVA/Padova y mGIPsim no los corrió Kevin. Los
+  corrió Vicente en su segundo PC, con la cuenta de Modal `agendavmf`; el reparto del 04:20 no se usó. El commit
+  `912650f` (rama local `resultados-kevin`) entró por fast-forward a `resultados-vicenciomf`.
+- Revisión antes de juntar: `fases.pendientes("2")` da 0 en los tres mundos. 200 de 200 personas por mundo (k 130–329,
+  sin faltantes). 0 filas mal formadas y 0 días repetidos. Ningún `errores.csv`. `gemelo.csv` con 200 filas por mundo,
+  sin errores. Batería igual a la de la fase 1: cohorte `0a841326db4f`, uva `e0627125dc34`, mgipsim `2dd273b0655f`.
+  El `uva_130-330/meta.json` sin resultados de la corrida `cohorte,uva` se apartó fuera del repo.
+- `unir.py --carpeta final/fase2`: 3 carpetas, **600 personas, 482 128 días, 0 días con error**. `unir.py --carpeta
+  final` (fases 1 y 2): 6 carpetas, 900 personas, 723 686 días, 0 días con error.
+- Tiempo en Modal: 2,4 h (cohorte) + 5,4 h (UVA/Padova y mGIPsim, en dos partes). Costo real: 5,47 USD (cuenta
+  principal) + 12,94 USD (`agendavmf`) = **18,41 USD**; el programa estimaba ≈ 18,3.
+- Análisis: `final/fase2/analisis.md` (solo la fase 2; de aquí sale la noche, `METAS.md` 7.5) y `final/todo/analisis.md`
+  (fases 1 + 2, 300 por mundo; el resultado principal, `METAS.md` 7.3). La noche elegida en la fase 1 (**MPC noche ·
+  0,05 rescates · alarma 70**) sigue siendo la de menos despertares en la fase 2, en los tres mundos.
+- **No se suben** `final/fase2/todo/runs.csv` (125 MB) ni `final/todo/runs.csv` (189 MB): pasan el límite de 100 MB de
+  GitHub. Se regeneran con `unir.py`.
