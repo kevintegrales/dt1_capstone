@@ -1,0 +1,14 @@
+{
+ "fase": "1",
+ "nombre": "exploración",
+ "mundo": "mgipsim",
+ "personas": [
+  30,
+  130
+ ],
+ "semillas": "evaluacion",
+ "dias": 6,
+ "poblacion": "amplia",
+ "bateria": "2dd273b0655f",
+ "commit": "ee25ba5b3d3451c1ebdb2f30346585abc9bd73e6"
+}

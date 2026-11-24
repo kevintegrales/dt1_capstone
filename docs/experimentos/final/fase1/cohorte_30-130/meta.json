@@ -1,0 +1,14 @@
+{
+ "fase": "1",
+ "nombre": "exploración",
+ "mundo": "cohorte",
+ "personas": [
+  30,
+  130
+ ],
+ "semillas": "evaluacion",
+ "dias": 30,
+ "poblacion": "amplia",
+ "bateria": "0a841326db4f",
+ "commit": "ee25ba5b3d3451c1ebdb2f30346585abc9bd73e6"
+}

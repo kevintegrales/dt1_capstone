@@ -92,3 +92,24 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
 - Costo estimado por el programa: 0,27 USD. **Costo real** (`modal billing summary`, Ephemeral Apps): 0,27 USD.
   Crédito usado en el mes: 6,26 de 30 USD.
 - Estimado para la fase 1 con estos tiempos (80 % personas normales, 20 % con T7/T12): ≈ 120 núcleo·h ≈ 8–9 USD.
+
+## 2026-11-24 02:50 UTC · fase 1 · exploración TERMINADA (Vicente)
+
+- Antes de lanzar: `origin/pruebas-finales` en `2e92e72`, con «S0 TERMINADA»; `git merge` sin cambios.
+- Comando: `modal run pruebas_finales/modal_app.py --fase 1 --limite-usd 22 2>&1 | tee ../logs/fase1.log`
+  (2026-11-23 22:34 → 2026-11-24 02:46 UTC, **4,2 h**). Termina con `FIN FASE 1`.
+- `fases.py --listar`: 100 de 100 en cohorte, uva y mgipsim. `unir.py --carpeta final/fase1`: 3 carpetas,
+  **300 personas, 241 558 días, 0 días con error** (ningún `errores.csv`; ninguna persona «falló entera»).
+- CPU por persona (núcleo·h, promedio / máx.): cohorte 0,43 / 0,99; UVA/Padova 0,42 / 0,97; mGIPsim 0,48 / 0,92.
+  Total 133,9 núcleo·h.
+- Costo estimado por el programa: 9,20 USD. **Costo real** (`modal billing summary`, Ephemeral Apps menos la
+  fase 0): ≈ 9,01 USD. Crédito usado en el mes: 15,27 de 30 USD.
+- Para Kevin:
+  - **31 preemptions** de Modal: el contenedor se reinicia solo y la persona se repite desde cero. Alargan la
+    fase (cada tanda de 100 espera a su última persona) pero no cambian resultados. Junto a algunas aparece en el
+    registro «Exception ignored in garbage collection» con un traceback en `mpc/uva_padova.py:72` (`model`) y
+    `:119` (`_rhs`), cortado por Modal («exceeded output rate limit»). Aparece solo justo después de una
+    preemption: parece ruido del apagado, no un error de simulación.
+  - `final/fase1/todo/runs.csv` pesa 63 MB (GitHub avisa > 50 MB). En la fase 2, `final/fase2/todo/runs.csv`
+    pesaría ≈ 125 MB y **GitHub rechaza archivos > 100 MB**: hay que decidir antes cómo subirlo (Git LFS, no subir
+    `todo/` o comprimirlo).
