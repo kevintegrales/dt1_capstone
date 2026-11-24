@@ -270,6 +270,13 @@ una limitación que hay que declarar.
   - UVA/Padova y mGIPsim: ajustar **pocos** parámetros, una escala de sensibilidad a la insulina, la absorción de las
     comidas y la glucosa basal, partiendo de la persona virtual más parecida por peso y dosis diaria. Usar el mismo
     optimizador de `t1dsim/fit.py`.
+  - **UVA/Padova solo con días sin ejercicio.** El modelo UVA/Padova de simglucose no tiene ejercicio
+    (`mpc/uva_padova.py` lanza un error si recibe una sesión). Por eso, en el replay de UVA/Padova, tanto el ajuste de
+    14 días como la predicción usan **solo días sin sesión de ejercicio y sin los dos días siguientes a cada sesión**
+    (el ejercicio puede causar bajadas horas después, incluso de noche). Los días con ejercicio y sus dos días
+    siguientes se evalúan solo en Deichmann y mGIPsim. Esto limita la comparación entre los tres modelos: no se puede
+    decir si UVA/Padova reproduce la respuesta al ejercicio. Se declara como limitación en
+    `docs/resultados_replay_real.md`. No se modifica `mpc/uva_padova.py`: el mundo `uva` de las fases sigue igual.
 - Métricas: replay del día completo y pronóstico a 30, 60, 120 y 240 min contra la persistencia, y aparte en las
   4 h después de cada sesión de ejercicio (P001).
 - **Alternativa barata si el ajuste de UVA/Padova o mGIPsim no converge**: comparar distribuciones, sin ajustar
