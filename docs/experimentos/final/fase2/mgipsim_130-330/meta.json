@@ -1,0 +1,14 @@
+{
+ "fase": "2",
+ "nombre": "pulido",
+ "mundo": "mgipsim",
+ "personas": [
+  130,
+  330
+ ],
+ "semillas": "evaluacion",
+ "dias": 6,
+ "poblacion": "amplia",
+ "bateria": "2dd273b0655f",
+ "commit": "00f3ae814eee9c5eb7b34d495354509bdc8fd16f"
+}

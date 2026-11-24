@@ -139,3 +139,38 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   `fase2/uva_130-330/` quedó solo con un `meta.json` que **no se sube**: la máquina de Kevin empieza UVA desde cero.
 - Comando de Kevin: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim --limite-usd 16 2>&1 |
   tee ../logs/fase2_kevin.log`. Resultados de la cohorte: rama `resultados-vicenciomf`.
+
+## 2026-11-24 06:45 UTC · fase 2 · UVA/Padova y mGIPsim: corrida cortada a las 191 de 400 (Kevin)
+
+- Cuenta de Modal: `agendavmf` (0 USD gastados en el mes antes de lanzar). Rama local `resultados-kevin` desde
+  `origin/resultados-vicenciomf` (`00f3ae8`); `origin/pruebas-finales` sigue en `2e92e72`. 7 de 7 tests pasan.
+- Comando: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim --limite-usd 29 2>&1 | tee
+  ../logs/fase2_kevin.log` (desde ≈ 04:45 UTC).
+- **Se cortó a las ≈ 06:40 UTC (1,94 h)**: no fue un error de la simulación; Claude Code mató el proceso local
+  (`modal run`, lanzado como tarea de fondo) porque el PC quedó sin memoria (2,6 de 15,6 GB libres). Sin cliente
+  local, las personas en curso en Modal no se guardan.
+- Guardadas: **UVA/Padova 191 de 200**, mGIPsim 0 de 200. Hasta ahí: 0 días con error, ninguna persona «falló
+  entera», 14 preemptions (ruido conocido). CPU 83,7 núcleo·h ≈ 4,60 USD (estimado del programa).
+- Siguiente paso: relanzar el mismo comando (corre solo las 209 que faltan), fuera de las tareas de fondo de
+  Claude Code. Registro de esta primera parte: `../logs/fase2_kevin_parte1.log` (no se sube).
+
+## 2026-11-24 15:40 UTC · fase 2 · UVA/Padova y mGIPsim TERMINADAS (Kevin)
+
+- Relanzado el mismo comando (sin `--forzar`) a las 12:11 UTC, esta vez en una terminal propia (Git Bash) y no
+  como tarea de fondo de Claude Code: `modal run pruebas_finales/modal_app.py --fase 2 --mundos uva,mgipsim
+  --limite-usd 29 2>&1 | tee ../logs/fase2_kevin.log`. Corrió solo las 209 que faltaban (9 de UVA y 200 de
+  mGIPsim) y terminó con `FIN FASE 2` a las 15:39 UTC (3,47 h). No se alcanzó el tope.
+- `fases.py --listar`: fase 2 **UVA 200 de 200, mGIPsim 200 de 200** (cohorte 0 de 200 en este PC: la corre
+  Vicente). `unir.py --carpeta final/fase2`: 2 carpetas, **400 personas, 307 200 días, 0 días con error**
+  (ningún `errores.csv`; ninguna persona «falló entera» en ninguna de las dos partes).
+- Días: UVA/Padova 128 400, mGIPsim 178 800.
+- CPU por persona (núcleo·h, promedio / máx.): UVA/Padova 0,45 / 0,99; mGIPsim 0,47 / 0,93. Total 183,7 núcleo·h.
+- Tiempo en Modal: 1,94 h (primera parte, cortada) + 3,47 h (relanzamiento) = 5,4 h.
+- **38 preemptions** (14 + 24), con el «Exception ignored in garbage collection» de siempre: ruido conocido.
+- Costo estimado por el programa ≈ 12,6 USD (≈ 5,75 de la primera parte + 6,88 del relanzamiento). **Costo real**
+  (`modal billing summary`, cuenta `agendavmf`, todo el mes): **12,94 USD**, pagado con crédito (0 USD cobrados).
+  Incluye las ≈ 8 personas que estaban en curso cuando se cortó la primera parte y se perdieron.
+- `final/fase2/todo/runs.csv` (solo UVA + mGIPsim) pesa 81 MB; con la cohorte pasará de 100 MB. **No se sube
+  todavía**: se decide al juntar con la cohorte (se regenera con `unir.py`).
+- Commit solo local en `resultados-kevin` (sin push). Para juntar: copiar `cohorte_130-330/` de Vicente a
+  `docs/experimentos/final/fase2/` y volver a correr `fases.py --listar` y `unir.py --carpeta final/fase2`.
