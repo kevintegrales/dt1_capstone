@@ -208,3 +208,5 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   0,05 rescates · alarma 70**) sigue siendo la de menos despertares en la fase 2, en los tres mundos.
 - **No se suben** `final/fase2/todo/runs.csv` (125 MB) ni `final/todo/runs.csv` (189 MB): pasan el límite de 100 MB de
   GitHub. Se regeneran con `unir.py`.
+- Resumen para el equipo, con metas por mundo, hallazgos y qué decidir:
+  https://claude.ai/artifact/TS6jPu2CRskeeuhtpihVn9 (página en Claude; hay que compartirla desde su menú Share).
