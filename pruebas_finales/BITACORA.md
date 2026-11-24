@@ -113,3 +113,8 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   - `final/fase1/todo/runs.csv` pesa 63 MB (GitHub avisa > 50 MB). En la fase 2, `final/fase2/todo/runs.csv`
     pesaría ≈ 125 MB y **GitHub rechaza archivos > 100 MB**: hay que decidir antes cómo subirlo (Git LFS, no subir
     `todo/` o comprimirlo).
+- Análisis preliminar: `python pruebas_finales/analizar.py --carpeta final/fase1` →
+  `docs/experimentos/final/fase1/analisis.md`. Elección de la noche (regla 5): **MPC noche · 0,05 rescates · alarma
+  70** (ningún candidato cumple el nivel 2 en la cohorte; es el de menos noches con despertar, 26 %). Ninguna regla
+  de detención se activa: bajo 54 del MPC final ≤ 0,56 % en los tres mundos; personas fuera de S1: cohorte 0 %,
+  UVA/Padova 4 %, **mGIPsim 18 %** (cerca del umbral de 20 %). Pendiente: revisión de Kevin antes de la fase 2.
