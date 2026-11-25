@@ -141,3 +141,77 @@ Peor y mejor diferencia media dentro de los niveles probados.
 ![Un factor a la vez, dosificación](figuras/sensibilidad_gemelo_oat_dosis.png)
 
 ![Un factor a la vez, pronóstico](figuras/sensibilidad_gemelo_oat_pronostico.png)
+
+## 3. Cribado de Morris
+
+5 trayectorias, 4 niveles por factor, salto de 2 niveles; los factores se mueven todos a la vez dentro de sus rangos, así que aquí aparecen las interacciones. Niveles:
+
+- días por ventana: 1, 3, 5, 7
+- resorte de comidas: σ_f: 0.1, 0.215, 0.464, 1
+- resorte de comidas: σ_ln τ: 0.1, 0.215, 0.464, 1
+- f de referencia: 0.7, 0.9, 1.1, 1.3
+- τ_m de referencia [min]: 25, 41.7, 58.3, 75
+- resorte sobre p3: σ (ln): 0.25, 0.63, 1.59, 4
+- ajustar p1: no, sí
+- retardo del sensor en el ajuste: no, sí
+- arranques del optimizador: 1, 2, 3, 5
+
+μ*: efecto medio absoluto de mover el factor (cambio de la métrica promedio de las personas); μ: efecto medio con signo (positivo = subir el factor empeora); σ: dispersión del efecto (alto = depende de los demás factores). Ordenado por μ*.
+
+### error de la caída por 1 U [pp]
+
+| Factor | μ* [IC 95 %] | μ | σ |
+|---|---|---|---|
+| ajustar p1 | 38.2 [25.9; 49.4] | -38.2 | 4.1 |
+| retardo del sensor en el ajuste | 29.5 [26.1; 33.6] | -29.5 | 1.1 |
+| resorte de comidas: σ_ln τ | 8.0 [6.6; 9.6] | +8.0 | 5.7 |
+| τ_m de referencia [min] | 7.8 [6.2; 9.6] | -6.6 | 10.1 |
+| resorte de comidas: σ_f | 5.5 [3.5; 8.1] | -5.5 | 3.2 |
+| días por ventana | 1.4 [1.0; 2.7] | +1.4 | 1.2 |
+| f de referencia | 0.9 [0.5; 1.9] | +0.1 | 1.5 |
+| resorte sobre p3: σ (ln) | 0.4 [0.3; 0.7] | +0.4 | 0.5 |
+| arranques del optimizador | 0.1 [0.0; 0.4] | +0.1 | 0.3 |
+
+### error de p3 [pp]
+
+| Factor | μ* [IC 95 %] | μ | σ |
+|---|---|---|---|
+| retardo del sensor en el ajuste | 23.1 [15.4; 28.5] | -23.1 | 3.3 |
+| τ_m de referencia [min] | 12.1 [10.1; 13.9] | -12.1 | 13.2 |
+| resorte de comidas: σ_ln τ | 11.2 [7.8; 14.1] | +11.2 | 6.1 |
+| resorte de comidas: σ_f | 7.0 [4.8; 9.6] | -5.6 | 7.2 |
+| ajustar p1 | 6.4 [2.1; 11.5] | -6.4 | 3.3 |
+| días por ventana | 1.3 [0.8; 2.9] | -0.0 | 1.6 |
+| f de referencia | 1.2 [0.6; 3.1] | -1.2 | 0.8 |
+| resorte sobre p3: σ (ln) | 0.4 [0.1; 0.7] | +0.4 | 0.4 |
+| arranques del optimizador | 0.3 [0.1; 0.5] | +0.1 | 0.5 |
+
+### pronóstico a 120 min [mg/dL]
+
+| Factor | μ* [IC 95 %] | μ | σ |
+|---|---|---|---|
+| ajustar p1 | 4.5 [2.3; 6.6] | +4.5 | 1.8 |
+| resorte de comidas: σ_ln τ | 4.0 [2.0; 6.1] | +4.0 | 2.4 |
+| τ_m de referencia [min] | 3.3 [1.7; 5.0] | -3.3 | 2.1 |
+| resorte de comidas: σ_f | 1.8 [1.0; 3.0] | +1.0 | 2.0 |
+| retardo del sensor en el ajuste | 1.5 [1.1; 2.3] | -1.1 | 1.5 |
+| días por ventana | 1.3 [0.5; 2.7] | -1.3 | 1.2 |
+| f de referencia | 0.6 [0.2; 1.2] | +0.4 | 0.9 |
+| arranques del optimizador | 0.2 [0.1; 0.4] | +0.1 | 0.4 |
+| resorte sobre p3: σ (ln) | 0.1 [0.0; 0.2] | +0.0 | 0.1 |
+
+### pronóstico a 240 min [mg/dL]
+
+| Factor | μ* [IC 95 %] | μ | σ |
+|---|---|---|---|
+| resorte de comidas: σ_ln τ | 3.9 [2.4; 5.9] | +3.9 | 2.4 |
+| ajustar p1 | 3.9 [2.0; 6.3] | +3.9 | 1.6 |
+| τ_m de referencia [min] | 3.2 [1.8; 4.9] | -3.2 | 2.5 |
+| resorte de comidas: σ_f | 2.1 [1.4; 3.9] | +1.3 | 2.2 |
+| días por ventana | 1.4 [0.7; 3.0] | -1.4 | 1.4 |
+| retardo del sensor en el ajuste | 1.3 [0.9; 2.5] | -1.1 | 1.4 |
+| f de referencia | 0.6 [0.2; 1.1] | +0.4 | 0.9 |
+| arranques del optimizador | 0.3 [0.2; 0.4] | +0.2 | 0.5 |
+| resorte sobre p3: σ (ln) | 0.1 [0.0; 0.2] | +0.0 | 0.1 |
+
+![Morris](figuras/sensibilidad_gemelo_morris.png)
