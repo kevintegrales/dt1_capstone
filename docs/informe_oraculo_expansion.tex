@@ -1,0 +1,332 @@
+% Informe de la expansión del experimento del gemelo oráculo (M29).
+% Compilar desde docs/:  latexmk -pdf informe_oraculo_expansion.tex
+% Los números salen de scripts/oraculo_expansion.py (tablas en resultados_oraculo_expansion.md).
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figuras/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\textbf{El experimento del gemelo oráculo, revisado}\\[2pt]
+\large Con el MPC actual y comparando fronteras TIR--hipoglicemia}
+\author{Asistente digital para la dosificación de insulina (IMT2116)}
+\date{Noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{sloppypar}\noindent Expansión del experimento del gemelo oráculo de la decisión M29. Los números salen de
+\texttt{scripts/oraculo\_expansion.py}; las tablas completas están en
+\texttt{docs/resultados\_oraculo\_expansion.md}. Todos los resultados son \textbf{en simulación}; ninguno es una
+prueba clínica.\end{sloppypar}
+
+\section*{Resumen}
+\begin{itemize}
+  \item \textbf{Con el MPC actual, la información perfecta sí sube el TIR.} De O0 a O3 el TIR pasa de 69,4\,\% a
+  74,0\,\% ($+4{,}6$ puntos, IC 3,4 a 5,7). Solo darle el modelo exacto del paciente (O1) suma $+1{,}5$ (IC 0,3 a 2,9),
+  y conocer las comidas y el ejercicio reales (O2) suma otros $+2$: \textbf{lo que más vale es la información del día}.
+  En el oráculo original, con el MPC de M26, todo el salto era de $+1{,}6$.
+  \item \textbf{La diferencia con el original está en la carga.} El MPC de M26 usaba 8,2 ingestas y 123\,g de
+  carbohidratos extra al día: corregía los errores del modelo comiendo. El MPC final está limitado a una carga
+  realista (3,6 ingestas y 52\,g al día) y, con esa restricción, la calidad del modelo sí se nota.
+  \item \textbf{Comparando fronteras al mismo riesgo, el modelo exacto vale 2,5 a 3,4 puntos de TIR} (con 1,5--2\,\%
+  del tiempo bajo 70). Cerca del límite de la curva (2,5\,\%) la ventaja baja a 1,3 puntos y ya no es significativa.
+  \item \textbf{La calculadora no aprovecha un modelo mejor}: calibrada en el paciente real, su frontera es igual a la
+  calibrada en el gemelo ($-0{,}5$ puntos con 4\,\% bajo 70, IC $-1{,}7$ a $1{,}7$).
+  \item \textbf{El MPC no ``pierde'' contra la calculadora: está en otro punto de la frontera.} Con su configuración
+  actual tiene 3,1 puntos menos de TIR, pero 2,9 puntos menos de tiempo bajo 70 y 3,4 rescates menos al día. Si se
+  relaja su límite de hipoglicemia (12\,\%), iguala el TIR de la calculadora ($-0{,}2$, IC $-2{,}2$ a $1{,}9$) con
+  2 puntos menos bajo 70 y 2,6 rescates menos al día.
+  \item \textbf{El MPC no puede llegar a 4\,\% bajo 70}: aun con el límite en 12\,\%, el tiempo bajo 70 se queda en
+  2,7\,\%, porque lo frenan el presupuesto de rescates y los topes de bolos y colaciones. Para ganar más TIR habría que
+  relajar esos topes, no el límite de hipoglicemia.
+\end{itemize}
+
+\section{Contexto: el experimento original}
+
+El MPC no le ganaba en tiempo en rango (TIR) a la calculadora de bolo. Había dos explicaciones posibles: que el
+\textbf{modelo} (el gemelo de Deichmann ajustado) no se pareciera lo suficiente al paciente, o que el
+\textbf{controlador} decidiera de forma demasiado prudente. Para separarlas, el experimento del oráculo le dio al MPC
+información perfecta, en escalones acumulativos:
+\begin{itemize}
+  \item \textbf{O0}: el MPC normal, con el gemelo nominal del paciente;
+  \item \textbf{O1}: el gemelo \emph{es} el paciente real del día (sus parámetros y los efectos ocultos del mundo de
+  prueba: glucagón, sensibilidad que varía en el día, absorción acelerada por el ejercicio);
+  \item \textbf{O2}: además conoce los gramos y la absorción reales de cada comida y el ejercicio real;
+  \item \textbf{O3}: además, escenarios sin incertidumbre.
+\end{itemize}
+En 30 días el TIR casi no cambió (72,1\,\% en O0 y 73,7\,\% en O3), y se concluyó que \textbf{el límite estaba en el
+controlador}. Por eso los ajustes siguientes (M29--M30 y las Fases 3 y 5) cambiaron el controlador, no el modelo.
+
+\paragraph{Dos dudas que deja.}
+\begin{enumerate}
+  \item Se corrió con el MPC de M26, el que era demasiado prudente. Con el MPC actual, menos conservador, un modelo
+  perfecto podría sí servir.
+  \item Comparó \emph{puntos}: cada escalón entregó un par (TIR, tiempo bajo 70), con riesgos distintos (el MPC
+  oráculo tuvo 0,4--0,8\,\% bajo 70 y la calculadora 3,7\,\%). Un mejor modelo puede gastarse en \emph{menos
+  hipoglicemia} en vez de en más TIR, y eso no se ve en un punto.
+\end{enumerate}
+
+\section{Metodología}
+
+\subsection{Mundo, pacientes y días}
+
+El mismo mundo de prueba del experimento original: 6 pacientes (5 niños del artículo y HUPA-0027) $\times$ 5 tipos
+de día (sin ejercicio, aeróbico suave, aeróbico intenso, intervalos y fuerza) $\times$ \textbf{3 días} = \textbf{90
+días}, con semillas de evaluación. Cada día tiene un paciente ``real'' distinto, sorteado alrededor del paciente base
+y con los efectos ocultos. Los 30 días del primer día son exactamente los del oráculo original, lo que permite
+comparar con él. Todas las estrategias viven los mismos días (comparaciones pareadas).
+
+\subsection{Expansión 1: el oráculo con el MPC actual}
+
+Los escalones O0--O3 con el \textbf{MPC final} (\texttt{mpc.config.CURRENT\_MPC}, \texttt{CURRENT\_SAFETY} y
+\texttt{CURRENT\_CALC}): tiempo bajo 70 esperado $\leq 4$\,\% en cada decisión, alarma con 3 lecturas, a lo más 1,5
+rescates esperados, rescate fijo de la regla de los 15, a lo más 6 bolos y 2 colaciones al día. Desde O1 el MPC usa
+como política base la calculadora calibrada en el paciente real de ese día, igual que en el original.
+
+\subsection{Expansión 2: fronteras TIR--hipoglicemia}
+
+Cada estrategia se corre con varios niveles de agresividad, y se traza su curva de TIR contra tiempo bajo 70:
+\begin{itemize}
+  \item \textbf{MPC final O0 y O1}: el límite de tiempo bajo 70 por decisión, $\mathrm{TBR}_{70}^{\max} \in
+  \{2, 4, 8, 12\}$\,\%, con el de bajo 54 en un cuarto de ese valor;
+  \item \textbf{Calculadora} calibrada en el gemelo (calc-O0) y en el paciente real del día (calc-O1), con la dosis
+  multiplicada por $k \in \{0{,}8;\ 0{,}9;\ 1;\ 1{,}1;\ 1{,}25\}$ (ICR y CF divididos por $k$).
+\end{itemize}
+Para comparar dos fronteras al mismo riesgo se interpola el TIR que logra cada una con 4\,\% del tiempo bajo 70 (la
+meta del consenso), sin extrapolar fuera de los puntos probados:
+\begin{equation}
+\mathrm{TIR}^{(4\%)} = \mathrm{interp}\big(4\,\text{\%};\ \{(\mathrm{TBR}_{70,i},\ \widetilde{\mathrm{TIR}}_i)\}_i\big),
+\qquad \widetilde{\mathrm{TIR}}_i = \max_{j \le i} \mathrm{TIR}_j ,
+\end{equation}
+con los puntos ordenados por tiempo bajo 70 y $\widetilde{\mathrm{TIR}}$ la envolvente creciente: un punto más
+agresivo con menos TIR no mejora la frontera.
+
+\subsection{Estadística}
+
+\begin{itemize}
+  \item Las diferencias son \textbf{pareadas}: las estrategias viven los mismos días.
+  \item Intervalos del 95\,\% por \emph{bootstrap} remuestreando \textbf{pacientes completos} (con todos sus días),
+  porque los días de un paciente no son independientes: 2000 réplicas para las diferencias de puntos y 500 para las
+  fronteras, en las que cada réplica recalcula las curvas completas y su interpolación.
+  \item Con 6 pacientes, los intervalos son anchos: una diferencia de 1--2 puntos de TIR puede no distinguirse de
+  cero.
+\end{itemize}
+
+\section{Resultados}
+
+\subsection{Expansión 1: el oráculo con el MPC actual}
+
+\begin{table}[H]
+\centering\small
+\caption{Escalones del oráculo con el MPC final, en 90 días. $\Delta$ TIR: diferencia pareada con O0 e IC del 95\,\%
+por bootstrap de pacientes.}
+\label{tab:exp1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Estrategia & TIR & Bajo 70 & Bajo 54 & Sobre 180 & Rescates/día & $\Delta$ TIR vs O0 \\
+& [\%] & [\%] & [\%] & [\%] & & [IC 95\,\%] \\
+\midrule
+Calculadora en el gemelo (calc-O0) & 72,6 & 4,6 & 0,72 & 22,8 & 5,0 & $+3{,}1$ [1,3; 5,2] \\
+Calculadora en el paciente real (calc-O1) & 72,7 & 4,3 & 0,72 & 23,1 & 4,5 & $+3{,}2$ [1,9; 4,8] \\
+\midrule
+MPC final, O0 (gemelo) & 69,4 & 1,7 & 0,03 & 28,8 & 1,6 & --- \\
+MPC final, O1 (modelo exacto) & 70,9 & 1,0 & 0,01 & 28,1 & 1,5 & $+1{,}5$ [0,3; 2,9] \\
+MPC final, O2 (+ comidas y ejercicio reales) & 72,9 & 0,8 & 0,01 & 26,3 & 1,6 & $+3{,}5$ [2,0; 4,6] \\
+MPC final, O3 (+ sin incertidumbre) & 74,0 & 1,8 & 0,10 & 24,2 & 2,0 & $+4{,}6$ [3,4; 5,7] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Cada escalón suma.} El modelo exacto (O1) agrega 1,5 puntos de TIR y además baja el tiempo bajo 70
+  de 1,7 a 1,0\,\%. La información del día (O2) agrega 2 puntos más. Quitar la incertidumbre (O3) agrega 1,1 puntos,
+  pero el MPC lo gasta en parte en más riesgo (1,8\,\% bajo 70), porque ya no tiene escenarios malos que lo frenen.
+  \item \textbf{Contra la calculadora}: el MPC final con el gemelo tiene 3,1 puntos menos de TIR (IC $-5{,}2$ a
+  $-1{,}3$). Con el modelo exacto la brecha baja a 1,7 puntos, y con la información del día desaparece ($+0{,}3$,
+  IC $-1{,}7$ a $2{,}3$). En todos los escalones el MPC tiene mucha menos hipoglicemia (1,0--1,8\,\% contra 4,6\,\%)
+  y unos 3 rescates menos al día.
+\end{itemize}
+
+\paragraph{Comparación con el oráculo original.} En los mismos 30 días del experimento original:
+
+\begin{table}[H]
+\centering\small
+\caption{Mismos 30 días: MPC de M26 (el del oráculo original) contra el MPC final. La calculadora da el mismo TIR
+en las dos corridas (72,8\,\%), lo que confirma que los días son idénticos.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{MPC de M26} & \multicolumn{3}{c}{MPC final} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Nivel & TIR [\%] & Bajo 70 [\%] & Ingestas/día & TIR [\%] & Bajo 70 [\%] & Ingestas/día \\
+\midrule
+O0 & 72,1 & 0,7 & 8,2 & 69,9 & 1,9 & 3,6 \\
+O1 & 71,9 & 0,4 & 7,8 & 71,0 & 1,4 & 3,4 \\
+O2 & 73,5 & 0,8 & --- & 72,1 & 0,8 & --- \\
+O3 & 73,7 & 0,5 & --- & 73,6 & 1,8 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El MPC de M26 tenía más TIR y menos hipoglicemia, pero con \textbf{8,2 ingestas y 123\,g de carbohidratos extra al
+día} (el MPC final: 3,6 ingestas y 52\,g; la calculadora: 5,7 ingestas y 87\,g). Esa carga no era realista, y es lo
+que llevó a los topes de M29--M32. Con tantas ingestas disponibles, el MPC de M26 corregía comiendo cualquier error del
+modelo, así que un modelo perfecto no cambiaba nada. Con una carga realista ya no puede compensar así, y la calidad del
+modelo pasa a importar.
+
+\subsection{Expansión 2: fronteras TIR--hipoglicemia}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{oraculo_fronteras.png}
+\caption{Fronteras TIR contra tiempo bajo 70. Azul: MPC final con el gemelo (línea continua) y con el modelo exacto
+(discontinua), según el límite de tiempo bajo 70 por decisión. Naranjo: calculadora calibrada en el gemelo y en el
+paciente real, según el factor de dosis. Negro: MPC final O2 y O3 con el límite actual (4\,\%).}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Puntos de las fronteras (promedios de 90 días).}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Curva & Parámetro & TIR [\%] & Bajo 70 [\%] & Bajo 54 [\%] & Rescates/día \\
+\midrule
+MPC final, gemelo (O0) & TBR $\le$ 2\,\% & 66,7 & 1,0 & 0,02 & 1,4 \\
+& TBR $\le$ 4\,\% (actual) & 69,4 & 1,7 & 0,03 & 1,6 \\
+& TBR $\le$ 8\,\% & 71,2 & 2,7 & 0,22 & 2,2 \\
+& TBR $\le$ 12\,\% & 72,4 & 2,6 & 0,22 & 2,4 \\
+\midrule
+MPC final, modelo exacto (O1) & TBR $\le$ 2\,\% & 67,9 & 0,4 & 0,01 & 1,3 \\
+& TBR $\le$ 4\,\% & 70,9 & 1,0 & 0,01 & 1,5 \\
+& TBR $\le$ 8\,\% & 73,1 & 2,2 & 0,12 & 1,9 \\
+& TBR $\le$ 12\,\% & 73,5 & 2,8 & 0,13 & 2,1 \\
+\midrule
+Calculadora, gemelo (calc-O0) & dosis $\times$0,8 & 71,7 & 3,4 & 0,66 & 3,9 \\
+& dosis $\times$1 (actual) & 72,6 & 4,6 & 0,72 & 5,0 \\
+& dosis $\times$1,25 & 73,4 & 6,4 & 1,25 & 6,6 \\
+\midrule
+Calculadora, paciente real (calc-O1) & dosis $\times$0,8 & 70,4 & 3,7 & 0,46 & 3,5 \\
+& dosis $\times$1 & 72,7 & 4,3 & 0,72 & 4,5 \\
+& dosis $\times$1,25 & 74,2 & 5,2 & 0,72 & 5,4 \\
+\bottomrule
+\end{tabular}
+
+\smallskip\raggedright\footnotesize Los factores 0,9 y 1,1 de la calculadora están en
+\texttt{resultados\_oraculo\_expansion.md}.
+\end{table}
+
+\paragraph{El modelo exacto, al mismo riesgo.} La curva del oráculo (O1) queda sobre la del gemelo (O0) en todo el
+rango que comparten:
+
+\begin{table}[H]
+\centering\small
+\caption{TIR de cada frontera con el mismo tiempo bajo 70 (interpolación; IC del 95\,\% por bootstrap de pacientes,
+recalculando las curvas en cada réplica).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Comparación & Bajo 70 & TIR A [\%] & TIR B [\%] & A $-$ B [IC 95\,\%] \\
+\midrule
+MPC: modelo exacto (A) contra gemelo (B) & 1,5\,\% & 71,9 & 68,5 & $+3{,}4$ [0,8; 5,6] \\
+& 2,0\,\% & 72,8 & 70,3 & $+2{,}5$ [0,0; 5,2] \\
+& 2,5\,\% & 73,3 & 72,0 & $+1{,}3$ [$-0{,}3$; 4,5] \\
+\midrule
+Calculadora: paciente real (A) contra gemelo (B) & 4,0\,\% & 71,5 & 72,0 & $-0{,}5$ [$-1{,}7$; 1,7] \\
+& 4,5\,\% & 73,2 & 72,5 & $+0{,}7$ [$-1{,}4$; 1,8] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para el MPC, el modelo exacto vale 2,5 a 3,4 puntos de TIR cuando se le pide poca hipoglicemia, y menos (1,3 puntos,
+no significativo) cerca del extremo agresivo de la curva. Para la calculadora no vale nada: su regla (ICR, CF y
+corrección) no puede usar la información de un modelo mejor más allá de dos números.
+
+\paragraph{El MPC contra la calculadora.} Las curvas no se solapan: el MPC llega hasta $\approx 2{,}8$\,\% bajo 70 y
+la calculadora parte en $\approx 3{,}4$\,\%. Por eso se comparan puntos concretos, de a pares en los mismos días:
+
+\begin{table}[H]
+\centering\small
+\caption{Diferencias pareadas MPC $-$ calculadora en 90 días (IC del 95\,\% por bootstrap de pacientes).}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+MPC & Calculadora & $\Delta$ TIR & $\Delta$ bajo 70 & $\Delta$ rescates/día \\
+\midrule
+O0, TBR $\le$ 12\,\% & calc-O0, $\times$1 & $-0{,}2$ [$-2{,}2$; 1,9] & $-2{,}0$ [$-3{,}3$; $-0{,}9$] & $-2{,}6$ [$-4{,}0$; $-1{,}3$] \\
+O0, TBR $\le$ 12\,\% & calc-O0, $\times$0,8 & $+0{,}7$ [$-0{,}8$; 2,4] & $-0{,}8$ [$-2{,}3$; 0,7] & $-1{,}5$ [$-2{,}7$; $-0{,}5$] \\
+O0, TBR $\le$ 4\,\% (actual) & calc-O0, $\times$0,8 & $-2{,}2$ [$-3{,}5$; $-1{,}2$] & $-1{,}6$ [$-3{,}3$; 0,0] & $-2{,}3$ [$-3{,}4$; $-1{,}2$] \\
+O1, TBR $\le$ 8\,\% & calc-O1, $\times$1 & $+0{,}5$ [$-1{,}0$; 1,8] & $-2{,}1$ [$-3{,}3$; $-1{,}3$] & $-2{,}6$ [$-3{,}7$; $-1{,}6$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con el límite relajado, el MPC con el gemelo \textbf{iguala el TIR de la calculadora con 2 puntos menos de tiempo bajo
+70 y 2,6 rescates menos al día}. El MPC no era peor: con su configuración actual elige un punto mucho más seguro de la
+frontera.
+
+\paragraph{Por qué el MPC no pasa de 2,8\,\% bajo 70.} Subir el límite de 8 a 12\,\% casi no cambia nada (con el
+gemelo, el punto de 8\,\% queda incluso algo abajo del de 12\,\%, dentro del ruido). A partir de ahí el límite de
+hipoglicemia deja de ser la restricción activa. Lo que frena al MPC son el \textbf{presupuesto de 1,5 rescates
+esperados}, la alarma y los topes de bolos (6) y colaciones (2). La parte más agresiva de la frontera del MPC no se
+exploró, y queda abierta.
+
+\section{Conclusiones}
+
+\begin{enumerate}
+  \item \textbf{La conclusión original cambia.} ``El modelo no importa, el límite está en el controlador'' era cierto
+  para el MPC de M26, que compensaba los errores del modelo comiendo. Con el MPC actual y una carga realista, el modelo
+  exacto vale 1,5 puntos de TIR en el punto actual, y 2,5 a 3,4 puntos al mismo riesgo.
+  \item \textbf{La información del día vale más que el modelo.} Conocer las comidas y el ejercicio reales (O2) suma
+  2 puntos sobre el modelo exacto. Mejorar la estimación de carbohidratos por foto o el aviso de las comidas puede
+  rendir más que mejorar el ajuste del gemelo.
+  \item \textbf{Esto da valor al análisis de sensibilidad del gemelo.} Mejorar la personalización (por ejemplo, el
+  resorte de las comidas) puede notarse en el TIR del MPC, cosa que el oráculo original parecía descartar. La
+  calculadora, en cambio, no se beneficia.
+  \item \textbf{El MPC y la calculadora se deben comparar al mismo riesgo.} En un punto, el MPC parece perder 3 puntos
+  de TIR; en la frontera, iguala a la calculadora con bastante menos hipoglicemia y menos de la mitad de los rescates.
+  Elegir dónde pararse en la frontera es una decisión clínica, no del algoritmo.
+\end{enumerate}
+
+\section{Limitaciones}
+
+\begin{itemize}
+  \item \textbf{6 pacientes}: los intervalos son anchos y varias diferencias de 1--2 puntos no se distinguen de cero.
+  \item \textbf{Un solo mundo}: el paciente real es del mismo modelo de Deichmann (con efectos ocultos). En
+  UVA/Padova o mGIPsim la brecha de modelo es mayor y el valor del oráculo podría ser otro.
+  \item \textbf{Las fronteras no se solapan}, así que el MPC y la calculadora no se comparan con exactamente el mismo
+  riesgo, sino con pares de puntos. Para extender la curva del MPC habría que relajar también el presupuesto de
+  rescates y los topes.
+  \item \textbf{El punto de 8\,\% del MPC con el gemelo} queda bajo el de 12\,\% con casi el mismo tiempo bajo 70:
+  es ruido de 90 días; la envolvente creciente lo trata.
+  \item En O1--O3 el MPC usa como política base la calculadora calibrada en el paciente real, como en el original.
+  Parte de la ganancia de O1 puede venir de esa política base y no solo del modelo.
+\end{itemize}
+
+\section{Cómo reproducirlo}
+
+{\small
+\begin{verbatim}
+# simulaciones (se pueden cortar y retomar) y tablas
+python scripts/oraculo_expansion.py --procesos 4
+# solo el resumen y la figura
+python scripts/oraculo_expansion_reporte.py
+# este informe
+cd docs && latexmk -pdf informe_oraculo_expansion.tex
+\end{verbatim}}
+\begin{sloppypar}\noindent Cada día simulado está en \texttt{docs/experimentos\_mpc/oraculo\_expansion/runs.csv}, y
+las calculadoras calibradas en el paciente real de los días nuevos en \texttt{calibracion.json} (las del primer día
+son las del oráculo original, en \texttt{docs/experimentos\_mpc/calibracion.json}). Unos 20 minutos con 4
+núcleos.\end{sloppypar}
+
+\end{document}
