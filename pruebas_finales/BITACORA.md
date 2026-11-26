@@ -210,3 +210,30 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   GitHub. Se regeneran con `unir.py`.
 - Resumen para el equipo, con metas por mundo, hallazgos y qué decidir:
   https://claude.ai/artifact/TS6jPu2CRskeeuhtpihVn9 (página en Claude; hay que compartirla desde su menú Share).
+
+## 2026-11-26 · SR · replay con datos reales (R1) TERMINADO (Kevin)
+
+- Rama `ultimas-simulaciones-kevintegrales`, desde `resultados-vicenciomf` (fases 1 y 2) más el cambio del PLAN R1 de
+  `claude/kind-einstein-bj6nor` (UVA/Padova solo con días sin ejercicio ni los dos siguientes a una sesión).
+- Personas: las 6 autorizadas para IA en la plataforma (HUPA-0017, 0023, 0026, 0027 y 0028, y P001). Glucosa,
+  comidas e insulina, de la plataforma.
+- **FC de HUPA-UCM**: no está en la plataforma (0 actividades y 0 filas de `ejercicio_5min` para las 5 personas). Primer
+  intento de descarga bloqueado por la red de la sesión. Kevin agregó `data.mendeley.com` y los dos dominios de S3 de
+  Mendeley. Se bajaron los 25 `HUPA00NNP.csv` a `datos_locales/` (sha256 verificado) y se usó **solo la FC**.
+  Comprobación con las 5 personas: en los minutos comunes la glucosa coincide (|Δ| mediana 0) y comidas y bolos
+  difieren ≈ 5 min (la grilla del CSV), sin desfase de zona horaria.
+- Nuevo: `mpc/replay_real.py` (UVA/Padova y mGIPsim con 4 parámetros: s_ins, Gb, s_vel y s_cho; RK4 compilado de
+  UVA/Padova, < 0,001 mg/dL del original), `scripts/replay_real.py`, `scripts/replay_real_distribuciones.py` y
+  `tests/test_replay_real.py` (13 pruebas).
+- Primera corrida (198 días de prueba, 24 min con 4 núcleos, 0 errores), descartada por dos problemas:
+  (1) UVA/Padova sin equilibrio para HUPA-0023 → `Ib` = insulina de la basal real, como en simglucose;
+  (2) escalas pegadas a la cota → cotas más anchas. Además, Deichmann **diverge** (glucosa > 10⁵ mg/dL) en días de
+  HUPA-0027 con FC del Fitbit cercana al máximo: los días en que algún modelo pasa de 600 mg/dL se cuentan aparte y
+  salen de las tablas (Deichmann 2 días, filtro del MPC 2 días).
+- Corrida final: 200 días de prueba, 0 errores. Resultado: `docs/resultados_replay_real.md`. Sin ejercicio, los tres
+  modelos son parecidos (2 h: UVA/Padova 37,8, Deichmann 39,1, mGIPsim 40,8, persistencia 44,8 mg/dL). Con ejercicio,
+  mGIPsim se aleja (2 h en la ventana del ejercicio: 94 contra 43 de Deichmann y 45 de la persistencia). Los tres
+  predicen demasiado bajo después de una corrección (sesgo de −18 a −29 mg/dL).
+- A git, solo agregados por persona (`docs/experimentos/replay_real/`). Los resultados por día y los datos quedan en
+  `datos_locales/`.
+
