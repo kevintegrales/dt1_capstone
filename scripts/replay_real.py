@@ -177,6 +177,8 @@ def _job(job):
     rp = predict_day(target, fit.params, f, tau)
     rec["replay"]["deichmann"] = accumulate(target, target.cgm_t, rp.model_at_cgm, target.cgm)
     hf = horizon_forecast(target, fit.params, f, tau, horizons=HORIZONS, every=EVERY, trend_decay=None)
+    rec["gmax"] = {"deichmann": _nanmax([np.nanmax(rp.G)] + [np.nanmax(hf.pairs[h][0]) if len(hf.pairs[h][0]) else
+                                                              np.nan for h in HORIZONS])}
     origins = [int(o) for o in hf.origins]
     cgm_at = dict(zip(np.asarray(target.cgm_t, int).tolist(), np.asarray(target.cgm, float).tolist()))
     rec["pron"]["deichmann"], rec["pron"]["persistencia"] = {}, {}
@@ -190,6 +192,8 @@ def _job(job):
     x0 = fit.x_end if _consecutive(window[-1], target) else None
     uk = ukf_forecast(target, fit.params, f, tau, settings=PLATFORM_15MIN, horizons=HORIZONS, x0=x0,
                       tau_d=PLATFORM_15MIN_TAU_D)
+    rec["gmax"]["deichmann_ukf"] = _nanmax([np.nanmax(uk.pairs[h][0]) if len(uk.pairs[h][0]) else np.nan
+                                            for h in HORIZONS])
     rec["pron"]["deichmann_ukf"] = {str(h): [float(np.sum((np.array(uk.pairs[h][0]) - np.array(uk.pairs[h][1])) ** 2)),
                                              len(uk.pairs[h][0])] for h in HORIZONS}
 
@@ -200,13 +204,27 @@ def _job(job):
             continue
         ef = fit_external(kind, virtual[kind], [DayInputs.from_day(d) for d in win], n_starts=n_starts)
         rec["ajuste"][kind] = {"rmsd": ef.rmsd, "dias": ef.n_days, "nfev": ef.nfev, **ef.model.values}
-        r = ef.model.replay(inputs)
+        r, gmax = ef.model.replay(inputs, with_max=True)
         if r is not None:
             rec["replay"][kind] = accumulate(target, target.cgm_t, r, target.cgm)
         fc = ef.model.forecast(inputs, origins, HORIZONS)
         rec["pron"][kind] = {str(h): accumulate(target, *fc[h]) for h in HORIZONS}
+        rec["gmax"][kind] = _nanmax([gmax] + [max(fc[h][1]) if fc[h][1] else np.nan for h in HORIZONS])
     rec["segundos"] = time.time() - t0
     return rec
+
+
+def _nanmax(values):
+    v = np.asarray(values, dtype=float)
+    return float(np.nanmax(v)) if np.isfinite(v).any() else float("nan")
+
+
+DIVERGE_MGDL = 600.0   # glucosa del modelo físicamente imposible: el día se reporta aparte
+
+
+def diverged(rec):
+    """Modelos cuya glucosa (replay o pronóstico) pasó de ``DIVERGE_MGDL`` ese día."""
+    return [m for m, g in rec.get("gmax", {}).items() if np.isfinite(g) and g > DIVERGE_MGDL]
 
 
 def _consecutive(prev, day):
@@ -226,7 +244,14 @@ def add(acc, part):
 
 def summarize_person(code, records, info):
     """Agregado por persona (sin datos por día): sumas de cuadrados y n por modelo, tramo y horizonte."""
+    out_div = {}
+    for r in records:
+        for m in diverged(r):
+            out_div.setdefault(m, []).append({"sesiones": r["sesiones"], "libre": r["libre"]})
+    records = [r for r in records if not diverged(r)]     # comparación pareada: sin los días que divergen
     out = {"codigo": code, **info, "dias_prueba": len(records),
+           "dias_divergentes": {m: len(v) for m, v in out_div.items()},
+           "dias_divergentes_con_sesion": {m: sum(x["sesiones"] > 0 for x in v) for m, v in out_div.items()},
            "dias_prueba_libres": sum(r["libre"] for r in records),
            "dias_prueba_con_sesion": sum(r["sesiones"] > 0 for r in records)}
     for subset, keep in (("todos", lambda r: True), ("libres", lambda r: r["libre"]),
@@ -283,11 +308,17 @@ def report():
          "- **UVA/Padova no tiene ejercicio**: solo se ajusta y se evalúa en días sin sesión y sin sesión en los dos "
          "días anteriores. La comparación de los tres modelos es en esos días (tabla 2).", ""]
 
-    L += ["## Personas", "", "| Persona | Días válidos | Días de prueba | sin ejercicio | con sesión | FC | "
-          "Virtual UVA/Padova | Virtual mGIPsim |", "|---|---|---|---|---|---|---|---|"]
+    L += ["## Personas", "", "Días de prueba ya sin los días en que algún modelo diverge (ver abajo).", "",
+          "| Persona | Días válidos | Días de prueba | sin ejercicio | con sesión | Días que divergen | FC | "
+          "Virtual UVA/Padova | Virtual mGIPsim |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
+        div = r.get("dias_divergentes", {})
+        divs = ", ".join(f"{LABEL[m]}: {n} ({r['dias_divergentes_con_sesion'][m]} con sesión)" for m, n in div.items()) or "0"
         L.append(f"| {r['codigo']} | {r['dias_validos']} | {r['dias_prueba']} | {r['dias_prueba_libres']} | "
-                 f"{r['dias_prueba_con_sesion']} | {r['fc']} | {r['virtual']['uva']} | {r['virtual']['mgipsim']} |")
+                 f"{r['dias_prueba_con_sesion']} | {divs} | {r['fc']} | {r['virtual']['uva']} | {r['virtual']['mgipsim']} |")
+    L += ["", f"**Divergencias.** Un día «diverge» si la glucosa de un modelo (replay o pronóstico) pasa de "
+          f"{DIVERGE_MGDL:.0f} mg/dL, algo físicamente imposible. Esos días se cuentan arriba y salen de todas las tablas "
+          "(para todos los modelos, así la comparación sigue pareada).", ""]
 
     def table(subset, models, title, note):
         out = [f"## {title}", "", note, "",
@@ -380,7 +411,7 @@ def report():
             cells.append("—" if not e else f"{fmt(e['rmsd'])} · {fmt(e['s_ins'], 2)} · {fmt(e['Gb'], 0)} · "
                                            f"{fmt(e['s_vel'], 2)} · {fmt(e['s_cho'], 2)}")
         L.append(f"| {r['codigo']} | " + " | ".join(cells) + " |")
-    L += ["", "Una escala en el borde de su cota (0,2–5 en s_ins; 0,3–3 en s_vel y s_cho) indica que el modelo necesita "
+    L += ["", "Una escala en el borde de su cota (0,03–5 en s_ins; 0,1–5 en s_vel; 0,1–3 en s_cho) indica que el modelo necesita "
           "más de lo que esos parámetros permiten.", ""]
     L += ["## 6. Conclusión", "", "<!-- CONCLUSION -->", ""]
     L += ["## Limitaciones", "",
@@ -390,6 +421,7 @@ def report():
           "- En HUPA-UCM el ejercicio sale de la FC del Fitbit (sesiones de FC de reserva ≥ 50 % por ≥ 20 min), sin "
           "tipo de deporte: todas se tratan como aeróbicas. En P001, de las actividades registradas en la plataforma.",
           "- El peso no está en la plataforma: Deichmann usa 70 kg, y la persona virtual se elige solo por la basal.",
+          "- Cotas de las escalas: s_ins 0,03–5; s_vel 0,1–5; s_cho 0,1–3 (en Deichmann, f 0–3 y tau 10–150 min).",
           "- UVA/Padova y mGIPsim ajustan 4 parámetros desde una persona virtual: un ajuste más rico podría acercarlos. "
           "Deichmann tiene la ventaja de haberse diseñado y afinado (D11) con datos de la plataforma.",
           "- El pronóstico corrige solo el nivel; el filtro del MPC (referencia) corrige también la tendencia.", ""]

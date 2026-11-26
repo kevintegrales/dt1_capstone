@@ -5,7 +5,9 @@ dos modelos externos, partiendo de la persona virtual más parecida, con el mism
 (``scipy.optimize.least_squares``, método ``trf``, como :mod:`t1dsim.fit`):
 
 * ``s_ins``: escala de la sensibilidad a la insulina (UVA/Padova: ``Vmx`` y ``kp3``; mGIPsim: ``kb1``, ``kb2`` y
-  ``kb3``, como la variación de un día a otro de los mundos de prueba);
+  ``kb3``, como la variación de un día a otro de los mundos de prueba). En UVA/Padova la insulina de referencia
+  ``Ib`` es la de la basal real de la persona, como en simglucose (cada persona virtual tiene la de su basal): así
+  la basal sola no cambia la utilización de glucosa y siempre hay equilibrio;
 * ``Gb``: glucosa de reposo [mg/dL]. La producción de glucosa (UVA/Padova: ``kp1``; mGIPsim: ``EGP0``) se fija
   para que, con la basal real de la persona y sin comidas, la glucosa quede en ``Gb``. Sin esto la basal real (que
   no es la de la persona virtual) haría subir o bajar la glucosa todo el día;
@@ -43,7 +45,7 @@ UVA_NAMES = ("kmax", "kmin", "kabs", "b", "d", "f", "BW", "kp1", "kp2", "kp3", "
              "Vm0", "Vmx", "Km0", "m1", "m2", "m4", "m30", "Vi", "p2u", "Ib", "ki", "ka1", "ka2", "kd", "ksc", "Vg")
 
 # Cotas de los parámetros ajustados (en el espacio del optimizador: log para las escalas)
-BOUNDS = {"s_ins": (0.2, 5.0), "Gb": (60.0, 250.0), "s_vel": (0.3, 3.0), "s_cho": (0.3, 3.0)}
+BOUNDS = {"s_ins": (0.03, 5.0), "Gb": (60.0, 250.0), "s_vel": (0.1, 5.0), "s_cho": (0.1, 3.0)}
 NAMES = ("s_ins", "Gb", "s_vel", "s_cho")
 
 
@@ -156,6 +158,15 @@ def uva_cho_series(meals, n, scale=1.0):
         pending = max(0.0, pending - c)
         cho[k] = c
     return cho
+
+
+def uva_basal_plasma_insulin(p, basal_u_min):
+    """Insulina plasmática [pmol/L] en equilibrio con la basal ``basal_u_min`` [U/min]."""
+    ins = basal_u_min * 6000.0 / p["BW"]
+    x10 = ins / (p["ka1"] + p["kd"])
+    x11 = p["kd"] * x10 / p["ka2"]
+    x5 = (p["ka1"] * x10 + p["ka2"] * x11) / (p["m2"] + p["m4"] - p["m1"] * p["m2"] / (p["m1"] + p["m30"]))
+    return x5 / p["Vi"]
 
 
 def uva_equilibrium(p, basal_u_min, G):
@@ -296,6 +307,7 @@ class ExternalModel:
             p = dict(self.base)
             p.update(Vmx=p["Vmx"] * v["s_ins"], kp3=p["kp3"] * v["s_ins"], kmax=p["kmax"] * v["s_vel"],
                      kmin=p["kmin"] * v["s_vel"], kabs=p["kabs"] * v["s_vel"])
+            p["Ib"] = uva_basal_plasma_insulin(p, basal_u_min)   # como en simglucose: Ib es la de su propia basal
             eq = uva_equilibrium(p, basal_u_min, v["Gb"])
             if eq is None:
                 return None
@@ -351,14 +363,17 @@ class ExternalModel:
             return X[:, 12] / p["Vg"]
         return X[:, MG_GLUCOSE[2]] * mg.MGDL_PER_MMOL
 
-    def replay(self, d):
-        """Glucosa del modelo en los minutos con lectura (día completo, sin corregir) o ``None``."""
+    def replay(self, d, with_max=False):
+        """Glucosa del modelo en los minutos con lectura (día completo, sin corregir) o ``None``.
+
+        Con ``with_max`` devuelve también el máximo de la glucosa del modelo en el día (para detectar divergencias).
+        """
         out = self.simulate_day(d)
         if out is None:
-            return None
+            return (None, float("nan")) if with_max else None
         X, _, p = out
         tr = self.cgm_trace(X, p)
-        return tr[d.cgm_t]
+        return (tr[d.cgm_t], float(np.nanmax(tr))) if with_max else tr[d.cgm_t]
 
     def forecast(self, d, origins, horizons):
         """Pronóstico desde cada origen corrigiendo el nivel con la lectura: {h: (t_objetivo, predicho, observado)}."""
