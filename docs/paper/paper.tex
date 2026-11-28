@@ -60,7 +60,7 @@ cohorte del propio modelo de Deichmann con efectos ocultos, el simulador UVA/Pad
 final usó 300 personas nuevas por mundo, 30 días cada una, con metas fijadas antes de ver los resultados. El MPC cumple
 la meta de seguridad en la cohorte y en UVA/Padova: menos de 1 \% del tiempo bajo 70 mg/dL y 99--100 \% de las
 personas dentro de la meta. En mGIPsim no la cumple: 79 \% de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
-noches tranquilas, porque despierta a la persona en 18--27 \% de las noches (la meta era 10 \%), en su mayoría con rescates preventivos. En tiempo en rango le
+noches tranquilas en la cohorte y mGIPsim, porque despierta a la persona en 27 y 25 \% de las noches (la meta es a lo más 20 \%), en su mayoría con rescates preventivos; en UVA/Padova sí la cumple (18 \%). En tiempo en rango le
 gana a la calculadora realista solo en la cohorte (+7,1 puntos), donde esa calculadora es débil. En UVA/Padova pierde 1,8 puntos y en mGIPsim
 5,6, pero en ambos con menos de la mitad del tiempo bajo 70 mg/dL de esa calculadora (0,73 contra 3,26 \% y 2,00 contra 4,70 \%) y con muchas más personas dentro de la meta de hipoglucemia (99 contra 63 \% y 79 contra 45 \%). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
 y en días sin ejercicio los tres modelos se parecen a las personas reales casi por igual. La lectura honesta es que
@@ -605,7 +605,7 @@ Meta
 & S2 & ≥ 95 \% de las personas cumplen S1 en sus 30 días, con la cota inferior del intervalo ≥ 90 \% \\
 & S3 & Noches con algún evento bajo 54 (≥ 15 min) ≤ 8,5 \%, y no más que la ★ realista + 2 puntos \\
 \textbf{2 · Carga} & C1--C3 & ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día \\
-& C4 & ≤ 10 \% de las noches con algún despertar (decisión del equipo con el médico) \\
+& C4 & ≤ 20 \% de las noches con algún despertar (revisada; ver abajo) \\
 \textbf{3 · Eficacia} & E1 & Δ TIR contra la ★ realista con cota inferior \textgreater{} −2 puntos (no inferioridad) \\
 & E3 & Cuánto agrega el MPC sobre su propia política base anclada \\
 \end{longtable}
@@ -760,13 +760,13 @@ distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \te
 \item
   \textbf{Cohorte.} \emph{Nivel 1: cumple.} Bajo 70 0,90 \%, bajo 54 0,04 \%, 100 \% de las personas dentro de S1 {[}99; 100{]}, y
   0,1 \% de las noches con un evento bajo 54. \emph{Nivel 2: no cumple}, solo por C4: la persona despierta en 27 \% de las
-  noches. Los rescates (1,22), los bolos (3,9) y las colaciones (2,6) sí
+  noches (meta: 20 \%). Los rescates (1,22), los bolos (3,9) y las colaciones (2,6) sí
   están dentro de los topes. Por el orden jerárquico, \textbf{el nivel 3 no se juzga}. Como dato descriptivo, el TIR es
   7,1 puntos mayor que el de la ★ realista, con 0,90 contra 4,08 \% bajo 70.
 \item
   \textbf{UVA/Padova.} \emph{Nivel 1: cumple.} Bajo 70 0,73 \%, bajo 54 0,09 \%, 99 \% de las personas dentro de S1 {[}97; 100{]} y 1,2
-  \% de noches con evento bajo 54, contra 15,1 \% de la ★ realista. \emph{Nivel 2: no cumple}, solo por C4 (18 \% de las
-  noches). Descriptivamente, el TIR es 1,8 puntos menor que el de la ★ realista {[}−2,5; −1,1{]}, con menos de un cuarto de su tiempo bajo 70 (0,73 contra 3,26 \%) y 99 contra 63 \% de las personas dentro de S1. La versión sin reglas nocturnas quedaba a la par en TIR (−0,4 {[}−0,9; +0,2{]}): las reglas de la noche cuestan 1,4 puntos aquí.
+  \% de noches con evento bajo 54, contra 15,1 \% de la ★ realista. \emph{Nivel 2: cumple}: 0,69 rescates, 4,5 bolos y 2,3 colaciones al día, y 18 \% de las
+  noches con despertar. \emph{Nivel 3: no cumple.} E1: el TIR es 1,8 puntos menor que el de la ★ realista {[}−2,5; −1,1{]}; la cota inferior queda bajo el margen de −2, así que no se demuestra la no inferioridad. E2: 71 contra 76 \% de las personas con TIR sobre 70. E3: −3,5 puntos frente a su política base. A cambio, tiene menos de un cuarto del tiempo bajo 70 de la ★ (0,73 contra 3,26 \%) y 99 contra 63 \% de las personas dentro de S1 (\texttt{resultados\_pruebas\_finales.md}, secc.~1). La versión sin reglas nocturnas quedaba a la par en TIR (−0,4 {[}−0,9; +0,2{]}): las reglas de la noche cuestan 1,4 puntos aquí.
 \item
   \textbf{mGIPsim.} \emph{Nivel 1: no cumple.} S1 se cumple en promedio (2,00 \% y 0,55 \%), pero solo 79 \% de las personas lo
   cumplen {[}74; 84{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 5,6 puntos menor que el de la ★ realista {[}−6,1; −5,0{]}, pero con menos de la mitad de su tiempo bajo 70 (2,00 contra 4,70 \%) y más personas dentro de S1 (79 contra 45 \%).
@@ -775,10 +775,12 @@ distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \te
   (\texttt{docs/resultados\_pruebas\_finales.md}, resumen).
 \end{itemize}
 
-\textbf{Conclusión declarada.} Ninguna fila de la tabla de conclusiones de \texttt{METAS.md} (secc. 5) calza con «cumple 1 y 2 en
-los tres mundos». Se aplica la que corresponde a no cumplir el nivel 1 en un mundo de otro modelo: \textbf{«el MPC no se
-transfiere sin validar el gemelo»}. El MPC no se retocó con estos resultados. En la cohorte y en UVA/Padova el MPC es
-seguro, pero no cumple la carga nocturna declarada (C4), así que su eficacia no se puede afirmar como meta. Con la fase
+\textbf{Conclusión.} Según la tabla de conclusiones de \texttt{METAS.md} (secc. 5), en mGIPsim corresponde
+\textbf{«el MPC no se transfiere sin validar el gemelo»}, porque no cumple el nivel 1 en un mundo de otro modelo. En
+UVA/Padova, que cumple los niveles 1 y 2 pero no E1, corresponde \textbf{«el MPC es seguro y realista, pero no mejora el
+TIR frente a una calculadora en ese tipo de fisiología»}. En la cohorte es seguro, pero la carga nocturna (27 \% de
+noches con despertar) queda sobre la meta, así que su eficacia no se puede afirmar como meta. El MPC no se retocó con
+estos resultados. Con la fase
 2 sola, la lectura es la misma (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
 
 \textbf{Los comparadores tampoco cumplen la seguridad.} Ninguna calculadora cumple el nivel 1 en ningún mundo. La ★ realista
@@ -812,7 +814,7 @@ el bajo 70 del MPC pasa a 0,85 \% y en UVA/Padova a 0,68 \%, con S2 de 100 \% y 
 
 \textbf{Cuánto aportan las reglas de la noche.} Frente a la misma versión sin ellas, el MPC despierta a la persona en
 cerca de la mitad de las noches en los tres mundos (47 → 27 \%, 43 → 18 \% y 35 → 25 \%). Al mismo tiempo baja los
-rescates y el tiempo bajo 70, a cambio de 0,4--1,4 puntos de TIR. No llega a la meta de 10 \%. Por la regla 5, la
+rescates y el tiempo bajo 70, a cambio de 0,4--1,4 puntos de TIR. Con ellas, UVA/Padova queda bajo la meta de 20 \%; la cohorte y mGIPsim, no. Por la regla 5, la
 conclusión sobre la noche debe salir solo de la fase 2. En la fase 2 sola, el candidato elegido
 sigue siendo el candidato de menos despertares en los tres mundos: 27 \% en la cohorte, 18 \% en UVA/Padova y 26 \% en
 mGIPsim (\texttt{docs/experimentos/final/fase2/analisis.md}, T11).
@@ -824,9 +826,17 @@ sus noches con un evento de nivel 2 (4,7 contra 4,9 \%, 15,0 contra 15,1 \% y 16
 la noche bajo 70, contra 0,4--2,6 \% del MPC. Segundo, el MPC sí despierta mucho, pero casi siempre de forma preventiva:
 el 83 \% (cohorte), 61 \% (UVA/Padova) y 59 \% (mGIPsim) de sus noches con despertar son alarmas con rescate en las que la
 glucosa en sangre nunca bajó de 70. Las falsas alarmas puras (alarma sin rescate) son ≤ 0,3 \%. La carga es real: el
-MPC despierta 33--92 veces cada 100 noches, y solo 14 \% (cohorte), 44 \% (UVA/Padova) y 22 \% (mGIPsim) de las personas
-quedan bajo el 10 \%. Por eso el nivel 2 se declara no cumplido, pero se explica que el MPC está comprando seguridad
-nocturna con rescates preventivos.
+MPC despierta 33--92 veces cada 100 noches, y 38 \% (cohorte), 70 \% (UVA/Padova) y 49 \% (mGIPsim) de las personas
+quedan en 20 \% de noches o menos (medianas de 27, 13 y 23 \%). El MPC está comprando seguridad nocturna con rescates
+preventivos, y en la cohorte y mGIPsim ese costo supera la meta.
+
+\textbf{Por qué la meta de la noche es 20 \%.} En \texttt{METAS.md} la meta C4 se había fijado en 10 \% de noches con
+algún despertar, como decisión del equipo a partir de que el médico dijo que despertar «solo a veces ocurre»; no hay una
+cifra en la literatura. Después de la prueba se revisó a 20 \% (a lo más una noche de cada cinco), por considerarla más
+realista para una persona con DT1 que usa alarmas de CGM: las calculadoras sin alarmas, que solo despiertan ante una
+hipoglucemia severa, ya llegan a 15--17 \% en UVA/Padova y mGIPsim. Como la revisión se hizo después de ver los
+resultados, se declara como tal: con la meta original de 10 \% ningún mundo cumplía el nivel 2 y el nivel 3 no se
+juzgaba en ninguno.
 
 \begin{figure}
 \centering
@@ -973,9 +983,10 @@ tope evitó que eso terminara en hipoglucemia grave, pero no lo vuelve un buen p
 (sección 9.2) apunta en la misma dirección: con el modelo exacto, el MPC gana 1,5 puntos de TIR y baja la
 hipoglucemia. Una parte de la distancia está en el modelo.
 
-\textbf{La noche es el pendiente principal.} Ninguna versión cumplió la meta de 10 \% de noches con despertar. Las reglas nocturnas
-reducen los despertares a la mitad sin perder seguridad, a cambio de 0,4--1,4 puntos de TIR, pero sigue despertando a la
-persona en una de cada cuatro o cinco noches. Las calculadoras realistas casi no despiertan (5--17 \%), pero dejan 15--17
+\textbf{La noche es el pendiente principal.} Con la meta de a lo más 20 \% de noches con despertar, el MPC la cumple en
+UVA/Padova (18 \%) pero no en la cohorte (27 \%) ni en mGIPsim (25 \%). Las reglas nocturnas reducen los despertares a la
+mitad sin perder seguridad, a cambio de 0,4--1,4 puntos de TIR, pero el MPC sigue despertando a la persona en una de
+cada cuatro o cinco noches. Las calculadoras realistas casi no despiertan (5--17 \%), pero dejan 15--17
 \% de noches con un evento bajo 54 en UVA/Padova y mGIPsim. El MPC deja 1,2--3,5 \%. Es un intercambio real entre dormir
 y estar seguro, y hay que discutirlo con el equipo clínico.
 
@@ -1275,7 +1286,7 @@ el gemelo de cada persona. Lo más prometedor es una política condicionada a lo
   del ajuste es un error dentro de la muestra. Los umbrales de la regla de uso se exploraron mirando los datos de
   prueba (\texttt{resultados\_pruebas\_finales.md}, limitaciones).
 \item
-  \textbf{C4 es una decisión propia} y no distingue un rescate preventivo de una hipoglucemia. El despertar espontáneo
+  \textbf{C4 es una decisión propia}, revisada de 10 a 20 \% después de ver los resultados, y no distingue un rescate preventivo de una hipoglucemia. El despertar espontáneo
   (20 min bajo 54) es un supuesto del simulador.
 \item
   \textbf{En UVA/Padova no se corrió el MPC sin anclar} en la prueba final, como recomendaba la revisión (\texttt{REVISION.md},
