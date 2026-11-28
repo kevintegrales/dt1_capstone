@@ -1,0 +1,114 @@
+\section{Parámetros ajustados}\label{app:parametros}
+
+El modelo de Deichmann tiene unos 40 parámetros (\texttt{t1dsim/params.py}). Con lo que registra una persona (CGM, dosis,
+comidas anotadas y, a veces, FC) solo unos pocos quedan bien determinados. Se ajustan esos, y el resto queda en su valor
+de población: el del paciente estándar del código oficial (\texttt{t1dsim/params.py}, \texttt{PARAM\_SPECS}). Hay dos
+ajustes del mismo gemelo, con criterios distintos (sección~\ref{personalizar}). El de \textbf{dosificar} usa ventanas
+de 3 días, una absorción por comida con resorte y la mediana de las ventanas (\texttt{mpc/practice.py},
+\texttt{fit\_twin}; \texttt{t1dsim/fit.py}, \texttt{RECOMMENDED\_SETTINGS}). El de \textbf{pronosticar} (D11) usa 14
+días con una sola absorción y un solo \(G_b\) (\texttt{t1dsim/fit.py}, \texttt{PREDICTION\_SETTINGS}). Ambos parten
+de la población y minimizan el error cuadrático contra el CGM con \texttt{least\_squares} (\texttt{trf}).
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}
+  >{\raggedright\arraybackslash}p{0.22\linewidth}
+  >{\raggedright\arraybackslash}p{0.21\linewidth}
+  >{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+\caption{\label{tbl:param-gemelo}Parámetros del gemelo de Deichmann: cuáles se ajustan en cada uso y por qué
+(\texttt{t1dsim/fit.py}; \texttt{mpc/practice.py}; \texttt{docs/explicacion/explicacion\_gemelo\_mpc.tex}, secc.~1).
+Cotas de \texttt{FitSettings}.}\tabularnewline
+\toprule\noalign{}
+Parámetro & Gemelo que dosifica & Pronóstico (D11, R1) & Por qué \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Parámetro & Gemelo que dosifica & Pronóstico (D11, R1) & Por qué \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\multicolumn{4}{@{}l}{\textit{Se ajustan}} \\
+\(p_3\), sensibilidad a la insulina \newline (\(10^{-6}\)--\(10^{-4}\)) & común a cada ventana de 3 días; mediana de 9 ventanas & común a los 14 días; sale atenuado & Dice cuánto baja 1 U: es lo que más pesa en la dosis. Con 3 días y resorte se recupera con 10 \% de error, contra 30 \% con un día (\texttt{docs/resultados\_validacion.md}, secc.~4) \\
+\(p_1\), efectividad de la glucosa \newline (0--0,05 1/min) & común a cada ventana; mediana & común a los 14 días & Dice cómo vuelve la glucosa a su nivel. Fijarlo sube el error de la caída por 1 U de 13 a 71 \% (\texttt{docs/informe\_sensibilidad\_gemelo.md}) \\
+\(G_b\), glucosa basal \newline (30--250 mg/dL) & uno por día; mediana de todos los días & uno para los 14 días & Es el nivel de reposo, distinto en cada persona y visible en el CGM entre comidas \\
+\(f\), fracción absorbida de la comida \newline (0--3) & una por comida, con resorte hacia 1 (\(\sigma_f = \text{0,3}\)); el gemelo usa la mediana de las comidas no sospechosas & una común a la ventana, sin resorte & Corrige los gramos mal estimados. Sin resorte, \(f\) y \(p_3\) se compensan \\
+\(\tau_m\), tiempo de absorción \newline (10--150 min) & una por comida, con resorte hacia 45 min (\(\sigma_{\ln\tau} = \text{0,4}\)); mediana & una común a la ventana & Comidas de distinta composición se absorben a distinta velocidad \\
+\multicolumn{4}{@{}l}{\textit{Se estiman en línea, con cada lectura}} \\
+\(d\) (perturbación) y \(s\) (sensibilidad relativa) & filtro de Kalman; parten de 0 y 1 cada día & filtro de Kalman (referencia del MPC) & Absorben comidas no anotadas y cambios de sensibilidad del día (apéndice C) \\
+\multicolumn{4}{@{}l}{\textit{Datos de la persona, no ajustados}} \\
+Basal, \(I_b\) y peso \(BW\) & basal de la persona; \(I_b\) de su equilibrio; peso de sus covariables & basal: mediana de 14 días; peso 70 kg & La basal es un dato; \(I_b\) se calcula de ella (\texttt{mpc/virtual\_patients.py}, \texttt{\_consistent}). La plataforma no trae el peso \\
+Residuo anaeróbico \(A\), \(T\) & biblioteca por persona (\texttt{mpc/bench.py}, \texttt{\_anaerobic\_library}) & no se usa & Lo ajustan las sesiones de fuerza e intervalos, no el CGM del día \\
+\multicolumn{4}{@{}l}{\textit{Quedan en el valor de población}} \\
+\(p_2\) & fijo & fijo & Con el CGM solo se separa la sensibilidad \(p_3/p_2\): se ajusta \(p_3\) con \(p_2\) fijo (\texttt{t1dsim/fit.py}) \\
+\(p_4\), \(p_5\), \(V_g\) & fijos & fijos & Intercambio con un compartimento que el CGM no ve \\
+\(k_1\)--\(k_4\), \(V_i\) & fijos & fijos & Cinética de la insulina: haría falta medir insulina en sangre \\
+Ejercicio (21 parámetros: \(b\), \(\tau_Z\), \(q_1\)--\(q_6\), umbrales\ldots) & fijos & fijos & Pocas sesiones por persona y medidas con FC, no con acelerómetro. Así lo decidió el Informe de Avance (\texttt{docs/simulador\_explicado.md}, secc.~8) \\
+\(\tau_s\), retardo del sensor & 10 min & 10 min & Propiedad del sensor, no de la persona \\
+\end{longtable}
+}
+
+En el replay con datos reales (R1, apéndice G) se ajustaron los tres modelos con la misma idea: pocos parámetros que
+el CGM determina, comunes a la ventana de 14 días, y análogos entre modelos. UVA/Padova y mGIPsim parten de la persona
+virtual adulta con la basal diaria más parecida (\texttt{mpc/replay\_real.py}, \texttt{nearest\_virtual}); Deichmann,
+de la población. El intervalo de las medianas es entre personas (\texttt{docs/resultados\_replay\_real.md}, tabla 5).
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}
+  >{\raggedright\arraybackslash}p{0.23\linewidth}
+  >{\raggedright\arraybackslash}p{0.25\linewidth}
+  >{\raggedright\arraybackslash}p{0.25\linewidth}@{}}
+\caption{\label{tbl:param-r1}Parámetros ajustados en R1 y su análogo en cada modelo (\texttt{mpc/replay\_real.py},
+\texttt{BOUNDS}; \texttt{scripts/replay\_real.py}). Entre corchetes, las cotas; abajo, el intervalo de las medianas
+de las 6 personas.}\tabularnewline
+\toprule\noalign{}
+Qué representa & Deichmann & UVA/Padova & mGIPsim \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Qué representa & Deichmann & UVA/Padova & mGIPsim \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Punto de partida & población (\texttt{T1D-V1}) & \texttt{adult\#004} en las 6 personas & \texttt{Patient\_5}, \texttt{\_6}, \texttt{\_8}, \texttt{\_14} o \texttt{\_16}, según la persona \\
+Sensibilidad a la insulina & \(p_3\) \newline mediana \(1{,}03\)--\(9{,}88\cdot 10^{-6}\) & \(s_\text{ins}\) escala \(V_{mx}\) y \(k_{p3}\) [0,03; 5] \newline 0,03--0,20 & \(s_\text{ins}\) escala \(k_{b1}\), \(k_{b2}\), \(k_{b3}\) [0,03; 5] \newline 0,11--0,70 \\
+Glucosa de reposo & \(G_b\) [30; 250] \newline 104--214 mg/dL & \(G_b\) [60; 250]; \(k_{p1}\) se fija para que la basal real la mantenga; \(I_b\) es la de esa basal \newline 102--213 mg/dL & \(G_b\) [60; 250]; \(EGP_0\) se fija igual \newline 65--229 mg/dL \\
+Velocidad de absorción & \(\tau_m\) [10; 150] min \newline 22--150 min & \(s_\text{vel}\) escala \(k_{max}\), \(k_{min}\), \(k_{abs}\) [0,1; 5] \newline 0,10--2,95 & \(s_\text{vel}\) divide \(t_{max,G}\) [0,1; 5] \newline 0,10--5,00 \\
+Cantidad efectiva de la comida & \(f\) [0; 3] \newline 0,16--0,62 & \(s_\text{cho}\) escala los gramos [0,1; 3] \newline 0,13--0,45 & \(s_\text{cho}\) [0,1; 3] \newline 0,11--0,97 \\
+Regreso al nivel & \(p_1\) [0; 0,05] & --- & --- \\
+Total & 5 & 4 & 4 \\
+Días que entran & todos los válidos (≥ 7 en la ventana) & solo sin sesión ni sesión en los 2 días previos (≥ 5) & todos los válidos (≥ 7) \\
+\end{longtable}
+}
+
+Por qué estos: son los mismos papeles que se ajustan en el gemelo. La sensibilidad fija cuánto baja la insulina. La
+glucosa de reposo fija el nivel, y se mantiene con la basal real de la persona, que no es la de la persona virtual. La
+velocidad y la cantidad efectiva de la comida corrigen lo que los gramos anotados no dicen. Las escalas en la cota
+(\(s_\text{ins} = \text{0,03}\) en HUPA-0027 con UVA/Padova; \(s_\text{vel} = 5\) en P001 con mGIPsim) indican que ese
+modelo necesitaba más libertad (\texttt{docs/resultados\_replay\_real.md}, secc.~6).
+
+{\small
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.17\linewidth}
+  >{\raggedright\arraybackslash}p{0.27\linewidth}
+  >{\raggedright\arraybackslash}p{0.2\linewidth}
+  >{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\caption{\label{tbl:param-datos}Personas y datos con que se ajustó el gemelo en cada estudio.}\tabularnewline
+\toprule\noalign{}
+Estudio & Personas y datos & Ajuste & Prueba \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Estudio & Personas y datos & Ajuste & Prueba \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Diseño de D11 & HUPA-0027: dos tramos de 90 días que no se cruzan; el segundo no se usó para decidir & D11, 14 días previos, reajuste diario & 74 y 71 días (\texttt{docs/resultados\_plataforma.md}; \texttt{docs/simulador\_explicado.md}, hallazgo 4) \\
+Pronóstico en HUPA-UCM & 10 personas del conjunto público: HUPA-0001, 0003, 0005, 0007 y 0022 (bomba); 0017, 0023, 0026, 0027 y 0028 (lápiz). Las otras 15 no tenían días suficientes & D11 con los 14 días previos (≥ 7 válidos) + filtro del MPC & 79 días, hasta 20 por persona. El gemelo gana a la persistencia a 4 h en 10 de 10 (\texttt{docs/experimentos/hupa\_ucm/pronostico.md}) \\
+R1 (replay) & 6 personas autorizadas en la plataforma: HUPA-0017, 0023, 0026, 0027, 0028 y P001. CGM, bolos, comidas, basal y FC (Fitbit del conjunto público en HUPA; actividades en P001) & los 3 modelos con los 14 días previos & 197 días en las tablas (4, 6, 25, 68, 27 y 67), sin los que divergen (\texttt{docs/resultados\_replay\_real.md}) \\
+Prueba final & personas simuladas de UVA/Padova y mGIPsim: 28 días de historial con la receta titulada & 3 días + resorte, 9 ventanas, una sola vez & 30 días por persona (\texttt{mpc/practice.py}; \texttt{pruebas\_finales/correr.py}) \\
+\end{longtable}
+}
