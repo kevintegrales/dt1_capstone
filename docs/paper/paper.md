@@ -18,7 +18,7 @@ hipoglucemia. Probamos el asistente **solo en simulación**, en tres «mundos» 
 cohorte del propio modelo de Deichmann con efectos ocultos, el simulador UVA/Padova y el simulador mGIPsim. La prueba
 final usó 300 personas nuevas por mundo, 30 días cada una, con metas fijadas antes de ver los resultados. El MPC cumple
 la meta de seguridad en la cohorte y en UVA/Padova: menos de 1,2 % del tiempo bajo 70 mg/dL y 96–100 % de las
-personas dentro de la meta. En mGIPsim no la cumple: 78 % de las personas dentro de la meta. Nunca cumple la meta de
+personas dentro de la meta. En mGIPsim no la cumple: 78 % de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
 noches tranquilas, porque despierta a la persona en 18–27 % de las noches (la meta era 10 %). En tiempo en rango le
 gana a la calculadora realista solo en la cohorte (+7,5 puntos). En UVA/Padova queda a la par (−0,4) y en mGIPsim
 pierde (−4,5). Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2–4 h,
@@ -353,7 +353,8 @@ menos en las 2,5 h antes de la sesión.
 
 ## 7.3 La prueba final: 300 personas nuevas por mundo
 
-<!-- INTEGRAR: resultados_pruebas_finales.md -->
+El análisis completo, con sus tablas y figuras, está en `docs/resultados_pruebas_finales.md`
+(`scripts/resultados_pruebas_finales.py`, que solo lee los resultados ya simulados). Aquí va lo esencial.
 
 **Cómo se hizo.** La población es amplia y plausible (apéndice H). Sus covariables (edad, peso, carbohidratos del día,
 dosis diaria) se parecen a las de las personas con DT1 en Chile, pero con más dispersión para explorar perfiles. Hay
@@ -400,6 +401,20 @@ distinta en cada mundo (tabla 5). Figura hecha con los números de `analisis.md`
   noches; 18 % con `MPC noche`). Descriptivamente, el TIR queda a la par: −0,4 [−0,9; +0,2].
 - **mGIPsim.** *Nivel 1: no cumple.* S1 se cumple en promedio (2,06 % y 0,55 %), pero solo 78 % de las personas lo
   cumplen [73; 83], lejos del 95 %. Los niveles 2 y 3 no se juzgan. El TIR es 4,5 puntos menor que el de la ★ realista.
+  Además, aquí el MPC **no** es la estrategia más segura: la habitual titulada *con* alarmas tiene menos tiempo bajo 70
+  (1,88 contra 2,00 % de `MPC noche`), más personas en S1 (87 contra 79 %) y 8,3 puntos más de TIR
+  (`docs/resultados_pruebas_finales.md`, resumen).
+
+**Conclusión declarada.** Ninguna fila de la tabla de conclusiones de `METAS.md` (secc. 5) calza con «cumple 1 y 2 en
+los tres mundos». Se aplica la que corresponde a no cumplir el nivel 1 en un mundo de otro modelo: **«el MPC no se
+transfiere sin validar el gemelo»**. El MPC no se retocó con estos resultados. En la cohorte y en UVA/Padova el MPC es
+seguro, pero no cumple la carga nocturna declarada (C4), así que su eficacia no se puede afirmar como meta. Con la fase
+2 sola, la lectura es la misma (`resultados_pruebas_finales.md`, secc. 1).
+
+**Los comparadores tampoco cumplen la seguridad.** Ninguna calculadora cumple el nivel 1 en ningún mundo. La ★ realista
+deja a 66 % [60; 71] (cohorte), 63 % [58; 69] (UVA/Padova) y 45 % [40; 51] (mGIPsim) de las personas dentro de S1. La
+mejor calculadora en S2 es siempre una con alarmas de noche: 74 % en la cohorte (habitual o calculadora anclada), 91 %
+[87; 94] en UVA/Padova y 87 % [82; 90] en mGIPsim (ambas, la habitual) (`resultados_pruebas_finales.md`, secc. 1).
 
 **Reponderado a Chile.** Con 83 % de adultos y 17 % de menores de 20, nada cambia de forma relevante. En la cohorte,
 el bajo 70 del MPC final pasa a 0,94 % y en UVA/Padova a 1,11 %, con S2 de 100 % y 96 % (`analisis.md`, T1).
@@ -409,7 +424,9 @@ el bajo 70 del MPC final pasa a 0,94 % y en UVA/Padova a 1,11 %, con S2 de 100 %
 1. **La ★ realista de la cohorte es débil.** Ninguna calculadora sin alarmas cumplía la seguridad, así que la regla
    eligió la de menos tiempo bajo 70: las reglas 500/1800, con 64,9 % de TIR. La calculadora inteligente anclada *con*
    alarmas logra 74,5 % de TIR, pero con 3,05 % bajo 70 y solo 74 % de las personas en S1. Frente a ella el MPC tiene
-   2,1 puntos menos de TIR y un tercio de su hipoglucemia (`analisis.md`, cohorte T1).
+   2,1 puntos menos de TIR y un tercio de su hipoglucemia (`analisis.md`, cohorte T1). Contra las otras calculadoras
+   *sin* alarmas, `MPC noche` también pierde un poco: −2,0 [−2,3; −1,7] contra la habitual y −1,6 [−1,9; −1,2] contra
+   la calculadora anclada. Las dos fallan S1, con 5,3 y 4,7 % bajo 70 (`resultados_pruebas_finales.md`, secc. 1).
 2. **El MPC no agrega TIR sobre su propia política base (E3).** La política base anclada, usada sola como
    calculadora, logra más TIR en los tres mundos: Δ del MPC −3,2 en la cohorte, −2,1 en UVA/Padova y −9,3 en mGIPsim.
    Pero la política base sola no es segura: 4,09 % bajo 70 y 53 % de personas en S1 en la cohorte, y 5,35 % y 35 % en
@@ -421,6 +438,51 @@ y 35 → 25 %). Al mismo tiempo baja los rescates y el tiempo bajo 70, a cambio 
 meta de 10 %. Por la regla 5, la conclusión sobre la noche debe salir solo de la fase 2. En la fase 2 sola, `MPC noche`
 sigue siendo el candidato de menos despertares en los tres mundos: 27 % en la cohorte, 18 % en UVA/Padova y 26 % en
 mGIPsim (`docs/experimentos/final/fase2/analisis.md`, T11).
+
+**¿De dónde salen tantos despertares?** La meta C4 cuenta igual cualquier despertar. Al separarlos por causa
+(figura 5b) aparecen dos cosas. Primero, la definición premia no tratar: las calculadoras sin alarmas solo despiertan
+cuando la persona pasa 20 min bajo 54 mg/dL, así que su 5–17 % de noches con despertar coincide casi exactamente con
+sus noches con un evento de nivel 2 (4,7 contra 4,9 %, 15,0 contra 15,1 % y 16,7 contra 16,8 %), y pasan 6,6–10,9 % de
+la noche bajo 70, contra 0,4–2,6 % del MPC. Segundo, el MPC sí despierta mucho, pero casi siempre de forma preventiva:
+el 83 % (cohorte), 61 % (UVA/Padova) y 59 % (mGIPsim) de sus noches con despertar son alarmas con rescate en las que la
+glucosa en sangre nunca bajó de 70. Las falsas alarmas puras (alarma sin rescate) son ≤ 0,3 %. La carga es real: el
+MPC despierta 33–92 veces cada 100 noches, y solo 14 % (cohorte), 44 % (UVA/Padova) y 22 % (mGIPsim) de las personas
+quedan bajo el 10 %. Por eso el nivel 2 se declara no cumplido, pero se explica que el MPC está comprando seguridad
+nocturna con rescates preventivos.
+
+![**Figura 5b.** Noches con algún despertar, por causa. Naranjo: despertar espontáneo por ≥ 20 min bajo 54; azul
+oscuro: alarma con rescate y glucosa bajo 70; azul claro: rescate preventivo (la glucosa nunca bajó de 70). La línea
+negra marca las noches con un evento bajo 54 (`docs/figuras/pruebas_finales_noches.png`).](../figuras/pruebas_finales_noches.png){width=100%}
+
+**¿Explica la calidad del gemelo quién falla en mGIPsim? (R2).** `METAS.md` preveía cruzar la calidad del gemelo con
+los resultados, y proponer la regla «usar el MPC solo si el gemelo pasa la validación». Con lo que se guardó (el error
+del ajuste y cuánto cree el gemelo que pega la insulina, comparado con la receta), la respuesta es distinta en cada
+mundo (figura 5c):
+
+- **UVA/Padova.** Un gemelo peor ajustado le quita ganancia al MPC (cuartil de peor ajuste: −6,8 puntos de TIR contra
+  la ★, frente a +1,2 en el mejor), pero no seguridad: 97–100 % de las personas cumplen S1 en todos los cuartiles. El
+  gemelo malo cuesta eficacia, no seguridad.
+- **mGIPsim.** Las personas que fallan S1 *no* son las de peor gemelo (correlación ≈ 0). 55 de las 62 que fallan con
+  `MPC noche` también fallan con la ★ realista, y el fallo se agrupa por la persona virtual de origen: entre 43 y 67 %
+  cumplen S1 en las derivadas de cinco personas virtuales, contra 95–100 % en las de otras tres. Son personas difíciles
+  para cualquier estrategia: **ninguna llega a S2 en mGIPsim** (la mejor, 88 % [83; 91]). Ningún umbral sobre el
+  error del ajuste deja a las personas restantes en el 95 % (el mejor, 84 % [78; 88], usando el MPC en 69 % de ellas).
+
+Conclusión: la regla de uso propuesta en `METAS.md` no se puede sostener con la validación del gemelo que se guardó.
+Hace falta una validación por persona más directa (sección 11).
+
+![**Figura 5c.** Calidad del gemelo y resultado del MPC. Izquierda y centro: en mGIPsim, ni el error del ajuste ni el
+desajuste de la insulina separan a quienes cumplen S1 (azul) de quienes no (naranjo). Derecha: personas que cumplen S1
+por cuartil del error del ajuste (`docs/figuras/pruebas_finales_gemelo.png`).](../figuras/pruebas_finales_gemelo.png){width=100%}
+
+**Subgrupos.** En la cohorte, los menores de 20 quedan seguros (S2 100 %) pero casi sin ganancia de TIR contra la ★
+(+1,4 [+0,1; +2,8], contra +9,9 en los adultos), con un TIR de 63 %. Más actividad física trae más noches con
+despertar (19 → 33 %). En mGIPsim, la pérdida de TIR se concentra en los días con ejercicio (aeróbico intenso: −16,2
+puntos); en los días sin ejercicio el MPC empata con la ★ (−0,4 [−1,1; +0,2]). Reponderar a la composición de Chile
+(83 % adultos) no cambia ningún veredicto (`resultados_pruebas_finales.md`, sección 4).
+
+![**Figura 5d.** Δ TIR de `MPC noche` contra la ★ realista por subgrupo
+(`docs/figuras/pruebas_finales_subgrupos.png`).](../figuras/pruebas_finales_subgrupos.png){width=62%}
 
 **Pruebas de robustez** (exploratorias, `analisis.md`):
 
@@ -504,13 +566,104 @@ y estar seguro, y hay que discutirlo con el equipo clínico.
 La cohorte es optimista en el modelo (es el mismo del gemelo), pero más variable que la realidad. Los resultados de
 mGIPsim con ejercicio son de **robustez frente a otra fisiología**, no una estimación realista, porque su respuesta al
 ejercicio no se parece a la de las personas. Aun así, mGIPsim es la advertencia más útil: muestra qué pasa cuando el
-gemelo está mal especificado, y por eso sugiere una regla de uso: **MPC solo si el gemelo pasa una validación; si no,
-la calculadora anclada** (`METAS.md`, secc. 5).
+gemelo está mal especificado. `METAS.md` (secc. 5) proponía para ese caso la regla «MPC solo si el gemelo pasa una
+validación; si no, la calculadora anclada». Con la validación que se guardó, la regla **no se sostiene**: en mGIPsim
+fallan S1 tanto las personas con buen gemelo como las con mal gemelo (sección 7.3, R2).
 
 **Qué cumplió y qué no del objetivo original.** El criterio del Informe de Avance pedía metas clínicas, más TIR que la
 calculadora y no más hipoglucemia en al menos cinco pacientes. En la cohorte, el MPC lo cumple en promedio frente a la
 ★ realista, salvo el TAR: 26,6 % sobre 180, contra la meta de 25 %. En UVA/Padova cumple las metas de hipoglucemia y
 empata en TIR. En mGIPsim no lo cumple.
+
+## 8.1 Por qué el MPC gana donde gana y pierde donde pierde
+
+Las cifras de la tabla 5 no se explican con una sola razón. Se explican con cuatro: con quién se compara, cómo está
+hecha la restricción, qué tan bien el gemelo imita a la persona y el tope de dosis. Todos los números de esta sección
+salen de `docs/experimentos/final/todo/analisis.md`, salvo donde se indica otra fuente.
+
+**1. La ventaja grande de la cohorte depende en buena parte del comparador.** La regla de `METAS.md` (secc. 3) elige
+como ★ realista la calculadora sin alarmas de noche con más TIR entre las que cumplen los niveles 1 y 2. Si ninguna
+cumple, elige la de menos tiempo bajo 70. En la cohorte ninguna cumplía, y la regla eligió las **reglas 500/1800 sin
+alarmas**, con 64,9 % de TIR. Esa es la calculadora más débil de la tabla. Por eso el Δ de +7,5 (+7,1 con `MPC
+noche`) es grande. Contra calculadoras mejores el signo cambia:
+
+- Contra la **habitual titulada** con alarmas (75,2 % de TIR, pero solo 74 % de las personas en S1), el MPC final queda
+  unos 2,7 puntos abajo. Es la diferencia entre sus Δ contra la misma ★: +10,2 y +7,5.
+- Contra la **habitual titulada sin alarmas**, la comparación pareada directa da −2,0 [−2,3; −1,7] para `MPC noche`
+  (`docs/resultados_pruebas_finales.md`).
+- Contra su **política base anclada**, que es la receta calibrada y anclada, usada sola, el MPC final pierde −3,2
+  [−3,5; −2,9] y `MPC noche` −3,6 [−3,9; −3,2]. Esa política base deja 4,09 % bajo 70 y solo 53 % de las personas
+  dentro de S1.
+
+Se suman dos ventajas propias de este mundo. La primera es que **el gemelo es del mismo modelo que la persona**
+simulada, la ventaja optimista que ya se declaró en el PLAN. La segunda es que la cohorte es **más variable que la
+realidad**: el CV mediano es 41 %, contra 28 % en las personas reales
+(`docs/experimentos/replay_real/distribuciones.md`). Mucha variabilidad castiga más a una calculadora que no tiene red
+de seguridad de noche que a una estrategia que planifica con escenarios. En resumen, el +7,5 mide sobre todo la
+distancia entre el MPC y las reglas 500/1800 en un mundo difícil, no una ventaja general sobre una buena receta.
+
+**2. Por qué gana en seguridad frente a la ★ realista en los tres mundos.** El MPC gana en seguridad por
+construcción, y por cuatro vías:
+
+- La **restricción por decisión**: el tiempo esperado bajo 70 en el horizonte, con su cota al 95 %, debe quedar bajo
+  4 % (apéndice D).
+- Los **escenarios**: decide mirando la cola de cientos de futuros posibles, no solo el futuro promedio.
+- Los **rescates y colaciones planificados**. El MPC usa 1,7–2,0 colaciones al día, contra 0,3–0,7 de la ★ realista,
+  y en `MPC noche` sube a 2,3–2,6. Previene las bajas con comida en vez de corregirlas después.
+- El **tope de dosis**: el MPC nunca pone más insulina que la receta, así que frente a ella solo puede **quitar**
+  insulina, adelantarla o retrasarla.
+
+Por eso el bajo 70 baja en los tres mundos: de 4,08 a 0,99 % en la cohorte, de 3,26 a 1,17 % en UVA/Padova y de 4,70
+a 2,06 % en mGIPsim. Las noches con un evento bajo 54 bajan de 15,1 a 3,6 % en UVA/Padova y de 16,8 a 3,8 % en
+mGIPsim. El patrón ya aparecía en el oráculo: todas las fronteras TIR–hipoglucemia del MPC quedan a la izquierda de
+las de la calculadora (`docs/resultados_oraculo_expansion.md`). Hay un límite: en mGIPsim, la habitual titulada *con*
+alarmas es más segura que el MPC (1,88 contra 2,00 % bajo 70 y 87 contra 79 % en S1) y tiene 8,3 puntos más de TIR
+(`docs/resultados_pruebas_finales.md`). Ahí, frente a una receta buena que sí corrige de noche, las cuatro vías no
+alcanzan.
+
+**3. Por qué pierde tiempo en rango en UVA/Padova y, sobre todo, en mGIPsim.**
+
+- **El tope pone un techo.** Si el MPC solo puede dar a lo más la insulina de la receta, para ganar TIR depende del
+  momento de la dosis y de las colaciones. Contra su propia política base pierde −2,1 en UVA/Padova y −9,3 en mGIPsim
+  (−3,5 y −10,3 con `MPC noche`). Lo que gana es seguridad.
+- **El gemelo queda mal especificado frente a otra fisiología.** En mGIPsim el gemelo de Deichmann le gana a la
+  persistencia solo por 5–15 %, contra 30–45 % frente a personas del propio modelo de Deichmann
+  (`docs/replay_perfiles_mgipsim.md`). Además cree que 1 U baja la glucosa entre 3 y 18 veces menos de lo que la baja
+  (`pruebas_finales/REVISION.md`, B1). Un planificador con un modelo así reparte mal la insulina dentro del techo.
+- **La insulina de corrección está mal modelada en los tres modelos.** Con datos reales, los tres predicen
+  demasiado bajo después de un bolo sin comida, con sesgos de −18 a −29 mg/dL (`docs/resultados_replay_real.md`,
+  tabla 4). Esto empuja hacia corregir menos de lo necesario.
+- **El ejercicio de mGIPsim no se parece al real.** Su error a 2 h en la ventana del ejercicio es 94 mg/dL, contra 43
+  de Deichmann (R1). En T4, anunciar el ejercicio, que en la cohorte es lo que protege, en mGIPsim baja el TIR del MPC
+  de 83,7 % (sin anunciar) a 74,3 % (anunciado a las 6:00). El MPC se prepara para un ejercicio que no actúa como su
+  gemelo cree.
+- **La pérdida se concentra en los días con ejercicio.** En mGIPsim, el Δ TIR de `MPC noche` contra la ★ es −16,2
+  [−17,3; −15,1] en los días de aeróbico intenso, entre −3,2 y −4,2 en los otros tipos de sesión y −0,4 [−1,1; +0,2]
+  en los días sin ejercicio, donde además tiene menos de la mitad del tiempo bajo 70 (2,05 contra 4,62 %)
+  (`resultados_pruebas_finales.md`, secc. 4).
+- **En UVA/Padova, la calidad del gemelo explica la ganancia.** En el peor cuartil del error de ajuste el Δ TIR es
+  −6,8, contra +1,2 en el mejor, con 97–100 % de las personas en S1 en todos los cuartiles. Un gemelo peor cuesta
+  eficacia, no seguridad (`resultados_pruebas_finales.md`, secc. 3).
+- **El promedio esconde la cola, y la cola no es del gemelo.** En mGIPsim el promedio cumple S1 (2,06 % bajo 70 y 0,55
+  % bajo 54), pero 22 % de las personas quedan fuera de S1 con el MPC final y 21 % con `MPC noche`. No son las de peor
+  gemelo: la correlación entre cumplir S1 y la calidad del ajuste es ≈ 0, 55 de las 62 que fallan también fallan con la
+  ★ realista, y los fallos se agrupan por la persona virtual de origen. Son personas difíciles para cualquier
+  estrategia: en mGIPsim ninguna llega a S2 (la mejor, 88 %).
+
+**4. El mismo patrón ya estaba en los avances.** En la fase 3 (6 pacientes del mundo de Deichmann, 300 días de
+ajuste), el «MPC mejor» quedó en −3,4 [−6,2; −0,3] puntos frente a la calculadora inteligente, con 1,0 % contra 3,5 %
+bajo 70 (`docs/resultados_fase3.md`). En el resumen del 16 de noviembre quedó en −2,9 [−6,1; +0,3] frente a la
+calculadora inteligente, pero en +0,2 [−4,3; +6,0] frente a las reglas 500/1800 (`docs/resultados_mpc_final.md`). Con
+otro comparador, el mismo MPC pasa de «perder» a «empatar». La prueba final repite eso a mayor escala: el signo del
+Δ TIR lo decide en buena parte el comparador. Lo que no cambia con el comparador es la reducción de la hipoglucemia.
+
+**5. Cuánto cuesta el error del gemelo.** El experimento del oráculo lo cuantifica en el mundo de Deichmann
+(`docs/resultados_oraculo_expansion.md`). Con el modelo exacto de la persona, el TIR del MPC sube +1,5 [+0,3; +2,9]
+puntos. Si además conoce las comidas y el ejercicio reales, +3,5 [+2,0; +4,6]. Sin ninguna incertidumbre, +4,6 [+3,4;
++5,7]. En ese mundo el gemelo es casi correcto. En mGIPsim, donde el gemelo es mucho peor, el costo del modelo es
+mayor, y es razonable atribuirle una parte importante de los −10,3 puntos de TIR contra la política base. Esta es
+una inferencia, no una medición: en mGIPsim no se corrió el oráculo, y R2 muestra que la calidad del ajuste que se
+guardó no predice quién falla en seguridad.
 
 # 9. Experimentos complementarios
 
@@ -573,14 +726,21 @@ el gemelo de cada persona. Lo más prometedor es una política condicionada a lo
   (10–20 %) (`PLAN.md`, 2.3b).
 - **La población no cubre** el fenómeno del alba, gastroparesia, embarazo, mayores de 75, obesidad severa ni niños en
   mGIPsim (`POBLACION.md`).
+- **R2 quedó incompleto.** No se guardaron el pronóstico fuera de muestra ni la respuesta a 1 U del gemelo, y el RMSD
+  del ajuste es un error dentro de la muestra. Los umbrales de la regla de uso se exploraron mirando los datos de
+  prueba (`resultados_pruebas_finales.md`, limitaciones).
+- **C4 es una decisión propia** y no distingue un rescate preventivo de una hipoglucemia. El despertar espontáneo
+  (20 min bajo 54) es un supuesto del simulador.
 - **En UVA/Padova no se corrió el MPC sin anclar** en la prueba final, como recomendaba la revisión (`REVISION.md`,
   I6). Por eso no se puede separar cuánto de la diferencia con la fase 5 viene del anclaje y cuánto del tope.
 
 # 11. Trabajo futuro
 
 1. **Un tope de dosis según la calidad del gemelo**: liberar al MPC donde el gemelo pasa una validación y volver a la
-   calculadora anclada donde no (`BITACORA.md`). El cruce entre la calidad del gemelo (R2, `gemelo.csv`) y la ganancia
-   del MPC está en curso.
+   calculadora anclada donde no (`BITACORA.md`). Para eso hace falta una validación por persona más directa que el
+   RMSD del ajuste: pronóstico fuera de muestra, la respuesta a una corrección o un período en modo sugerencia que
+   revise el bajo 70 de la persona (`resultados_pruebas_finales.md`, «Qué decidir»). Además, una meta nocturna que
+   cuente solo los despertares con glucosa bajo 70 o los eventos bajo 54.
 2. **La noche**: medir la calibración del riesgo nocturno que predice el gemelo, aumentar la varianza de los escenarios
    de noche y considerar los despertares esperados como restricción y no solo los rescates (`PLAN.md`, 2.2).
 3. **Un gemelo más fiel**: contrarregulación aproximada, una respuesta a la insulina de corrección que calce con los
@@ -597,8 +757,9 @@ Deichmann et al. (2023), al que agregamos FC, sensor, lápiz, residuo anaeróbic
 del día, y un MPC que elige la acción con menos hiperglucemia entre las que mantienen la hipoglucemia bajo una meta.
 Lo probamos con el rigor de un ensayo: metas escritas antes de mirar, validación separada de la prueba, personas
 nuevas y tres fisiologías. El resultado tiene dos caras. **Cuando el gemelo se parece a la persona, el MPC es más
-seguro que cualquier calculadora realista, con un TIR igual o mayor. Cuando no se parece, sigue siendo más seguro que
-la calculadora, pero ya no cumple la meta en suficientes personas y pierde tiempo en rango.** Por eso el siguiente
+seguro que cualquier calculadora realista, con un TIR mayor o algo menor según el comparador. Cuando no se parece, sigue siendo más
+seguro que la calculadora realista, pero no que una receta titulada con alarmas: ya no cumple la meta en suficientes
+personas y pierde tiempo en rango.** Por eso el siguiente
 paso no es un controlador más astuto, sino un gemelo que se pueda validar antes de confiarle una dosis.
 
 # Referencias

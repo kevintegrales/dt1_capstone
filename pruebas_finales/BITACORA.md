@@ -237,3 +237,14 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
 - A git, solo agregados por persona (`docs/experimentos/replay_real/`). Los resultados por día y los datos quedan en
   `datos_locales/`.
 
+
+## 2026-11-28 · SF · análisis final, presentación y paper (sin simulaciones nuevas)
+
+- `main` actualizada con `ultimas-simulaciones-kevintegrales` (fases 1–2 y R1), `claude/awesome-ramanujan-6tbnzw`
+  (sensibilidad del gemelo y oráculo) y `claude/friendly-hypatia-n63967` (avances). Sin conflictos; pytest 290 en verde.
+- `docs/resultados_pruebas_finales.md` (`scripts/resultados_pruebas_finales.py`, solo lee los tramos): veredicto por
+  mundo según `METAS.md`, despertares por causa (C4), R2 cruzado con la ganancia del MPC, subgrupos y exploratorias.
+  Cohorte y UVA/Padova cumplen el nivel 1 y fallan el 2 solo por C4; mGIPsim falla S2 (79 %). La calidad del gemelo
+  guardada no explica quién falla en mGIPsim.
+- Presentación: `docs/presentacion_final/diapositivas.pdf`. Paper: `docs/paper/paper.pdf`.
+- No se subió `docs/experimentos/final/todo/runs.csv` (> 100 MB).

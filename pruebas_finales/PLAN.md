@@ -452,7 +452,7 @@ Resultados: `docs/experimentos/final/fase<N>/<mundo>_<desde>-<hasta>/`, en la ra
 - [x] Rama `pruebas-finales` con las tres ramas fusionadas y `pytest` en verde.
 - [x] Anclaje, cohorte de UVA/Padova, corredor por tramos y script de unión.
 - [x] S0: noche (2.1–2.2), personalización (2.3), `MPC noche` elegido con días de ajuste, tope de dosis y fases.
-- [ ] Fases 0, 1 y 2 completas en los tres mundos (300 personas por mundo); fases 3 a 5 si alcanzan.
+- [x] Fases 0, 1 y 2 completas en los tres mundos (300 personas por mundo); fases 3 a 5 no se corrieron.
 - [x] R1: `docs/resultados_replay_real.md` (los tres modelos contra datos reales de la plataforma).
-- [x] R2: calidad del gemelo por persona (`gemelo.csv` en cada fase). Falta cruzarla con la ganancia del MPC (SF).
-- [ ] `docs/resultados_pruebas_finales.md` con figuras y PR a `main`.
+- [x] R2: calidad del gemelo por persona (`gemelo.csv` en cada fase), cruzada con la ganancia del MPC en `docs/resultados_pruebas_finales.md`.
+- [x] `docs/resultados_pruebas_finales.md` con figuras (fusionado directo en `main`).
