@@ -654,7 +654,7 @@ cumplía C4, y este era el de menos noches con despertar. Los resultados de abaj
 resultado principal según \texttt{METAS.md} (secc. 7, regla 3).
 
 \begin{table}[htbp]
-\centering\small
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{\label{tbl:5}Pruebas T1 y T11, fases 1 + 2, 300 personas por mundo, días de evaluación
 (\texttt{docs/experimentos/final/todo/analisis.md}). \texttt{MPC noche} es el candidato elegido (0,05 rescates, alarma 70).
 S2: \% de personas dentro de S1, con IC 95\,\%. $\Delta$ TIR contra la ★ realista, en puntos, con IC 95\,\%.}
@@ -1043,12 +1043,76 @@ guardó no predice quién falla en seguridad.
 \hypertarget{sensibilidad-de-la-personalizaciuxf3n-del-gemelo}{%
 \subsection{Sensibilidad de la personalización del gemelo}\label{sensibilidad-de-la-personalizaciuxf3n-del-gemelo}}
 
-Con 12 personas de verdad conocida y un diseño de un factor a la vez más un cribado de Morris, se midió qué
-hiperparámetros del ajuste importan (\texttt{docs/informe\_sensibilidad\_gemelo.md}). Los dos primeros son ajustar \(p_1\) y usar
-el retardo del sensor al comparar con el CGM, y la configuración actual hace bien las dos cosas. El tercer grupo es el
-resorte sobre la absorción de las comidas, que tiene interacciones fuertes. Hay un \textbf{conflicto entre pronosticar y
-dosificar}: fijar \(p_1\) mejora el pronóstico pero arruina el modelo de la insulina. \textbf{No se puede elegir el gemelo
-mirando solo su error de pronóstico.}
+El gemelo se personaliza ajustando $p_1$, $p_3$, $G_b$ y, por comida, la fracción absorbida $f$ y el tiempo de máxima
+aparición $\tau_m$, con un «resorte» que tira a $f$ y $\tau_m$ hacia valores de referencia (apéndice~\ref{app:sensibilidad}).
+Ese ajuste depende de nueve hiperparámetros: los días por ventana, la rigidez del resorte ($\sigma_f$, $\sigma_{\ln\tau}$),
+sus valores de referencia ($f_{\mathrm{ref}}$, $\tau_{\mathrm{ref}}$), un resorte opcional sobre $p_3$, si se ajusta
+$p_1$, si se compara con el CGM considerando el retardo del sensor y el número de arranques del optimizador. Para saber
+cuáles importan se usaron 12 personas del modelo de Deichmann con los efectos ocultos del mundo de prueba, cuya
+fisiología verdadera es conocida: el gemelo se ajustó con los días 1--21 de su historial y se evaluó en los días 22--28
+(\texttt{docs/informe\_sensibilidad\_gemelo.pdf}, \texttt{scripts/sensibilidad\_gemelo.py}). Se midieron tres cosas:
+el error de la caída de glucosa tras 1 U, que es lo que importa para dosificar; el error de $p_3$; y el error del
+pronóstico a 1, 2 y 4 h.
+
+Se aplicaron dos diseños. En el de \textbf{un factor a la vez} (384 ajustes), cada hiperparámetro se movió dejando el
+resto en la configuración actual. En el \textbf{cribado de Morris} (5 trayectorias, 600 ajustes), los nueve se mueven a
+la vez, de modo que aparecen las interacciones: $\mu^*$ mide la importancia del factor y $\sigma$ cuánto depende su
+efecto de los demás. Con la configuración actual el error de la caída por 1 U es 13\,\% en promedio (7\,\% en la
+mediana) y el del pronóstico a 2 h, 58 mg/dL (\texttt{docs/resultados\_sensibilidad\_gemelo.md}, sección 1).
+
+\begin{table}[htbp]
+\centering\small
+\caption{\label{tbl:morris}Cribado de Morris sobre la personalización del gemelo (12 personas, 5 trayectorias).
+$\mu^*$: efecto medio absoluto de mover el factor dos de sus cuatro niveles, con IC 95\,\% que remuestrea personas;
+$\sigma$: dispersión del efecto. La caída por 1 U está en puntos porcentuales y el pronóstico a 2 h en mg/dL
+(\texttt{docs/resultados\_sensibilidad\_gemelo.md}, sección 3).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Error de la caída por 1 U} & \multicolumn{2}{c}{Pronóstico a 2 h} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Factor & $\mu^*$ [IC 95\,\%] & $\sigma$ & $\mu^*$ [IC 95\,\%] & $\sigma$ \\
+\midrule
+Ajustar $p_1$ & 38,2 [25,9; 49,4] & 4,1 & 4,5 [2,3; 6,6] & 1,8 \\
+Retardo del sensor en el ajuste & 29,5 [26,1; 33,6] & 1,1 & 1,5 [1,1; 2,3] & 1,5 \\
+Resorte de comidas $\sigma_{\ln\tau}$ & 8,0 [6,6; 9,6] & 5,7 & 4,0 [2,0; 6,1] & 2,4 \\
+$\tau_{\mathrm{ref}}$ & 7,8 [6,2; 9,6] & 10,1 & 3,3 [1,7; 5,0] & 2,1 \\
+Resorte de comidas $\sigma_f$ & 5,5 [3,5; 8,1] & 3,2 & 1,8 [1,0; 3,0] & 2,0 \\
+Días por ventana & 1,4 [1,0; 2,7] & 1,2 & 1,3 [0,5; 2,7] & 1,2 \\
+$f_{\mathrm{ref}}$ & 0,9 [0,5; 1,9] & 1,5 & 0,6 [0,2; 1,2] & 0,9 \\
+Resorte sobre $p_3$ & 0,4 [0,3; 0,7] & 0,5 & 0,1 [0,0; 0,2] & 0,1 \\
+Arranques del optimizador & 0,1 [0,0; 0,4] & 0,3 & 0,2 [0,1; 0,4] & 0,4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los factores se ordenan en tres grupos (tabla~\ref{tbl:morris} y figura~\ref{fig:morris}):
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Ajustar $p_1$ y considerar el retardo del sensor} son lo que más importa, con efectos grandes y estables
+  ($\sigma \ll \mu^*$). En el diseño de un factor a la vez, fijar $p_1$ en el valor de población sube el error de la
+  caída por 1 U de 13 a 71\,\%, y quitar el retardo lo sube en 11 puntos; en Morris, en 38 y 30 puntos. La
+  configuración usada en el MPC hace bien las dos cosas.
+  \item \textbf{El resorte de las comidas} ($\sigma_{\ln\tau}$, $\tau_{\mathrm{ref}}$, $\sigma_f$) tiene efectos
+  medianos y es el único grupo con interacciones fuertes ($\sigma \approx \mu^*$, y $\sigma > \mu^*$ para
+  $\tau_{\mathrm{ref}}$): con un resorte firme, una $\tau_{\mathrm{ref}}$ lejos de la absorción verdadera obliga al
+  ajuste a usar una absorción equivocada y el error se traslada a $p_3$. Estos tres no deben elegirse por separado.
+  \item \textbf{El resto} (ventana, $f_{\mathrm{ref}}$, resorte sobre $p_3$, arranques) no tiene efecto práctico
+  ($\mu^* \le 1{,}4$). Con un solo arranque del optimizador basta, y el ajuste es tres veces más rápido.
+\end{itemize}
+
+El hallazgo de fondo es un \textbf{conflicto entre pronosticar y dosificar}: ajustar $p_1$ baja el error de la
+dosificación en 38 puntos pero sube el del pronóstico en 4,5 mg/dL, desde cualquier punto del espacio. Por lo tanto,
+\textbf{el gemelo no se puede elegir mirando solo su error de pronóstico}; si se usa para dosificar, hay que mirar la
+respuesta a la insulina. Esto es coherente con la decisión M12b (sección~\ref{personalizar}) y con lo visto en la
+prueba final, donde el error del ajuste no separó a quienes cumplían la seguridad de quienes no
+(sección~\ref{la-prueba-final-300-personas-nuevas-por-mundo}). Su límite es que las 12 personas son del mismo modelo que
+el gemelo y que 5 trayectorias solo alcanzan para ordenar los factores en grupos.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figuras/sensibilidad_gemelo_morris.png}
+\caption{\label{fig:morris}Plano $\mu^*$--$\sigma$ del cribado de Morris. A la derecha, los factores importantes;
+sobre la diagonal, los que dependen de los demás (\texttt{docs/figuras/sensibilidad\_gemelo\_morris.png}).}
+\end{figure}
 
 \hypertarget{el-gemelo-oruxe1culo}{%
 \subsection{El gemelo oráculo}\label{el-gemelo-oruxe1culo}}
@@ -1156,6 +1220,10 @@ el gemelo de cada persona. Lo más prometedor es una política condicionada a lo
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
+\item
+  \textbf{Elegir el resorte de las comidas en conjunto} (sección~\ref{sensibilidad-de-la-personalizaciuxf3n-del-gemelo}): una grilla
+  pequeña de $\sigma_{\ln\tau}$ por $\tau_{\mathrm{ref}}$, juzgada por el error de la respuesta a la insulina y confirmada
+  fuera del modelo del gemelo.
 \item
   \textbf{Replay del gemelo sobre la población de UVA/Padova} (sección~\ref{sec:replay-uva}): pendiente; medir el pronóstico
   del gemelo, persona por persona, y cruzarlo con los resultados del MPC.
@@ -1539,5 +1607,36 @@ T11 & Cuatro candidatos de \texttt{MPC\ noche} & los 3 \\
 T12 & Personalización: rescates, colaciones, 4 comidas, dormir 23:30 (20 \% de las personas) & los 3 \\
 \end{longtable}
 }
+
+\section{Análisis de sensibilidad de la personalización}\label{app:sensibilidad}
+
+\textbf{Función objetivo del ajuste} (\texttt{t1dsim/fit.py}, \texttt{mpc/practice.py}). En cada ventana de días, con
+$p_1$ y $p_3$ comunes y $f_j$, $\tau_j$ por comida,
+\begin{multline*}
+J(\theta) = \sum_k \big(\hat G_{\mathrm{CGM}}(t_k;\theta) - G_{\mathrm{CGM}}(t_k)\big)^2
++ \sigma_{\mathrm{cgm}}^2 \sum_{j} \left[\left(\frac{f_j - f_{\mathrm{ref}}}{\sigma_f}\right)^2
++ \left(\frac{\ln \tau_j - \ln \tau_{\mathrm{ref}}}{\sigma_{\ln\tau}}\right)^2\right] \\
++ \sigma_{\mathrm{cgm}}^2 \left(\frac{\ln p_3 - \ln p_3^{\mathrm{ref}}}{\sigma_{p_3}}\right)^2 ,
+\end{multline*}
+donde el último término es opcional (apagado por defecto). El gemelo final usa la mediana de las ventanas.
+
+\textbf{Métricas.} Error de la caída por 1 U, $e_{cf} = \lvert \ln(\Delta G_{\text{gemelo}} / \Delta G_{\text{verdadera}})\rvert$,
+con $\Delta G$ la caída máxima en 6 h tras 1 U desde el equilibrio; error de $p_3$, $e_{p_3} = \lvert\ln(\hat p_3/p_3)\rvert$;
+y el RMSE del pronóstico a horizonte $h$ en los días de prueba, corrigiendo el nivel con el CGM en cada origen.
+
+\textbf{Cribado de Morris.} Se recorren $r$ trayectorias en las que los factores se mueven uno por uno, en orden
+aleatorio, desde puntos de partida aleatorios. Para el factor $i$ y la trayectoria $j$,
+\[
+EE_i^{(j)} = \pm\Big[Y\big(\theta^{(j)} + \Delta e_i\big) - Y\big(\theta^{(j)}\big)\Big],
+\]
+\[
+\mu_i^* = \frac{1}{r}\sum_{j=1}^{r}\big\lvert EE_i^{(j)}\big\rvert,\qquad
+\mu_i = \frac{1}{r}\sum_{j=1}^{r}EE_i^{(j)},\qquad
+\sigma_i = \operatorname{sd}_j\big(EE_i^{(j)}\big),
+\]
+con $Y$ la métrica promediada sobre las 12 personas y el signo elegido para que $EE_i > 0$ signifique que subir el
+factor empeora la métrica. Cada factor tiene 4 niveles y el salto $\Delta$ es de 2 niveles; se usaron $r = 5$
+trayectorias (50 configuraciones, 600 ajustes). Un $\mu^*$ alto indica un factor importante; un $\sigma$ alto, un
+efecto no lineal o que depende de los demás factores.
 
 \end{document}
