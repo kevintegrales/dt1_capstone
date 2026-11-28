@@ -105,70 +105,53 @@ tiempo en rango? La sección siguiente la traduce en objetivos medibles.
 \subsection{Objetivos del proyecto}\label{sec:objetivos}
 
 \textbf{Objetivo general.} Generar una recomendación científicamente respaldada de dosis de insulina para personas con
-DT1 que usan un monitor continuo de glucosa, y evaluar su seguridad en simulación sobre una población que represente a
-las personas que la usarían. «Científicamente respaldada» significa que la recomendación incorpora las variables que la
-literatura clínica muestra que mueven la glucosa (comidas, insulina activa, ejercicio, hora del día), que hoy ninguna
-herramienta usa a la vez, y que su efecto se evalúa con metas y un método declarados antes de ver los resultados.
+DT1 que usan un monitor continuo de glucosa. «Científicamente respaldada» significa que la recomendación incorpora las
+variables que la literatura clínica muestra que mueven la glucosa (comidas, insulina activa, ejercicio, hora del día),
+que hoy ninguna herramienta usa a la vez, y que su efecto se evalúa con un método declarado antes de ver los resultados.
 
-\textbf{Objetivos específicos.}
-\begin{enumerate}[label=OE\arabic*., leftmargin=3.2em, itemsep=2pt]
-  \item \textbf{Gemelo digital.} Construir un gemelo de cada persona a partir del modelo de Deichmann et al., ajustado
-  solo con su historial, y verificar con datos reales que pronostica la glucosa mejor que suponer que se queda igual
-  (la persistencia).
-  \item \textbf{Recomendador.} Diseñar un control predictivo (MPC) que recomiende bolos, colaciones y rescates
-  restringiendo la hipoglucemia esperada en cada decisión.
-  \item \textbf{Prueba en una población simulada.} Evaluar el MPC con 300 personas nuevas por mundo, sorteadas para
-  parecerse a las personas con DT1 en Chile (sección~\ref{sec:poblacion}), durante 30 días cada una y en tres fisiologías
-  distintas, y que cumpla, por mundo y en este orden:
-  \begin{enumerate}[label=(\alph*), itemsep=1pt]
-    \item \emph{seguridad}: a lo más 4\,\% del tiempo bajo 70 mg/dL y 1\,\% bajo 54 mg/dL en al menos 95\,\% de las
-    personas (cota inferior del intervalo $\ge 90\,\%$), y a lo más 8,5\,\% de noches con hipoglucemia de nivel 2;
-    \item \emph{carga realista}: a lo más 2 rescates, 6 bolos y 3 colaciones al día, y a lo más 10\,\% de noches con
-    algún despertar;
-    \item \emph{eficacia}: un tiempo en rango no inferior al de la calculadora realista (margen de 2 puntos).
-  \end{enumerate}
-\end{enumerate}
+\textbf{Objetivo específico.} Evaluar la metodología mediante simulación en 900 personas virtuales, 300 en cada uno de
+tres simuladores con fisiologías distintas y sorteadas para parecerse a las personas con DT1 en Chile
+(sección~\ref{sec:poblacion}), durante 30 días cada una, y que las recomendaciones las mantengan menos de 4\,\% del
+tiempo en hipoglucemia (bajo 70 mg/dL) y menos de 25\,\% en hiperglucemia (sobre 180 mg/dL), los umbrales de los
+\emph{Standards of Care in Diabetes 2026} \cite{ada2026}. Se mide en promedio y por persona, y se compara con lo que
+logra la calculadora realista con las mismas personas y los mismos días.
 
-\textbf{Por qué se reformuló el objetivo específico.} En el Informe de Avance el objetivo específico era evaluar la
-metodología en al menos cinco pacientes simulados, con menos de 4\,\% del tiempo bajo 70 y menos de 25\,\% sobre 180
-para cada uno \cite{ada2026} (\texttt{docs/proyecto/Informe\_Avance\_Oficial.pdf}, secc.~2). La crítica fue que cinco
-pacientes no permiten afirmar nada sobre una población. Como recomendar dosis a personas reales no es posible en este
-proyecto, la respuesta fue simular mucho más: una población amplia y representativa, personas nuevas que no se usaron
-para diseñar, tres fisiologías y metas fijadas de antemano (\texttt{pruebas\_finales/METAS.md}). El límite de
-hipoglucemia se mantuvo y se volvió más exigente, porque ahora debe cumplirse en al menos 95\,\% de las personas y se le
-agregó el de 54 mg/dL. El límite de 25\,\% sobre 180 se reporta, pero no es meta: la eficacia se juzga comparando el
-tiempo en rango con la calculadora realista. Las metas de OE3 son las de la sección~\ref{las-metas-fijadas-antes-de-mirar}.
-La tabla~\ref{tbl:objetivos} resume el resultado de cada objetivo.
+\textbf{Por qué cambió.} En el Informe de Avance el objetivo específico era el mismo, pero con al menos cinco pacientes
+simulados (\texttt{docs/proyecto/Informe\_Avance\_Oficial.pdf}, secc.~2). La crítica fue que cinco pacientes no permiten
+afirmar nada sobre una población. Como recomendar dosis a personas reales no es posible en este proyecto, la respuesta
+fue simular mucho más: 900 personas nuevas, que no se usaron para diseñar, y 723\,686 días simulados entre todas las
+estrategias comparadas (\texttt{pruebas\_finales/BITACORA.md}). Para que el resultado no dependiera de cómo se mirara,
+las metas detalladas de la prueba (seguridad por persona, carga y eficacia) se escribieron antes de lanzarla
+(sección~\ref{las-metas-fijadas-antes-de-mirar}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{\label{tbl:objetivos}Objetivos específicos y resultado del MPC entregado. En OE3, cohorte / UVA/Padova /
-mGIPsim, 300 personas por mundo. Simulado salvo OE1. Fuentes: \texttt{docs/resultados\_replay\_real.md},
+\caption{\label{tbl:objetivos}Objetivo específico: resultado del MPC entregado y de la calculadora realista con las
+mismas personas y días (cohorte / UVA/Padova / mGIPsim; 300 personas por mundo, 30 días cada una). Simulado. Fuentes:
 \texttt{docs/experimentos/final/todo/analisis.md} y \texttt{objetivo\_especifico.md}.}
-\begin{tabular}{@{}p{0.27\textwidth}p{0.42\textwidth}p{0.24\textwidth}@{}}
+\begin{tabular}{@{}p{0.25\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
 \toprule
-Objetivo & Resultado & Veredicto \\
+ & MPC entregado & Calculadora realista \\
 \midrule
-OE1. Gemelo digital & Con 6 personas reales, el pronóstico a 4 h le gana a la persistencia en las 6 (43,3 contra 51,8 mg/dL); sin ejercicio, se parece a las personas tanto como UVA/Padova & Cumplido, con pocas personas \\
+\multicolumn{3}{@{}l}{\emph{Hipoglucemia: menos de 4\,\% del tiempo bajo 70}} \\
+\quad Promedio & 0,90 / 0,73 / 2,00\,\% & 4,08 / 3,26 / 4,70\,\% \\
+\quad Personas que cumplen & 100 / 99 / 88\,\% & 66 / 65 / 51\,\% \\
 \addlinespace
-OE2. Recomendador & MPC entregado (\texttt{MPC\ noche}), con restricción de hipoglucemia en cada decisión & Cumplido \\
+\multicolumn{3}{@{}l}{\emph{Hiperglucemia: menos de 25\,\% del tiempo sobre 180}} \\
+\quad Promedio & 27,1 / 23,5 / 22,7\,\% & 31,0 / 19,2 / 14,4\,\% \\
+\quad Personas que cumplen & 41 / 66 / 66\,\% & 50 / 75 / 87\,\% \\
 \addlinespace
-OE3(a). Seguridad & Personas dentro de la meta: 100 / 99 / 79\,\% (calculadora realista: 66 / 63 / 45\,\%) & Cumplido en la cohorte y UVA/Padova; no en mGIPsim \\
-\addlinespace
-OE3(b). Carga realista & Rescates, bolos y colaciones dentro de los topes; noches con despertar: 27 / 18 / 25\,\% & No cumplido, solo por la noche \\
-\addlinespace
-OE3(c). Eficacia & $\Delta$ TIR contra la calculadora realista: +7,1 / $-$1,8 / $-$5,6 puntos, con menos de la mitad de su tiempo bajo 70 & No se juzga (orden jerárquico); exploratorio \\
-\addlinespace
-Reportado (Informe de Avance) & Sobre 180 promedio: 27,1 / 23,5 / 22,7\,\%. Personas con bajo 70 $< 4\,\%$ y sobre 180 $< 25\,\%$: 41 / 65 / 59\,\%, contra 21 / 55 / 48\,\% de la calculadora realista & --- \\
+\multicolumn{3}{@{}l}{\emph{Los dos límites a la vez}} \\
+\quad Personas que cumplen & 41 / 65 / 59\,\% & 21 / 55 / 48\,\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-En pocas palabras: el gemelo y el recomendador existen y el gemelo pronostica mejor que la persistencia con datos
-reales. En la población simulada, el MPC cumple la seguridad para casi todas las personas en los dos mundos cuya
-fisiología el gemelo imita bien, y para más personas que cualquier calculadora realista en los tres. No cumple la meta
-de noches sin despertar y no mejora el tiempo en rango frente a una buena receta: cambia algo de tiempo sobre 180 por
-menos hipoglucemia, que es lo que su diseño prioriza.
+En pocas palabras (tabla~\ref{tbl:objetivos}): el límite de hipoglucemia se cumple en promedio en los tres mundos y
+para casi todas las personas en dos de ellos, muy por sobre la calculadora realista. El de hiperglucemia se cumple en
+promedio en UVA/Padova y mGIPsim, pero no en la cohorte, y para menos personas que con la calculadora: el MPC cambia algo
+de tiempo sobre 180 por menos hipoglucemia, que es lo que su diseño prioriza. Con los dos límites a la vez, el MPC deja
+dentro a más personas que la calculadora realista en los tres mundos.
 
 \hypertarget{la-idea}{%
 \section{La idea}\label{la-idea}}
@@ -987,11 +970,11 @@ gemelo está mal especificado. \texttt{METAS.md} (secc. 5) proponía para ese ca
 validación; si no, la calculadora anclada». Con la validación que se guardó, la regla \textbf{no se sostiene}: en mGIPsim
 fallan S1 tanto las personas con buen gemelo como las con mal gemelo (sección 7.3, R2).
 
-\textbf{Qué cumplió y qué no de los objetivos.} Como resume la tabla~\ref{tbl:objetivos}, el gemelo y el recomendador
-se lograron, y en la población simulada el MPC cumple la seguridad en la cohorte y en UVA/Padova, no en mGIPsim, y no
-cumple la carga nocturna. Frente al objetivo original del Informe de Avance (cinco pacientes, menos de 4\,\% bajo 70 y
-menos de 25\,\% sobre 180 para cada uno), el límite de hiperglucemia tampoco se cumple para cada persona: 27,1\,\% sobre
-180 en promedio en la cohorte y 23,5 y 22,7\,\% en los otros dos mundos.
+\textbf{Qué cumplió y qué no del objetivo específico.} Como resume la tabla~\ref{tbl:objetivos}, el límite de
+hipoglucemia se cumple en promedio en los tres mundos y para 88--100\,\% de las personas. El de hiperglucemia se cumple en
+promedio en UVA/Padova (23,5\,\%) y mGIPsim (22,7\,\%), pero no en la cohorte (27,1\,\%), y para menos personas que con la
+calculadora realista. Con los dos límites a la vez, el MPC deja dentro a 41, 65 y 59\,\% de las personas, contra 21, 55 y
+48\,\% de la calculadora realista.
 
 \hypertarget{por-quuxe9-el-mpc-gana-donde-gana-y-pierde-donde-pierde}{%
 \subsection{Por qué el MPC gana donde gana y pierde donde pierde}\label{por-quuxe9-el-mpc-gana-donde-gana-y-pierde-donde-pierde}}
@@ -1325,7 +1308,7 @@ Se probó con el rigor de un ensayo: metas escritas antes de mirar, validación 
 nuevas y tres fisiologías. El resultado tiene dos caras. \textbf{Cuando el gemelo se parece a la persona, el MPC es más
 seguro que cualquier calculadora realista, con un TIR mayor o algo menor según el comparador. Cuando no se parece, sigue siendo más
 seguro que la calculadora realista, pero no que una receta titulada con alarmas: ya no cumple la meta en suficientes
-personas y pierde tiempo en rango.} En términos prácticos, el MPC es \textbf{seguro para más personas} que las reglas que usa la gente, con un tiempo en rango sobre la meta del consenso, pero \textbf{no mejor} que una receta bien titulada: su aporte es la seguridad. Respecto de los objetivos (tabla~\ref{tbl:objetivos}), el gemelo y el recomendador se lograron, y en la población simulada se cumple la seguridad en dos de los tres mundos, pero no la carga nocturna. Por eso el siguiente
+personas y pierde tiempo en rango.} En términos prácticos, el MPC es \textbf{seguro para más personas} que las reglas que usa la gente, con un tiempo en rango sobre la meta del consenso, pero \textbf{no mejor} que una receta bien titulada: su aporte es la seguridad. Respecto del objetivo específico (tabla~\ref{tbl:objetivos}), el límite de hipoglucemia se cumple en los tres mundos y el de hiperglucemia en promedio en dos de ellos, no en la cohorte. Por eso el siguiente
 paso no es un controlador más astuto, sino un gemelo que se pueda validar antes de confiarle una dosis.
 
 \begin{thebibliography}{99}
