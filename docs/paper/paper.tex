@@ -62,7 +62,7 @@ la meta de seguridad en la cohorte y en UVA/Padova: menos de 1,2 \% del tiempo b
 personas dentro de la meta. En mGIPsim no la cumple: 78 \% de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
 noches tranquilas, porque despierta a la persona en 18--27 \% de las noches (la meta era 10 \%), en su mayoría con rescates preventivos. En tiempo en rango le
 gana a la calculadora realista solo en la cohorte (+7,5 puntos), donde esa calculadora es débil. En UVA/Padova queda a la par (−0,4) y en mGIPsim
-pierde (−4,5). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
+pierde (−4,5), pero en ambos con menos de la mitad del tiempo bajo 70 mg/dL de esa calculadora (1,17 contra 3,26 \% y 2,06 contra 4,70 \%) y con muchas más personas dentro de la meta de hipoglucemia (96 contra 63 \% y 78 contra 45 \%). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
 y en días sin ejercicio los tres modelos se parecen a las personas reales casi por igual. La lectura honesta es que
 el MPC convierte un buen modelo en menos hipoglucemia, pero su ventaja depende de qué tan bien el gemelo imita a la
 persona.
@@ -700,10 +700,10 @@ distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \te
 \item
   \textbf{UVA/Padova.} \emph{Nivel 1: cumple.} Bajo 70 1,17 \%, bajo 54 0,14 \%, 96 \% de las personas dentro de S1 {[}93; 98{]} y 3,6
   \% de noches con evento bajo 54, contra 15,1 \% de la ★ realista. \emph{Nivel 2: no cumple}, solo por C4 (43 \% de las
-  noches; 18 \% con \texttt{MPC\ noche}). Descriptivamente, el TIR queda a la par: −0,4 {[}−0,9; +0,2{]}.
+  noches; 18 \% con \texttt{MPC\ noche}). Descriptivamente, el TIR queda a la par: −0,4 {[}−0,9; +0,2{]}, con un tercio del tiempo bajo 70 de la ★ realista (1,17 contra 3,26 \%) y 96 contra 63 \% de las personas dentro de S1.
 \item
   \textbf{mGIPsim.} \emph{Nivel 1: no cumple.} S1 se cumple en promedio (2,06 \% y 0,55 \%), pero solo 78 \% de las personas lo
-  cumplen {[}73; 83{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 4,5 puntos menor que el de la ★ realista.
+  cumplen {[}73; 83{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 4,5 puntos menor que el de la ★ realista, pero con menos de la mitad de su tiempo bajo 70 (2,06 contra 4,70 \%) y más personas dentro de S1 (78 contra 45 \%).
   Además, aquí el MPC \textbf{no} es la estrategia más segura: la habitual titulada \emph{con} alarmas tiene menos tiempo bajo 70
   (1,88 contra 2,00 \% de \texttt{MPC\ noche}), más personas en S1 (87 contra 79 \%) y 8,3 puntos más de TIR
   (\texttt{docs/resultados\_pruebas\_finales.md}, resumen).
@@ -734,7 +734,7 @@ el bajo 70 del MPC final pasa a 0,94 \% y en UVA/Padova a 1,11 \%, con S2 de 100
   alarmas logra 74,5 \% de TIR, pero con 3,05 \% bajo 70 y solo 74 \% de las personas en S1. Frente a ella el MPC tiene
   2,1 puntos menos de TIR y un tercio de su hipoglucemia (\texttt{analisis.md}, cohorte T1). Contra las otras calculadoras
   \emph{sin} alarmas, \texttt{MPC\ noche} también pierde un poco: −2,0 {[}−2,3; −1,7{]} contra la habitual y −1,6 {[}−1,9; −1,2{]} contra
-  la calculadora anclada. Las dos fallan S1, con 5,3 y 4,7 \% bajo 70 (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
+  la calculadora anclada. Las dos fallan S1, con 5,3 y 4,7 \% bajo 70, mientras el MPC deja 0,90 \% y al 100 \% de las personas dentro de S1 (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
 \item
   \textbf{El MPC no agrega TIR sobre su propia política base (E3).} La política base anclada, usada sola como
   calculadora, logra más TIR en los tres mundos: Δ del MPC −3,2 en la cohorte, −2,1 en UVA/Padova y −9,3 en mGIPsim.
@@ -897,7 +897,7 @@ personas dentro de la meta, contra 63--66 \% de la ★ realista. Es el resultado
 pacientes, con 96 y con 300, y en dos fisiologías.
 
 \textbf{La ventaja en tiempo en rango no se transfiere sola.} Con pocos pacientes el MPC empataba a la mejor calculadora en
-TIR, y en UVA/Padova le ganaba por 6,8 puntos. En la prueba final empata en UVA/Padova y pierde en mGIPsim. Hay dos
+TIR, y en UVA/Padova le ganaba por 6,8 puntos. En la prueba final, en tiempo en rango, empata en UVA/Padova y pierde en mGIPsim, aunque en ambos con menos hipoglucemia y más personas seguras que la calculadora realista. Hay dos
 causas que se refuerzan. La primera es el \textbf{tope de dosis}, impuesto a sabiendas: el MPC nunca da más insulina que
 la receta, así que solo puede ganar TIR con el \emph{momento} de la dosis y con colaciones, no con más insulina. La segunda
 es el \textbf{gemelo}: en mGIPsim, un gemelo que cree la insulina varias veces más débil de lo que es planifica mal. El
