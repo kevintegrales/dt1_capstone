@@ -110,8 +110,8 @@ variables que la literatura clínica muestra que mueven la glucosa (comidas, ins
 que hoy ninguna herramienta usa a la vez, y que su efecto se evalúa con un método declarado antes de ver los resultados.
 
 \textbf{Objetivo específico.} Evaluar la metodología mediante simulación en 900 personas virtuales, 300 en cada uno de
-tres simuladores con fisiologías distintas y sorteadas para parecerse a las personas con DT1 en Chile
-(sección~\ref{sec:poblacion}), durante 30 días cada una, y que las recomendaciones las mantengan menos de 4\,\% del
+tres simuladores con fisiologías distintas, cuyas características (edad, peso, carbohidratos y dosis diaria) se
+sortean en torno a datos de personas con DT1 en Chile y de guías clínicas (sección~\ref{sec:poblacion}), durante 30 días cada una, y que las recomendaciones las mantengan menos de 4\,\% del
 tiempo en hipoglucemia (bajo 70 mg/dL) y menos de 25\,\% en hiperglucemia (sobre 180 mg/dL), los umbrales de los
 \emph{Standards of Care in Diabetes 2026} \cite{ada2026}. Se mide en promedio y por persona, y se compara con lo que
 logra la calculadora realista con las mismas personas y los mismos días.
@@ -478,8 +478,12 @@ ocultos cambian los picos y los valles (\texttt{docs/figuras/mundo\_prueba.png})
 Una prueba con unos pocos pacientes publicados no dice si el asistente serviría a las personas que lo usarían. Hasta
 la fase 6 cada persona simulada era una variación de $\pm 30\,\%$ de un paciente publicado: 83\,\% de la cohorte eran
 menores de 20 años, en mGIPsim todos pesaban entre 64 y 85 kg y los carbohidratos del día casi no variaban
-(\texttt{pruebas\_finales/POBLACION.md}). Para las pruebas finales se construyó una \textbf{población amplia}, diseñada
-para parecerse a la de las personas con DT1 en Chile pero más dispersa, de modo de explorar muchos perfiles. Se
+(\texttt{pruebas\_finales/POBLACION.md}). Para las pruebas finales se construyó una \textbf{población amplia}: sus covariables se
+centran en datos de personas con DT1 en Chile cuando existen (edad, IMC y proporción de menores) y en guías clínicas
+internacionales en el resto (carbohidratos y dosis diaria), con más dispersión que la real para explorar muchos
+perfiles. No es una muestra representativa de Chile: sobrerrepresenta a los menores de 20 y es más dispersa a
+propósito, y la fisiología de cada persona se sortea en torno a pacientes virtuales publicados, no a datos chilenos.
+Por eso la representatividad se recupera en el análisis, reponderando por edad. Se
 construye en dos pasos (\texttt{mpc/poblacion.py}; detalle en el apéndice~\ref{app:poblacion}).
 
 \textbf{Paso 1: covariables comunes a los tres mundos.} La persona $k$ recibe la misma edad, peso, carbohidratos del
@@ -689,7 +693,7 @@ El análisis completo, con sus tablas y figuras, está en \texttt{docs/resultado
 (\texttt{scripts/resultados\_pruebas\_finales.py}, que solo lee los resultados ya simulados). Aquí va lo esencial.
 
 \textbf{Cómo se hizo.} La población es amplia y plausible (apéndice H). Sus covariables (edad, peso, carbohidratos del día,
-dosis diaria) se parecen a las de las personas con DT1 en Chile, pero con más dispersión para explorar perfiles. Hay
+dosis diaria) se centran en datos de Chile y de guías clínicas, con más dispersión para explorar perfiles. Hay
 un tercio de menores de 20 en la cohorte y en UVA/Padova, y solo adultos en mGIPsim, cuyo modelo es de adultos. Cada
 persona vive 30 días de evaluación (en mGIPsim, 6 por cada tipo de día). Las simulaciones corrieron en Modal en dos
 fases: 100 y luego 200 personas por mundo, en total \textbf{900 personas y 723 686 días, sin días con error}
