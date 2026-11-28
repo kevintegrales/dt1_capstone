@@ -58,11 +58,11 @@ cientos de futuros inciertos y recomienda la que deja menos tiempo sobre 180 mg/
 hipoglucemia. El asistente se probó \textbf{solo en simulación}, en tres «mundos» que el gemelo no conoce del todo: una
 cohorte del propio modelo de Deichmann con efectos ocultos, el simulador UVA/Padova y el simulador mGIPsim. La prueba
 final usó 300 personas nuevas por mundo, 30 días cada una, con metas fijadas antes de ver los resultados. El MPC cumple
-la meta de seguridad en la cohorte y en UVA/Padova: menos de 1,2 \% del tiempo bajo 70 mg/dL y 96--100 \% de las
-personas dentro de la meta. En mGIPsim no la cumple: 78 \% de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
+la meta de seguridad en la cohorte y en UVA/Padova: menos de 1 \% del tiempo bajo 70 mg/dL y 99--100 \% de las
+personas dentro de la meta. En mGIPsim no la cumple: 79 \% de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
 noches tranquilas, porque despierta a la persona en 18--27 \% de las noches (la meta era 10 \%), en su mayoría con rescates preventivos. En tiempo en rango le
-gana a la calculadora realista solo en la cohorte (+7,5 puntos), donde esa calculadora es débil. En UVA/Padova queda a la par (−0,4) y en mGIPsim
-pierde (−4,5), pero en ambos con menos de la mitad del tiempo bajo 70 mg/dL de esa calculadora (1,17 contra 3,26 \% y 2,06 contra 4,70 \%) y con muchas más personas dentro de la meta de hipoglucemia (96 contra 63 \% y 78 contra 45 \%). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
+gana a la calculadora realista solo en la cohorte (+7,1 puntos), donde esa calculadora es débil. En UVA/Padova pierde 1,8 puntos y en mGIPsim
+5,6, pero en ambos con menos de la mitad del tiempo bajo 70 mg/dL de esa calculadora (0,73 contra 3,26 \% y 2,00 contra 4,70 \%) y con muchas más personas dentro de la meta de hipoglucemia (99 contra 63 \% y 79 contra 45 \%). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
 y en días sin ejercicio los tres modelos se parecen a las personas reales casi por igual. La lectura honesta es que
 el MPC convierte un buen modelo en menos hipoglucemia, pero su ventaja depende de qué tan bien el gemelo imita a la
 persona.
@@ -647,16 +647,20 @@ persona vive 30 días de evaluación (en mGIPsim, 6 por cada tipo de día). Las 
 fases: 100 y luego 200 personas por mundo, en total \textbf{900 personas y 723 686 días, sin días con error}
 (\texttt{BITACORA.md}, 2026-11-24). Costaron unos 27 USD de cómputo: 9,01 la fase 1 y 18,41 la fase 2.
 
-\textbf{Qué MPC se probó.} El \textbf{MPC final} con anclaje y tope de dosis ×1,0 contra la receta (sección 4.3). En la prueba
-T11 se probaron además cuatro candidatos de \textbf{\texttt{MPC\ noche}}. La regla escrita en \texttt{METAS.md} (secc. 7, regla 5) eligió
-uno con la fase 1 en la cohorte: \textbf{0,05 rescates esperados al dormir y alarma nocturna en 70 mg/dL}. Ningún candidato
-cumplía C4, y este era el de menos noches con despertar. Los resultados de abajo juntan las fases 1 y 2, que es el
-resultado principal según \texttt{METAS.md} (secc. 7, regla 3).
+\textbf{Qué MPC se entrega.} La versión que se entrega y sobre la que se concluye es \textbf{\texttt{MPC\ noche}}: el MPC
+con anclaje y tope de dosis ×1,0 contra la receta (sección 4.3) más tres reglas para la noche (apéndice D). En la
+decisión de la hora de dormir exige a lo más 0,05 rescates esperados durante la noche, de noche la alarma suena bajo
+70 mg/dL y hay una colación reservada para dormir. La prueba T11 comparó cuatro candidatos de estas reglas, y la regla
+escrita antes de mirar (\texttt{METAS.md}, secc. 7, regla 5) eligió este con la fase 1 en la cohorte: ningún candidato
+cumplía C4, y este era el de menos noches con despertar. La misma versión sin las reglas nocturnas (llamada \emph{MPC
+final} en el repositorio) se reporta solo como comparación, en el apéndice~\ref{app:resultados}, y es la que se usó en
+las pruebas de robustez T2--T10 y T12. En adelante, «el MPC» es \texttt{MPC\ noche}. Los resultados juntan las fases 1 y
+2, que es el resultado principal según \texttt{METAS.md} (secc. 7, regla 3).
 
 \begin{table}[htbp]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
 \caption{\label{tbl:5}Pruebas T1 y T11, fases 1 + 2, 300 personas por mundo, días de evaluación
-(\texttt{docs/experimentos/final/todo/analisis.md}). \texttt{MPC noche} es el candidato elegido (0,05 rescates, alarma 70).
+(\texttt{docs/experimentos/final/todo/analisis.md}). La tabla completa, con todas las calculadoras y versiones del MPC, está en el apéndice~\ref{app:resultados}.
 S2: \% de personas dentro de S1, con IC 95\,\%. $\Delta$ TIR contra la ★ realista, en puntos, con IC 95\,\%.}
 \begin{tabular}{@{}llrrrlrrl@{}}
 \toprule
@@ -664,16 +668,13 @@ Mundo & Estrategia & TIR & $<70$ & $<54$ & S2 & Resc./día & Noches desp. & $\De
  & & (\%) & (\%) & (\%) & (\%) & & (\%) & \\
 \midrule
 Cohorte & ★ reglas 500/1800 s/alarmas & 64,9 & 4,08 & 0,42 & 66 & 2,67 & 5 & --- \\
- & MPC final & 72,4 & 0,99 & 0,05 & 100 [99; 100] & 1,46 & 47 & +7,5 [+6,1; +8,9] \\
- & MPC noche & 72,0 & 0,90 & 0,04 & 100 [99; 100] & 1,22 & 27 & +7,1 [+5,8; +8,5] \\
+ & MPC & 72,0 & 0,90 & 0,04 & 100 [99; 100] & 1,22 & 27 & +7,1 [+5,8; +8,5] \\
 \midrule
 UVA/Padova & ★ habitual s/alarmas & 77,5 & 3,26 & 0,59 & 63 & 1,68 & 15 & --- \\
- & MPC final & 77,2 & 1,17 & 0,14 & 96 [93; 98] & 1,15 & 43 & $-$0,4 [$-$0,9; +0,2] \\
- & MPC noche & 75,8 & 0,73 & 0,09 & 99 [97; 100] & 0,69 & 18 & $-$1,8 [$-$2,5; $-$1,1] \\
+ & MPC & 75,8 & 0,73 & 0,09 & 99 [97; 100] & 0,69 & 18 & $-$1,8 [$-$2,5; $-$1,1] \\
 \midrule
 mGIPsim & ★ habitual s/alarmas & 80,9 & 4,70 & 1,39 & 45 & 2,76 & 17 & --- \\
- & MPC final & 76,4 & 2,06 & 0,55 & 78 [73; 83] & 1,96 & 35 & $-$4,5 [$-$5,0; $-$4,0] \\
- & MPC noche & 75,3 & 2,00 & 0,55 & 79 [74; 84] & 1,68 & 25 & $-$5,6 [$-$6,1; $-$5,0] \\
+ & MPC & 75,3 & 2,00 & 0,55 & 79 [74; 84] & 1,68 & 25 & $-$5,6 [$-$6,1; $-$5,0] \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -682,7 +683,7 @@ mGIPsim & ★ habitual s/alarmas & 80,9 & 4,70 & 1,39 & 45 & 2,76 & 17 & --- \\
 \centering
 \includegraphics[width=1\textwidth,height=\textheight]{figuras/pruebas_finales.png}
 \caption{\label{fig:5}Resumen de la prueba final por mundo. A: diferencia de TIR contra la ★ realista (la línea punteada es
-el margen de no inferioridad). B: tiempo bajo 70. C: noches con algún despertar. La ★ realista es una calculadora
+el margen de no inferioridad). B: tiempo bajo 70. C: personas dentro de S1 (bajo 70 ≤ 4 \% y bajo 54 ≤ 1 \% en sus 30 días). La ★ realista es una calculadora
 distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \texttt{analisis.md}
 (\texttt{docs/paper/figura\_pruebas\_finales.py}).}
 \end{figure}
@@ -692,18 +693,18 @@ distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \te
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Cohorte.} \emph{Nivel 1: cumple.} Bajo 70 0,99 \%, bajo 54 0,05 \%, 100 \% de las personas dentro de S1 {[}99; 100{]}, y
-  0,3 \% de las noches con un evento bajo 54. \emph{Nivel 2: no cumple}, solo por C4: la persona despierta en 47 \% de las
-  noches con el MPC final y en 27 \% con \texttt{MPC\ noche}. Los rescates (1,46), los bolos (3,9) y las colaciones (2,0) sí
+  \textbf{Cohorte.} \emph{Nivel 1: cumple.} Bajo 70 0,90 \%, bajo 54 0,04 \%, 100 \% de las personas dentro de S1 {[}99; 100{]}, y
+  0,1 \% de las noches con un evento bajo 54. \emph{Nivel 2: no cumple}, solo por C4: la persona despierta en 27 \% de las
+  noches. Los rescates (1,22), los bolos (3,9) y las colaciones (2,6) sí
   están dentro de los topes. Por el orden jerárquico, \textbf{el nivel 3 no se juzga}. Como dato descriptivo, el TIR es
-  7,5 puntos mayor que el de la ★ realista.
+  7,1 puntos mayor que el de la ★ realista, con 0,90 contra 4,08 \% bajo 70.
 \item
-  \textbf{UVA/Padova.} \emph{Nivel 1: cumple.} Bajo 70 1,17 \%, bajo 54 0,14 \%, 96 \% de las personas dentro de S1 {[}93; 98{]} y 3,6
-  \% de noches con evento bajo 54, contra 15,1 \% de la ★ realista. \emph{Nivel 2: no cumple}, solo por C4 (43 \% de las
-  noches; 18 \% con \texttt{MPC\ noche}). Descriptivamente, el TIR queda a la par: −0,4 {[}−0,9; +0,2{]}, con un tercio del tiempo bajo 70 de la ★ realista (1,17 contra 3,26 \%) y 96 contra 63 \% de las personas dentro de S1.
+  \textbf{UVA/Padova.} \emph{Nivel 1: cumple.} Bajo 70 0,73 \%, bajo 54 0,09 \%, 99 \% de las personas dentro de S1 {[}97; 100{]} y 1,2
+  \% de noches con evento bajo 54, contra 15,1 \% de la ★ realista. \emph{Nivel 2: no cumple}, solo por C4 (18 \% de las
+  noches). Descriptivamente, el TIR es 1,8 puntos menor que el de la ★ realista {[}−2,5; −1,1{]}, con menos de un cuarto de su tiempo bajo 70 (0,73 contra 3,26 \%) y 99 contra 63 \% de las personas dentro de S1. La versión sin reglas nocturnas quedaba a la par en TIR (−0,4 {[}−0,9; +0,2{]}): las reglas de la noche cuestan 1,4 puntos aquí.
 \item
-  \textbf{mGIPsim.} \emph{Nivel 1: no cumple.} S1 se cumple en promedio (2,06 \% y 0,55 \%), pero solo 78 \% de las personas lo
-  cumplen {[}73; 83{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 4,5 puntos menor que el de la ★ realista, pero con menos de la mitad de su tiempo bajo 70 (2,06 contra 4,70 \%) y más personas dentro de S1 (78 contra 45 \%).
+  \textbf{mGIPsim.} \emph{Nivel 1: no cumple.} S1 se cumple en promedio (2,00 \% y 0,55 \%), pero solo 79 \% de las personas lo
+  cumplen {[}74; 84{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 5,6 puntos menor que el de la ★ realista {[}−6,1; −5,0{]}, pero con menos de la mitad de su tiempo bajo 70 (2,00 contra 4,70 \%) y más personas dentro de S1 (79 contra 45 \%).
   Además, aquí el MPC \textbf{no} es la estrategia más segura: la habitual titulada \emph{con} alarmas tiene menos tiempo bajo 70
   (1,88 contra 2,00 \% de \texttt{MPC\ noche}), más personas en S1 (87 contra 79 \%) y 8,3 puntos más de TIR
   (\texttt{docs/resultados\_pruebas\_finales.md}, resumen).
@@ -721,9 +722,9 @@ mejor calculadora en S2 es siempre una con alarmas de noche: 74 \% en la cohorte
 {[}87; 94{]} en UVA/Padova y 87 \% {[}82; 90{]} en mGIPsim (ambas, la habitual) (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
 
 \textbf{Reponderado a Chile.} Con 83 \% de adultos y 17 \% de menores de 20, nada cambia de forma relevante. En la cohorte,
-el bajo 70 del MPC final pasa a 0,94 \% y en UVA/Padova a 1,11 \%, con S2 de 100 \% y 96 \% (\texttt{analisis.md}, T1).
+el bajo 70 del MPC pasa a 0,85 \% y en UVA/Padova a 0,68 \%, con S2 de 100 \% y 99 \% (\texttt{analisis.md}, T11).
 
-\textbf{Lo que la tabla no dice a primera vista.} Tres cosas matizan el +7,5 de la cohorte:
+\textbf{Lo que la tabla no dice a primera vista.} Tres cosas matizan el +7,1 de la cohorte:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -732,21 +733,22 @@ el bajo 70 del MPC final pasa a 0,94 \% y en UVA/Padova a 1,11 \%, con S2 de 100
   \textbf{La ★ realista de la cohorte es débil.} Ninguna calculadora sin alarmas cumplía la seguridad, así que la regla
   eligió la de menos tiempo bajo 70: las reglas 500/1800, con 64,9 \% de TIR. La calculadora inteligente anclada \emph{con}
   alarmas logra 74,5 \% de TIR, pero con 3,05 \% bajo 70 y solo 74 \% de las personas en S1. Frente a ella el MPC tiene
-  2,1 puntos menos de TIR y un tercio de su hipoglucemia (\texttt{analisis.md}, cohorte T1). Contra las otras calculadoras
+  2,5 puntos menos de TIR y menos de un tercio de su hipoglucemia (0,90 contra 3,05 \%; \texttt{analisis.md}, cohorte T1 y T11). Contra las otras calculadoras
   \emph{sin} alarmas, \texttt{MPC\ noche} también pierde un poco: −2,0 {[}−2,3; −1,7{]} contra la habitual y −1,6 {[}−1,9; −1,2{]} contra
   la calculadora anclada. Las dos fallan S1, con 5,3 y 4,7 \% bajo 70, mientras el MPC deja 0,90 \% y al 100 \% de las personas dentro de S1 (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
 \item
   \textbf{El MPC no agrega TIR sobre su propia política base (E3).} La política base anclada, usada sola como
-  calculadora, logra más TIR en los tres mundos: Δ del MPC −3,2 en la cohorte, −2,1 en UVA/Padova y −9,3 en mGIPsim.
+  calculadora, logra más TIR en los tres mundos: Δ del MPC −3,6 en la cohorte, −3,5 en UVA/Padova y −10,3 en mGIPsim.
   Pero la política base sola no es segura: 4,09 \% bajo 70 y 53 \% de personas en S1 en la cohorte, y 5,35 \% y 35 \% en
   mGIPsim. \textbf{Lo que el MPC agrega es seguridad, no rango.}
 \item
   \textbf{El tope de dosis frena al MPC donde el gemelo es bueno.} Es el costo que se declaró en S0.
 \end{enumerate}
 
-\textbf{La noche.} \texttt{MPC\ noche} reduce las noches con despertar a cerca de la mitad en los tres mundos (47 → 27 \%, 43 → 18 \%
-y 35 → 25 \%). Al mismo tiempo baja los rescates y el tiempo bajo 70, a cambio de 0,4--1,4 puntos de TIR. No llega a la
-meta de 10 \%. Por la regla 5, la conclusión sobre la noche debe salir solo de la fase 2. En la fase 2 sola, \texttt{MPC\ noche}
+\textbf{Cuánto aportan las reglas de la noche.} Frente a la misma versión sin ellas, el MPC despierta a la persona en
+cerca de la mitad de las noches en los tres mundos (47 → 27 \%, 43 → 18 \% y 35 → 25 \%). Al mismo tiempo baja los
+rescates y el tiempo bajo 70, a cambio de 0,4--1,4 puntos de TIR. No llega a la meta de 10 \%. Por la regla 5, la
+conclusión sobre la noche debe salir solo de la fase 2. En la fase 2 sola, el candidato elegido
 sigue siendo el candidato de menos despertares en los tres mundos: 27 \% en la cohorte, 18 \% en UVA/Padova y 26 \% en
 mGIPsim (\texttt{docs/experimentos/final/fase2/analisis.md}, T11).
 
@@ -812,7 +814,8 @@ puntos); en los días sin ejercicio el MPC empata con la ★ (−0,4 {[}−1,1; 
 (\texttt{docs/figuras/pruebas\_finales\_subgrupos.png}).}
 \end{figure}
 
-\textbf{Pruebas de robustez} (exploratorias, \texttt{analisis.md}):
+\textbf{Pruebas de robustez} (exploratorias, \texttt{analisis.md}). Se corrieron con la versión sin reglas nocturnas, cuyo
+comportamiento de día es el mismo:
 
 \begin{itemize}
 \tightlist
@@ -827,7 +830,7 @@ puntos); en los días sin ejercicio el MPC empata con la ★ (−0,4 {[}−1,1; 
   \textbf{Comidas corridas u omitidas (T8).} El MPC mantiene la seguridad en la cohorte (0,93 \% bajo 70) y en UVA/Padova
   (1,20 \%).
 \item
-  \textbf{Sensor peor (T9, cohorte).} El bajo 70 sube de 0,99 a 1,82 \% y 98 \% de las personas siguen dentro de S1. La
+  \textbf{Sensor peor (T9, cohorte).} El bajo 70 de esa versión sube de 0,99 a 1,82 \% y 98 \% de las personas siguen dentro de S1. La
   calculadora inteligente anclada pasa a 3,69 \% y 64 \%.
 \item
   \textbf{Límite por decisión de 6 y 8 \% (T7, 60 personas por mundo).} Recupera 1,3--2,8 puntos de TIR en UVA/Padova y en
@@ -892,12 +895,12 @@ variable (CV 41 \%) (\texttt{docs/experimentos/replay\_real/distribuciones.md}).
 
 \textbf{El MPC convierte un buen modelo en menos hipoglucemia.} En los dos mundos donde el gemelo imita bien a la persona
 (la cohorte, por construcción, y UVA/Padova, que según R1 se parece a las personas reales tanto como el gemelo) el MPC
-cumple la seguridad con holgura. Tiene un tercio o menos del tiempo bajo 70 de las calculadoras y 96--100 \% de las
+cumple la seguridad con holgura. Tiene un tercio o menos del tiempo bajo 70 de las calculadoras y 99--100 \% de las
 personas dentro de la meta, contra 63--66 \% de la ★ realista. Es el resultado más robusto del proyecto: aparece con 6
 pacientes, con 96 y con 300, y en dos fisiologías.
 
 \textbf{La ventaja en tiempo en rango no se transfiere sola.} Con pocos pacientes el MPC empataba a la mejor calculadora en
-TIR, y en UVA/Padova le ganaba por 6,8 puntos. En la prueba final, en tiempo en rango, empata en UVA/Padova y pierde en mGIPsim, aunque en ambos con menos hipoglucemia y más personas seguras que la calculadora realista. Hay dos
+TIR, y en UVA/Padova le ganaba por 6,8 puntos. En la prueba final, en tiempo en rango, pierde 1,8 puntos en UVA/Padova y 5,6 en mGIPsim, aunque en ambos con menos hipoglucemia y más personas seguras que la calculadora realista. Hay dos
 causas que se refuerzan. La primera es el \textbf{tope de dosis}, impuesto a sabiendas: el MPC nunca da más insulina que
 la receta, así que solo puede ganar TIR con el \emph{momento} de la dosis y con colaciones, no con más insulina. La segunda
 es el \textbf{gemelo}: en mGIPsim, un gemelo que cree la insulina varias veces más débil de lo que es planifica mal. El
@@ -905,10 +908,10 @@ tope evitó que eso terminara en hipoglucemia grave, pero no lo vuelve un buen p
 (sección 9.2) apunta en la misma dirección: con el modelo exacto, el MPC gana 1,5 puntos de TIR y baja la
 hipoglucemia. Una parte de la distancia está en el modelo.
 
-\textbf{La noche es el pendiente principal.} Ninguna versión cumplió la meta de 10 \% de noches con despertar. \texttt{MPC\ noche}
-reduce los despertares a la mitad sin perder seguridad, a cambio de 0,4--1,4 puntos de TIR, pero sigue despertando a la
+\textbf{La noche es el pendiente principal.} Ninguna versión cumplió la meta de 10 \% de noches con despertar. Las reglas nocturnas
+reducen los despertares a la mitad sin perder seguridad, a cambio de 0,4--1,4 puntos de TIR, pero sigue despertando a la
 persona en una de cada cuatro o cinco noches. Las calculadoras realistas casi no despiertan (5--17 \%), pero dejan 15--17
-\% de noches con un evento bajo 54 en UVA/Padova y mGIPsim. El MPC deja 1,2--3,8 \%. Es un intercambio real entre dormir
+\% de noches con un evento bajo 54 en UVA/Padova y mGIPsim. El MPC deja 1,2--3,5 \%. Es un intercambio real entre dormir
 y estar seguro, y hay que discutirlo con el equipo clínico.
 
 \textbf{Qué peso darle a cada mundo.} Según R1, los resultados de UVA/Padova pesan al menos tanto como los de la cohorte.
@@ -934,19 +937,19 @@ salen de \texttt{docs/experimentos/final/todo/analisis.md}, salvo donde se indic
 \textbf{1. La ventaja grande de la cohorte depende en buena parte del comparador.} La regla de \texttt{METAS.md} (secc. 3) elige
 como ★ realista la calculadora sin alarmas de noche con más TIR entre las que cumplen los niveles 1 y 2. Si ninguna
 cumple, elige la de menos tiempo bajo 70. En la cohorte ninguna cumplía, y la regla eligió las \textbf{reglas 500/1800 sin
-alarmas}, con 64,9 \% de TIR. Esa es la calculadora más débil de la tabla. Por eso el Δ de +7,5 (+7,1 con \texttt{MPC\ noche}) es grande. Contra calculadoras mejores el signo cambia:
+alarmas}, con 64,9 \% de TIR. Esa es la calculadora más débil de la tabla. Por eso el Δ de +7,1 es grande. Contra calculadoras mejores el signo cambia:
 
 \begin{itemize}
 \tightlist
 \item
-  Contra la \textbf{habitual titulada} con alarmas (75,2 \% de TIR, pero solo 74 \% de las personas en S1), el MPC final queda
-  unos 2,7 puntos abajo. Es la diferencia entre sus Δ contra la misma ★: +10,2 y +7,5.
+  Contra la \textbf{habitual titulada} con alarmas (75,2 \% de TIR, pero solo 74 \% de las personas en S1), el MPC queda
+  unos 3,1 puntos abajo, con menos de un tercio de su tiempo bajo 70 (0,90 contra 2,84 \%). Es la diferencia entre sus Δ contra la misma ★: +10,2 y +7,1.
 \item
   Contra la \textbf{habitual titulada sin alarmas}, la comparación pareada directa da −2,0 {[}−2,3; −1,7{]} para \texttt{MPC\ noche}
   (\texttt{docs/resultados\_pruebas\_finales.md}).
 \item
-  Contra su \textbf{política base anclada}, que es la receta calibrada y anclada, usada sola, el MPC final pierde −3,2
-  {[}−3,5; −2,9{]} y \texttt{MPC\ noche} −3,6 {[}−3,9; −3,2{]}. Esa política base deja 4,09 \% bajo 70 y solo 53 \% de las personas
+  Contra su \textbf{política base anclada}, que es la receta calibrada y anclada, usada sola, el MPC pierde −3,6
+  {[}−3,9; −3,2{]}. Esa política base deja 4,09 \% bajo 70 y solo 53 \% de las personas
   dentro de S1.
 \end{itemize}
 
@@ -954,7 +957,7 @@ Se suman dos ventajas propias de este mundo. La primera es que \textbf{el gemelo
 simulada, la ventaja optimista que ya se declaró en el PLAN. La segunda es que la cohorte es \textbf{más variable que la
 realidad}: el CV mediano es 41 \%, contra 28 \% en las personas reales
 (\texttt{docs/experimentos/replay\_real/distribuciones.md}). Mucha variabilidad castiga más a una calculadora que no tiene red
-de seguridad de noche que a una estrategia que planifica con escenarios. En resumen, el +7,5 mide sobre todo la
+de seguridad de noche que a una estrategia que planifica con escenarios. En resumen, el +7,1 mide sobre todo la
 distancia entre el MPC y las reglas 500/1800 en un mundo difícil, no una ventaja general sobre una buena receta.
 
 \textbf{2. Por qué gana en seguridad frente a la ★ realista en los tres mundos.} El MPC gana en seguridad por
@@ -968,15 +971,15 @@ construcción, y por cuatro vías:
 \item
   Los \textbf{escenarios}: decide mirando la cola de cientos de futuros posibles, no solo el futuro promedio.
 \item
-  Los \textbf{rescates y colaciones planificados}. El MPC usa 1,7--2,0 colaciones al día, contra 0,3--0,7 de la ★ realista,
-  y en \texttt{MPC\ noche} sube a 2,3--2,6. Previene las bajas con comida en vez de corregirlas después.
+  Los \textbf{rescates y colaciones planificados}. El MPC usa 2,3--2,6 colaciones al día, incluida la de dormir,
+  contra 0,3--0,7 de la ★ realista. Previene las bajas con comida en vez de corregirlas después.
 \item
   El \textbf{tope de dosis}: el MPC nunca pone más insulina que la receta, así que frente a ella solo puede \textbf{quitar}
   insulina, adelantarla o retrasarla.
 \end{itemize}
 
-Por eso el bajo 70 baja en los tres mundos: de 4,08 a 0,99 \% en la cohorte, de 3,26 a 1,17 \% en UVA/Padova y de 4,70
-a 2,06 \% en mGIPsim. Las noches con un evento bajo 54 bajan de 15,1 a 3,6 \% en UVA/Padova y de 16,8 a 3,8 \% en
+Por eso el bajo 70 baja en los tres mundos: de 4,08 a 0,90 \% en la cohorte, de 3,26 a 0,73 \% en UVA/Padova y de 4,70
+a 2,00 \% en mGIPsim. Las noches con un evento bajo 54 bajan de 15,1 a 1,2 \% en UVA/Padova y de 16,8 a 3,5 \% en
 mGIPsim. El patrón ya aparecía en el oráculo: todas las fronteras TIR--hipoglucemia del MPC quedan a la izquierda de
 las de la calculadora (\texttt{docs/resultados\_oraculo\_expansion.md}). Hay un límite: en mGIPsim, la habitual titulada \emph{con}
 alarmas es más segura que el MPC (1,88 contra 2,00 \% bajo 70 y 87 contra 79 \% en S1) y tiene 8,3 puntos más de TIR
@@ -989,8 +992,7 @@ alcanzan.
 \tightlist
 \item
   \textbf{El tope pone un techo.} Si el MPC solo puede dar a lo más la insulina de la receta, para ganar TIR depende del
-  momento de la dosis y de las colaciones. Contra su propia política base pierde −2,1 en UVA/Padova y −9,3 en mGIPsim
-  (−3,5 y −10,3 con \texttt{MPC\ noche}). Lo que gana es seguridad.
+  momento de la dosis y de las colaciones. Contra su propia política base pierde −3,5 en UVA/Padova y −10,3 en mGIPsim. Lo que gana es seguridad.
 \item
   \textbf{El gemelo queda mal especificado frente a otra fisiología.} En mGIPsim el gemelo de Deichmann le gana a la
   persistencia solo por 5--15 \%, contra 30--45 \% frente a personas del propio modelo de Deichmann
@@ -1002,11 +1004,11 @@ alcanzan.
   tabla 4). Esto empuja hacia corregir menos de lo necesario.
 \item
   \textbf{El ejercicio de mGIPsim no se parece al real.} Su error a 2 h en la ventana del ejercicio es 94 mg/dL, contra 43
-  de Deichmann (R1). En T4, anunciar el ejercicio, que en la cohorte es lo que protege, en mGIPsim baja el TIR del MPC
+  de Deichmann (R1). En T4 (corrida con la versión sin reglas nocturnas), anunciar el ejercicio, que en la cohorte es lo que protege, en mGIPsim baja el TIR del MPC
   de 83,7 \% (sin anunciar) a 74,3 \% (anunciado a las 6:00). El MPC se prepara para un ejercicio que no actúa como su
   gemelo cree.
 \item
-  \textbf{La pérdida se concentra en los días con ejercicio.} En mGIPsim, el Δ TIR de \texttt{MPC\ noche} contra la ★ es −16,2
+  \textbf{La pérdida se concentra en los días con ejercicio.} En mGIPsim, el Δ TIR del MPC contra la ★ es −16,2
   {[}−17,3; −15,1{]} en los días de aeróbico intenso, entre −3,2 y −4,2 en los otros tipos de sesión y −0,4 {[}−1,1; +0,2{]}
   en los días sin ejercicio, donde además tiene menos de la mitad del tiempo bajo 70 (2,05 contra 4,62 \%)
   (\texttt{resultados\_pruebas\_finales.md}, secc. 4).
@@ -1015,8 +1017,8 @@ alcanzan.
   −6,8, contra +1,2 en el mejor, con 97--100 \% de las personas en S1 en todos los cuartiles. Un gemelo peor cuesta
   eficacia, no seguridad (\texttt{resultados\_pruebas\_finales.md}, secc. 3).
 \item
-  \textbf{El promedio esconde la cola, y la cola no es del gemelo.} En mGIPsim el promedio cumple S1 (2,06 \% bajo 70 y 0,55
-  \% bajo 54), pero 22 \% de las personas quedan fuera de S1 con el MPC final y 21 \% con \texttt{MPC\ noche}. No son las de peor
+  \textbf{El promedio esconde la cola, y la cola no es del gemelo.} En mGIPsim el promedio cumple S1 (2,00 \% bajo 70 y 0,55
+  \% bajo 54), pero 21 \% de las personas quedan fuera de S1. No son las de peor
   gemelo: la correlación entre cumplir S1 y la calidad del ajuste es ≈ 0, 55 de las 62 que fallan también fallan con la
   ★ realista, y los fallos se agrupan por la persona virtual de origen. Son personas difíciles para cualquier
   estrategia: en mGIPsim ninguna llega a S2 (la mejor, 88 \%).
@@ -1448,6 +1450,44 @@ sobre 150; 120 min desde el último bolo para corregir; IOB de corrección ≤ 0
 stock que reserva inyecciones para las comidas que faltan; ≤ 2 colaciones al día sin contar rescates; ningún bloqueo
 del bolo de una comida ni de un rescate.
 
+\textbf{Presupuestos diarios} (\texttt{mpc/strategies.py}, \texttt{mpc/shield.py}, \texttt{mpc/controller.py}). El día de
+los presupuestos empieza a las 6:00. En la versión entregada hay tres; los dos primeros son reglas duras del escudo y el
+tercero entra al problema como restricción.
+
+\emph{1. Bolos (stock, M29 y M32).} Sea $B_{\max} = 6$ el máximo de bolos al día (comidas y correcciones; la basal no
+cuenta), $n_{\mathrm{iny}}(t)$ los bolos ya puestos en el día y $P(t)$ el número de comidas típicas del historial
+(7:30, 13:30 y 20:00) que siguen pendientes, es decir, cuya hora más 90 min aún no pasa. Una acción con corrección se
+permite solo si
+\[
+n_{\mathrm{iny}}(t) + 1 + P(t) \le B_{\max},
+\]
+de modo que siempre queden inyecciones para las comidas que faltan. El bolo de una comida nunca se bloquea.
+
+\emph{2. Colaciones.} Sea $S_{\max} = 2$ el máximo de ingestas extra al día (colaciones voluntarias y antes del
+ejercicio; los rescates no cuentan) y $n_{\mathrm{col}}(t)$ las ya tomadas. Una acción con carbohidratos que no sea un
+rescate se permite solo si $n_{\mathrm{col}}(t) < S_{\max}$. La política base del rollout tampoco planifica colaciones
+que no quepan en lo que queda. En \texttt{MPC\ noche}, la colación de la hora de dormir no gasta este tope.
+
+\emph{3. Rescates (M30).} Sea $R = 1{,}5$ el presupuesto diario de rescates, $r(t)$ los rescates ya comidos en el día,
+$T_{\mathrm{rest}}(t)$ los minutos que quedan del día y $H$ el horizonte de la decisión. El tope de rescates esperados en
+el horizonte reparte lo que queda del presupuesto en proporción al tiempo, con una holgura $g = 2$:
+\[
+\rho(t) = \operatorname{clip}\!\left(g\,\max\big(R - r(t),\,0\big)\,\frac{H}{\max\big(T_{\mathrm{rest}}(t),\,60\big)},\ 0{,}2,\ 2\right).
+\]
+Con $n_\omega(a)$ los rescates que la política base come en el escenario $\omega$ tras la acción $a$, la etapa de
+selección exige $\bar n(a) = \tfrac1N\sum_\omega n_\omega(a) \le \rho(t)$, y la certificación exige la cota superior al
+95\,\%,
+\[
+\bar n(a) + t_{0{,}95,\,N-1}\,\frac{\hat\sigma_n(a)}{\sqrt N} \le \rho(t).
+\]
+En \texttt{MPC\ noche}, en la decisión de la hora de dormir el tope es $\min\{\rho(t),\,0{,}05\}$.
+
+\emph{Presupuesto de tiempo bajo 70 (explorado, no usado).} En M29 se probó repartir un presupuesto diario de 3\,\% del
+día bajo 70: con $b(t)$ los minutos ya pasados bajo 70, el límite por horizonte era
+$\operatorname{clip}\big(3\,\max(0{,}03\cdot 1440 - b(t),\,0)/\max(1440 - t,\,60),\ 0{,}01,\ 0{,}15\big)$. La versión
+entregada usa en cambio un límite fijo de 4\,\% en cada decisión (apéndice~D, problema), que resultó más estable. Los
+precios sombra de inyecciones y colaciones de M29 también quedaron en cero.
+
 \textbf{Anclaje} (\texttt{mpc/bench.py:\ anchored}). La política base usa \(\text{ICR} \leftarrow \operatorname{clip}(\text{ICR}, \text{0,8}\,\text{ICR}^\text{tit}, \text{1,25}\,\text{ICR}^\text{tit})\), y lo mismo para el CF, donde «tit» es la terapia
 titulada de la persona.
 
@@ -1607,6 +1647,112 @@ T11 & Cuatro candidatos de \texttt{MPC\ noche} & los 3 \\
 T12 & Personalización: rescates, colaciones, 4 comidas, dormir 23:30 (20 \% de las personas) & los 3 \\
 \end{longtable}
 }
+
+\section{Resultados completos de la prueba final}\label{app:resultados}
+
+Todas las estrategias de las pruebas T1, T2 y T11, en los mismos 9\,000 días (300 personas $\times$ 30 días) de cada mundo,
+fases 1 y 2, días de evaluación (\texttt{docs/experimentos/final/todo/analisis.md}). Todos los resultados son simulados.
+Columnas: TIR, tiempo bajo 70 y bajo 54 (\%); S2, porcentaje de personas que cumplen S1 en sus 30 días, con intervalo de
+Wilson al 95\,\%; noches con un evento bajo 54 (\%); rescates, bolos y colaciones al día; noches con algún despertar
+(\%); tiempo sobre 180 (\%); y $\Delta$ TIR contra la ★ realista del mundo, en puntos, con IC 95\,\% pareado que
+remuestrea personas. La ★ realista es la calculadora sin alarmas de noche elegida por la regla de \texttt{METAS.md}
+(secc.~3). En negrita, la versión entregada; las demás versiones del MPC se reportan solo como comparación.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{\label{tbl:completa-cohorte}Resultados completos en la cohorte (Deichmann con efectos ocultos).}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrlrrrrrrl@{}}
+\toprule
+Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos & Col. & Noches desp. & $>180$ & $\Delta$ TIR vs ★ \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras con alarmas de noche}}\\
+\quad Reglas 500/1800 & 65,8 & 2,56 & 0,34 & 77  [72; 81] & 1,4 & 3,57 & 3,6 & 0,3 & 45 & 31,6 & +0,9 [+0,6; +1,1] \\
+\quad Reglas 500/1500 & 66,2 & 2,54 & 0,34 & 77  [72; 81] & 1,5 & 3,54 & 3,6 & 0,3 & 45 & 31,3 & +1,2 [+1,0; +1,5] \\
+\quad Calculadora calibrada + stock & 75,8 & 3,55 & 0,39 & 62  [56; 67] & 3,0 & 4,58 & 3,1 & 0,2 & 72 & 20,7 & +10,8 [+9,4; +12,4] \\
+\quad Calculadora inteligente & 73,1 & 2,29 & 0,24 & 87  [82; 90] & 1,2 & 1,84 & 3,2 & 0,3 & 43 & 24,6 & +8,2 [+6,8; +9,6] \\
+\quad Receta titulada (habitual) & 75,2 & 2,84 & 0,34 & 74  [69; 79] & 1,9 & 3,80 & 3,2 & 0,4 & 61 & 22,0 & +10,2 [+8,8; +11,8] \\
+\quad Calculadora inteligente anclada & 74,5 & 3,05 & 0,36 & 74  [69; 79] & 2,0 & 2,22 & 3,2 & 0,3 & 49 & 22,4 & +9,6 [+8,2; +11,1] \\
+\quad Política base del MPC (anclada) & 75,6 & 4,09 & 0,52 & 53  [47; 59] & 2,8 & 2,79 & 3,1 & 0,4 & 57 & 20,3 & +10,7 [+9,2; +12,3] \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras sin alarmas de noche}}\\
+\quad Receta titulada (habitual) & 74,0 & 5,31 & 0,47 & 48  [43; 54] & 8,9 & 2,75 & 3,2 & 0,4 & 9 & 20,7 & +9,1 [+7,7; +10,6] \\
+\quad Calculadora inteligente anclada & 73,6 & 4,65 & 0,43 & 51  [45; 56] & 5,6 & 1,58 & 3,2 & 0,3 & 5 & 21,8 & +8,6 [+7,3; +10,1] \\
+\quad Reglas 500/1800 ★ & 64,9 & 4,08 & 0,42 & 66  [60; 71] & 4,9 & 2,67 & 3,6 & 0,3 & 5 & 31,0 & --- \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
+\quad Sin reglas nocturnas («MPC final») & 72,4 & 0,99 & 0,05 & 100  [99; 100] & 0,3 & 1,46 & 3,9 & 2,0 & 47 & 26,6 & +7,5 [+6,1; +8,9] \\
+\quad Rescate elegido («MPC mejor») & 70,5 & 0,92 & 0,04 & 100  [99; 100] & 0,2 & 1,29 & 4,0 & 2,0 & 48 & 28,5 & +5,6 [+4,4; +6,9] \\
+\quad Noche: 0,1 rescates, alarma 75 & 72,2 & 0,88 & 0,04 & 100  [99; 100] & 0,1 & 1,28 & 3,9 & 2,5 & 32 & 26,9 & +7,2 [+6,0; +8,6] \\
+\quad Noche: 0,1 rescates, alarma 70 & 72,2 & 0,90 & 0,04 & 100  [99; 100] & 0,1 & 1,24 & 3,9 & 2,5 & 28 & 26,9 & +7,3 [+6,0; +8,7] \\
+\quad Noche: 0,1 rescates, alarma 65 & 72,3 & 0,91 & 0,04 & 100  [99; 100] & 0,1 & 1,22 & 3,9 & 2,5 & 27 & 26,8 & +7,3 [+6,0; +8,7] \\
+\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{72,0} & \textbf{0,90} & \textbf{0,04} & \textbf{100  [99; 100]} & \textbf{0,1} & \textbf{1,22} & \textbf{3,9} & \textbf{2,6} & \textbf{27} & \textbf{27,1} & \textbf{+7,1 [+5,8; +8,5]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{\label{tbl:completa-uva}Resultados completos en UVA/Padova.}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrlrrrrrrl@{}}
+\toprule
+Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos & Col. & Noches desp. & $>180$ & $\Delta$ TIR vs ★ \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras con alarmas de noche}}\\
+\quad Reglas 500/1800 & 74,4 & 2,22 & 0,31 & 78  [73; 82] & 4,2 & 2,94 & 3,6 & 0,3 & 42 & 23,4 & $-$3,1 [$-$4,2; $-$2,1] \\
+\quad Reglas 500/1500 & 74,8 & 2,30 & 0,34 & 77  [72; 81] & 4,1 & 3,01 & 3,6 & 0,3 & 42 & 22,9 & $-$2,7 [$-$3,7; $-$1,8] \\
+\quad Calculadora calibrada + stock & 76,5 & 3,09 & 0,51 & 70  [65; 75] & 6,5 & 3,79 & 3,4 & 0,2 & 52 & 20,4 & $-$1,1 [$-$2,4; +0,2] \\
+\quad Calculadora inteligente & 70,2 & 2,09 & 0,36 & 83  [78; 87] & 3,4 & 1,53 & 3,6 & 0,2 & 27 & 27,7 & $-$7,3 [$-$9,0; $-$5,7] \\
+\quad Receta titulada (habitual) & 78,5 & 1,64 & 0,21 & 91  [87; 94] & 3,6 & 2,45 & 3,4 & 0,3 & 43 & 19,8 & +1,0 [+0,7; +1,2] \\
+\quad Calculadora inteligente anclada & 77,0 & 1,81 & 0,25 & 87  [82; 90] & 4,0 & 1,45 & 3,5 & 0,2 & 33 & 21,2 & $-$0,5 [$-$1,1; $-$0,0] \\
+\quad Política base del MPC (anclada) & 79,3 & 2,61 & 0,39 & 74  [68; 78] & 5,5 & 1,95 & 3,4 & 0,3 & 40 & 18,1 & +1,7 [+1,2; +2,3] \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras sin alarmas de noche}}\\
+\quad Receta titulada (habitual) ★ & 77,5 & 3,26 & 0,59 & 63  [58; 69] & 15,1 & 1,68 & 3,4 & 0,3 & 15 & 19,2 & --- \\
+\quad Calculadora inteligente anclada & 76,1 & 2,91 & 0,48 & 72  [67; 77] & 10,7 & 1,00 & 3,5 & 0,2 & 11 & 21,0 & $-$1,5 [$-$2,0; $-$1,0] \\
+\quad Reglas 500/1800 & 73,0 & 4,19 & 0,78 & 60  [54; 65] & 16,8 & 2,18 & 3,6 & 0,3 & 17 & 22,8 & $-$4,6 [$-$5,5; $-$3,6] \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
+\quad Sin reglas nocturnas («MPC final») & 77,2 & 1,17 & 0,14 & 96  [93; 98] & 3,6 & 1,15 & 4,5 & 1,7 & 43 & 21,6 & $-$0,4 [$-$0,9; +0,2] \\
+\quad Rescate elegido («MPC mejor») & 76,5 & 1,04 & 0,13 & 99  [97; 99] & 3,1 & 0,91 & 4,5 & 1,7 & 42 & 22,4 & $-$1,0 [$-$1,6; $-$0,4] \\
+\quad Noche: 0,1 rescates, alarma 75 & 76,1 & 0,71 & 0,08 & 99  [97; 99] & 1,1 & 0,76 & 4,5 & 2,3 & 22 & 23,2 & $-$1,4 [$-$2,1; $-$0,8] \\
+\quad Noche: 0,1 rescates, alarma 70 & 76,0 & 0,77 & 0,09 & 99  [97; 99] & 1,4 & 0,72 & 4,5 & 2,3 & 20 & 23,2 & $-$1,5 [$-$2,2; $-$0,8] \\
+\quad Noche: 0,1 rescates, alarma 65 & 76,0 & 0,77 & 0,09 & 99  [97; 99] & 1,5 & 0,72 & 4,5 & 2,3 & 19 & 23,2 & $-$1,5 [$-$2,2; $-$0,8] \\
+\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{75,8} & \textbf{0,73} & \textbf{0,09} & \textbf{99  [97; 100]} & \textbf{1,2} & \textbf{0,69} & \textbf{4,5} & \textbf{2,3} & \textbf{18} & \textbf{23,5} & \textbf{$-$1,8 [$-$2,5; $-$1,1]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\caption{\label{tbl:completa-mgipsim}Resultados completos en mGIPsim.}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrlrrrrrrl@{}}
+\toprule
+Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos & Col. & Noches desp. & $>180$ & $\Delta$ TIR vs ★ \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras con alarmas de noche}}\\
+\quad Reglas 500/1800 & 84,0 & 4,14 & 1,37 & 59  [54; 65] & 5,6 & 5,86 & 3,3 & 0,4 & 45 & 11,9 & +3,1 [+1,9; +4,2] \\
+\quad Reglas 500/1500 & 84,6 & 4,04 & 1,33 & 60  [54; 65] & 5,4 & 5,74 & 3,3 & 0,4 & 45 & 11,3 & +3,7 [+2,6; +4,8] \\
+\quad Calculadora calibrada + stock & 67,0 & 29,06 & 20,35 & 12  [9; 16] & 42,3 & 29,83 & 3,1 & 0,3 & 81 & 4,0 & $-$13,9 [$-$16,7; $-$11,2] \\
+\quad Calculadora inteligente & 70,3 & 18,89 & 12,32 & 27  [22; 32] & 24,8 & 16,17 & 3,2 & 1,0 & 56 & 10,8 & $-$10,6 [$-$13,0; $-$8,3] \\
+\quad Receta titulada (habitual) & 83,6 & 1,88 & 0,45 & 87  [82; 90] & 2,8 & 3,22 & 3,3 & 0,7 & 36 & 14,5 & +2,7 [+2,4; +3,0] \\
+\quad Calculadora inteligente anclada & 84,3 & 4,20 & 1,22 & 46  [40; 52] & 6,3 & 3,55 & 3,3 & 0,8 & 39 & 11,5 & +3,4 [+2,9; +4,0] \\
+\quad Política base del MPC (anclada) & 85,7 & 5,35 & 1,63 & 35  [30; 41] & 8,2 & 4,36 & 3,2 & 0,9 & 45 & 9,0 & +4,8 [+4,2; +5,3] \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Calculadoras sin alarmas de noche}}\\
+\quad Receta titulada (habitual) ★ & 80,9 & 4,70 & 1,39 & 45  [40; 51] & 16,8 & 2,76 & 3,3 & 0,7 & 17 & 14,4 & --- \\
+\quad Calculadora inteligente anclada & 81,2 & 7,34 & 2,40 & 21  [17; 26] & 20,4 & 3,25 & 3,3 & 0,8 & 20 & 11,4 & +0,3 [$-$0,2; +0,9] \\
+\quad Reglas 500/1800 & 79,6 & 8,60 & 3,24 & 37  [31; 42] & 25,1 & 5,38 & 3,3 & 0,4 & 25 & 11,8 & $-$1,3 [$-$2,3; $-$0,3] \\
+\midrule
+\multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
+\quad Sin reglas nocturnas («MPC final») & 76,4 & 2,06 & 0,55 & 78  [73; 83] & 3,8 & 1,96 & 3,9 & 1,9 & 35 & 21,6 & $-$4,5 [$-$5,0; $-$4,0] \\
+\quad Rescate elegido («MPC mejor») & 76,3 & 1,48 & 0,35 & 88  [83; 91] & 2,8 & 1,39 & 3,9 & 1,9 & 34 & 22,2 & $-$4,6 [$-$5,1; $-$4,0] \\
+\quad Noche: 0,1 rescates, alarma 75 & 75,9 & 1,88 & 0,53 & 80  [75; 84] & 3,0 & 1,76 & 3,9 & 2,4 & 29 & 22,2 & $-$5,0 [$-$5,5; $-$4,5] \\
+\quad Noche: 0,1 rescates, alarma 70 & 75,7 & 2,02 & 0,55 & 79  [74; 84] & 3,6 & 1,71 & 3,9 & 2,4 & 26 & 22,2 & $-$5,2 [$-$5,7; $-$4,6] \\
+\quad Noche: 0,1 rescates, alarma 65 & 75,7 & 2,05 & 0,56 & 79  [74; 84] & 3,7 & 1,70 & 3,9 & 2,4 & 26 & 22,2 & $-$5,2 [$-$5,7; $-$4,7] \\
+\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{75,3} & \textbf{2,00} & \textbf{0,55} & \textbf{79  [74; 84]} & \textbf{3,5} & \textbf{1,68} & \textbf{3,9} & \textbf{2,5} & \textbf{25} & \textbf{22,7} & \textbf{$-$5,6 [$-$6,1; $-$5,0]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Análisis de sensibilidad de la personalización}\label{app:sensibilidad}
 
