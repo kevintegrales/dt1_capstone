@@ -105,6 +105,63 @@ tiempo en rango? El criterio de éxito del Informe de Avance fue lograr, en al m
 (\texttt{docs/proyecto/Informe\_Avance\_Oficial.pdf}, secc. 5.4). En las pruebas finales se hizo más exigente y se
 ordenó en niveles (sección 6).
 
+\subsection{Objetivos del proyecto}\label{sec:objetivos}
+
+Los objetivos se fijaron en el Informe de Avance (\texttt{docs/proyecto/Informe\_Avance\_Oficial.pdf}, secc.~2), junto
+con la contraparte clínica.
+
+\textbf{Objetivo general.} Generar una recomendación científicamente respaldada de dosis de insulina para personas con
+DT1 que usan un monitor continuo de glucosa. «Científicamente respaldada» significa que la recomendación incorpora las
+variables que la literatura clínica muestra que mueven la glucosa (comidas, insulina activa, ejercicio, hora del día),
+que hoy ninguna herramienta usa a la vez, y que su efecto se evalúa con un método declarado de antemano.
+
+\textbf{Objetivo específico.} Evaluar la metodología mediante simulación en al menos cinco pacientes y que, para cada uno,
+las recomendaciones lo mantengan menos de 4\,\% del tiempo en hipoglucemia (bajo 70 mg/dL) y menos de 25\,\% en
+hiperglucemia (sobre 180 mg/dL), los umbrales de los \emph{Standards of Care in Diabetes 2026} \cite{ada2026}. Es un
+criterio de éxito acordado para esta etapa, no una validación clínica.
+
+\textbf{De los objetivos a las metas del MPC.} Para la prueba final, el objetivo específico se convirtió en las metas
+de \texttt{METAS.md} (sección~\ref{las-metas-fijadas-antes-de-mirar}), con tres cambios que lo hacen más exigente y
+medible. Primero, la exigencia «para cada uno» pasó a S2: no basta con el promedio, al menos 95\,\% de las personas
+deben cumplir la meta de hipoglucemia, con la cota inferior de su intervalo sobre 90\,\%, y se agregó el límite de
+1\,\% bajo 54 mg/dL y el de noches con hipoglucemia de nivel 2 (S1 y S3). Segundo, «al menos cinco pacientes» pasó a
+300 personas nuevas por mundo, en tres fisiologías distintas. Tercero, el objetivo general agregó dos niveles que el
+específico no pedía: que la recomendación se pueda seguir en la vida diaria (carga, nivel 2) y que aporte algo frente a
+lo que la gente ya usa (eficacia, nivel 3). El límite de hiperglucemia quedó como resultado reportado y no como meta,
+porque el nivel 3 compara el tiempo en rango con la calculadora realista. La tabla~\ref{tbl:objetivos} resume la
+correspondencia y el resultado de la versión entregada.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\label{tbl:objetivos}Objetivos del proyecto, metas con que se midieron y resultado del MPC entregado en la
+prueba final (300 personas por mundo; cohorte / UVA/Padova / mGIPsim). Simulado. Fuentes:
+\texttt{docs/experimentos/final/todo/analisis.md} y \texttt{objetivo\_especifico.md}.}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.3\textwidth}p{0.36\textwidth}@{}}
+\toprule
+Objetivo & Cómo se midió & Resultado \\
+\midrule
+General: recomendación científicamente respaldada & Gemelo personalizado, MPC con metas declaradas antes de mirar, validación separada de la prueba, tres fisiologías y pronóstico con datos reales & Cumplido en simulación; sin validación clínica \\
+\addlinespace
+Específico: al menos 5 pacientes & 300 personas nuevas por mundo, 30 días cada una & Cumplido: 900 personas \\
+\addlinespace
+Específico: hipoglucemia $< 4\,\%$ para cada persona & S1 y S2: bajo 70 $\le 4\,\%$ y bajo 54 $\le 1\,\%$ en $\ge 95\,\%$ de las personas & Personas dentro de S1: 100 / 99 / 79\,\%. Cumplido en la cohorte y UVA/Padova, no en mGIPsim (calculadora realista: 66 / 63 / 45\,\%) \\
+\addlinespace
+Específico: hiperglucemia $< 25\,\%$ para cada persona & Tiempo sobre 180, reportado por persona & Promedio 27,1 / 23,5 / 22,7\,\%; personas bajo 25\,\%: 41 / 66 / 66\,\%. No cumplido para cada persona \\
+\addlinespace
+Específico completo (ambos límites) & Personas con bajo 70 $< 4\,\%$ y sobre 180 $< 25\,\%$ & 41 / 65 / 59\,\%, contra 21 / 55 / 48\,\% de la calculadora realista \\
+\addlinespace
+General: que se pueda seguir & Carga (C1--C4) & No cumplido, solo por las noches con despertar (27 / 18 / 25\,\%) \\
+\addlinespace
+General: que aporte frente a lo usual & Eficacia (E1--E3) & No se juzga por el orden jerárquico; exploratorio en la sección~\ref{la-prueba-final-300-personas-nuevas-por-mundo} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En pocas palabras: la parte de hipoglucemia del objetivo específico se cumple para casi todas las personas en los dos
+mundos cuya fisiología el gemelo imita bien, y el MPC la cumple para más personas que cualquier calculadora realista. La
+parte de hiperglucemia no se cumple para cada persona: el MPC cambia algo de tiempo sobre 180 por menos hipoglucemia,
+que es lo que su diseño prioriza.
+
 \hypertarget{la-idea}{%
 \section{La idea}\label{la-idea}}
 
@@ -504,7 +561,7 @@ injusta, todas las estrategias tienen un \textbf{despertar espontáneo}: con 20 
 \hypertarget{las-metas-fijadas-antes-de-mirar}{%
 \section{Las metas, fijadas antes de mirar}\label{las-metas-fijadas-antes-de-mirar}}
 
-Las metas de la prueba final se escribieron antes de lanzarla (\texttt{pruebas\_finales/METAS.md}). Se juzgan \textbf{por mundo} y
+Las metas de la prueba final se escribieron antes de lanzarla (\texttt{pruebas\_finales/METAS.md}). Son la forma medible de los objetivos del proyecto (sección~\ref{sec:objetivos}, tabla~\ref{tbl:objetivos}). Se juzgan \textbf{por mundo} y
 \textbf{en orden}. Un nivel solo se mira si se cumplió el anterior. Es el orden jerárquico (\emph{gatekeeping}) que se usa en
 ensayos con varias metas para no inflar los falsos positivos.
 
@@ -1259,12 +1316,13 @@ Se probó con el rigor de un ensayo: metas escritas antes de mirar, validación 
 nuevas y tres fisiologías. El resultado tiene dos caras. \textbf{Cuando el gemelo se parece a la persona, el MPC es más
 seguro que cualquier calculadora realista, con un TIR mayor o algo menor según el comparador. Cuando no se parece, sigue siendo más
 seguro que la calculadora realista, pero no que una receta titulada con alarmas: ya no cumple la meta en suficientes
-personas y pierde tiempo en rango.} En términos prácticos, el MPC es \textbf{seguro para más personas} que las reglas que usa la gente, con un tiempo en rango sobre la meta del consenso, pero \textbf{no mejor} que una receta bien titulada: su aporte es la seguridad. Por eso el siguiente
+personas y pierde tiempo en rango.} En términos prácticos, el MPC es \textbf{seguro para más personas} que las reglas que usa la gente, con un tiempo en rango sobre la meta del consenso, pero \textbf{no mejor} que una receta bien titulada: su aporte es la seguridad. Respecto de los objetivos (tabla~\ref{tbl:objetivos}), el general se cumple en simulación y el específico se cumple en su parte de hipoglucemia en dos de los tres mundos, pero no en la de hiperglucemia para cada persona. Por eso el siguiente
 paso no es un controlador más astuto, sino un gemelo que se pueda validar antes de confiarle una dosis.
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{section}{Referencias}
 \bibitem{deichmann2023} Deichmann J, Bachmann S, Burckhardt MA, Pfister M, Szinnai G, Kaltenbach HM. \emph{New model of glucose-insulin regulation characterizes effects of physical activity and facilitates personalized treatment evaluation in children and adults with type 1 diabetes.} PLoS Comput Biol 2023;19(2):e1010289.
+\bibitem{ada2026} American Diabetes Association Professional Practice Committee. \emph{Standards of Care in Diabetes---2026.} Diabetes Care 2026;49(Suppl.~1).
 \bibitem{battelino2019} Battelino T, Danne T, Bergenstal RM, et al.\ \emph{Clinical targets for continuous glucose monitoring data interpretation: recommendations from the International Consensus on Time in Range.} Diabetes Care 2019;42(8):1593--1603.
 \bibitem{riddell2017} Riddell MC, Gallen IW, Smart CE, et al.\ \emph{Exercise management in type 1 diabetes: a consensus statement.} Lancet Diabetes Endocrinol 2017;5(5):377--390.
 \bibitem{breton2008} Breton M, Kovatchev B. \emph{Analysis, modeling, and simulation of the accuracy of continuous glucose sensors.} J Diabetes Sci Technol 2008;2(5):853--862.
