@@ -341,9 +341,12 @@ una con su ritmo. Así funcionan en la prueba final:
   \textbf{Gemelo} (\(p_1\), \(p_3\), \(G_b\) y la absorción típica). Se ajusta \textbf{una sola vez}, con los 28 días de
   historial vividos con la receta titulada: 9 ventanas de 3 días y la mediana de ellas (\texttt{mpc/practice.py},
   \texttt{PracticeSettings} y \texttt{fit\_twin}). En los días evaluados no se reajusta. La calculadora de la política
-  base se calibra en ese gemelo, también una vez. Esto vale en UVA/Padova y mGIPsim. En la cohorte no hay ajuste: el
-  gemelo es el paciente nominal y la persona de cada día es una variación de él (\texttt{mpc/bench.py},
-  \texttt{DeichmannWorld.run}).
+  base se calibra en ese gemelo, también una vez. Esto vale en UVA/Padova y mGIPsim. En la cohorte el gemelo no se
+  ajusta con el historial: el MPC planifica con los parámetros base de la persona simulada, y la persona que vive cada
+  día es distinta de ese gemelo. Cada día se sortean de nuevo $p_1$ y $p_3$ (factor log-normal con $\sigma = 0{,}25$) y
+  $G_b$ ($\pm 10$ mg/dL), lo que imita el error de un ajuste, y se agregan los efectos ocultos (glucagón, sensibilidad
+  que cambia en el día, absorción acelerada por el ejercicio) y un sensor más ruidoso (\texttt{mpc/bench.py},
+  \texttt{DeichmannWorld.run}; \texttt{mpc/virtual\_patients.py}, \texttt{real\_patient}; \texttt{mpc/config.py}).
 \item
   \textbf{Filtro de Kalman} (\(d\) y \(s\)). Se actualiza con cada lectura del CGM, cada 5 min en la simulación, y parte
   de cero cada día. Su \(s\) corrige la sensibilidad del gemelo durante el día sin tocar \(p_3\).
@@ -695,7 +698,9 @@ Todas las estrategias viven \textbf{exactamente los mismos días}: mismas comida
 sensor. La diferencia de TIR es \textbf{pareada} y su intervalo de 95 \% se obtiene remuestreando \textbf{personas completas},
 no días sueltos (apéndice~\ref{app:estadistica}). En UVA/Padova y mGIPsim, el gemelo y las calculadoras se ajustan solo con el \textbf{historial} de la persona: 28 días
 con su terapia habitual, en los que queda registrado lo mismo que guardaría la plataforma. En la cohorte el
-gemelo es el paciente nominal, sin ajuste, y la persona de cada día es una variación de él (sección~\ref{personalizar}).
+gemelo no se ajusta con un historial: es el centro de la persona simulada, que cada día se aleja de él por un error de
+parámetros sorteado y por los efectos ocultos (sección~\ref{personalizar}). Por eso la cohorte prueba el MPC frente a
+una persona que no conoce exactamente, pero sin el paso de aprenderla; ese paso solo se prueba en UVA/Padova y mGIPsim.
 
 Los comparadores son las calculadoras que se usan de verdad: las \textbf{reglas 500/1800 y 500/1500}, la \textbf{habitual
 titulada} (reglas 500/1800 que el equipo clínico ajusta cada semana mirando el CGM), la \textbf{calculadora calibrada} en
@@ -1409,8 +1414,9 @@ el gemelo de cada persona. Lo más prometedor es una política condicionada a lo
 \item
   \textbf{La población no cubre} el fenómeno del alba, la gastroparesia, el embarazo, los mayores de 75 años, la obesidad
   severa (IMC $> 42$) ni niños en mGIPsim (\texttt{POBLACION.md}). Además, en la cohorte la velocidad de la insulina es la
-  misma que la del gemelo y el MPC usa los parámetros nominales de la persona (sin los efectos ocultos) en vez de un gemelo
-  ajustado, por lo que ese mundo es optimista. Esto delimita el dominio de validez de los resultados.
+  misma que la del gemelo, y el gemelo no se ajusta con un historial: es el centro de la persona, que cada día se aleja de
+  él por un error de parámetros sorteado y por los efectos ocultos. Ese mundo es optimista, porque no incluye el error
+  sistemático de ajustar el gemelo con datos. Esto delimita el dominio de validez de los resultados.
 \item
   \textbf{R2 quedó incompleto.} No se guardaron el pronóstico fuera de muestra ni la respuesta a 1 U del gemelo, y el RMSD
   del ajuste es un error dentro de la muestra. Los umbrales de la regla de uso se exploraron mirando los datos de
