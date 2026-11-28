@@ -94,7 +94,16 @@ La práctica habitual es la \textbf{calculadora de bolo}:
 \[\text{bolo} = \frac{\text{carbohidratos}}{\text{ICR}} + \frac{G - G_\text{obj}}{\text{CF}} - \text{IOB}.\]
 
 El ICR dice cuántos gramos cubre una unidad, el CF cuánto baja la glucosa una unidad, y la IOB es la insulina que
-todavía actúa. Es simple y transparente, pero no mira hacia adelante. No sabe que en dos horas viene una sesión de
+todavía actúa. Cuando no hay una titulación hecha por el equipo clínico, el ICR y el CF se estiman con las
+\textbf{reglas empíricas} a partir de la dosis diaria total de insulina (TDD, en U/día):
+\[
+\text{ICR} = \frac{500}{\text{TDD}}\ \text{g/U}, \qquad
+\text{CF} = \frac{1800}{\text{TDD}}\ \text{(mg/dL)/U}\ \ \text{(regla del 1800)}, \qquad
+\text{CF} = \frac{1500}{\text{TDD}}\ \ \text{(regla del 1500)}.
+\]
+Por ejemplo, con 40 U/día una unidad cubre 12,5 g y baja la glucosa unos 45 mg/dL según la regla del 1800, o 37,5 según
+la del 1500. Estas reglas son las «reglas 500/1800» y «500/1500» que se usan como comparación en todo el trabajo;
+también se comparan calculadoras con el ICR y el CF titulados o calibrados en el gemelo (sección~\ref{la-comparaciuxf3n-justa}). Es simple y transparente, pero no mira hacia adelante. No sabe que en dos horas viene una sesión de
 ejercicio, ni que esa persona responde distinto en la tarde, ni que una corrección antes de dormir puede terminar en
 una alarma a las tres de la mañana.
 
@@ -1811,6 +1820,17 @@ Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos
 \bottomrule
 \end{tabular}}
 \end{table}
+
+\textbf{Por perfil de ejercicio y tipo de día.} La tabla~\ref{tbl:ejercicio} separa al MPC entregado según el perfil
+de ejercicio de la persona (cohorte) y según el tipo de día (cohorte y mGIPsim). En la cohorte, el MPC cumple la meta de
+hipoglucemia en todas las personas de los tres perfiles y le gana en TIR a la calculadora realista en todos; la ventaja
+es mayor en las personas sedentarias (+8,8) y los rescates y despertares crecen con la actividad. Por tipo de día, la
+seguridad baja en los días de aeróbico intenso (92\,\% de las personas en S1) pero sigue muy sobre la calculadora
+(39\,\%). En mGIPsim, en los días sin ejercicio el MPC empata en TIR ($-0{,}4$) con menos de la mitad del tiempo bajo 70;
+la pérdida de TIR se concentra en los días con ejercicio, sobre todo el aeróbico intenso ($-16{,}2$), donde el ejercicio
+de ese simulador no se parece al real (sección~\ref{con-datos-reales-pronuxf3stico-y-replay}).
+
+\input{tabla_por_ejercicio.tex}
 
 \section{Análisis de sensibilidad de la personalización}\label{app:sensibilidad}
 
