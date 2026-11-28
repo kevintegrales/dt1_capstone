@@ -18,6 +18,8 @@
 - [`resultados_mpc_practica.md`](resultados_mpc_practica.md): validación «como en la práctica»: personas fijas con historial, gemelo ajustado solo con ese historial y calculadoras de uso común (generado por `scripts/mpc_validacion_practica.py`).
 - [`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md): lo mismo con personas de otro modelo, UVA/Padova (`--uva`).
 - [`informe_experimentos_mpc.md`](informe_experimentos_mpc.md) ([PDF](informe_experimentos_mpc.pdf)): resumen de los experimentos M29–M30 (oráculo, stock, rescates).
+- [`informe_sensibilidad_gemelo.md`](informe_sensibilidad_gemelo.md) ([PDF](informe_sensibilidad_gemelo.pdf)): sensibilidad de los hiperparámetros de la personalización del gemelo (metodología y resultados).
+- [`informe_oraculo_expansion.pdf`](informe_oraculo_expansion.pdf) (fuente: [`.tex`](informe_oraculo_expansion.tex); tablas: [`resultados_oraculo_expansion.md`](resultados_oraculo_expansion.md)): el oráculo repetido con el MPC actual y como fronteras TIR–hipoglicemia.
 - [`informe_mpc_final.md`](informe_mpc_final.md) ([PDF](informe_mpc_final.pdf)): el MPC hoy, resultados unificados (M33); tablas en [`resultados_mpc_final.md`](resultados_mpc_final.md).
 - [`informe_uva_gemelo.md`](informe_uva_gemelo.md) ([PDF](informe_uva_gemelo.pdf)): el gemelo y el MPC frente a personas UVA/Padova (M31); tablas completas en [`resultados_uva_gemelo.md`](resultados_uva_gemelo.md).
 - [`resultados_experimentos_mpc.md`](resultados_experimentos_mpc.md): gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`).
