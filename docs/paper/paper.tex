@@ -15,7 +15,7 @@
 \usepackage{caption}
 \usepackage{newunicodechar}
 \usepackage[htt]{hyphenat}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \setlist{itemsep=2pt,topsep=3pt}
 \captionsetup{font=small,labelfont=bf}
 \setkeys{Gin}{keepaspectratio}
@@ -59,7 +59,7 @@ hipoglucemia. El asistente se probó \textbf{solo en simulación}, en tres «mun
 cohorte del propio modelo de Deichmann con efectos ocultos, el simulador UVA/Padova y el simulador mGIPsim. La prueba
 final usó 300 personas nuevas por mundo, 30 días cada una, con metas fijadas antes de ver los resultados. El MPC cumple
 la meta de seguridad en la cohorte y en UVA/Padova: menos de 1 \% del tiempo bajo 70 mg/dL y 99--100 \% de las
-personas dentro de la meta. En mGIPsim no la cumple: 79 \% de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
+personas dentro de la meta. En mGIPsim no la cumple: 79 \% de las personas dentro de la meta. Allí, las personas que quedan fuera no son las que tienen un gemelo peor ajustado: el error con que el gemelo reproduce su historial no las distingue de las que cumplen. Son personas difíciles para cualquier estrategia, y ninguna, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
 noches tranquilas, porque despierta a la persona en 18--27 \% de las noches (la meta era 10 \%), en su mayoría con rescates preventivos. En tiempo en rango le
 gana a la calculadora realista solo en la cohorte (+7,1 puntos), donde esa calculadora es débil. En UVA/Padova pierde 1,8 puntos y en mGIPsim
 5,6, pero en ambos con menos de la mitad del tiempo bajo 70 mg/dL de esa calculadora (0,73 contra 3,26 \% y 2,00 contra 4,70 \%) y con muchas más personas dentro de la meta de hipoglucemia (99 contra 63 \% y 79 contra 45 \%). Aun así, su tiempo en rango queda sobre la meta del consenso (72--76 \% con \texttt{MPC noche}) en los tres mundos, le gana a las reglas 500/1800 en la cohorte y en UVA/Padova, y en los tres mundos mantiene a más personas dentro de la meta de hipoglucemia que esas reglas. Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2--4 h,
@@ -67,6 +67,9 @@ y en días sin ejercicio los tres modelos se parecen a las personas reales casi 
 el MPC convierte un buen modelo en menos hipoglucemia, pero su ventaja depende de qué tan bien el gemelo imita a la
 persona.
 \end{abstract}
+
+{\small\setcounter{tocdepth}{2}\tableofcontents}
+\clearpage
 
 \begin{quote}
 \textbf{Todos los resultados de control de este documento son simulados.} El asistente nunca dosificó insulina a una
@@ -93,8 +96,15 @@ La práctica habitual es la \textbf{calculadora de bolo}:
 
 \[\text{bolo} = \frac{\text{carbohidratos}}{\text{ICR}} + \frac{G - G_\text{obj}}{\text{CF}} - \text{IOB}.\]
 
-El ICR dice cuántos gramos cubre una unidad, el CF cuánto baja la glucosa una unidad, y la IOB es la insulina que
-todavía actúa. Cuando no hay una titulación hecha por el equipo clínico, el ICR y el CF se estiman con las
+El ICR dice cuántos gramos cubre una unidad, el CF cuánto baja la glucosa una unidad, y la IOB es la insulina de bolos
+anteriores que todavía actúa. Se resta para no apilar dosis. La IOB no se mide: se estima con una \textbf{curva de acción de la
+insulina}, que dice qué fracción de un bolo queda activa a cada hora. Para los análogos rápidos la duración típica es de 3 a 5 h
+(\texttt{docs/rangos\_parametros.md}, fuentes {[}23{]}--{[}25{]}). Las bombas y las aplicaciones de calculadora suelen calcularla solas,
+a partir de los bolos registrados y de una duración que fija el equipo clínico. Con lápiz no hay registro automático: la persona
+la estima a ojo, la anota o la ignora, y entonces los bolos pueden apilarse (práctica clínica habitual, no medida en este trabajo).
+En el proyecto la calcula el código con la curva del propio gemelo: tras un bolo queda la fracción que sigue bajo la piel,
+con los parámetros $k_1$, $k_2$, $k_3$ de la persona; con los valores por defecto queda 28\,\% a las 3 h y 10\,\% a las 5 h
+(\texttt{t1dsim/insulin\_carbs.py}, \texttt{t1dsim/params.py}). Solo cuenta los bolos registrados, no la basal. Cuando no hay una titulación hecha por el equipo clínico, el ICR y el CF se estiman con las
 \textbf{reglas empíricas} a partir de la dosis diaria total de insulina (TDD, en U/día):
 \[
 \text{ICR} = \frac{500}{\text{TDD}}\ \text{g/U}, \qquad
@@ -103,7 +113,7 @@ todavía actúa. Cuando no hay una titulación hecha por el equipo clínico, el 
 \]
 Por ejemplo, con 40 U/día una unidad cubre 12,5 g y baja la glucosa unos 45 mg/dL según la regla del 1800, o 37,5 según
 la del 1500. Estas reglas son las «reglas 500/1800» y «500/1500» que se usan como comparación en todo el trabajo;
-también se comparan calculadoras con el ICR y el CF titulados o calibrados en el gemelo (sección~\ref{la-comparaciuxf3n-justa}). Es simple y transparente, pero no mira hacia adelante. No sabe que en dos horas viene una sesión de
+también se comparan calculadoras con el ICR y el CF titulados o calibrados en el gemelo (sección~\ref{la-comparaciuxf3n-justa}; cómo decide cada una, en el apéndice~\ref{app:calculadoras}). Es simple y transparente, pero no mira hacia adelante. No sabe que en dos horas viene una sesión de
 ejercicio, ni que esa persona responde distinto en la tarde, ni que una corrección antes de dormir puede terminar en
 una alarma a las tres de la mañana.
 
@@ -203,7 +213,7 @@ hipoglucemia (\texttt{docs/figuras/mpc\_decision.png}).}
 
 Se eligió el MPC como estrategia principal porque no necesita entrenamiento, funciona con un solo paciente, usa
 directamente el modelo personalizado y es explicable (Informe de Avance, secc. 5.3). Como alternativa se exploró el
-aprendizaje reforzado (sección 9.4).
+aprendizaje reforzado (sección~\ref{sec:replay-uva}).
 
 \hypertarget{cuxf3mo-se-construyuxf3-el-gemelo}{%
 \section{Cómo se construyó el gemelo}\label{cuxf3mo-se-construyuxf3-el-gemelo}}
@@ -217,7 +227,7 @@ absorción de los carbohidratos y los efectos del ejercicio. Durante una sesión
 horas después aumenta la sensibilidad a la insulina, que es la causa de la hipoglucemia tardía. Si la sesión es
 intensa y larga, además se agota el glucógeno. Se eligió porque es el único modelo abierto y validado que incluye
 ejercicio, y sus autores ya lo personalizaron con datos reales (Informe de Avance, secc. 5.2). Las ecuaciones están
-en el apéndice A.
+en el apéndice~\ref{app-modelo}.
 
 Primero se reprodujo tal cual: se copió el código oficial de los autores y se verificó que la implementación propia
 da lo mismo: la diferencia máxima es \(10^{-5}\) mg/dL con el integrador de referencia y 0,09 mg/dL con el integrador
@@ -274,7 +284,8 @@ Con esto el simulador es rápido. Probar 198 acciones en 20 escenarios a 6 h tom
 De unos 40 parámetros, el CGM solo permite determinar unos pocos. Se ajustan la \textbf{efectividad de la glucosa} \(p_1\),
 la \textbf{sensibilidad a la insulina} \(p_3\), la \textbf{glucosa basal} \(G_b\) y la absorción de cada comida (\(f\), \(\tau_m\)).
 Los parámetros del ejercicio y de la cinética de la insulina quedan con sus valores poblacionales. El ajuste es por
-mínimos cuadrados contra las lecturas del sensor (apéndice B). Tres hallazgos guiaron el diseño:
+mínimos cuadrados contra las lecturas del sensor (apéndice~\ref{personalizaciuxf3n}). Qué se ajusta, qué queda fijo y por qué está en
+el apéndice~\ref{app:parametros}. Tres hallazgos guiaron el diseño:
 
 \begin{itemize}
 \tightlist
@@ -283,13 +294,25 @@ mínimos cuadrados contra las lecturas del sensor (apéndice B). Tres hallazgos 
   el error típico de \(p_3\) es 30 \%. Con 3 días juntos y un resorte que tira las comidas hacia lo típico, baja a 10 \%
   (\texttt{docs/explicacion/explicacion\_gemelo\_mpc.tex}, tabla de recuperación).
 \item
-  \textbf{Para pronosticar hay que ajustar como se pronostica (D11).} Ajustar cada comida por separado describe bien el
-  pasado, pero no sirve para el día siguiente, cuyas comidas aún no ocurren. Con una ventana de 14 días y absorción
-  común, el error del día siguiente en HUPA-0027 bajó de 53 a 35 mg/dL (\texttt{docs/simulador\_explicado.md}, hallazgo 4).
+  \textbf{Para pronosticar, el ajuste tiene que parecerse al pronóstico (decisión D11).} Al pronosticar el día
+  siguiente no se sabe cuánto absorberá cada comida, así que todas se simulan con un mismo \(f\) y un mismo \(\tau_m\).
+  Si en el ajuste cada comida tiene su propio \(f\) y \(\tau_m\), cada una se acomoda a su día. Entonces \(p_1\) y \(p_3\)
+  quedan calibrados para comidas conocidas a la perfección, algo que al pronosticar no existe. D11 ajusta como se
+  pronostica: 14 días juntos, con \(p_1\), \(p_3\), un solo \(G_b\), un solo \(f\) y un solo \(\tau_m\) para toda la
+  ventana, y sin resorte. El criterio sigue siendo el error cuadrático contra el CGM (\texttt{t1dsim/fit.py},
+  \texttt{PREDICTION\_SETTINGS}). En HUPA-0027 el error al predecir el día siguiente bajó de 52,8 a 35,4 mg/dL
+  (\texttt{docs/simulador\_explicado.md}, hallazgo 4). Este ajuste es el del pronóstico con datos reales y el de R1
+  (sección~\ref{con-datos-reales-pronuxf3stico-y-replay}).
 \item
-  \textbf{Pronosticar y dosificar piden cosas distintas.} Los parámetros de D11 achican \(p_3\) por atenuación: con ellos el
-  gemelo creería que la insulina casi no baja la glucosa. Para dosificar se usa el \(p_3\) del ajuste con comidas libres
-  (decisión M12b, \texttt{docs/plan\_mpc.md}).
+  \textbf{El \(p_3\) que mejor pronostica no sirve para dosificar (decisión M12b).} Los gramos anotados son imprecisos.
+  Si un solo \(f\) tiene que explicar comidas mal anotadas, el ajuste concluye que los gramos explican poco: \(f\) queda
+  en 0,16--0,27. A \(p_3\) le pasa lo mismo: su efecto promedio se achica, lo que se llama \emph{atenuación}. En HUPA-0027,
+  \(p_3\) vale \(1{,}7\cdot 10^{-6}\) con D11 (mediana) y \(5\)--\(7\cdot 10^{-6}\) con comidas libres, y con D11 queda en la cota inferior en 39 \%
+  de las ventanas (\texttt{docs/simulador\_explicado.md}, hallazgo 4). Un gemelo con ese \(p_3\) cree que la insulina casi
+  no baja la glucosa, y pediría dosis mayores. Por eso el gemelo que dosifica toma \(p_3\) del otro ajuste: ventanas de
+  3 días, cada comida con su \(f\) y su \(\tau_m\) sujetos al resorte, y la mediana de las ventanas. En HUPA-0027 da
+  \(p_3 = 5{,}09\cdot 10^{-6}\) (\texttt{mpc/virtual\_patients.py}; \texttt{docs/plan\_mpc.md}, M12b). En resumen, hay
+  dos juegos de parámetros: el de D11 pronostica y el de comidas libres dosifica (tabla~\ref{tbl:param-gemelo}).
 \end{itemize}
 
 Un análisis de sensibilidad posterior confirmó qué importa en la personalización. Lo que más pesa es \textbf{ajustar
@@ -298,16 +321,106 @@ la caída por 1 U de 13 \% a 71 \%, y el cribado de Morris los pone primeros, co
 (\texttt{docs/informe\_sensibilidad\_gemelo.md}, resumen). El tamaño de la ventana y el número de arranques del optimizador casi
 no importan.
 
+\textbf{Qué se actualiza y cada cuánto.} El MPC no se «titula»: lo que se titula es la receta. Hay cinco piezas, cada
+una con su ritmo. Así funcionan en la prueba final:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Receta titulada} (ICR y CF de la terapia habitual). La decide el equipo clínico, no el asistente. En la
+  simulación parte de las reglas 500/1800 con una dosis diaria de 2 veces la basal. En hasta 12 visitas semanales, el
+  ICR y el CF se multiplican por un mismo factor: la dosis baja si el tiempo bajo 70 pasa de 4 \% (o bajo 54, de 1 \%)
+  y sube si el tiempo sobre 180 pasa de 25 \%. La titulación termina en la primera semana que cumple
+  (\texttt{mpc/practice.py}, \texttt{titrate}). Después queda fija, y el MPC la usa como ancla y como tope de dosis
+  (sección~\ref{las-dos-salvaguardas-de-la-etapa-final-anclaje-y-tope-de-dosis}).
+\item
+  \textbf{Basal.} Es fija. La titulación no la cambia y el MPC no la decide: sus acciones son bolos y carbohidratos. El
+  gemelo usa la basal de la persona para fijar su equilibrio (\texttt{mpc/practice.py}, \texttt{fit\_twin}). Con datos
+  reales se usa la mediana de las inyecciones de los 14 días previos (\texttt{docs/simulador\_explicado.md}, hallazgo 3).
+\item
+  \textbf{Gemelo} (\(p_1\), \(p_3\), \(G_b\) y la absorción típica). Se ajusta \textbf{una sola vez}, con los 28 días de
+  historial vividos con la receta titulada: 9 ventanas de 3 días y la mediana de ellas (\texttt{mpc/practice.py},
+  \texttt{PracticeSettings} y \texttt{fit\_twin}). En los días evaluados no se reajusta. La calculadora de la política
+  base se calibra en ese gemelo, también una vez. Esto vale en UVA/Padova y mGIPsim. En la cohorte no hay ajuste: el
+  gemelo es el paciente nominal y la persona de cada día es una variación de él (\texttt{mpc/bench.py},
+  \texttt{DeichmannWorld.run}).
+\item
+  \textbf{Filtro de Kalman} (\(d\) y \(s\)). Se actualiza con cada lectura del CGM, cada 5 min en la simulación, y parte
+  de cero cada día. Su \(s\) corrige la sensibilidad del gemelo durante el día sin tocar \(p_3\).
+\item
+  \textbf{Decisiones del MPC.} Se toman en cada evento: comida, antes del ejercicio, revisión cada 30 min, alarma y hora
+  de dormir (sección~\ref{el-ciclo-de-una-decisiuxf3n}). Cada una vuelve a simular desde el estado que entrega el filtro.
+\end{itemize}
+
+En la práctica el orden sería el mismo: el equipo titula la receta y la basal, el gemelo se ajusta con las últimas
+semanas de registros, y el filtro y el MPC corren en línea. Lo razonable sería reajustar el gemelo cada cierto tiempo,
+por ejemplo cuando el equipo cambie la receta. Eso no se probó. El pronóstico con datos reales sí se reajusta cada
+día, con los 14 días previos (D11).
+
 \hypertarget{el-filtro-de-kalman}{%
 \subsection{El filtro de Kalman}\label{el-filtro-de-kalman}}
 
-El sensor mide una sola cosa, la glucosa intersticial, y el modelo tiene 14 estados. El asistente estima el estado en
-dos partes. Los estados de la insulina y del ejercicio dependen solo de lo registrado (dosis, FC), así que se
-\textbf{reconstruyen simulando}. Lo que el sensor sí informa se estima con un \textbf{filtro de Kalman \emph{unscented}}
-sobre seis cantidades: \(z = (X, Q_1, Q_2, G_\text{cgm}, d, s)\), que son la acción de la insulina, la glucosa en plasma y
-en tejidos, la glucosa del sensor, la perturbación y la sensibilidad relativa (apéndice C). Si la glucosa sube más de lo
-previsto durante varias lecturas, el filtro reparte la sorpresa: una parte va a \(d\) («algo entró») y otra a \(s\) («la
-insulina hace menos efecto»). Así el MPC aprende durante el día que puede dosificar más o menos (decisión M22).
+\textbf{La idea, con un ejemplo cotidiano.} Para saber dónde va un auto hay dos fuentes imperfectas. Una es la física: si
+iba a 60 km/h hacia el norte, un minuto después debería estar 1 km más al norte. La otra es un GPS que entrega posiciones
+con algunos metros de error. La física acumula errores (el auto pudo frenar) y el GPS salta. Un \textbf{filtro de Kalman}
+combina ambas: predice con la física, compara con el GPS y corrige la predicción solo una parte de la diferencia. Y
+aunque el GPS entrega solo posiciones, el filtro estima también la velocidad. Si el auto aparece una y otra vez más
+adelante de lo previsto, va más rápido de lo supuesto. La velocidad no se mide: se \emph{infiere} de cómo cambian las
+posiciones.
+
+\textbf{En el asistente}, la física es el gemelo y el GPS es el CGM. El sensor entrega la glucosa intersticial cada
+5 min, con un error típico de unos 12 mg/dL en el simulador y de 18 mg/dL en el mundo de prueba
+(\texttt{t1dsim/test\_world.py}). Los 11 estados de la insulina (subcutánea y en plasma) y del ejercicio dependen solo de
+lo registrado (dosis, basal, FC), así que se \textbf{reconstruyen simulando}, sin filtro. El filtro estima seis
+cantidades, \(z = (X, Q_1, Q_2, G_\text{cgm}, d, s)\):
+
+\begin{itemize}
+\tightlist
+\item \(X\): la acción de la insulina ya puesta, es decir, cuánto está haciendo bajar la glucosa;
+\item \(Q_1\) y \(Q_2\): la glucosa en el plasma y en los tejidos;
+\item \(G_\text{cgm}\): la glucosa que ve el sensor, con su retardo de 10 min;
+\item \(d\): una \textbf{perturbación} que suma o resta glucosa. Absorbe lo que el registro no explica, como una colación
+  no anotada o gramos mal contados. Vale 0 si todo calza;
+\item \(s\): la \textbf{sensibilidad relativa} a la insulina. El gemelo usa \(p_3 s\) en vez de \(p_3\), y \(s = 1\) es la
+  del ajuste (decisión M22). El filtro sí estima \(s\).
+\end{itemize}
+
+\textbf{Seis cantidades con una sola medición.} Ninguna se mide: todas se infieren. El modelo las conecta, y cada una
+deja una huella distinta en la \emph{forma} de la curva a lo largo de varias lecturas. Una colación no anotada
+(\(d > 0\)) hace subir la glucosa poco después. Una sensibilidad baja (\(s < 1\)) hace que, tras un bolo, la glucosa baje
+menos de lo previsto durante horas. Una lectura sola no separa estas causas; una secuencia sí, al menos en parte. Esa
+propiedad se llama \textbf{observabilidad}. Con insulina activa y una comida en curso, las seis cantidades son
+observables (\texttt{mpc/estimation.py}, función \texttt{observability}; \texttt{docs/mpc\_explicado.md}, secc. 5). Lo que las
+lecturas no alcanzan a distinguir queda con una incertidumbre grande, y el filtro la reporta. Eso es útil: el MPC sortea
+el estado actual de cada escenario desde esa incertidumbre (sección~\ref{el-ciclo-de-una-decisiuxf3n}).
+
+\textbf{Cada 5 minutos, dos pasos.} Primero, \textbf{predecir}: el gemelo avanza hasta la lectura siguiente con lo
+registrado, y la incertidumbre crece porque el modelo no es perfecto. Segundo, \textbf{corregir}: llega la lectura, y la
+\emph{sorpresa} es su diferencia con la glucosa prevista. El filtro mueve su estimación una fracción \(K\) de la sorpresa,
+la \textbf{ganancia de Kalman}:
+\[
+K \approx \frac{\text{incertidumbre de la predicción}}{\text{incertidumbre de la predicción} + \text{ruido de la lectura}}.
+\]
+Si ambas incertidumbres son iguales, \(K = 1/2\). La sorpresa no va solo a la glucosa: se reparte entre las seis
+cantidades según cuánto se relaciona cada una con la lectura. Si la glucosa sube más de lo previsto durante varias
+lecturas, una parte va a \(d\) («algo entró») y otra a \(s\) («la insulina hace menos efecto»). Así el MPC aprende durante
+el día que puede dosificar más o menos.
+
+\textbf{Cuánto le cree al sensor.} No del todo. En el lazo cerrado, el filtro supone que cada lectura trae un error
+típico de 10 mg/dL (\(R = 10^2\)) y que el modelo suma a la glucosa unos 2 mg/dL de incertidumbre cada 5 min
+(\texttt{mpc/config.py}). Mientras la predicción sea más precisa que la lectura, \(K < 1/2\) para la glucosa: una lectura
+aislada que salta 20 mg/dL la mueve menos de 10. Lo que el filtro sí sigue es un desvío que se repite, porque \(d\) lo
+explica en pocas lecturas. Por eso, en un gráfico, el gemelo filtrado parece copiar al sensor. Corrige cada 5 min, carga
+en \(d\) todo desvío sostenido, y el error del sensor simulado cambia lento: su correlación entre lecturas seguidas es de
+0,95 (\texttt{docs/explicacion/explicacion\_gemelo\_mpc.tex}, secc. 2). Un error lento se parece a un cambio real, así que el
+filtro lo sigue en parte. Además, en una escala de 40 a 400 mg/dL, 5 o 10 mg/dL casi no se ven. Con datos reales cada
+15 min se le cree más a la lectura, a propósito (\(R = 4^2\), decisión M19).
+
+\textbf{Qué agrega la versión \emph{unscented}.} El filtro clásico supone un modelo lineal, y el gemelo no lo es: lo
+que baja la glucosa por la insulina depende de la glucosa misma. En vez de aproximar el modelo por una recta, el filtro
+\emph{unscented} elige 13 estados de prueba (\emph{puntos sigma}) repartidos según la incertidumbre actual. Simula cada uno
+con el gemelo completo y calcula, con los 13 resultados, la nueva estimación y su incertidumbre. Si las lecturas
+contradicen al filtro de forma extrema tres veces seguidas, este se reinicia (apéndice~\ref{filtro-de-kalman-unscented}).
 
 \hypertarget{cuxf3mo-decide-el-mpc}{%
 \section{Cómo decide el MPC}\label{cuxf3mo-decide-el-mpc}}
@@ -332,21 +445,26 @@ y a la \textbf{hora de dormir} (\texttt{docs/mpc\_explicado.md}, secc. 2). En ca
 \item
   \textbf{Simula cada acción} en escenarios que sortean el error de la foto, la absorción, el ejercicio real, los
   parámetros de la persona y su estado actual, en un horizonte de 5 h (hasta la mañana si es la hora de dormir).
-  Después de la acción, el futuro lo maneja una \textbf{política base}: la calculadora con las reglas de ejercicio de
-  Riddell et al.~(2017) y la regla de rescate. Esto le dice al MPC que después podrá seguir corrigiendo.
+  Después de la acción, las decisiones futuras dentro del horizonte las toma una \textbf{política base}. Es una calculadora
+  simulada que acompaña a cada escenario: la calculadora con las reglas de ejercicio de Riddell et al.~(2017) y la regla de
+  rescate. En cada escenario pone el bolo de las comidas siguientes, da los carbohidratos antes del ejercicio y la colación
+  al dormir, y rescata con 15 g si el CGM baja de 70. Sus correcciones están apagadas (\texttt{base\_corrections=False};
+  \texttt{docs/mpc\_explicado.md}, secc.~7). Optimizar todas las decisiones futuras a la vez sería intratable. Con esta
+  regla fija, cada acción se evalúa en un día completo y realista, y no como si después no se hiciera nada. Solo se decide la
+  acción de ahora: la política base no se entrega a la persona y a los 30 min se replanifica con el CGM nuevo.
 \item
   \textbf{Elige} la acción con menos tiempo esperado sobre 180 entre las que cumplen la \textbf{restricción de hipoglucemia}:
   el tiempo esperado bajo 70 en el horizonte, con una cota superior al 95 \%, debe quedar bajo 4 \%. Primero se filtra
-  con 20 escenarios y las mejores se certifican con 200 (apéndice D).
+  con 20 escenarios y las mejores se certifican con 200 (apéndice~\ref{formulaciuxf3n-del-mpc}).
 \end{enumerate}
 
 Que la hipoglucemia sea una \textbf{restricción} y no un peso en el objetivo es la decisión central. No se cambia tiempo
 bajo 70 por tiempo en rango a una tasa arbitraria: primero se asegura la meta y después se busca el rango.
 
 \hypertarget{de-la-propuesta-al-mpc-final}{%
-\subsection{De la propuesta al MPC final: cómo fue cambiando}\label{de-la-propuesta-al-mpc-final}}
+\subsection{De la propuesta al MPC entregado: cómo fue cambiando}\label{de-la-propuesta-al-mpc-final}}
 
-El MPC final no salió de una vez. Fue cambiando a lo largo de 34 decisiones numeradas (M1--M34, \texttt{docs/plan\_mpc.md},
+El MPC entregado no salió de una vez. Fue cambiando a lo largo de 34 decisiones numeradas (M1--M34, \texttt{docs/plan\_mpc.md},
 secc. 7) más las de la etapa S0 de las pruebas finales (\texttt{pruebas\_finales/BITACORA.md}). Cada cambio respondió a un
 problema medido. La historia se resume en la tabla~\ref{tbl:1}.
 
@@ -387,16 +505,36 @@ Propuesta (M16, M24) & Restricción de \textbf{probabilidad} de un evento de hip
 M26 & Restricción en el \textbf{tiempo esperado} bajo 70 ≤ 4 \% y bajo 54 ≤ 1 \%, con cota t de Student & La meta clínica es de tiempo, no de eventos & TIR 71,2 \%, bajo 70 0,7 \% (secc. 9) \\
 M22, M19, M34 & Filtro que estima la sensibilidad \(s\); ajustado con datos reales (HUPA-0027, P001) & El MPC no aprendía que podía dosificar más & \texttt{mpc\_explicado.md}, secc. 5 \\
 M27, M28 & Validación «como en la práctica»: personas fijas, terapia titulada, 28 días de historial y otro simulador (UVA/Padova) & Evaluar en el mismo modelo con que se planifica infla los resultados & Contra la titulada: −3,2 puntos en Deichmann, +3,8 en UVA/Padova (secc. 10) \\
-M29 & \textbf{Stock} de inyecciones e ingestas del día; experimento del \textbf{gemelo oráculo} & ¿El MPC perdía por el modelo o por el controlador? & sección 9.2 \\
+M29 & \textbf{Stock} de inyecciones e ingestas del día; experimento del \textbf{gemelo oráculo} & ¿El MPC perdía por el modelo o por el controlador? & sección~\ref{el-gemelo-oruxe1culo} \\
 M30, M32 & \textbf{Presupuesto de rescates}, regla de rescate que no repite si la glucosa sube, alarma confirmada con 3 lecturas, topes realistas & Las variantes con más TIR pedían 6--10 rescates al día & \texttt{informe\_experimentos\_mpc.md}, \texttt{estado\_trabajo\_mpc.md} \\
-M33 & «MPC mejor»: ≤ 1,5 rescates esperados, ≤ 6 bolos y ≤ 2 colaciones al día & Una carga que una persona pueda seguir & \texttt{mpc/presets.py} \\
+M33 & \textbf{MPC v1} («MPC mejor» en el repositorio): ≤ 1,5 rescates esperados, ≤ 6 bolos y ≤ 2 colaciones al día & Una carga que una persona pueda seguir & \texttt{mpc/presets.py} \\
 Fase 3 & \textbf{Rescate fijo de 15 g} en la alarma (el MPC solo elige esperar o rescatar) & El MPC subestimaba el rescate necesario & +2,3 puntos de TIR sin más hipoglucemia (\texttt{experimentos\_y\_objetivos.md}) \\
 Fase 3 & \textbf{Noche tranquila} en las pruebas: después de las 22:30 nadie revisa nada & Nadie corrige mientras duerme & Casi no cambia: ≤ 0,2 puntos de TIR \\
 S0 & \textbf{Anclaje a la receta}: el ICR y el CF de la política base no salen de × {[}0,8; 1,25{]} de la terapia titulada de la persona & En mGIPsim el gemelo cree que la insulina es 3 a 18 veces más débil de lo que es & \texttt{pruebas\_finales/REVISION.md}, B1 \\
-S0 & \textbf{Tope de dosis ×1,0 contra la receta}: el MPC nunca pone más insulina que la receta titulada & El anclaje solo no bastaba: el MPC seguía con 16,4 \% bajo 70 en mGIPsim & sección 4.3 \\
-S0 & \textbf{\texttt{MPC\ noche}}: tope de rescates esperados al dormir, alarma nocturna más baja y una colación reservada para dormir & La persona despertaba en la mitad de las noches & sección 7.3 \\
+S0 & \textbf{Tope de dosis ×1,0 contra la receta}: el MPC nunca pone más insulina que la receta titulada & El anclaje solo no bastaba: el MPC seguía con 16,4 \% bajo 70 en mGIPsim & sección~\ref{las-dos-salvaguardas-de-la-etapa-final-anclaje-y-tope-de-dosis} \\
+S0 & \textbf{MPC (entregado)}, «MPC noche» en el repositorio: tope de rescates esperados al dormir, alarma nocturna más baja y una colación reservada para dormir & La persona despertaba en la mitad de las noches & sección~\ref{la-prueba-final-300-personas-nuevas-por-mundo} \\
 \end{longtable}
 }
+
+\textbf{Nombres de las versiones.} Para no confundir las etapas, el paper llama a las versiones del MPC así
+(tabla~\ref{tbl:versiones}). Los nombres entre comillas son los que usa el repositorio. \textbf{La versión que se entrega
+y sobre la que se concluye se llama simplemente «MPC»}; las demás aparecen solo como antecedentes o comparación.
+
+\begin{table}[htbp]
+\centering\small
+\caption{\label{tbl:versiones}Versiones del MPC según la etapa del proyecto.}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.18\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Nombre en el paper & En el repositorio & Qué es y dónde se usó \\
+\midrule
+MPC de la propuesta & --- & Restricción de probabilidad de un evento de hipoglucemia (M16, M24). Descartado por demasiado prudente \\
+MPC v1 & «MPC mejor» & Restricción de tiempo bajo 70 ≤ 4\,\% (M26), filtro que estima $s$, stock y presupuesto de rescates; el MPC elige la cantidad del rescate (M33). Avance del 15 de noviembre y fase 3 \\
+MPC v2 & «MPC final» (fases 3--6) & MPC v1 con rescate fijo de 15 g en la alarma y alarma confirmada con 3 lecturas. Fases 3 a 6, con pocos pacientes \\
+MPC v3 & «MPC final» (pruebas finales) & MPC v2 con anclaje a la receta y tope de dosis ×1,0 (S0). En la prueba final, como comparación y en las pruebas de robustez T2--T10 y T12 \\
+\textbf{MPC} & «MPC noche» & \textbf{Versión entregada}: MPC v3 más las reglas de la noche (0,05 rescates esperados al dormir, alarma nocturna en 70 y colación reservada). Resultados principales de la prueba final \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Además se probaron y \textbf{descartaron}: anticipar las comidas habituales, imputar comidas no registradas, una alarma de
 registro faltante (detecta 38--45 \% de los casos pero no mejora el control) y subir el límite a 6 \% (mejora el mundo de
@@ -442,7 +580,7 @@ Fue la única opción que cumplía la seguridad. El costo se sabía de antemano:
 la terapia habitual (Δ −7,2 {[}−9,7; −4,9{]}). Y donde el gemelo es bueno, el tope frena al MPC: en una persona de la
 cohorte, el TIR bajó de 86,5 a 83,0 \% (\texttt{BITACORA.md}, «decisión sobre el tope de dosis»). El equipo decidió
 mantenerlo en los tres mundos, declararlo y dejar como trabajo futuro un tope que dependa de la calidad del gemelo.
-Así, el MPC final de las pruebas es una versión \textbf{más prudente} que la de las fases 3--6.
+Así, el MPC de las pruebas finales (v3 y la versión entregada) es una versión \textbf{más prudente} que la de las fases 3--6.
 
 \hypertarget{cuxf3mo-se-probuxf3-los-mundos-y-la-metodologuxeda}{%
 \section{Cómo se probó: los mundos y la metodología}\label{cuxf3mo-se-probuxf3-los-mundos-y-la-metodologuxeda}}
@@ -555,8 +693,9 @@ por lo que pasó con sus 15 personas originales. mGIPsim influyó en el diseño 
 
 Todas las estrategias viven \textbf{exactamente los mismos días}: mismas comidas, mismo ejercicio y mismo ruido del
 sensor. La diferencia de TIR es \textbf{pareada} y su intervalo de 95 \% se obtiene remuestreando \textbf{personas completas},
-no días sueltos (apéndice F). El gemelo y las calculadoras se ajustan solo con el \textbf{historial} de la persona: 28 días
-con su terapia habitual, en los que queda registrado lo mismo que guardaría la plataforma.
+no días sueltos (apéndice~\ref{app:estadistica}). En UVA/Padova y mGIPsim, el gemelo y las calculadoras se ajustan solo con el \textbf{historial} de la persona: 28 días
+con su terapia habitual, en los que queda registrado lo mismo que guardaría la plataforma. En la cohorte el
+gemelo es el paciente nominal, sin ajuste, y la persona de cada día es una variación de él (sección~\ref{personalizar}).
 
 Los comparadores son las calculadoras que se usan de verdad: las \textbf{reglas 500/1800 y 500/1500}, la \textbf{habitual
 titulada} (reglas 500/1800 que el equipo clínico ajusta cada semana mirando el CGM), la \textbf{calculadora calibrada} en
@@ -639,7 +778,7 @@ Mundo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Mejor calculadora: TIR, bajo 70 (peor)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-MPC final: TIR, bajo 70 (peor)
+MPC v2: TIR, bajo 70 (peor)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Δ TIR {[}IC 95 \%{]}
 \end{minipage} \\
@@ -651,7 +790,7 @@ Mundo
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Mejor calculadora: TIR, bajo 70 (peor)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-MPC final: TIR, bajo 70 (peor)
+MPC v2: TIR, bajo 70 (peor)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Δ TIR {[}IC 95 \%{]}
 \end{minipage} \\
@@ -668,7 +807,7 @@ Cohorte virtual, 96 pacientes, 288 días & 69,7 \%, 2,2 \% (10,7) & 69,7 \%, 1,1
 \begin{figure}
 \centering
 \includegraphics[width=1\textwidth,height=\textheight]{../figuras/final_mundos.png}
-\caption{\label{fig:3}Fases 3--6: el MPC final queda a la izquierda (menos hipoglucemia) con un TIR igual o mayor
+\caption{\label{fig:3}Fases 3--6: el MPC v2 queda a la izquierda (menos hipoglucemia) con un TIR igual o mayor
 (\texttt{docs/figuras/final\_mundos.png}).}
 \end{figure}
 
@@ -705,21 +844,21 @@ menos en las 2,5 h antes de la sesión.
 El análisis completo, con sus tablas y figuras, está en \texttt{docs/resultados\_pruebas\_finales.md}
 (\texttt{scripts/resultados\_pruebas\_finales.py}, que solo lee los resultados ya simulados). Aquí va lo esencial.
 
-\textbf{Cómo se hizo.} La población es amplia y plausible (apéndice H). Sus covariables (edad, peso, carbohidratos del día,
+\textbf{Cómo se hizo.} La población es amplia y plausible (apéndice~\ref{app:poblacion}). Sus covariables (edad, peso, carbohidratos del día,
 dosis diaria) se centran en datos de Chile y de guías clínicas, con más dispersión para explorar perfiles. Hay
 un tercio de menores de 20 en la cohorte y en UVA/Padova, y solo adultos en mGIPsim, cuyo modelo es de adultos. Cada
 persona vive 30 días de evaluación (en mGIPsim, 6 por cada tipo de día). Las simulaciones corrieron en Modal en dos
 fases: 100 y luego 200 personas por mundo, en total \textbf{900 personas y 723 686 días, sin días con error}
 (\texttt{BITACORA.md}, 2026-11-24). Costaron unos 27 USD de cómputo: 9,01 la fase 1 y 18,41 la fase 2.
 
-\textbf{Qué MPC se entrega.} La versión que se entrega y sobre la que se concluye es \textbf{\texttt{MPC\ noche}}: el MPC
-con anclaje y tope de dosis ×1,0 contra la receta (sección 4.3) más tres reglas para la noche (apéndice D). En la
-decisión de la hora de dormir exige a lo más 0,05 rescates esperados durante la noche, de noche la alarma suena bajo
-70 mg/dL y hay una colación reservada para dormir. La prueba T11 comparó cuatro candidatos de estas reglas, y la regla
-escrita antes de mirar (\texttt{METAS.md}, secc. 7, regla 5) eligió este con la fase 1 en la cohorte: ningún candidato
-cumplía C4, y este era el de menos noches con despertar. La misma versión sin las reglas nocturnas (llamada \emph{MPC
-final} en el repositorio) se reporta solo como comparación, en el apéndice~\ref{app:resultados}, y es la que se usó en
-las pruebas de robustez T2--T10 y T12. En adelante, «el MPC» es \texttt{MPC\ noche}. Los resultados juntan las fases 1 y
+\textbf{Qué MPC se entrega.} La versión que se entrega y sobre la que se concluye es el \textbf{MPC}
+(tabla~\ref{tbl:versiones}): el MPC v3, con anclaje y tope de dosis ×1,0 contra la receta (sección~\ref{las-dos-salvaguardas-de-la-etapa-final-anclaje-y-tope-de-dosis}), más tres
+reglas para la noche (apéndice~\ref{formulaciuxf3n-del-mpc}). En la decisión de la hora de dormir exige a lo más 0,05
+rescates esperados durante la noche, de noche la alarma suena bajo 70 mg/dL y hay una colación reservada para dormir. La
+prueba T11 comparó cuatro candidatos de estas reglas, y la regla escrita antes de mirar (\texttt{METAS.md}, secc. 7,
+regla 5) eligió este con la fase 1 en la cohorte: ningún candidato cumplía C4, y este era el de menos noches con
+despertar. El MPC v3, sin las reglas nocturnas, se reporta solo como comparación (apéndice~\ref{app:resultados}) y es
+el que se usó en las pruebas de robustez T2--T10 y T12. Los resultados juntan las fases 1 y
 2, que es el resultado principal según \texttt{METAS.md} (secc. 7, regla 3).
 
 \begin{table}[htbp]
@@ -771,7 +910,7 @@ distinta en cada mundo (tabla~\ref{tbl:5}). Figura hecha con los números de \te
   \textbf{mGIPsim.} \emph{Nivel 1: no cumple.} S1 se cumple en promedio (2,00 \% y 0,55 \%), pero solo 79 \% de las personas lo
   cumplen {[}74; 84{]}, lejos del 95 \%. Los niveles 2 y 3 no se juzgan. El TIR es 5,6 puntos menor que el de la ★ realista {[}−6,1; −5,0{]}, pero con menos de la mitad de su tiempo bajo 70 (2,00 contra 4,70 \%) y más personas dentro de S1 (79 contra 45 \%).
   Además, aquí el MPC \textbf{no} es la estrategia más segura: la habitual titulada \emph{con} alarmas tiene menos tiempo bajo 70
-  (1,88 contra 2,00 \% de \texttt{MPC\ noche}), más personas en S1 (87 contra 79 \%) y 8,3 puntos más de TIR
+  (1,88 contra 2,00 \% del MPC), más personas en S1 (87 contra 79 \%) y 8,3 puntos más de TIR
   (\texttt{docs/resultados\_pruebas\_finales.md}, resumen).
 \end{itemize}
 
@@ -799,7 +938,7 @@ el bajo 70 del MPC pasa a 0,85 \% y en UVA/Padova a 0,68 \%, con S2 de 100 \% y 
   eligió la de menos tiempo bajo 70: las reglas 500/1800, con 64,9 \% de TIR. La calculadora inteligente anclada \emph{con}
   alarmas logra 74,5 \% de TIR, pero con 3,05 \% bajo 70 y solo 74 \% de las personas en S1. Frente a ella el MPC tiene
   2,5 puntos menos de TIR y menos de un tercio de su hipoglucemia (0,90 contra 3,05 \%; \texttt{analisis.md}, cohorte T1 y T11). Contra las otras calculadoras
-  \emph{sin} alarmas, \texttt{MPC\ noche} también pierde un poco: −2,0 {[}−2,3; −1,7{]} contra la habitual y −1,6 {[}−1,9; −1,2{]} contra
+  \emph{sin} alarmas, el MPC también pierde un poco: −2,0 {[}−2,3; −1,7{]} contra la habitual y −1,6 {[}−1,9; −1,2{]} contra
   la calculadora anclada. Las dos fallan S1, con 5,3 y 4,7 \% bajo 70, mientras el MPC deja 0,90 \% y al 100 \% de las personas dentro de S1 (\texttt{resultados\_pruebas\_finales.md}, secc. 1).
 \item
   \textbf{El MPC no agrega TIR sobre su propia política base (E3).} La política base anclada, usada sola como
@@ -848,15 +987,15 @@ mundo (figura~\ref{fig:5c}):
   la ★, frente a +1,2 en el mejor), pero no seguridad: 97--100 \% de las personas cumplen S1 en todos los cuartiles. El
   gemelo malo cuesta eficacia, no seguridad.
 \item
-  \textbf{mGIPsim.} Las personas que fallan S1 \emph{no} son las de peor gemelo (correlación ≈ 0). 55 de las 62 que fallan con
-  \texttt{MPC\ noche} también fallan con la ★ realista, y el fallo se agrupa por la persona virtual de origen: entre 43 y 67 \%
+  \textbf{mGIPsim.} Las personas que fallan S1 \emph{no} son las de peor gemelo: el error con que el gemelo reproduce el historial de cada persona (RMSD del ajuste) no se relaciona con cumplir o no la meta (correlación ≈ 0). 55 de las 62 que fallan con
+  el MPC también fallan con la ★ realista, y el fallo se agrupa por la persona virtual de origen: entre 43 y 67 \%
   cumplen S1 en las derivadas de cinco personas virtuales, contra 95--100 \% en las de otras tres. Son personas difíciles
   para cualquier estrategia: \textbf{ninguna llega a S2 en mGIPsim} (la mejor, 88 \% {[}83; 91{]}). Ningún umbral sobre el
   error del ajuste deja a las personas restantes en el 95 \% (el mejor, 84 \% {[}78; 88{]}, usando el MPC en 69 \% de ellas).
 \end{itemize}
 
 Conclusión: la regla de uso propuesta en \texttt{METAS.md} no se puede sostener con la validación del gemelo que se guardó.
-Hace falta una validación por persona más directa (sección 11).
+Hace falta una validación por persona más directa (sección~\ref{trabajo-futuro}).
 
 \begin{figure}
 \centering
@@ -875,7 +1014,7 @@ puntos); en los días sin ejercicio el MPC empata con la ★ (−0,4 {[}−1,1; 
 \begin{figure}
 \centering
 \includegraphics[width=0.62\textwidth,height=\textheight]{../figuras/pruebas_finales_subgrupos.png}
-\caption{\label{fig:5d}Δ TIR de \texttt{MPC\ noche} contra la ★ realista por subgrupo
+\caption{\label{fig:5d}Δ TIR del MPC contra la ★ realista por subgrupo
 (\texttt{docs/figuras/pruebas\_finales\_subgrupos.png}).}
 \end{figure}
 
@@ -888,7 +1027,7 @@ comportamiento de día es el mismo:
   \textbf{Anuncio del ejercicio (T4).} En la cohorte se repite lo visto con 6 pacientes. El MPC anunciado a las 6:00 deja
   1,27 \% bajo 70. Con aviso 90 min antes, 2,05 \%. Con aviso 45 min antes, 3,01 \%, y sin anuncio, 2,85 \%. En mGIPsim
   ocurre algo distinto: anunciar mantiene baja la hipoglucemia (1,99 \% contra 2,74 \% sin anuncio), pero baja el TIR
-  (74,3 \% contra 83,7 \%). Es coherente con lo que mostró el replay real (sección 7.4): la respuesta de mGIPsim al
+  (74,3 \% contra 83,7 \%). Es coherente con lo que mostró el replay real (sección~\ref{con-datos-reales-pronuxf3stico-y-replay}): la respuesta de mGIPsim al
   ejercicio no se parece a la de las personas, así que lo que el MPC aprende del ejercicio con Deichmann no le sirve
   allí.
 \item
@@ -919,7 +1058,7 @@ contra 52,2 mg/dL (\texttt{docs/resultados\_ventanas.md}). Imputar comidas no re
 
 \textbf{¿Cuál de los tres mundos se parece más a las personas reales? (R1).} Con las seis personas autorizadas en la
 plataforma (cinco de HUPA-UCM y P001) se ajustó cada modelo con 14 días y se predijo el día siguiente
-(\texttt{docs/resultados\_replay\_real.md}; apéndice G). Se evaluaron 200 días de prueba.
+(\texttt{docs/resultados\_replay\_real.md}; apéndice~\ref{replay-con-datos-reales-r1}). Se evaluaron 200 días de prueba.
 
 {\small
 \begin{longtable}[]{@{}llll@{}}
@@ -970,7 +1109,7 @@ causas que se refuerzan. La primera es el \textbf{tope de dosis}, impuesto a sab
 la receta, así que solo puede ganar TIR con el \emph{momento} de la dosis y con colaciones, no con más insulina. La segunda
 es el \textbf{gemelo}: en mGIPsim, un gemelo que cree la insulina varias veces más débil de lo que es planifica mal. El
 tope evitó que eso terminara en hipoglucemia grave, pero no lo vuelve un buen planificador. El experimento del oráculo
-(sección 9.2) apunta en la misma dirección: con el modelo exacto, el MPC gana 1,5 puntos de TIR y baja la
+(sección~\ref{el-gemelo-oruxe1culo}) apunta en la misma dirección: con el modelo exacto, el MPC gana 1,5 puntos de TIR y baja la
 hipoglucemia. Una parte de la distancia está en el modelo.
 
 \textbf{La noche es el pendiente principal.} Ninguna versión cumplió la meta de 10 \% de noches con despertar. Las reglas nocturnas
@@ -985,7 +1124,7 @@ mGIPsim con ejercicio son de \textbf{robustez frente a otra fisiología}, no una
 ejercicio no se parece a la de las personas. Aun así, mGIPsim es la advertencia más útil: muestra qué pasa cuando el
 gemelo está mal especificado. \texttt{METAS.md} (secc. 5) proponía para ese caso la regla «MPC solo si el gemelo pasa una
 validación; si no, la calculadora anclada». Con la validación que se guardó, la regla \textbf{no se sostiene}: en mGIPsim
-fallan S1 tanto las personas con buen gemelo como las con mal gemelo (sección 7.3, R2).
+fallan S1 tanto las personas con buen gemelo como las con mal gemelo (sección~\ref{la-prueba-final-300-personas-nuevas-por-mundo}, R2).
 
 \textbf{Qué cumplió y qué no del objetivo específico.} Como resume la tabla~\ref{tbl:objetivos}, el límite de
 hipoglucemia se cumple en promedio en los tres mundos y para 88--100\,\% de las personas. El de hiperglucemia se cumple en
@@ -1011,7 +1150,7 @@ alarmas}, con 64,9 \% de TIR. Esa es la calculadora más débil de la tabla. Por
   Contra la \textbf{habitual titulada} con alarmas (75,2 \% de TIR, pero solo 74 \% de las personas en S1), el MPC queda
   unos 3,1 puntos abajo, con menos de un tercio de su tiempo bajo 70 (0,90 contra 2,84 \%). Es la diferencia entre sus Δ contra la misma ★: +10,2 y +7,1.
 \item
-  Contra la \textbf{habitual titulada sin alarmas}, la comparación pareada directa da −2,0 {[}−2,3; −1,7{]} para \texttt{MPC\ noche}
+  Contra la \textbf{habitual titulada sin alarmas}, la comparación pareada directa da −2,0 {[}−2,3; −1,7{]} para el MPC
   (\texttt{docs/resultados\_pruebas\_finales.md}).
 \item
   Contra su \textbf{política base anclada}, que es la receta calibrada y anclada, usada sola, el MPC pierde −3,6
@@ -1033,7 +1172,7 @@ construcción, y por cuatro vías:
 \tightlist
 \item
   La \textbf{restricción por decisión}: el tiempo esperado bajo 70 en el horizonte, con su cota al 95 \%, debe quedar bajo
-  4 \% (apéndice D).
+  4 \% (apéndice~\ref{formulaciuxf3n-del-mpc}).
 \item
   Los \textbf{escenarios}: decide mirando la cola de cientos de futuros posibles, no solo el futuro promedio.
 \item
@@ -1091,7 +1230,7 @@ alcanzan.
 \end{itemize}
 
 \textbf{4. El mismo patrón ya estaba en los avances.} En la fase 3 (6 pacientes del mundo de Deichmann, 300 días de
-ajuste), el «MPC mejor» quedó en −3,4 {[}−6,2; −0,3{]} puntos frente a la calculadora inteligente, con 1,0 \% contra 3,5 \%
+ajuste), el MPC v1 («MPC mejor») quedó en −3,4 {[}−6,2; −0,3{]} puntos frente a la calculadora inteligente, con 1,0 \% contra 3,5 \%
 bajo 70 (\texttt{docs/resultados\_fase3.md}). En el resumen del 16 de noviembre quedó en −2,9 {[}−6,1; +0,3{]} frente a la
 calculadora inteligente, pero en +0,2 {[}−4,3; +6,0{]} frente a las reglas 500/1800 (\texttt{docs/resultados\_mpc\_final.md}). Con
 otro comparador, el mismo MPC pasa de «perder» a «empatar». La prueba final repite eso a mayor escala: el signo del
@@ -1187,7 +1326,7 @@ sobre la diagonal, los que dependen de los demás (\texttt{docs/figuras/sensibil
 
 ¿El MPC perdía TIR contra la calculadora por culpa del modelo o del controlador? Se le dio al MPC, por etapas, el modelo
 exacto de la persona (O1), además las comidas y el ejercicio reales (O2) y, al final, ninguna incertidumbre (O3). En 90
-días del mundo de Deichmann (\texttt{docs/resultados\_oraculo\_expansion.md}), el TIR del MPC final fue 69,4 \% con el gemelo,
+días del mundo de Deichmann (\texttt{docs/resultados\_oraculo\_expansion.md}), el TIR del MPC v2 fue 69,4 \% con el gemelo,
 70,9 \% con O1, 72,9 \% con O2 y 74,0 \% con O3. La calculadora logró 72,6 \%, pero con 4,6 \% bajo 70. Saber el modelo
 exacto vale +1,5 {[}+0,3; +2,9{]} puntos. Saber lo que realmente pasa vale +3,5. Las fronteras TIR--hipoglucemia del MPC
 quedan siempre a la izquierda de las de la calculadora, y no se solapan.
@@ -1268,8 +1407,10 @@ el gemelo de cada persona. Lo más prometedor es una política condicionada a lo
   \textbf{La titulación de la terapia habitual} sube o baja la dosis ×1,3 por visita, un paso más grande que el clínico
   (10--20 \%) (\texttt{PLAN.md}, 2.3b).
 \item
-  \textbf{La población no cubre} el fenómeno del alba, gastroparesia, embarazo, mayores de 75, obesidad severa ni niños en
-  mGIPsim (\texttt{POBLACION.md}).
+  \textbf{La población no cubre} el fenómeno del alba, la gastroparesia, el embarazo, los mayores de 75 años, la obesidad
+  severa (IMC $> 42$) ni niños en mGIPsim (\texttt{POBLACION.md}). Además, en la cohorte la velocidad de la insulina es la
+  misma que la del gemelo y el MPC usa los parámetros nominales de la persona (sin los efectos ocultos) en vez de un gemelo
+  ajustado, por lo que ese mundo es optimista. Esto delimita el dominio de validez de los resultados.
 \item
   \textbf{R2 quedó incompleto.} No se guardaron el pronóstico fuera de muestra ni la respuesta a 1 U del gemelo, y el RMSD
   del ajuste es un error dentro de la muestra. Los umbrales de la regla de uso se exploraron mirando los datos de
@@ -1450,31 +1591,116 @@ ventana (\texttt{docs/explicacion/explicacion\_gemelo\_mpc.tex}, secc. 1; \textt
 \hypertarget{filtro-de-kalman-unscented}{%
 \section{\texorpdfstring{Filtro de Kalman \emph{unscented}}{Filtro de Kalman unscented}}\label{filtro-de-kalman-unscented}}
 
-El estado filtrado es \(z = (X, Q_1, Q_2, G_\text{cgm}, d, s)\). El modelo de proceso y el de medición son
+El filtro está en \texttt{mpc/estimation.py} (clase \texttt{StateEstimator}). Sus valores están en
+\texttt{mpc/config.py} (clase \texttt{EstimatorSettings}).
 
+\textbf{Qué se estima y qué no.} El estado filtrado es \(z = (X, Q_1, Q_2, G_\text{cgm}, d, s)\), con \(n = 6\). \(X\),
+\(Q_1\), \(Q_2\) y \(G_\text{cgm}\) son estados del modelo (apéndice~\ref{app-modelo}). La perturbación \(d\) [mg/kg/min] se suma en
+\(dQ_1/dt\), y la sensibilidad relativa \(s\) multiplica a \(p_3\). Los otros 11 estados (\(x_1\), \(x_2\), \(I\) y los 8 del
+ejercicio) no se filtran: se propagan en lazo abierto con lo registrado, porque no dependen de la glucosa. El filtro
+tampoco estima \(p_1\), \(G_b\) ni la absorción de las comidas (\(f\), \(\tau_m\)). Vienen de la personalización, y los
+escenarios del MPC los sortean (apéndice~\ref{formulaciuxf3n-del-mpc}).
+
+\textbf{Modelos de proceso y de medición.}
 \[
-z_{k+1} = F(z_k, u_k) + w_k,\quad w_k \sim \mathcal N(0, Q\,\Delta t); \qquad y_k = G_\text{cgm}(t_k) + v_k,\quad v_k \sim \mathcal N(0, R),
+z_{k+1} = F(z_k, u_k) + w_k,\quad w_k \sim \mathcal N(0, Q\,\Delta t_k); \qquad
+y_k = G_\text{cgm}(t_k) + v_k,\quad v_k \sim \mathcal N(0, R).
 \]
+\(F\) simula el modelo de Deichmann desde la lectura \(k\) hasta la \(k+1\) (\(\Delta t_k\) minutos; 5 en el lazo cerrado)
+con las entradas registradas \(u_k\). Dentro de \(F\), \(d\) y \(s\) quedan constantes: son caminatas aleatorias que solo
+cambian por \(w_k\). \(Q\) (no confundir con \(Q_1\) y \(Q_2\)) es diagonal y está dada por minuto:
+\[
+Q = \operatorname{diag}\big((0{,}01\,X_b)^2,\ 1^2,\ 1^2,\ 0{,}8^2,\ 0{,}15^2,\ 0{,}01^2\big),
+\]
+en (1/min)\(^2\), (mg/kg)\(^2\), (mg/kg)\(^2\), (mg/dL)\(^2\), (mg/kg/min)\(^2\) y sin unidad, con
+\(X_b = p_3 I_b / p_2\). En 5 min, el ruido propio de \(G_\text{cgm}\) es \(0{,}8\sqrt5 \approx 1{,}8\) mg/dL y el de \(Q_1\),
+\(\sqrt5/V_g \approx 1{,}7\) mg/dL. \(R = 10^2\) (mg/dL)\(^2\) equivale a un error de lectura de 10 mg/dL. El ruido del sensor
+simulado es de unos 12 mg/dL, y 18 mg/dL en el mundo de prueba (\texttt{t1dsim/test\_world.py}).
 
-donde \(F\) simula el modelo de Deichmann entre lecturas. \(d\) y \(s\) siguen caminatas aleatorias. Al predecir hacia el
-futuro, \(d\) decae con escala \(\tau_d\). \textbf{Predicción}: \(2n + 1 = 13\) puntos sigma se simulan con \(F\) y dan \(\hat z^-\)
-y \(P^-\). \textbf{Corrección}, lineal porque se mide \(G_\text{cgm}\) directamente:
+\textbf{Inicialización.} El gemelo parte en equilibrio con la basal y la glucosa inicial, con \(d = 0\) y \(s = 1\). La
+incertidumbre inicial es
+\[
+P_0 = \operatorname{diag}\big((0{,}3\,X_b)^2,\ (20\,V_g)^2,\ (20\,V_g)^2,\ 20^2,\ 0{,}3^2,\ 0{,}25^2\big):
+\]
+30 \% en \(X\), 20 mg/dL en la glucosa, 0,3 mg/kg/min en \(d\) y 25 \% en \(s\), la misma con que se sortea \(p_3\) a priori.
 
+\textbf{Predicción.} Con los puntos de van der Merwe y \(\alpha = 1\), \(\beta = 2\), \(\kappa = 0\), se tiene
+\(\lambda = \alpha^2(n + \kappa) - n = 0\). Los \(2n + 1 = 13\) puntos sigma son
+\[
+\chi_0 = \hat z, \qquad \chi_i = \hat z + \big[L\big]_i, \qquad \chi_{n+i} = \hat z - \big[L\big]_i, \qquad
+L L^\top = (n + \lambda) P,\quad i = 1, \dots, n,
+\]
+con \([L]_i\) la columna \(i\) del factor de Cholesky. Los pesos son \(w^m_0 = \lambda/(n + \lambda) = 0\),
+\(w^c_0 = w^m_0 + 1 - \alpha^2 + \beta = 2\) y \(w^m_i = w^c_i = 1/(2(n + \lambda)) = 1/12\). Cada punto es una fila de un
+mismo lote de \texttt{simulate}: lleva sus propios \(X, Q_1, Q_2, G_\text{cgm}\), su \(d\) en el canal de entrada y
+\(p_3 \cdot \operatorname{clip}(s; 0{,}3; 3)\); los otros 11 estados son comunes. Luego
+\[
+\hat z^- = \sum_{j=0}^{2n} w^m_j F(\chi_j), \qquad
+P^- = \sum_{j=0}^{2n} w^c_j \big(F(\chi_j) - \hat z^-\big)\big(F(\chi_j) - \hat z^-\big)^\top + Q\,\Delta t_k .
+\]
+Los puntos sigma reemplazan la linealización del filtro extendido: el modelo no lineal se evalúa tal cual.
+
+\textbf{Corrección.} Como se mide \(G_\text{cgm}\) directamente, la corrección es la del filtro lineal:
 \[
 \nu = y_k - \hat G^-_\text{cgm},\qquad S = P^-_{GG} + R,\qquad K = \frac{P^-_{\cdot G}}{S},\qquad
 \hat z = \hat z^- + K\nu,\qquad P = P^- - K K^\top S.
 \]
+La componente de \(K\) en \(G_\text{cgm}\) es \(P^-_{GG}/(P^-_{GG} + R)\), la fracción de la sorpresa que pasa a la glucosa.
+Las demás componentes mueven \(X\), \(Q_1\), \(Q_2\), \(d\) y \(s\) según su covarianza con \(G_\text{cgm}\). Después se
+recorta: \(X \ge 0\), \(Q_1, Q_2 \ge 1\) mg/kg, \(G_\text{cgm} \ge 20\) mg/dL, \(d \in [-3, 5]\) mg/kg/min y
+\(s \in [0{,}3; 3]\).
 
-\textbf{Test NIS}: si \(\nu^2/S > \text{10,83}\) (percentil 99,9 de \(\chi^2_1\)) en 3 lecturas seguidas, el filtro se reinicia desde
-la reconstrucción. Las lecturas de 40 o 400 mg/dL se tratan como censuradas. En lazo cerrado, \(R = 10^2\) y \(\tau_d = 60\) min. Con datos de la plataforma cada 15 min, \(R = 4^2\) y \(\tau_d = 15\) min (\texttt{PLATFORM\_15MIN}, M19). Con P001 el
-ajuste por persona (M34) eligió \(R = 2^2\) y \(\tau_d = 30\) min (\texttt{docs/mpc\_explicado.md}, secc. 5).
+\textbf{Lecturas censuradas.} Una lectura de 400 mg/dL solo dice «400 o más». Si \(y_k \ge 400\) y
+\(\hat G^-_\text{cgm} \ge y_k\), no se corrige; lo mismo bajo 40 mg/dL.
+
+\textbf{Test NIS y reinicio.} Si \(\nu^2/S > 10{,}83\) (percentil 99,9 de \(\chi^2_1\)) en 3 lecturas seguidas, el filtro
+se reinicia. Se simulan las últimas 24 h con lo registrado y \(d = 0\), conservando los estados de insulina y ejercicio.
+La glucosa (\(Q_1\), \(Q_2\), \(G_\text{cgm}\)) se escala para coincidir con la última lectura, si tiene menos de 20 min.
+Luego \(d = 0\) y \(P = P_0\); \(s\) se conserva. Si una comida o un bolo se registra tarde, los estados de insulina y
+ejercicio se recalculan y \(d\) vuelve a 0 (\texttt{resync}).
+
+\textbf{Uso en el MPC.} Al planificar, \(d\) decae como \(d(t) = \hat d\,e^{-(t - t_0)/\tau_d}\): una colación no
+registrada no dura para siempre (decisión M3). El estado actual de cada escenario se sortea de
+\(\mathcal N(\hat z, P)\), y su \(p_3\) es \(p_3 \cdot \operatorname{clip}(s; 0{,}3; 3)\); el escenario 0 usa \(\hat z\)
+(\texttt{mpc/scenarios.py}).
+
+\textbf{Valores.} \(R\), el ruido de \(d\), el de la glucosa y \(\tau_d\) se eligieron por el error del pronóstico a
+30--240 min en datos reales, sin mirar los días de prueba (decisiones M19 y M34). \(R\) va en (mg/dL)\(^2\), y el
+ruido de \(d\) en mg/kg/min por \(\sqrt{\text{min}}\).
+
+\begin{center}
+\small
+\begin{tabular}{lccccl}
+\toprule
+Uso & \(R\) & ruido de \(d\) & ruido de glucosa & \(\tau_d\) [min] & Fuente \\
+\midrule
+Lazo cerrado (MPC) & \(10^2\) & 0,15 & \(\times 1\) & 60 & \texttt{mpc/config.py}, M19 \\
+Datos reales, cada 15 min & \(4^2\) & 0,8 & \(\times 1\) & 15 & \texttt{PLATFORM\_15MIN}, M19 \\
+P001, ajuste por persona & \(2^2\) & 0,4 & \(\times 2\) & 30 & \texttt{mpc/tuning.py}, M34 \\
+Gemelo oráculo & \(18^2\) & 0,15 & \(\times 1\) & 60 & \texttt{scripts/mpc\_experiments.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Con P001, el ajuste por persona dio un RMSD medio de 27,5 mg/dL, contra 27,8 de \texttt{PLATFORM\_15MIN} y 31,9 de la
+persistencia (\texttt{docs/plan\_mpc.md}, M34). Con lecturas cada 15 min conviene creerle casi del todo a la lectura. Con
+lecturas cada 5 min y más ruido, ese ajuste perseguiría el ruido, así que el lazo cerrado usa \(R = 10^2\) (M19).
+
+\textbf{Supuestos que no se cumplen.} El filtro supone \(v_k\) blanco, pero el error del sensor tiene memoria (correlación
+de 0,95 entre lecturas seguidas en un día simulado; \texttt{docs/explicacion/explicacion\_gemelo\_mpc.tex}, secc. 2). Por
+eso puede seguir un error que dura varias lecturas y atribuirlo a \(d\). Lo limitan la elección de \(R\) y \(Q\) por el
+pronóstico, el test NIS y la censura.
+
+\textbf{Observabilidad.} La función \texttt{observability} linealiza el paso de 5 min por diferencias centrales en el
+estado actual y apila \(H\Phi_k\) para 6 pasos, con las columnas escaladas por la desviación de \(P_0\). Con insulina
+activa y una comida en curso, el rango es 6 de 6 (\texttt{docs/mpc\_explicado.md}, secc. 5).
 
 \hypertarget{formulaciuxf3n-del-mpc}{%
 \section{Formulación del MPC}\label{formulaciuxf3n-del-mpc}}
 
 \textbf{Acciones.} \(a = (\text{dosis}, \text{carbohidratos}, \delta)\) con dosis \(\in \{0, 1, \dots, 10\}\) U (en comidas, hasta
 la dosis de la calculadora + 3 U), carbohidratos \(\in \{0, 10, 15, 20, 30, 45\}\) g y \(\delta \in \{0, 15, 30\}\) min en
-comidas. En una alarma del MPC final solo hay dos acciones: esperar o el rescate fijo de 15 g (0,3 g/kg en niños).
+comidas. En una alarma del MPC (desde v2) solo hay dos acciones: esperar o el rescate fijo de 15 g (0,3 g/kg en niños).
 
 \textbf{Escenarios.} Cada escenario \(\omega\) sortea, con números aleatorios comunes a todas las acciones: el error de la
 foto, un factor log-normal con \(\sigma = \text{0,25}\); la absorción, con \(f\) y \(\tau_m\) log-normales de \(\sigma = \text{0,2}\) y
@@ -1533,7 +1759,7 @@ de modo que siempre queden inyecciones para las comidas que faltan. El bolo de u
 \emph{2. Colaciones.} Sea $S_{\max} = 2$ el máximo de ingestas extra al día (colaciones voluntarias y antes del
 ejercicio; los rescates no cuentan) y $n_{\mathrm{col}}(t)$ las ya tomadas. Una acción con carbohidratos que no sea un
 rescate se permite solo si $n_{\mathrm{col}}(t) < S_{\max}$. La política base del rollout tampoco planifica colaciones
-que no quepan en lo que queda. En \texttt{MPC\ noche}, la colación de la hora de dormir no gasta este tope.
+que no quepan en lo que queda. En el MPC entregado, la colación de la hora de dormir no gasta este tope.
 
 \emph{3. Rescates (M30).} Sea $R = 1{,}5$ el presupuesto diario de rescates, $r(t)$ los rescates ya comidos en el día,
 $T_{\mathrm{rest}}(t)$ los minutos que quedan del día y $H$ el horizonte de la decisión. El tope de rescates esperados en
@@ -1547,12 +1773,12 @@ selección exige $\bar n(a) = \tfrac1N\sum_\omega n_\omega(a) \le \rho(t)$, y la
 \[
 \bar n(a) + t_{0{,}95,\,N-1}\,\frac{\hat\sigma_n(a)}{\sqrt N} \le \rho(t).
 \]
-En \texttt{MPC\ noche}, en la decisión de la hora de dormir el tope es $\min\{\rho(t),\,0{,}05\}$.
+En el MPC entregado, en la decisión de la hora de dormir el tope es $\min\{\rho(t),\,0{,}05\}$.
 
 \emph{Presupuesto de tiempo bajo 70 (explorado, no usado).} En M29 se probó repartir un presupuesto diario de 3\,\% del
 día bajo 70: con $b(t)$ los minutos ya pasados bajo 70, el límite por horizonte era
 $\operatorname{clip}\big(3\,\max(0{,}03\cdot 1440 - b(t),\,0)/\max(1440 - t,\,60),\ 0{,}01,\ 0{,}15\big)$. La versión
-entregada usa en cambio un límite fijo de 4\,\% en cada decisión (apéndice~D, problema), que resultó más estable. Los
+entregada usa en cambio un límite fijo de 4\,\% en cada decisión (apéndice~\ref{formulaciuxf3n-del-mpc}, problema), que resultó más estable. Los
 precios sombra de inyecciones y colaciones de M29 también quedaron en cero.
 
 \textbf{Anclaje} (\texttt{mpc/bench.py:\ anchored}). La política base usa \(\text{ICR} \leftarrow \operatorname{clip}(\text{ICR}, \text{0,8}\,\text{ICR}^\text{tit}, \text{1,25}\,\text{ICR}^\text{tit})\), y lo mismo para el CF, donde «tit» es la terapia
@@ -1563,7 +1789,7 @@ titulada de la persona.
 sus reducciones por ejercicio. En una revisión o al dormir, la dosis máxima es
 \(\lfloor c \cdot \max(0, (G - G_\text{obj})/\text{CF}^\text{tit} - \text{IOB}) \rfloor\).
 
-\textbf{\texttt{MPC\ noche}} (\texttt{mpc/presets.py}, \texttt{pruebas\_finales/correr.py}). En la decisión de la hora de dormir (22:30), además
+\textbf{Reglas nocturnas del MPC entregado} (\texttt{mpc/presets.py}, \texttt{pruebas\_finales/correr.py}). En la decisión de la hora de dormir (22:30), además
 se exige \(\overline{\mathbb E}[\text{rescates después de dormir}] \le \text{0,05}\). La alarma nocturna se dispara con
 CGM \textless{} 70 en 3 lecturas (de día, \textless{} 75), y hay una colación de 0--20 g reservada para dormir que no gasta el tope de
 colaciones.
@@ -1701,8 +1927,8 @@ Mundos
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-T1 & MPC final contra todas las calculadoras, con y sin alarmas de noche & los 3 \\
-T2 & Rescate fijo (\texttt{MPC\ final}) contra cantidad elegida (\texttt{MPC\ mejor}) & los 3 \\
+T1 & MPC v3 contra todas las calculadoras, con y sin alarmas de noche & los 3 \\
+T2 & Rescate fijo (MPC v3) contra cantidad elegida (MPC v3 con rescate elegido) & los 3 \\
 T3 & Tope de 0,1 rescates nocturnos & los 3 \\
 T4 & Anuncio del ejercicio: 6:00, 180, 90 o 45 min antes, o sin anunciar & cohorte, mGIPsim \\
 T5 & Anunciar solo hora y tipo & cohorte, mGIPsim \\
@@ -1710,10 +1936,14 @@ T6 & La sesión no ocurre o se atrasa & cohorte, mGIPsim \\
 T7 & Límite por decisión de 6 y 8 \% (20 \% de las personas) & los 3 \\
 T8 & Comidas corridas u omitidas & cohorte, UVA/Padova \\
 T9 & Sensor peor (más retardo y ruido) & cohorte \\
-T11 & Cuatro candidatos de \texttt{MPC\ noche} & los 3 \\
+T11 & Cuatro candidatos de reglas nocturnas (el elegido es el MPC entregado) & los 3 \\
 T12 & Personalización: rescates, colaciones, 4 comidas, dormir 23:30 (20 \% de las personas) & los 3 \\
 \end{longtable}
 }
+
+\input{secciones/calculadoras.tex}
+
+\input{secciones/parametros.tex}
 
 \section{Resultados completos de la prueba final}\label{app:resultados}
 
@@ -1747,12 +1977,12 @@ Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos
 \quad Reglas 500/1800 ★ & 64,9 & 4,08 & 0,42 & 66  [60; 71] & 4,9 & 2,67 & 3,6 & 0,3 & 5 & 31,0 & --- \\
 \midrule
 \multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
-\quad Sin reglas nocturnas («MPC final») & 72,4 & 0,99 & 0,05 & 100  [99; 100] & 0,3 & 1,46 & 3,9 & 2,0 & 47 & 26,6 & +7,5 [+6,1; +8,9] \\
-\quad Rescate elegido («MPC mejor») & 70,5 & 0,92 & 0,04 & 100  [99; 100] & 0,2 & 1,29 & 4,0 & 2,0 & 48 & 28,5 & +5,6 [+4,4; +6,9] \\
+\quad MPC v3 (sin reglas nocturnas) & 72,4 & 0,99 & 0,05 & 100  [99; 100] & 0,3 & 1,46 & 3,9 & 2,0 & 47 & 26,6 & +7,5 [+6,1; +8,9] \\
+\quad MPC v3 con rescate elegido & 70,5 & 0,92 & 0,04 & 100  [99; 100] & 0,2 & 1,29 & 4,0 & 2,0 & 48 & 28,5 & +5,6 [+4,4; +6,9] \\
 \quad Noche: 0,1 rescates, alarma 75 & 72,2 & 0,88 & 0,04 & 100  [99; 100] & 0,1 & 1,28 & 3,9 & 2,5 & 32 & 26,9 & +7,2 [+6,0; +8,6] \\
 \quad Noche: 0,1 rescates, alarma 70 & 72,2 & 0,90 & 0,04 & 100  [99; 100] & 0,1 & 1,24 & 3,9 & 2,5 & 28 & 26,9 & +7,3 [+6,0; +8,7] \\
 \quad Noche: 0,1 rescates, alarma 65 & 72,3 & 0,91 & 0,04 & 100  [99; 100] & 0,1 & 1,22 & 3,9 & 2,5 & 27 & 26,8 & +7,3 [+6,0; +8,7] \\
-\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{72,0} & \textbf{0,90} & \textbf{0,04} & \textbf{100  [99; 100]} & \textbf{0,1} & \textbf{1,22} & \textbf{3,9} & \textbf{2,6} & \textbf{27} & \textbf{27,1} & \textbf{+7,1 [+5,8; +8,5]} \\
+\quad \textbf{MPC entregado (noche: 0,05 rescates, alarma 70)} & \textbf{72,0} & \textbf{0,90} & \textbf{0,04} & \textbf{100  [99; 100]} & \textbf{0,1} & \textbf{1,22} & \textbf{3,9} & \textbf{2,6} & \textbf{27} & \textbf{27,1} & \textbf{+7,1 [+5,8; +8,5]} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -1779,12 +2009,12 @@ Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos
 \quad Reglas 500/1800 & 73,0 & 4,19 & 0,78 & 60  [54; 65] & 16,8 & 2,18 & 3,6 & 0,3 & 17 & 22,8 & $-$4,6 [$-$5,5; $-$3,6] \\
 \midrule
 \multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
-\quad Sin reglas nocturnas («MPC final») & 77,2 & 1,17 & 0,14 & 96  [93; 98] & 3,6 & 1,15 & 4,5 & 1,7 & 43 & 21,6 & $-$0,4 [$-$0,9; +0,2] \\
-\quad Rescate elegido («MPC mejor») & 76,5 & 1,04 & 0,13 & 99  [97; 99] & 3,1 & 0,91 & 4,5 & 1,7 & 42 & 22,4 & $-$1,0 [$-$1,6; $-$0,4] \\
+\quad MPC v3 (sin reglas nocturnas) & 77,2 & 1,17 & 0,14 & 96  [93; 98] & 3,6 & 1,15 & 4,5 & 1,7 & 43 & 21,6 & $-$0,4 [$-$0,9; +0,2] \\
+\quad MPC v3 con rescate elegido & 76,5 & 1,04 & 0,13 & 99  [97; 99] & 3,1 & 0,91 & 4,5 & 1,7 & 42 & 22,4 & $-$1,0 [$-$1,6; $-$0,4] \\
 \quad Noche: 0,1 rescates, alarma 75 & 76,1 & 0,71 & 0,08 & 99  [97; 99] & 1,1 & 0,76 & 4,5 & 2,3 & 22 & 23,2 & $-$1,4 [$-$2,1; $-$0,8] \\
 \quad Noche: 0,1 rescates, alarma 70 & 76,0 & 0,77 & 0,09 & 99  [97; 99] & 1,4 & 0,72 & 4,5 & 2,3 & 20 & 23,2 & $-$1,5 [$-$2,2; $-$0,8] \\
 \quad Noche: 0,1 rescates, alarma 65 & 76,0 & 0,77 & 0,09 & 99  [97; 99] & 1,5 & 0,72 & 4,5 & 2,3 & 19 & 23,2 & $-$1,5 [$-$2,2; $-$0,8] \\
-\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{75,8} & \textbf{0,73} & \textbf{0,09} & \textbf{99  [97; 100]} & \textbf{1,2} & \textbf{0,69} & \textbf{4,5} & \textbf{2,3} & \textbf{18} & \textbf{23,5} & \textbf{$-$1,8 [$-$2,5; $-$1,1]} \\
+\quad \textbf{MPC entregado (noche: 0,05 rescates, alarma 70)} & \textbf{75,8} & \textbf{0,73} & \textbf{0,09} & \textbf{99  [97; 100]} & \textbf{1,2} & \textbf{0,69} & \textbf{4,5} & \textbf{2,3} & \textbf{18} & \textbf{23,5} & \textbf{$-$1,8 [$-$2,5; $-$1,1]} \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -1811,12 +2041,12 @@ Estrategia & TIR & $<70$ & $<54$ & S2 [IC 95\,\%] & Noches $<54$ & Resc. & Bolos
 \quad Reglas 500/1800 & 79,6 & 8,60 & 3,24 & 37  [31; 42] & 25,1 & 5,38 & 3,3 & 0,4 & 25 & 11,8 & $-$1,3 [$-$2,3; $-$0,3] \\
 \midrule
 \multicolumn{12}{@{}l}{\emph{Versiones del MPC}}\\
-\quad Sin reglas nocturnas («MPC final») & 76,4 & 2,06 & 0,55 & 78  [73; 83] & 3,8 & 1,96 & 3,9 & 1,9 & 35 & 21,6 & $-$4,5 [$-$5,0; $-$4,0] \\
-\quad Rescate elegido («MPC mejor») & 76,3 & 1,48 & 0,35 & 88  [83; 91] & 2,8 & 1,39 & 3,9 & 1,9 & 34 & 22,2 & $-$4,6 [$-$5,1; $-$4,0] \\
+\quad MPC v3 (sin reglas nocturnas) & 76,4 & 2,06 & 0,55 & 78  [73; 83] & 3,8 & 1,96 & 3,9 & 1,9 & 35 & 21,6 & $-$4,5 [$-$5,0; $-$4,0] \\
+\quad MPC v3 con rescate elegido & 76,3 & 1,48 & 0,35 & 88  [83; 91] & 2,8 & 1,39 & 3,9 & 1,9 & 34 & 22,2 & $-$4,6 [$-$5,1; $-$4,0] \\
 \quad Noche: 0,1 rescates, alarma 75 & 75,9 & 1,88 & 0,53 & 80  [75; 84] & 3,0 & 1,76 & 3,9 & 2,4 & 29 & 22,2 & $-$5,0 [$-$5,5; $-$4,5] \\
 \quad Noche: 0,1 rescates, alarma 70 & 75,7 & 2,02 & 0,55 & 79  [74; 84] & 3,6 & 1,71 & 3,9 & 2,4 & 26 & 22,2 & $-$5,2 [$-$5,7; $-$4,6] \\
 \quad Noche: 0,1 rescates, alarma 65 & 75,7 & 2,05 & 0,56 & 79  [74; 84] & 3,7 & 1,70 & 3,9 & 2,4 & 26 & 22,2 & $-$5,2 [$-$5,7; $-$4,7] \\
-\quad \textbf{Noche: 0,05 rescates, alarma 70 (entregado)} & \textbf{75,3} & \textbf{2,00} & \textbf{0,55} & \textbf{79  [74; 84]} & \textbf{3,5} & \textbf{1,68} & \textbf{3,9} & \textbf{2,5} & \textbf{25} & \textbf{22,7} & \textbf{$-$5,6 [$-$6,1; $-$5,0]} \\
+\quad \textbf{MPC entregado (noche: 0,05 rescates, alarma 70)} & \textbf{75,3} & \textbf{2,00} & \textbf{0,55} & \textbf{79  [74; 84]} & \textbf{3,5} & \textbf{1,68} & \textbf{3,9} & \textbf{2,5} & \textbf{25} & \textbf{22,7} & \textbf{$-$5,6 [$-$6,1; $-$5,0]} \\
 \bottomrule
 \end{tabular}}
 \end{table}
