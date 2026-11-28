@@ -86,7 +86,7 @@ def summary(p):
     s["S3"] = s["ev54"] <= 8.5
     s["N1"] = s["S1"] and s["S2"] and s["S3"]
     s["C123"] = s["rescates"] <= 2 and s["inyecciones"] <= 6 and s["colaciones"] <= 3
-    s["C4"] = s["desp"] <= 20   # meta revisada de 10 a 20 % (2026-11-28)
+    s["C4"] = s["desp"] <= 10
     return s
 
 
@@ -220,7 +220,7 @@ def section_night(df, pp):
             r = {k: 100 * g[k].mean() for k in ("desp", "n_esp", "n_resc_prev", "n_resc_bajo", "n_chk", "n_ev",
                                                  "n_ev_o_desp", "col_dormir")}
             r.update(alarmas100=100 * g.alarmas_noche.mean(), tbr70n=g.tbr70_noche.mean(),
-                     pers_ok=100 * (per <= 0.20).mean(), med=100 * per.median(),
+                     pers_ok=100 * (per <= 0.10).mean(), med=100 * per.median(),
                      g_dormir=g.colacion_dormir[g.colacion_dormir > 0].mean() if g.col_dormir.any() else 0.0)
             figdata[(w, v)] = r
             out.append([WNAME[w], v + (" ★" if v == star else ""), f"{r['desp']:.0f}", f"{r['n_esp']:.1f}",
@@ -231,7 +231,7 @@ def section_night(df, pp):
     print(mdtable(["Mundo", "Estrategia", "Noches con despertar", "Espontáneo (≥ 20 min < 54)",
                    "Alarma + rescate, sangre ≥ 70 toda la noche", "Alarma + rescate, sangre < 70", "Alarma sin rescate",
                    "Despertares / 100 noches", "Noches con evento < 54", "Despertar o evento < 54",
-                   "Bajo 70 nocturno (% tiempo)", "Colación al dormir (noches, g)", "Personas con ≤ 20 % (mediana)"],
+                   "Bajo 70 nocturno (% tiempo)", "Colación al dormir (noches, g)", "Personas con ≤ 10 % (mediana)"],
                   out))
     # MPC noche: despertar según el tipo de día (ejercicio la tarde anterior)
     rows = []
@@ -507,14 +507,14 @@ def fig_night(figdata, pp):
             ax.plot([i - 0.31, i + 0.31], [r["n_ev"]] * 2, color=st.INK, lw=1.6,
                     label="Noches con evento < 54 (≥ 15 min)" if (w == "cohorte" and i == 3) else None)
             ax.text(i, bottom + 1, f"{r['desp']:.0f} %", ha="center", fontsize=7, color=st.INK2)
-        ax.axhline(20, color=st.REF_DARK, lw=0.8, ls="--")
+        ax.axhline(10, color=st.REF_DARK, lw=0.8, ls="--")
         ax.grid(axis="x", visible=False)
         ax.set_ylim(0, 68)
         ax.set_xticks(range(4))
         ax.set_xticklabels(labs, fontsize=7)
         ax.set_title(WNAME[w])
     axes[0].set_ylabel("% de las noches")
-    axes[0].text(-0.45, 20.8, "meta C4: 20 %", fontsize=7, color=st.INK2, ha="left")
+    axes[0].text(-0.45, 10.8, "meta C4: 10 %", fontsize=7, color=st.INK2, ha="left")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, -0.08))
     fig.suptitle("Noches con algún despertar, por causa (simulado)", fontsize=9, color=st.INK)

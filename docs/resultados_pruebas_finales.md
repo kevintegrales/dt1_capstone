@@ -340,16 +340,3 @@ son de 0–3 puntos de TIR.
 **Archivos grandes:** este análisis lee los tramos directamente. `docs/experimentos/final/todo/runs.csv` (≈ 190 MB) no
 es necesario y **no se debe subir** (GitHub rechaza archivos de más de 100 MB). Si se regenera con
 `python pruebas_finales/unir.py --carpeta final`, debe quedar fuera del commit.
-
-
-## Revisión de C4 a 20 % (2026-11-28)
-
-`METAS.md` (última sección) revisó C4 a ≤ 20 % de noches con despertar, después de ver estos resultados.
-`scripts/resultados_pruebas_finales.py` ya usa 20 % (la figura de noches marca la meta en 20 %). Cambios en el veredicto
-de `MPC noche`:
-
-- **UVA/Padova:** nivel 2 **cumple** (18 %; 70 % de las personas con ≤ 20 %). Nivel 3 **no cumple**: E1 −1,8 [−2,5; −1,1]
-  (no demuestra no inferioridad), E2 71 contra 76 %, E3 −3,5. Conclusión de `METAS.md` secc. 5: «seguro y realista, pero
-  no mejora el TIR frente a una calculadora en ese tipo de fisiología».
-- **Cohorte:** nivel 2 sigue sin cumplir (27 %; 38 % de las personas con ≤ 20 %).
-- **mGIPsim:** sin cambio (falla el nivel 1); 25 % de noches con despertar, 49 % de las personas con ≤ 20 %.

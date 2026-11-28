@@ -147,12 +147,3 @@ Reglas, fijadas antes de ver la fase 1:
   cohorte de adultos con diabetes mellitus tipo 1 en un centro terciario.* Rev Med Chile 2019;147(4):451.
   https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872019000400451 (cifras tomadas del resumen; el
   texto completo no se pudo abrir desde la sesión).
-
-
-## Revisión posterior (2026-11-28): C4 a 20 %
-
-Después de ver los resultados de las fases 1 y 2, el equipo revisó C4 de **≤ 10 %** a **≤ 20 % de las noches con algún
-despertar** (a lo más una noche de cada cinco), por considerarla más realista para una persona que usa alarmas de CGM.
-Es una revisión **posterior** y se declara como tal en el informe. Con ella, UVA/Padova (`MPC noche`, 18 %) cumple el
-nivel 2 y se juzga el nivel 3: no demuestra no inferioridad (E1 −1,8 [−2,5; −1,1]). La cohorte (27 %) sigue sin cumplir
-C4 y mGIPsim sigue sin cumplir el nivel 1. Con la meta original, ningún mundo cumplía el nivel 2.
