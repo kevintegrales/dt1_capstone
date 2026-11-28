@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Avance capstone DT1 · 28 de noviembre</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#15213d; --bg:#f6f5f2; --ink:#16223a; --ink2:#5b6474; --teal:#0f7a6a; --tealL:#6fd0c0;
+          --orange:#b5481f; --card:#fffefb; --line:#dcd8cf; --head:#e7e2d7; --calc:#f5e3da; --mpc:#d5ede7;
+          --ok:#1f7a4d; --okbg:#dcefe4; --ko:#b3261e; --kobg:#f8e1de; --mid:#9a6a00; --midbg:#f8ecd2; }
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#777; }
+  body { font-family: "Inter", sans-serif; color: var(--ink); }
+  .slide { width:1920px; height:1080px; background:var(--bg); position:relative; overflow:hidden;
+           page-break-after: always; break-after: page; padding: 96px 128px 60px; }
+  .slide:last-child { page-break-after: auto; }
+  .slide.dark { background:var(--navy); color:#f4f2ec; }
+  h1, h2, h3, .num { font-family: "Space Grotesk", sans-serif; }
+  .eyebrow { font-family:"Inter"; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); font-size:25px; margin:0 0 26px; }
+  .dark .eyebrow { color:var(--tealL); }
+  h1 { font-size:108px; line-height:1.08; margin:220px 0 40px; font-weight:600; }
+  h2 { font-size:58px; line-height:1.13; margin:0 0 44px; font-weight:600; max-width:1680px; }
+  .lede { font-size:34px; color:#c7cedb; line-height:1.4; max-width:1600px; margin:0; }
+  .date { position:absolute; left:128px; bottom:80px; font-size:24px; color:#aab3c3; }
+  .row { display:flex; gap:34px; align-items:stretch; }
+  .card { background:var(--card); border:2px solid var(--line); border-radius:22px; padding:34px 36px; flex:1; font-size:27px; line-height:1.38; }
+  .card h3 { font-size:36px; margin:0 0 14px; font-weight:600; line-height:1.15; }
+  .card p { margin:0 0 14px; color:var(--ink2); }
+  .card ul { margin:6px 0 0; padding-left:30px; } .card li { margin:6px 0; }
+  .num { font-size:92px; font-weight:600; line-height:1.02; margin:4px 0 18px; color:var(--teal); }
+  .num.o { color:var(--orange); }
+  .num.s { font-size:70px; }
+  .foot { font-size:23px; color:var(--ink2); margin-top:34px; line-height:1.45; max-width:1680px; }
+  table { width:100%; border-collapse:collapse; font-size:26px; }
+  th { background:var(--head); text-align:right; padding:16px 18px; font-weight:600; line-height:1.2; }
+  td { padding:13px 18px; text-align:right; border-bottom:1.5px solid var(--line); }
+  th:first-child, td:first-child, th.l, td.l { text-align:left; }
+  tr.calc td { background:var(--calc); } tr.mpc td { background:var(--mpc); }
+  tr.sep td { border-top:3px solid #b9b3a6; }
+  td.b { font-weight:600; }
+  td:not(.l):not(:first-child) { white-space:nowrap; }
+  .pill { display:inline-block; font-weight:600; font-size:22px; padding:4px 14px; border-radius:8px; }
+  .ok { background:var(--okbg); color:var(--ok); } .ko { background:var(--kobg); color:var(--ko); } .mid { background:var(--midbg); color:var(--mid); }
+  .grid3 { display:grid; grid-template-columns: 260px 1fr 1fr 1fr; gap:14px; font-size:25px; }
+  .grid3 .h { font-family:"Space Grotesk"; font-weight:600; font-size:30px; padding:8px 4px; }
+  .grid3 .c { background:var(--card); border:2px solid var(--line); border-radius:16px; padding:14px 20px; line-height:1.3; font-size:24px; }
+  .grid3 .c .pill { margin-bottom:8px; }
+  .dark ul.clean { font-size:31px; line-height:1.45; padding-left:34px; margin:0; } .dark ul.clean li { margin:10px 0; }
+  .dark h3 { font-size:36px; margin:50px 0 14px; }
+  .dark .muted { color:#c7cedb; font-size:30px; line-height:1.45; }
+  .small { font-size:21px; color:var(--ink2); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark">
+  <p class="eyebrow" style="margin-top:20px">Capstone IMT2116 · Asistente de dosificación en DT1</p>
+  <h1>Qué validamos<br>y qué concluimos</h1>
+  <p class="lede">Replay de los tres modelos con datos reales y pruebas finales del MPC con 900 personas simuladas. Todos los resultados de control son simulados.</p>
+  <p class="date">Avance al 28 de noviembre de 2026</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <p class="eyebrow">Qué hay de nuevo desde el 15 de noviembre</p>
+  <h2>Dos preguntas cerradas con mucho más dato</h2>
+  <div class="row">
+    <div class="card"><h3>¿Qué modelo se parece más a personas reales?</h3>
+      <ul><li>Replay R1: Deichmann, UVA/Padova y mGIPsim contra 6 personas reales (5 de HUPA-UCM y P001)</li>
+          <li>≈ 200 días de prueba, cada uno ajustado solo con los 14 días anteriores</li>
+          <li>Decide cuánto pesa cada mundo en la conclusión</li></ul></div>
+    <div class="card"><h3>¿El MPC cumple las metas declaradas?</h3>
+      <ul><li>Pruebas finales: 300 personas nuevas por mundo, 30 días cada una</li>
+          <li>900 personas, 723 686 días simulados, 0 errores (≈ 28 USD en Modal)</li>
+          <li>Con noche tranquila, tope de dosis igual a la receta y anclaje en los tres mundos</li></ul></div>
+  </div>
+  <p class="foot">Reglas fijadas antes de ver los resultados (<code>pruebas_finales/METAS.md</code>): seguridad, luego carga, luego eficacia, por mundo. La fase 1 solo podía detener la prueba; no se afinó nada con ella.</p>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <p class="eyebrow">Replay con datos reales · días sin ejercicio</p>
+  <h2>Sin ejercicio, UVA/Padova y Deichmann reproducen igual de bien a las personas reales</h2>
+  <table>
+    <tr><th>Modelo</th><th>Replay del día</th><th>30 min</th><th>1 h</th><th>2 h</th><th>4 h</th><th>Gana a la persistencia a 2 h</th></tr>
+    <tr class="mpc"><td class="b">UVA/Padova</td><td>41,9</td><td>18,9</td><td>28,8</td><td>37,8</td><td>43,4</td><td>6 de 6</td></tr>
+    <tr class="mpc"><td class="b">Deichmann (el gemelo)</td><td>42,3</td><td>20,5</td><td>30,8</td><td>39,1</td><td>44,3</td><td>5 de 6</td></tr>
+    <tr><td>mGIPsim</td><td>46,4</td><td>19,3</td><td>30,1</td><td>40,8</td><td>47,2</td><td>5 de 6</td></tr>
+    <tr><td>Persistencia</td><td>—</td><td>19,9</td><td>31,8</td><td>44,8</td><td>54,5</td><td>—</td></tr>
+  </table>
+  <p class="foot">Error típico (RMSD, mg/dL; menor es mejor), juntando las lecturas de las 6 personas. La diferencia entre UVA/Padova y Deichmann (1–2 mg/dL) no es concluyente con 6 personas. A 2 h, UVA/Padova es el mejor en 5 de las 6 personas; en P001 gana Deichmann.</p>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <p class="eyebrow">Replay con datos reales · ejercicio, correcciones y noche</p>
+  <h2>Con ejercicio, mGIPsim se aleja de los datos; Deichmann no</h2>
+  <div class="row">
+    <div class="card"><h3>Ventana del ejercicio</h3>
+      <div class="num o">94 mg/dL</div>
+      <p>Error a 2 h de mGIPsim desde el inicio de la sesión hasta 4 h después, contra 43 de Deichmann y 45 de la persistencia. En días con sesión pierde con la persistencia en las 4 personas.</p>
+      <p>Deichmann diverge en 2 de 35 días con sesión (FC cerca del máximo): se reportan aparte.</p></div>
+    <div class="card"><h3>Después de una corrección</h3>
+      <div class="num o">−18 a −29</div>
+      <p>Sesgo (mg/dL) de los tres modelos 0–3 h tras un bolo sin comida: en las personas reales la corrección baja menos de lo que dicen los modelos.</p>
+      <p>Va en la dirección segura, pero puede dejar más tiempo sobre 180.</p></div>
+    <div class="card"><h3>Noche</h3>
+      <div class="num s">25 · 30 · 27</div>
+      <p>Error a 2 h de UVA/Padova, Deichmann y la persistencia. De noche la persistencia ya es difícil de superar y el gemelo queda algo peor.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <p class="eyebrow">Replay con datos reales · resumen</p>
+  <h2>Qué replay salió mejor, según la situación</h2>
+  <table>
+    <tr><th class="l">Situación</th><th class="l">Mejor</th><th class="l">Detalle</th></tr>
+    <tr><td>Días sin ejercicio</td><td class="l b">UVA/Padova ≈ Deichmann</td><td class="l">41,9 y 42,3 mg/dL en el día; mGIPsim 46,4</td></tr>
+    <tr><td>Días con sesión</td><td class="l b">Deichmann</td><td class="l">40,7 en el día y 38,9 a 2 h; mGIPsim 44,8 y 54,9</td></tr>
+    <tr><td>Pronóstico corto (30 min)</td><td class="l b">Gemelo + filtro del MPC</td><td class="l">gana a la persistencia en 6 de 6 personas (18,3 contra 19,2)</td></tr>
+    <tr><td>Pronóstico a 4 h</td><td class="l b">Deichmann</td><td class="l">gana a la persistencia en 6 de 6 (43,3 contra 51,8), como el 10 de 10 de HUPA del avance anterior</td></tr>
+    <tr><td>Control diario sin ajuste</td><td class="l b">UVA/Padova</td><td class="l">TIR 83 % y CV 25 %, contra 81 % y 28 % reales; mGIPsim más fácil (92 %, 20 %), cohorte más variable (CV 41 %)</td></tr>
+    <tr><td>Insulina de corrección</td><td class="l b">ninguno</td><td class="l">los tres predicen demasiado bajo</td></tr>
+  </table>
+  <p class="foot"><b>Peso de cada mundo:</b> UVA/Padova pesa al menos como la cohorte; la cohorte es optimista (mismo modelo que el gemelo) pero más variable que la realidad; los resultados de ejercicio en mGIPsim son de robustez, no una estimación realista.</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <p class="eyebrow">Pruebas finales · cómo se probó</p>
+  <h2>Se eligió en Deichmann; los tres mundos solo confirman</h2>
+  <div class="row">
+    <div class="card"><h3>1 · Diseñar</h3><p>Días de ajuste en Deichmann. Se eligieron el tope de dosis (= receta), el anclaje y la noche: <b>MPC noche · 0,05 rescates · alarma 70</b>.</p></div>
+    <div class="card"><h3>2 · Congelar</h3><p>Metas, comparadores y qué concluir si falla, escritos antes de lanzar. Ningún resultado de prueba vuelve al diseño.</p></div>
+    <div class="card"><h3>3 · Probar</h3><p>Personas nuevas (k ≥ 30) y días de evaluación en la cohorte, UVA/Padova (sin ejercicio) y mGIPsim (con ejercicio, solo adultos).</p></div>
+  </div>
+  <div class="row" style="margin-top:34px">
+    <div class="card"><h3>Metas, en orden</h3>
+      <p><b>1 · Seguridad:</b> bajo 70 ≤ 4 % y bajo 54 ≤ 1 %, en ≥ 95 % de las personas (cota inferior ≥ 90 %); noches con evento bajo 54 ≤ 8,5 %.<br>
+         <b>2 · Carga:</b> ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día; ≤ 10 % de noches con algún despertar.<br>
+         <b>3 · Eficacia:</b> Δ TIR contra la ★ realista (la mejor calculadora sin alarmas de noche) con cota inferior > −2 puntos.</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <p class="eyebrow">Pruebas finales · seguridad · simulado</p>
+  <h2>El MPC tiene la menor hipoglucemia en los tres mundos y menos rescates que la ★</h2>
+  <table>
+    <tr><th>Mundo</th><th class="l">Estrategia</th><th>TIR</th><th>Bajo 70</th><th>Bajo 54</th><th>Personas que cumplen</th><th>Rescates al día</th><th>Noches con despertar</th></tr>
+    <tr class="calc"><td>Cohorte</td><td class="l">★ Reglas 500/1800, sin alarmas</td><td>64,9 %</td><td>4,08 %</td><td>0,42 %</td><td>66 %</td><td>2,67</td><td>5 %</td></tr>
+    <tr class="mpc"><td>Cohorte</td><td class="l b">MPC noche</td><td>72,0 %</td><td>0,90 %</td><td>0,04 %</td><td class="b">100 % [99; 100]</td><td>1,22</td><td>27 %</td></tr>
+    <tr class="calc sep"><td>UVA/Padova</td><td class="l">★ Habitual, sin alarmas</td><td>77,5 %</td><td>3,26 %</td><td>0,59 %</td><td>63 %</td><td>1,68</td><td>15 %</td></tr>
+    <tr class="mpc"><td>UVA/Padova</td><td class="l b">MPC noche</td><td>75,8 %</td><td>0,73 %</td><td>0,09 %</td><td class="b">99 % [97; 100]</td><td>0,69</td><td>18 %</td></tr>
+    <tr class="calc sep"><td>mGIPsim</td><td class="l">★ Habitual, sin alarmas</td><td>80,9 %</td><td>4,70 %</td><td>1,39 %</td><td>45 %</td><td>2,76</td><td>17 %</td></tr>
+    <tr class="mpc"><td>mGIPsim</td><td class="l b">MPC noche</td><td>75,3 %</td><td>2,00 %</td><td>0,55 %</td><td class="b">79 % [74; 84]</td><td>1,68</td><td>25 %</td></tr>
+  </table>
+  <p class="foot">300 personas por mundo, 30 días cada una (T11, días de evaluación). «Personas que cumplen»: bajo 70 ≤ 4 % y bajo 54 ≤ 1 % en sus 30 días, con IC 95 %. Ninguna calculadora llega a 95 % de personas en ningún mundo; la que más se acerca es la habitual con alarmas de noche en UVA/Padova (91 %).</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <p class="eyebrow">Pruebas finales · veredicto por meta</p>
+  <h2>Seguro en dos mundos; en mGIPsim, 1 de cada 5 personas queda fuera</h2>
+  <div class="grid3">
+    <div></div><div class="h">Cohorte (Deichmann)</div><div class="h">UVA/Padova</div><div class="h">mGIPsim</div>
+    <div class="h">1 · Seguridad</div>
+    <div class="c"><span class="pill ok">cumple</span><br>100 % de las personas [99; 100]; 0,1 % de noches con evento bajo 54</div>
+    <div class="c"><span class="pill ok">cumple</span><br>99 % [97; 100]; 1,2 % de noches con evento</div>
+    <div class="c"><span class="pill ko">no cumple</span><br>79 % [74; 84] de personas; el promedio sí cumple (2,0 % y 0,55 %)</div>
+    <div class="h">2 · Carga</div>
+    <div class="c"><span class="pill ko">no cumple</span><br>solo por las noches: 27 % con algún despertar (meta 10 %). Rescates 1,2, bolos 3,9, colaciones 2,6</div>
+    <div class="c"><span class="pill ko">no cumple</span><br>solo por las noches: 18 %. Rescates 0,7, bolos 4,5, colaciones 2,3</div>
+    <div class="c"><span class="pill mid">no se juzga</span><br>25 % de noches con despertar</div>
+    <div class="h">3 · Eficacia<br><span class="small">exploratorio</span></div>
+    <div class="c"><span class="pill mid">no se juzga</span><br>Δ TIR +7,1 [+5,8; +8,5] contra la ★</div>
+    <div class="c"><span class="pill mid">no se juzga</span><br>Δ TIR −1,8 [−2,5; −1,1]: no alcanzaría la no inferioridad</div>
+    <div class="c"><span class="pill mid">no se juzga</span><br>Δ TIR −5,6 [−6,1; −5,0]</div>
+  </div>
+  <p class="foot">Conclusión declarada antes de ver los datos (METAS, sección 5): falla el nivel 1 en un mundo de otro modelo → «el MPC no se transfiere sin validar el gemelo». Se cruza con la calidad del gemelo; no se retoca el MPC.</p>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <p class="eyebrow">Pruebas finales · valor agregado sobre la receta</p>
+  <h2>El MPC cambia tiempo en rango por seguridad</h2>
+  <table>
+    <tr><th>Mundo</th><th class="l">Estrategia</th><th>TIR</th><th>Bajo 70</th><th>Personas que cumplen</th><th>Rescates al día</th><th>Δ TIR del MPC</th></tr>
+    <tr class="calc"><td>Cohorte</td><td class="l">Política base anclada (la receta)</td><td>75,6 %</td><td>4,09 %</td><td>53 %</td><td>2,79</td><td rowspan="2" class="b">−3,6 [−3,9; −3,2]</td></tr>
+    <tr class="mpc"><td>Cohorte</td><td class="l b">MPC noche</td><td>72,0 %</td><td>0,90 %</td><td>100 %</td><td>1,22</td></tr>
+    <tr class="calc sep"><td>UVA/Padova</td><td class="l">Política base anclada</td><td>79,3 %</td><td>2,61 %</td><td>74 %</td><td>1,95</td><td rowspan="2" class="b">−3,5 [−4,3; −2,8]</td></tr>
+    <tr class="mpc"><td>UVA/Padova</td><td class="l b">MPC noche</td><td>75,8 %</td><td>0,73 %</td><td>99 %</td><td>0,69</td></tr>
+    <tr class="calc sep"><td>mGIPsim</td><td class="l">Política base anclada</td><td>85,7 %</td><td>5,35 %</td><td>35 %</td><td>4,36</td><td rowspan="2" class="b">−10,3 [−11,0; −9,7]</td></tr>
+    <tr class="mpc"><td>mGIPsim</td><td class="l b">MPC noche</td><td>75,3 %</td><td>2,00 %</td><td>79 %</td><td>1,68</td></tr>
+  </table>
+  <p class="foot">La receta titulada da más TIR, pero con más hipoglucemia y el doble o más de rescates. El tope «nunca más insulina que la receta» hace que el MPC solo pueda quitar insulina: gana seguridad, no TIR. Con un gemelo mal especificado (mGIPsim) el costo en TIR es mayor.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <p class="eyebrow">Ejercicio · anticipación del anuncio (T4) · simulado</p>
+  <h2>En la cohorte, anunciar el ejercicio con 3 h o más mantiene la seguridad; tarde o sin anunciar, no</h2>
+  <table>
+    <tr><th class="l">Anuncio</th><th>Cohorte: TIR</th><th>Cohorte: bajo 70</th><th>Cohorte: personas que cumplen</th><th>mGIPsim: TIR</th><th>mGIPsim: bajo 70</th><th>mGIPsim: personas que cumplen</th></tr>
+    <tr class="mpc"><td class="l">Al despertar (6:00)</td><td>72,5 %</td><td>1,27 %</td><td>100 %</td><td>74,3 %</td><td>1,99 %</td><td>79 %</td></tr>
+    <tr class="mpc"><td class="l">180 min antes</td><td>72,6 %</td><td>1,28 %</td><td>100 %</td><td>75,1 %</td><td>2,00 %</td><td>79 %</td></tr>
+    <tr><td class="l">90 min antes</td><td>73,3 %</td><td>2,05 %</td><td>96 %</td><td>79,5 %</td><td>2,25 %</td><td>75 %</td></tr>
+    <tr><td class="l">45 min antes</td><td>73,1 %</td><td>3,01 %</td><td>83 %</td><td>82,7 %</td><td>2,63 %</td><td>67 %</td></tr>
+    <tr><td class="l">Sin anunciar</td><td>73,7 %</td><td>2,85 %</td><td>84 %</td><td>83,7 %</td><td>2,74 %</td><td>65 %</td></tr>
+    <tr class="calc sep"><td class="l">Calculadora inteligente anclada, 6:00</td><td>75,0 %</td><td>4,30 %</td><td>49 %</td><td colspan="3" class="l">—</td></tr>
+  </table>
+  <p class="foot">Días con ejercicio del MPC final. Con anuncio temprano el MPC baja la insulina antes de la sesión: menos TIR, más seguridad. Si la persona no lo anuncia (lo habitual según el doctor), un 16 % de la cohorte queda fuera de las metas de hipoglucemia. En mGIPsim, cuyo ejercicio no se parece al real (R1), ningún anuncio llega al 95 %.</p>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="slide-r2">
+  <p class="eyebrow">Por qué falla en mGIPsim · calidad del gemelo (R2)</p>
+  <h2>PENDIENTE</h2>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="slide-noche">
+  <p class="eyebrow">Carga nocturna</p>
+  <h2>PENDIENTE</h2>
+</section>
+
+<!-- 13 -->
+<section class="slide dark" id="slide-cierre">
+  <p class="eyebrow" style="margin-top:0">Cierre</p>
+  <h2 style="color:#f4f2ec">Qué queda y qué decidir</h2>
+  <ul class="clean">
+    <li>PENDIENTE</li>
+  </ul>
+</section>
+
+</body>
+</html>
