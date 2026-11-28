@@ -113,8 +113,10 @@ que hoy ninguna herramienta usa a la vez, y que su efecto se evalúa con un mét
 tres simuladores con fisiologías distintas, cuyas características (edad, peso, carbohidratos y dosis diaria) se
 sortean en torno a datos de personas con DT1 en Chile y de guías clínicas (sección~\ref{sec:poblacion}), durante 30 días cada una, y que las recomendaciones las mantengan menos de 4\,\% del
 tiempo en hipoglucemia (bajo 70 mg/dL) y menos de 25\,\% en hiperglucemia (sobre 180 mg/dL), los umbrales de los
-\emph{Standards of Care in Diabetes 2026} \cite{ada2026}. Se mide en promedio y por persona, y se compara con lo que
-logra la calculadora realista con las mismas personas y los mismos días.
+\emph{Standards of Care in Diabetes 2026} \cite{ada2026}. El límite de hipoglucemia debe cumplirse, además, por
+persona: en al menos 95\,\% de las personas simuladas, con la cota inferior de su intervalo de confianza sobre 90\,\%
+(y con a lo más 1\,\% bajo 54 mg/dL; meta S2 de \texttt{METAS.md}). El de hiperglucemia se mide en promedio y se
+reporta por persona. Todo se compara con lo que logra la calculadora realista con las mismas personas y días.
 
 \textbf{Por qué cambió.} En el Informe de Avance el objetivo específico era el mismo, pero con al menos cinco pacientes
 simulados (\texttt{docs/proyecto/Informe\_Avance\_Oficial.pdf}, secc.~2). La crítica fue que cinco pacientes no permiten
@@ -136,6 +138,7 @@ mismas personas y días (cohorte / UVA/Padova / mGIPsim; 300 personas por mundo,
 \multicolumn{3}{@{}l}{\emph{Hipoglucemia: menos de 4\,\% del tiempo bajo 70}} \\
 \quad Promedio & 0,90 / 0,73 / 2,00\,\% & 4,08 / 3,26 / 4,70\,\% \\
 \quad Personas que cumplen & 100 / 99 / 88\,\% & 66 / 65 / 51\,\% \\
+\quad Personas en S1 (además bajo 54 $\le 1\,\%$); meta $\ge 95\,\%$ & 100 / 99 / 79\,\% & 66 / 63 / 45\,\% \\
 \addlinespace
 \multicolumn{3}{@{}l}{\emph{Hiperglucemia: menos de 25\,\% del tiempo sobre 180}} \\
 \quad Promedio & 27,1 / 23,5 / 22,7\,\% & 31,0 / 19,2 / 14,4\,\% \\
@@ -147,8 +150,9 @@ mismas personas y días (cohorte / UVA/Padova / mGIPsim; 300 personas por mundo,
 \end{tabular}
 \end{table}
 
-En pocas palabras (tabla~\ref{tbl:objetivos}): el límite de hipoglucemia se cumple en promedio en los tres mundos y
-para casi todas las personas en dos de ellos, muy por sobre la calculadora realista. El de hiperglucemia se cumple en
+En pocas palabras (tabla~\ref{tbl:objetivos}): el límite de hipoglucemia se cumple en promedio en los tres mundos, y la meta por
+persona (al menos 95\,\%) se cumple en la cohorte y UVA/Padova pero no en mGIPsim (79\,\%), siempre muy por sobre la
+calculadora realista. El de hiperglucemia se cumple en
 promedio en UVA/Padova y mGIPsim, pero no en la cohorte, y para menos personas que con la calculadora: el MPC cambia algo
 de tiempo sobre 180 por menos hipoglucemia, que es lo que su diseño prioriza. Con los dos límites a la vez, el MPC deja
 dentro a más personas que la calculadora realista en los tres mundos.
