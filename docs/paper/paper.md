@@ -19,8 +19,8 @@ cohorte del propio modelo de Deichmann con efectos ocultos, el simulador UVA/Pad
 final usó 300 personas nuevas por mundo, 30 días cada una, con metas fijadas antes de ver los resultados. El MPC cumple
 la meta de seguridad en la cohorte y en UVA/Padova: menos de 1,2 % del tiempo bajo 70 mg/dL y 96–100 % de las
 personas dentro de la meta. En mGIPsim no la cumple: 78 % de las personas dentro de la meta. Allí las personas que fallan no son las de peor gemelo, y ninguna estrategia, tampoco las calculadoras, llega a la meta. Nunca cumple la meta de
-noches tranquilas, porque despierta a la persona en 18–27 % de las noches (la meta era 10 %). En tiempo en rango le
-gana a la calculadora realista solo en la cohorte (+7,5 puntos). En UVA/Padova queda a la par (−0,4) y en mGIPsim
+noches tranquilas, porque despierta a la persona en 18–27 % de las noches (la meta era 10 %), en su mayoría con rescates preventivos. En tiempo en rango le
+gana a la calculadora realista solo en la cohorte (+7,5 puntos), donde esa calculadora es débil. En UVA/Padova queda a la par (−0,4) y en mGIPsim
 pierde (−4,5). Con datos reales de seis personas el gemelo pronostica la glucosa mejor que la persistencia a 2–4 h,
 y en días sin ejercicio los tres modelos se parecen a las personas reales casi por igual. La lectura honesta es que
 el MPC convierte un buen modelo en menos hipoglucemia, pero su ventaja depende de qué tan bien el gemelo imita a la
