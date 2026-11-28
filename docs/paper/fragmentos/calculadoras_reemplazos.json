@@ -1,0 +1,14 @@
+[
+ {
+  "old": "El ICR dice cuántos gramos cubre una unidad, el CF cuánto baja la glucosa una unidad, y la IOB es la insulina que\ntodavía actúa. Cuando no hay",
+  "new": "El ICR dice cuántos gramos cubre una unidad, el CF cuánto baja la glucosa una unidad, y la IOB es la insulina de bolos\nanteriores que todavía actúa. Se resta para no apilar dosis. La IOB no se mide: se estima con una \\textbf{curva de acción de la\ninsulina}, que dice qué fracción de un bolo queda activa a cada hora. Para los análogos rápidos la duración típica es de 3 a 5 h\n(\\texttt{docs/rangos\\_parametros.md}, fuentes {[}23{]}--{[}25{]}). Las bombas y las aplicaciones de calculadora suelen calcularla solas,\na partir de los bolos registrados y de una duración que fija el equipo clínico. Con lápiz no hay registro automático: la persona\nla estima a ojo, la anota o la ignora, y entonces los bolos pueden apilarse (práctica clínica habitual, no medida en este trabajo).\nEn el proyecto la calcula el código con la curva del propio gemelo: tras un bolo queda la fracción que sigue bajo la piel,\ncon los parámetros $k_1$, $k_2$, $k_3$ de la persona; con los valores por defecto queda 28\\,\\% a las 3 h y 10\\,\\% a las 5 h\n(\\texttt{t1dsim/insulin\\_carbs.py}, \\texttt{t1dsim/params.py}). Solo cuenta los bolos registrados, no la basal. Cuando no hay"
+ },
+ {
+  "old": "también se comparan calculadoras con el ICR y el CF titulados o calibrados en el gemelo (sección~\\ref{la-comparaciuxf3n-justa}). Es simple",
+  "new": "también se comparan calculadoras con el ICR y el CF titulados o calibrados en el gemelo (sección~\\ref{la-comparaciuxf3n-justa}; cómo decide cada una, en el apéndice~\\ref{app:calculadoras}). Es simple"
+ },
+ {
+  "old": "  Después de la acción, el futuro lo maneja una \\textbf{política base}: la calculadora con las reglas de ejercicio de\n  Riddell et al.~(2017) y la regla de rescate. Esto le dice al MPC que después podrá seguir corrigiendo.",
+  "new": "  Después de la acción, las decisiones futuras dentro del horizonte las toma una \\textbf{política base}. Es una calculadora\n  simulada que acompaña a cada escenario: la calculadora con las reglas de ejercicio de Riddell et al.~(2017) y la regla de\n  rescate. En cada escenario pone el bolo de las comidas siguientes, da los carbohidratos antes del ejercicio y la colación\n  al dormir, y rescata con 15 g si el CGM baja de 70. Sus correcciones están apagadas (\\texttt{base\\_corrections=False};\n  \\texttt{docs/mpc\\_explicado.md}, secc.~7). Optimizar todas las decisiones futuras a la vez sería intratable. Con esta\n  regla fija, cada acción se evalúa en un día completo y realista, y no como si después no se hiciera nada. Solo se decide la\n  acción de ahora: la política base no se entrega a la persona y a los 30 min se replanifica con el CGM nuevo."
+ }
+]

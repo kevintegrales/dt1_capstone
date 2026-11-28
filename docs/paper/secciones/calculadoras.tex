@@ -1,0 +1,78 @@
+\section{Cómo deciden las calculadoras}\label{app:calculadoras}
+
+Este apéndice describe las calculadoras de la tabla de resultados completos (apéndice~\ref{app:resultados}): qué deciden, cómo y cuándo.
+Todo sale del código (\texttt{mpc/calculator.py}, \texttt{mpc/calibration.py}, \texttt{mpc/presets.py}, \texttt{mpc/bench.py},
+\texttt{mpc/practice.py}, \texttt{mpc/closed\_loop.py}) y de \texttt{pruebas\_finales/METAS.md}. Todas son simuladas.
+
+\textbf{Qué decide una calculadora.} Nunca cambia la basal: es la dosis basal diaria de la persona y es igual en todas las
+estrategias. Solo decide cuatro cosas: el bolo de cada comida, las correcciones, las ingestas de carbohidratos (rescate, antes
+del ejercicio y al dormir) y el instante de esas acciones. Todas pasan por el mismo escudo de seguridad que el MPC (\texttt{mpc/shield.py}).
+
+\textbf{Cuándo decide} (\texttt{mpc/closed\_loop.py}). El CGM se lee cada 5 min. La calculadora actúa en cinco momentos:
+(i)~al anunciar y comer cada comida, con los gramos estimados por foto; (ii)~45 min antes de una sesión de ejercicio planificada;
+(iii)~a la hora de dormir (22:30); (iv)~en una revisión cada 30 min, de día (de noche la persona duerme y no hay revisiones); y
+(v)~cuando salta la alarma de glucosa baja, según la regla de rescate de cada estrategia.
+
+\textbf{Qué hace} (\texttt{mpc/calculator.py}, valores por defecto de \texttt{CalculatorSettings}):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=2pt]
+  \item \emph{Bolo de comida:} $\text{CH}/\text{ICR} + (G - 120)/\text{CF} - \text{IOB}$, sin valores negativos y redondeado a 1 U (el lápiz).
+        Con el CGM bajo o bajando, el escudo deja solo la parte de los carbohidratos.
+  \item \emph{Reducción por ejercicio} (Riddell et~al., 2017): si empieza una sesión aeróbica en las 3 h siguientes, el bolo baja
+        25 a 75\,\% según la intensidad y la duración (30 o 60 min). Con intervalos, fuerza o $\ge 80$\,\% del VO\textsubscript{2}máx no baja.
+  \item \emph{Colación antes del ejercicio:} 15 g si el CGM está bajo 90 mg/dL, 10 g si está bajo 125 y nada si no.
+  \item \emph{Corrección en la revisión:} solo si el CGM supera 200 mg/dL y pasaron al menos 180 min desde el último bolo. La dosis es
+        $(G - 120)/\text{CF} - \text{IOB}$. El escudo además la bloquea con el CGM bajo 150 o bajando.
+  \item \emph{Colación al dormir:} 15 g si el CGM está bajo 120 mg/dL (20 g si hubo ejercicio desde las 14:00).
+  \item \emph{Rescate (regla de los 15):} 15 g de carbohidratos rápidos si el CGM baja de 70 mg/dL. No se repite antes de 15 min.
+\end{itemize}
+
+\textbf{Cómo se obtienen el ICR y el CF.} Hay cuatro fuentes. Las \emph{reglas} usan $\text{ICR}=500/\text{TDD}$ y $\text{CF}=1800/\text{TDD}$
+(o $1500/\text{TDD}$), con TDD = 2 $\times$ basal en la cohorte y la dosis del historial en los otros mundos. La \emph{receta titulada}
+parte de las reglas 500/1800 y cada semana, mirando el CGM, baja la dosis si el tiempo bajo 70 pasa 4\,\% o el bajo 54 pasa 1\,\%,
+y la sube si el tiempo sobre 180 pasa 25\,\% (hasta 12 visitas, pasos de $\times 1{,}3$; \texttt{mpc/practice.py}, \texttt{titrate}).
+La \emph{calibración} prueba en el gemelo nominal, con 4 días simulados, 9 valores de ICR y 7 de CF y se queda con el de mayor TIR que
+deje el tiempo bajo 70 en $\le 4$\,\% (\texttt{mpc/calibration.py}); la calculadora inteligente exige además $\le 2$ rescates al día
+(\texttt{mpc/bench.py}, \texttt{REAL\_RESCUES}). El \emph{anclaje} recorta el ICR y el CF calibrados a $\times[0{,}8;\,1{,}25]$ de los de la receta
+titulada (\texttt{pruebas\_finales/correr.py}, \texttt{ANCHOR}): así la calculadora no se aleja de lo que ya se probó en la persona.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.08}
+\caption{\label{tbl:calc-origen}Origen del ICR y el CF, regla de rescate y topes de cada calculadora (\texttt{mpc/presets.py}).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+Estrategia & ICR y CF & Alarma y rescate de 15 g & Topes diarios \\
+\midrule
+Reglas 500/1800 & 500/TDD y 1800/TDD, sin titular & 1 lectura bajo 70 & sin stock \\
+Reglas 500/1500 & 500/TDD y 1500/TDD, sin titular & 1 lectura bajo 70 & sin stock \\
+Calculadora calibrada + stock & calibrada en el gemelo, bajo 70 $\le 4$\,\% & 1 lectura bajo 70; no repite si el CGM sube más de 0,5 mg/dL/min & $\le 8$ bolos, $\le 4$ ingestas extra \\
+Calculadora inteligente & calibrada en el gemelo con $\le 2$ rescates al día y sensor ruidoso & 3 lecturas seguidas bajo 70 (o 1 bajo 55); no si las últimas 3 lecturas suben & $\le 6$ bolos, $\le 3$ colaciones \\
+Receta titulada (habitual) & reglas 500/1800 tituladas cada semana por el equipo clínico & 1 lectura bajo 70 & sin stock \\
+Calculadora inteligente anclada & la inteligente, anclada a $\times[0{,}8;\,1{,}25]$ de la receta titulada & igual que la inteligente & igual que la inteligente \\
+Política base del MPC (anclada) & calibrada en el gemelo y anclada & 3 lecturas bajo 70 (como la inteligente) & $\le 6$ bolos, $\le 2$ colaciones \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}
+\caption{\label{tbl:calc-reglas}Qué reglas aplica cada calculadora además del bolo de comida y la corrección (\texttt{mpc/practice.py}, \texttt{rules\_calculator}, y \texttt{mpc/presets.py}).}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}ccc@{}}
+\toprule
+Estrategia & Reducción de Riddell & Colación antes del ejercicio & Colación al dormir \\
+\midrule
+Reglas 500/1800 y 500/1500 & no & no & sí \\
+Todas las demás & sí & sí & sí \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La corrección (CGM sobre 200 y 180 min desde el último bolo) es igual en todas. La política base del MPC, usada sola, corrige;
+dentro del MPC no (sección~\ref{cuxf3mo-decide-el-mpc}).
+
+\textbf{Qué cambia en «sin alarmas de noche».} Es una variante de la receta titulada, de la calculadora inteligente anclada y de las
+reglas 500/1800. Los ICR y CF, los bolos y las reglas del día son los mismos. Después de la hora de dormir no suena ninguna alarma
+(\texttt{night\_alarms=False}) y nadie despierta a la persona. Para que esto no premie dejar una hipoglucemia grave sin tratar,
+existe el \textbf{despertar espontáneo}: si la glucosa en sangre lleva 20 min bajo 54 mg/dL, la persona despierta sola, come 15 g
+y cuenta como un despertar (\texttt{mpc/closed\_loop.py}, \texttt{WAKE\_BELOW} y \texttt{WAKE\_MINUTES};
+\texttt{pruebas\_finales/METAS.md}, secc.~3). La ★ realista se elige entre estas variantes. La calculadora con alarmas de noche
+sigue la regla de rescate de la tabla~\ref{tbl:calc-origen} toda la noche.
