@@ -36,7 +36,7 @@ días. La **ventana del ejercicio** va desde que empieza la sesión hasta 4 h de
 ![Bajo 70 en la ventana del ejercicio según qué y cuándo se anuncia](figuras/ej_resumen_anuncio.png)
 
 * **Anunciado a las 6:00, el MPC queda en 1–4 % bajo 70 en los cuatro tipos de sesión**, con todo o solo con hora y
-  tipo. Ni siquiera necesita saber si el aeróbico es suave o intenso. Sin anuncio sube a 5–19 %. El mayor efecto está
+  tipo. Sin anuncio sube a 5–19 %. El mayor efecto está
   en el aeróbico.
 * **Avisar 45 min antes no sirve**: da lo mismo que no avisar (15–21 % en aeróbico). Las sesiones empiezan 1 a 2 h
   después de comer, así que a esa altura el bolo de la comida ya se puso.
@@ -46,8 +46,8 @@ días. La **ventana del ejercicio** va desde que empieza la sesión hasta 4 h de
 * **Con más incertidumbre** (el MPC sortea la duración y la intensidad con el doble de variación), la seguridad no
   cambia. El TIR baja algo, entre 0,5 y 0,6 puntos en el día.
 * **La calculadora depende menos del anuncio**, porque su regla (Riddell) solo reduce el bolo en el aeróbico de menos
-  de 80 % de VO₂máx. Hay una paradoja: si no sabe que el aeróbico es intenso, supone 70 % y reduce el bolo, y así
-  mejora (de 19 % a 8 %). Esto sugiere que no reducir el bolo antes del aeróbico intenso le hace daño en este mundo de
+  de 80 % de VO₂máx. Hay una paradoja (variante que no está en la figura): si solo sabe que es aeróbico, sin saber si es intenso, supone
+  70 % y reduce el bolo, y así mejora (de 19 % a 8 %). Esto sugiere que no reducir el bolo antes del aeróbico intenso le hace daño en este mundo de
   prueba. Queda como pregunta para el doctor.
 
 ## 2. Mañana, tarde o noche

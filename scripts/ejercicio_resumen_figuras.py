@@ -22,8 +22,7 @@ from mpc.closed_loop import SESSION_LABELS, make_day_plan  # noqa: E402
 
 MPC, CALC = "MPC final", "Calculadora inteligente"
 # (variante en ejercicio/anuncio, leyenda, color): de más a menos información útil
-OPTIONS = (("al inicio del día", "todo, a las 6:00", st.SEQ[12]), ("hora y tipo", "hora y tipo, a las 6:00", st.SEQ[9]),
-           ("hora y aeróbico/intervalos/fuerza", "hora y aeróbico/intervalos/fuerza", st.SEQ[6]),
+OPTIONS = (("al inicio del día", "todo, a las 6:00", st.SEQ[12]), ("hora y tipo", "hora y tipo, a las 6:00", st.SEQ[8]),
            ("45 min antes", "todo, 45 min antes", st.SEQ[3]), ("sin anunciar", "sin anuncio", st.REF))
 BANDS = ("mañana", "tarde", "noche")
 
@@ -76,7 +75,7 @@ def fig_anuncio(t):
         ax.set_title(strategy, loc="left")
     axes[0].set_ylabel("% del tiempo bajo 70 mg/dL\n(sesión + 4 h)")
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=5, fontsize=7, bbox_to_anchor=(0.5, -0.01))
+    fig.legend(h, l, loc="lower center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.08, 1, 1))
     st.save(fig, "ej_resumen_anuncio.png")
 
