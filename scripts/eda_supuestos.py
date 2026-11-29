@@ -611,25 +611,41 @@ def key_figures(night, others_night, resc, onset_sim):
 
     # 3 · respuesta del CGM a un rescate, todos los pacientes con ingestas tipo rescate (sin HUPA-0017: no tiene)
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
+    cross = {}
     for cod, r in resc.items():
         grid, tr = r["grid"], r["trajs"]
-        on = np.median(r["onset"][np.isfinite(r["onset"])])
+        med = np.median(tr, 0)
         main = cod in COLORS
-        if main:
-            ax.fill_between(grid, np.percentile(tr, 25, 0), np.percentile(tr, 75, 0), color=COLORS[cod], alpha=0.15,
-                            lw=0)
-        few = "" if len(tr) >= MIN_RESCUES else " (pocas, no concluyente)"
-        ax.plot(grid, np.median(tr, 0), color=color_of(cod), lw=2.2 if main else 1.4,
-                label=f"{cod}: {len(tr)} ingestas{few}, sube {ONSET_RISE:.0f} mg/dL a los {on:.0f} min")
+        few = "" if len(tr) >= MIN_RESCUES else ", no concluyente"
+        ax.plot(grid, med, color=color_of(cod), lw=2.2 if main else 1.4, label=f"{cod} ({len(tr)} ingestas{few})")
+        k = np.flatnonzero((grid >= 0) & (med >= ONSET_RISE))
+        if k.size and k[0] > 0:
+            x = float(np.interp(ONSET_RISE, [med[k[0] - 1], med[k[0]]], [grid[k[0] - 1], grid[k[0]]]))
+            cross[cod] = x
+            ax.plot([x], [ONSET_RISE], "o", color=color_of(cod), ms=7, mec=S.SURFACE, mew=1.2, zorder=5)
+    # rótulos de los cruces en una franja bajo las curvas, separados al menos 8 min para que no se tapen
+    y_lab = -22.0
+    xs, last = [], -1e9
+    for cod, x in sorted(cross.items(), key=lambda kv: kv[1]):
+        xl = max(x, last + 8.0)
+        xs.append((cod, x, xl))
+        last = xl
+    shift = max(0.0, xs[-1][2] - 88.0) if xs else 0.0
+    for cod, x, xl in xs:
+        xl -= shift
+        ax.plot([x, x, xl], [ONSET_RISE, y_lab + 5, y_lab + 2.2], color=color_of(cod), lw=0.9, zorder=4)
+        ax.text(xl, y_lab, f"{x:.0f} min", ha="center", va="center", fontsize=7.5, color=S.INK,
+                bbox={"boxstyle": "round,pad=0.25", "fc": S.SURFACE, "ec": color_of(cod), "lw": 1.0})
     ax.axvline(0, color=S.REF_DARK, lw=0.8)
     ax.axhline(ONSET_RISE, color=S.REF, lw=0.8, ls="--")
-    ax.text(-29, ONSET_RISE + 1, f"+{ONSET_RISE:.0f} mg/dL", color=S.INK2, fontsize=7)
+    ax.text(90, ONSET_RISE - 3.5, f"+{ONSET_RISE:.0f} mg/dL", color=S.INK2, fontsize=7, ha="right")
+    ax.set_ylim(y_lab - 6, None)
     ax.set_xlabel("Minutos desde la ingesta tipo rescate (≤ 30 g, CGM < 80 mg/dL y bajando)")
     ax.set_ylabel("CGM − CGM en la ingesta [mg/dL]")
-    ax.set_title("Mediana de las trayectorias del CGM (banda p25–p75 en P001 y HUPA-0027)", fontsize=8,
-                 fontweight="normal", color=S.INK2)
-    ax.legend(fontsize=7, loc="upper left")
-    ok = {c: np.median(r["onset"][np.isfinite(r["onset"])]) for c, r in resc.items() if len(r["trajs"]) >= MIN_RESCUES}
+    ax.set_title(f"Línea: mediana de las trayectorias del CGM · punto: minuto en que la mediana sube "
+                 f"{ONSET_RISE:.0f} mg/dL", fontsize=8, fontweight="normal", color=S.INK2)
+    ax.legend(fontsize=7.5, loc="upper left")
+    ok = {c: x for c, x in cross.items() if len(resc[c]["trajs"]) >= MIN_RESCUES}
     _header(fig, f"El CGM tarda {min(ok.values()):.0f}–{max(ok.values()):.0f} min en reflejar un rescate",
             "Hipótesis H2 (retardo del CGM): el sensor mide la glucosa intersticial, que va atrasada respecto de la "
             "sangre; el gemelo debe incluir un estado de retardo\n(dG_CGM/dt = (G − G_CGM)/τs) en vez de comparar "
@@ -881,7 +897,7 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, d
       "pacientes; sin HUPA-0017, que no tiene episodios nocturnos) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
     w("| [2](figuras/eda_clave_2_rescates_noche.png) | De noche casi ningún episodio tiene una ingesta anotada (5 "
       "pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
-    w("| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 15–25 min en subir 10 mg/dL tras un rescate (P001 "
+    w("| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 12–28 min en subir 10 mg/dL tras un rescate (P001 "
       "y HUPA-0023, 0026, 0027 y 0028) | "
       "H2 · El gemelo necesita un estado de retardo del sensor |")
     w("| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora se reproduce con τs ≈ 3–22 min (9–22 solo con P001 y "
