@@ -25,8 +25,8 @@ Cuatro figuras, cada una con un resultado (título) y la hipótesis que respalda
 |---|---|---|
 | [1](figuras/eda_clave_1_duracion_noche.png) | De noche los episodios < 70 mg/dL duran más que de día (5 pacientes; sin HUPA-0017, que no tiene episodios nocturnos) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |
 | [2](figuras/eda_clave_2_rescates_noche.png) | De noche casi ningún episodio tiene una ingesta anotada (5 pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |
-| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 20–25 min en subir 10 mg/dL tras un rescate | H2 · El gemelo necesita un estado de retardo del sensor |
-| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora solo se reproduce con un retardo τs de 9–22 min; sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, extremo bajo) |
+| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 15–25 min en subir 10 mg/dL tras un rescate (P001 y HUPA-0023, 0026, 0027 y 0028) | H2 · El gemelo necesita un estado de retardo del sensor |
+| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora se reproduce con τs ≈ 3–22 min (9–22 solo con P001 y HUPA-0027); sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, dentro del rango) |
 
 ![eda_clave_1_duracion_noche](figuras/eda_clave_1_duracion_noche.png)
 

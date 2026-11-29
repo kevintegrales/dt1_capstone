@@ -48,6 +48,7 @@ STOCK_BOLUSES = 8                            # SafetyConfig: ≤ 8 bolos al día
 STOCK_SNACKS = 4                             # SafetyConfig: ≤ 4 ingestas extra al día
 TAUS = (1, 5, 10, 15, 20, 30)                # min: retardo del sensor que se prueba en el gemelo
 TAU_MODEL = 10.0
+MIN_RESCUES = 5                              # ingestas tipo rescate mínimas para usar la demora de un paciente
 ONSET_RISE = 10.0                            # mg/dL: subida que marca la respuesta a un rescate
 SIGMA_PLANNER = 12.0                         # mg/dL: escala del error del CGM que usa el planificador (FitSettings)
 
@@ -608,31 +609,36 @@ def key_figures(night, others_night, resc, onset_sim):
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_2_rescates_noche.png")
 
-    # 3 · respuesta del CGM a un rescate
-    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    # 3 · respuesta del CGM a un rescate, todos los pacientes con ingestas tipo rescate (sin HUPA-0017: no tiene)
+    fig, ax = plt.subplots(figsize=(8.5, 4.6))
     for cod, r in resc.items():
         grid, tr = r["grid"], r["trajs"]
         on = np.median(r["onset"][np.isfinite(r["onset"])])
-        ax.fill_between(grid, np.percentile(tr, 25, 0), np.percentile(tr, 75, 0), color=COLORS[cod], alpha=0.15, lw=0)
-        ax.plot(grid, np.median(tr, 0), color=COLORS[cod],
-                label=f"{cod}: {len(tr)} ingestas, sube {ONSET_RISE:.0f} mg/dL a los {on:.0f} min")
+        main = cod in COLORS
+        if main:
+            ax.fill_between(grid, np.percentile(tr, 25, 0), np.percentile(tr, 75, 0), color=COLORS[cod], alpha=0.15,
+                            lw=0)
+        few = "" if len(tr) >= MIN_RESCUES else " (pocas, no concluyente)"
+        ax.plot(grid, np.median(tr, 0), color=color_of(cod), lw=2.2 if main else 1.4,
+                label=f"{cod}: {len(tr)} ingestas{few}, sube {ONSET_RISE:.0f} mg/dL a los {on:.0f} min")
     ax.axvline(0, color=S.REF_DARK, lw=0.8)
     ax.axhline(ONSET_RISE, color=S.REF, lw=0.8, ls="--")
     ax.text(-29, ONSET_RISE + 1, f"+{ONSET_RISE:.0f} mg/dL", color=S.INK2, fontsize=7)
     ax.set_xlabel("Minutos desde la ingesta tipo rescate (≤ 30 g, CGM < 80 mg/dL y bajando)")
     ax.set_ylabel("CGM − CGM en la ingesta [mg/dL]")
-    ax.set_title("Mediana (línea) y p25–p75 (banda) de las trayectorias del CGM", fontsize=8, fontweight="normal",
-                 color=S.INK2)
-    ax.legend(fontsize=7.5, loc="upper left")
-    _header(fig, "El CGM tarda 20–25 min en reflejar un rescate",
+    ax.set_title("Mediana de las trayectorias del CGM (banda p25–p75 en P001 y HUPA-0027)", fontsize=8,
+                 fontweight="normal", color=S.INK2)
+    ax.legend(fontsize=7, loc="upper left")
+    ok = {c: np.median(r["onset"][np.isfinite(r["onset"])]) for c, r in resc.items() if len(r["trajs"]) >= MIN_RESCUES}
+    _header(fig, f"El CGM tarda {min(ok.values()):.0f}–{max(ok.values()):.0f} min en reflejar un rescate",
             "Hipótesis H2 (retardo del CGM): el sensor mide la glucosa intersticial, que va atrasada respecto de la "
             "sangre; el gemelo debe incluir un estado de retardo\n(dG_CGM/dt = (G − G_CGM)/τs) en vez de comparar "
-            "el CGM directamente con la glucosa en sangre.")
+            "el CGM directamente con la glucosa en sangre. HUPA-0017 no tiene ingestas tipo rescate.")
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_3_respuesta_rescate.png")
 
     # 4 · demora observada vs gemelo según τs
-    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    fig, ax = plt.subplots(figsize=(8.5, 4.6))
     for grams in sorted(onset_sim):
         ax.plot(TAUS, [onset_sim[grams][t]["Gcgm"] for t in TAUS], color=S.INK2, ls=ls_for(grams), marker="o", ms=3,
                 label=f"gemelo, lectura del sensor (rescate de {grams:.0f} g)")
@@ -640,24 +646,34 @@ def key_figures(night, others_night, resc, onset_sim):
     ax.axhline(g_blood, color=S.REF, lw=1, ls=":")
     ax.text(TAUS[0], g_blood - 1.8, f"gemelo, glucosa en sangre (sin sensor): {g_blood} min", color=S.INK2,
             fontsize=7)
+    by_value = {}
     for cod, r in resc.items():
-        m = np.median(r["onset"][np.isfinite(r["onset"])])
-        ax.axhspan(m - 0.4, m + 0.4, color=COLORS[cod], alpha=0.9, lw=0)
-        ax.text(TAUS[0], m + 0.8, f"{cod} observado: {m:.0f} min", color=S.INK2, fontsize=7)
+        m = float(np.median(r["onset"][np.isfinite(r["onset"])]))
+        main = cod in COLORS
+        ax.axhspan(m - (0.4 if main else 0.2), m + (0.4 if main else 0.2), color=color_of(cod), alpha=0.9, lw=0,
+                   zorder=1 if main else 0.9)
+        few = "" if len(r["trajs"]) >= MIN_RESCUES else f" (n = {len(r['trajs'])}, no concluyente)"
+        by_value.setdefault(m, []).append((cod, few))
+    for m, items in by_value.items():
+        ax.text(TAUS[-1], m + 0.5, " · ".join(c for c, _ in items) + f" observado: {m:.0f} min"
+                + "".join(f for _, f in items), color=S.INK2, fontsize=7, ha="right")
     ax.axvline(TAU_MODEL, color=S.REF_DARK, lw=0.8, ls="--")
     ax.text(TAU_MODEL + 0.4, 10.5, "τs del gemelo = 10 min", color=S.INK2, fontsize=7)
     ax.set_xlabel("Retardo del sensor τs en el gemelo [min]")
     ax.set_ylabel(f"Minutos hasta subir {ONSET_RISE:.0f} mg/dL tras el rescate")
     ax.set_title("Absorción del rescate de 20 min (decisión M11); el cruce con lo observado da el τs compatible",
                  fontsize=8, fontweight="normal", color=S.INK2)
-    ax.legend(fontsize=7.5, loc="upper left")
-    ons = [np.median(r["onset"][np.isfinite(r["onset"])]) for r in resc.values()]
-    th = [tau_from_onset(onset_sim[g], o) for g in onset_sim for o in ons]
+    ax.legend(fontsize=7.5, loc="lower right", bbox_to_anchor=(1, 0.03))
+    th = [tau_from_onset(onset_sim[g], o) for g in onset_sim for o in ok.values()]
+    th_main = [tau_from_onset(onset_sim[g], ok[c]) for g in onset_sim for c in COLORS if c in ok]
+    where = ("en el extremo bajo del rango compatible" if TAU_MODEL <= min(th) + 2 else
+             "dentro del rango compatible" if min(th) <= TAU_MODEL <= max(th) else "fuera del rango compatible")
     _header(fig, f"Sin retardo el gemelo respondería demasiado rápido; lo observado pide τs ≈ "
                  f"{min(th):.0f}–{max(th):.0f} min",
-            "Hipótesis H2 (retardo del CGM): τs es un hiperparámetro del gemelo. Los datos lo acotan (no se puede "
-            "ajustar por paciente sin glucemias capilares) y el valor\nusado, 10 min, queda en el extremo bajo del "
-            "rango compatible; su sensibilidad a 15 y 20 min se evaluó en la fase 3.")
+            f"Hipótesis H2 (retardo del CGM): τs es un hiperparámetro del gemelo. Los datos lo acotan (no se puede "
+            f"ajustar sin glucemias capilares): {min(th):.0f}–{max(th):.0f} min con los pacientes\ncon al menos "
+            f"{MIN_RESCUES} rescates ({min(th_main):.0f}–{max(th_main):.0f} min solo con P001 y HUPA-0027). El valor "
+            f"usado, 10 min, queda {where}; su sensibilidad a 15 y 20 min se evaluó en la fase 3.")
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_4_retardo_tau.png")
 
@@ -792,7 +808,13 @@ def main():
         print(f"  perfil τs {c}: {time.time() - t0:.0f} s")
     onset_sim = {g: gemelo_onset(g) for g in (15.0, 20.0)}
     fig_sensor({c: sens[c] for c in MAIN}, resc, taus, onset_sim)
-    key_figures(night, others_night, resc, onset_sim)
+    resc_all = dict(resc)
+    for c in sorted(pats):
+        if c not in resc_all and c != "HUPA-0017":
+            r = rescue_response(c)
+            if len(r["trajs"]) and np.isfinite(r["onset"]).any():
+                resc_all[c] = r
+    key_figures(night, others_night, resc_all, onset_sim)
     fig_sensor_quality(sens)
 
     print("H3 · stock")
@@ -859,11 +881,12 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, d
       "pacientes; sin HUPA-0017, que no tiene episodios nocturnos) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
     w("| [2](figuras/eda_clave_2_rescates_noche.png) | De noche casi ningún episodio tiene una ingesta anotada (5 "
       "pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
-    w("| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 20–25 min en subir 10 mg/dL tras un rescate | "
+    w("| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 15–25 min en subir 10 mg/dL tras un rescate (P001 "
+      "y HUPA-0023, 0026, 0027 y 0028) | "
       "H2 · El gemelo necesita un estado de retardo del sensor |")
-    w("| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora solo se reproduce con un retardo τs de 9–22 min; sin "
-      "retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, "
-      "extremo bajo) |")
+    w("| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora se reproduce con τs ≈ 3–22 min (9–22 solo con P001 y "
+      "HUPA-0027); sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los "
+      "datos (10 min, dentro del rango) |")
     w("")
     for f in ("eda_clave_1_duracion_noche", "eda_clave_2_rescates_noche", "eda_clave_3_respuesta_rescate",
               "eda_clave_4_retardo_tau"):
