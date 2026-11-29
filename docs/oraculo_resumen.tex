@@ -1,0 +1,194 @@
+% Resumen del experimento del gemelo oráculo: formulación y resultados principales.
+% Compilar desde docs/:  latexmk -pdf oraculo_resumen.tex
+% Números: scripts/oraculo_expansion.py (tablas completas en resultados_oraculo_expansion.md).
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{float}
+\setlist{itemsep=2pt,topsep=3pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figuras/}}
+
+\title{\textbf{El experimento del gemelo oráculo}\\[2pt]\large Formulación y resultados principales}
+\author{Asistente digital para la dosificación de insulina (IMT2116)}
+\date{Noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{La pregunta}
+
+El MPC decide cada dosis simulando el futuro con un \textbf{gemelo}: un modelo del paciente ajustado con sus datos.
+Si el MPC rinde menos de lo esperado, hay dos culpables posibles: el \textbf{modelo} (el gemelo no se parece lo
+suficiente al paciente) o el \textbf{controlador} (cómo decide con lo que el modelo le dice). El experimento del
+oráculo los separa: le da al MPC información perfecta, que en la práctica nunca tendría, y mide cuánto mejora. Si
+mejora mucho, el modelo y la información limitan; si no, limita el controlador.
+
+\section{Formulación}
+
+\subsection{El MPC}
+
+En cada decisión (una comida, una alarma, una revisión), el MPC elige una acción $a$ (dosis, carbohidratos extra y
+el momento del bolo) dentro de las acciones seguras $\mathcal A$. Para eso simula $N$ escenarios $\xi_1,\dots,\xi_N$
+del horizonte con el modelo $\mathcal M$ y la información $\mathcal I$ que tiene:
+\begin{equation}
+\min_{a \in \mathcal A}\ \frac1N\sum_{n=1}^{N} J(a,\xi_n)
+\quad \text{sujeto a} \quad
+\overline{\mathrm{TBR}}_{70}(a) \le \theta, \qquad \overline{\mathrm{TBR}}_{54}(a) \le \theta/4,
+\qquad \xi_n \sim P(\,\cdot \mid \mathcal M, \mathcal I),
+\end{equation}
+donde
+\begin{itemize}
+  \item $J(a,\xi)$: minutos sobre 180\,mg/dL en el horizonte del escenario $\xi$ (el objetivo);
+  \item $\overline{\mathrm{TBR}}_{70}$: cota superior (95\,\% de confianza) de la fracción esperada del horizonte bajo
+  70\,mg/dL, y lo mismo bajo 54\,mg/dL;
+  \item $\theta$: el \textbf{límite de hipoglicemia} por decisión (4\,\% en la configuración actual);
+  \item $\mathcal A$: además, un escudo de seguridad y topes de carga: a lo más 1,5 rescates esperados en el
+  horizonte, 6 bolos y 2 colaciones al día.
+\end{itemize}
+Los escenarios $\xi_n$ sortean lo que el MPC no sabe con certeza: la sensibilidad y la glucosa basal del paciente, el
+error de la estimación de carbohidratos por foto, la absorción de cada comida y la intensidad y duración del
+ejercicio.
+
+\subsection{Los niveles del oráculo}
+
+Cada nivel le agrega al MPC una pieza de información perfecta (son acumulativos):
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llp{8.2cm}@{}}
+\toprule
+Nivel & Modelo $\mathcal M$ & Información $\mathcal I$ y escenarios \\
+\midrule
+O0 & Gemelo del paciente & Comidas anunciadas (con error) y ejercicio planificado; escenarios con dispersión \\
+O1 & \textbf{El paciente real} del día & Igual que O0 \\
+O2 & El paciente real & \textbf{Comidas y ejercicio reales} (gramos, absorción, sesión) \\
+O3 & El paciente real & Comidas y ejercicio reales, y \textbf{escenarios sin dispersión} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+``El paciente real'' incluye sus parámetros verdaderos y los efectos que el gemelo no conoce: contrarregulación por
+glucagón, sensibilidad a la insulina que varía en el día y absorción de insulina acelerada por el ejercicio. Desde O1,
+la calculadora que el MPC usa como política base también se calibra en el paciente real.
+
+\subsection{Fronteras en vez de puntos}
+
+Una estrategia más prudente tiene menos hipoglicemia y menos tiempo en rango (TIR). Comparar dos estrategias con
+riesgos distintos no dice cuál es mejor. Por eso cada estrategia se corre con varios niveles de agresividad y se traza
+su \textbf{frontera}, la curva de TIR contra tiempo bajo 70:
+\begin{itemize}
+  \item \textbf{MPC} (O0 y O1): límite de hipoglicemia $\theta \in \{2, 4, 8, 12\}$\,\%;
+  \item \textbf{Calculadora de bolo} calibrada en el gemelo y en el paciente real: dosis multiplicada por
+  $k \in \{0{,}8;\ 0{,}9;\ 1;\ 1{,}1;\ 1{,}25\}$.
+\end{itemize}
+Dos fronteras se comparan por el TIR que logran con el mismo tiempo bajo 70 $x$, interpolando entre sus puntos (sin
+extrapolar):
+\begin{equation}
+\Delta(x) = \mathrm{TIR}_A(x) - \mathrm{TIR}_B(x).
+\end{equation}
+
+\subsection{Datos y estadística}
+
+Mundo de prueba simulado: 6 pacientes (5 niños y un adulto) $\times$ 5 tipos de día (sin ejercicio, aeróbico suave,
+aeróbico intenso, intervalos y fuerza) $\times$ 3 días = \textbf{90 días}, distintos de los usados para ajustar el MPC.
+Todas las estrategias viven los mismos días, así que las diferencias son \textbf{pareadas}. Los intervalos del 95\,\%
+salen de un \emph{bootstrap} que remuestrea \textbf{pacientes completos}; con 6 pacientes son anchos.
+
+\section{Resultados}
+
+\subsection{Cuánto vale cada pieza de información}
+
+\begin{table}[H]
+\centering\small
+\caption{Niveles del oráculo con el límite actual ($\theta = 4$\,\%), promedios de 90 días. $\Delta$: diferencia
+pareada de TIR con O0, con su IC del 95\,\%.}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Estrategia & TIR [\%] & Bajo 70 [\%] & Sobre 180 [\%] & Rescates/día & $\Delta$ TIR vs O0 \\
+\midrule
+Calculadora (calibrada en el gemelo) & 72,6 & 4,6 & 22,8 & 5,0 & $+3{,}1$ [1,3; 5,2] \\
+\midrule
+MPC, O0: gemelo & 69,4 & 1,7 & 28,8 & 1,6 & --- \\
+MPC, O1: modelo exacto & 70,9 & 1,0 & 28,1 & 1,5 & $+1{,}5$ [0,3; 2,9] \\
+MPC, O2: + comidas y ejercicio reales & 72,9 & 0,8 & 26,3 & 1,6 & $+3{,}5$ [2,0; 4,6] \\
+MPC, O3: + sin incertidumbre & 74,0 & 1,8 & 24,2 & 2,0 & $+4{,}6$ [3,4; 5,7] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Cada pieza suma.} El modelo exacto agrega 1,5 puntos de TIR y además baja el tiempo bajo 70 de 1,7 a
+  1,0\,\%. Conocer las comidas y el ejercicio reales agrega 2 puntos más: \textbf{la información del día vale más que el
+  modelo}. Sin incertidumbre se gana otro punto, aunque el MPC lo gasta en parte en más riesgo.
+  \item Con el límite actual, el MPC con el gemelo tiene 3,1 puntos menos de TIR que la calculadora, pero 2,9 puntos
+  menos de tiempo bajo 70 y 3,4 rescates menos al día.
+\end{itemize}
+
+\subsection{Las fronteras}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{oraculo_fronteras.png}
+\caption{Fronteras TIR contra tiempo bajo 70. Azul: MPC con el gemelo (continua) y con el modelo exacto
+(discontinua), según el límite $\theta$. Naranjo: calculadora calibrada en el gemelo y en el paciente real, según el
+factor de dosis $k$. Negro: MPC en O2 y O3 con $\theta = 4$\,\%.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Comparaciones al mismo riesgo (fronteras) y punto a punto (mismos días). IC del 95\,\% por bootstrap de
+pacientes.}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Comparación & Con & Diferencia de TIR [IC 95\,\%] \\
+\midrule
+MPC: modelo exacto $-$ gemelo & 1,5\,\% bajo 70 & $+3{,}4$ [0,8; 5,6] \\
+& 2,0\,\% bajo 70 & $+2{,}5$ [0,0; 5,2] \\
+& 2,5\,\% bajo 70 & $+1{,}3$ [$-0{,}3$; 4,5] \\
+Calculadora: paciente real $-$ gemelo & 4,0\,\% bajo 70 & $-0{,}5$ [$-1{,}7$; 1,7] \\
+\midrule
+MPC con $\theta = 12$\,\% $-$ calculadora ($k = 1$) & mismos días & $-0{,}2$ [$-2{,}2$; 1,9] \\
+\multicolumn{2}{@{}l}{\quad y en tiempo bajo 70 / rescates al día} & $-2{,}0$ [$-3{,}3$; $-0{,}9$] / $-2{,}6$ [$-4{,}0$; $-1{,}3$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+  \item \textbf{Al mismo riesgo, el modelo exacto vale de 2,5 a 3,4 puntos de TIR} cuando se pide poca
+  hipoglicemia (1,5--2\,\% bajo 70). En el extremo agresivo de la curva la ventaja baja y ya no es significativa.
+  \item \textbf{A la calculadora no le sirve un modelo mejor}: calibrada en el paciente real, su frontera es igual. Su
+  regla (ICR, CF y corrección) solo usa dos números del modelo; el MPC usa el modelo completo.
+  \item \textbf{El MPC no es peor que la calculadora: está en un punto más seguro.} Con $\theta = 12$\,\% iguala su TIR
+  con 2 puntos menos de tiempo bajo 70 y 2,6 rescates menos al día.
+  \item \textbf{La frontera del MPC se corta en $\approx 2{,}8$\,\% bajo 70.} Por encima de $\theta = 8$\,\%, el límite
+  de hipoglicemia deja de ser la restricción activa: lo frenan el presupuesto de rescates y los topes de bolos y
+  colaciones. Para buscar más TIR habría que relajar esos topes.
+\end{enumerate}
+
+\section{Conclusiones}
+
+\begin{itemize}
+  \item El rendimiento del MPC depende \textbf{tanto del modelo como de la información}: un gemelo más parecido al
+  paciente sube el TIR al mismo riesgo, y saber bien qué come la persona lo sube aún más. Vale la pena invertir en la
+  personalización del gemelo y, sobre todo, en la estimación y el aviso de las comidas.
+  \item Comparar al MPC con la calculadora en un solo punto es engañoso: en la frontera, el MPC logra el mismo TIR con
+  bastante menos hipoglicemia y menos de la mitad de los rescates. \textbf{Dónde pararse en la frontera es una
+  decisión clínica}, no del algoritmo.
+\end{itemize}
+
+\paragraph{Limitaciones.} Son 6 pacientes, simulados y del mismo modelo fisiológico que el gemelo (con efectos
+ocultos). Con otra fisiología, el valor del modelo exacto podría ser mayor. Desde O1 la política base del MPC también
+mejora, así que parte de la ganancia de O1 puede venir de ahí.
+
+\end{document}
