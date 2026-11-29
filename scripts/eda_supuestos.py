@@ -527,6 +527,141 @@ def fig_sensor_quality(sens):
     return S.save(fig, "eda_sensor_calidad.png")
 
 
+def _header(fig, result, hypothesis):
+    """Encabezado de una figura clave: el resultado (título) y la hipótesis que respalda (pie)."""
+    fig.suptitle(result, x=0.01, ha="left", fontsize=10.5, fontweight="bold", color=S.INK)
+    fig.text(0.01, 0.005, hypothesis, ha="left", va="bottom", fontsize=8, color=S.INK2)
+
+
+def key_figures(night, others_night, resc, onset_sim):
+    """Las cuatro figuras clave, una por resultado, cada una con la hipótesis que valida."""
+    allr = list(night) + sorted(others_night, key=lambda r: r["cod"])
+
+    # 1 · duración de los episodios, día y noche, todos los pacientes
+    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    data, pos, cols, alphas, ticks, labels = [], [], [], [], [], []
+    for k, r in enumerate(allr):
+        ep = r["episodes"]
+        n_d = int((~ep["night"]).sum()) if len(ep) else 0
+        n_n = int(ep["night"].sum()) if len(ep) else 0
+        for side, flag, n in ((-0.2, False, n_d), (0.2, True, n_n)):
+            if n >= 3:
+                data.append(ep.loc[ep["night"] == flag, "dur"].to_numpy())
+                pos.append(k + side)
+                cols.append(color_of(r["cod"]))
+                alphas.append(0.85 if flag else 0.35)
+            else:
+                ax.text(k + side, 8, "sin\nepis." if n == 0 else f"n={n}", ha="center", fontsize=6.5, color=S.INK2)
+        ticks.append(k)
+        labels.append(f"{r['cod']}\nn = {n_d} / {n_n}")
+    bp = ax.boxplot(data, positions=pos, patch_artist=True, showfliers=False, widths=0.34,
+                    medianprops={"color": S.INK})
+    for patch, c, a in zip(bp["boxes"], cols, alphas):
+        patch.set_facecolor(c)
+        patch.set_alpha(a)
+        patch.set_edgecolor(c)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=S.REF_DARK, alpha=0.35, label="día (caja clara)"),
+                       Patch(color=S.REF_DARK, alpha=0.85, label="noche, 00–06 h (caja oscura)")], fontsize=7.5,
+              loc="upper left")
+    ax.set_xticks(ticks)
+    ax.set_xticklabels(labels, fontsize=7)
+    ax.set_xlim(-0.6, len(allr) - 0.4)
+    ax.set_ylabel("Duración del episodio < 70 mg/dL [min]")
+    ax.set_title("n = episodios de día / de noche (≥ 15 min bajo 70 mg/dL)", fontsize=8, fontweight="normal",
+                 color=S.INK2)
+    _header(fig, "Resultado: de noche, los episodios de hipoglicemia duran más que de día",
+            "Hipótesis H1 (rescates nocturnos): mientras la persona duerme nadie corrige la hipoglicemia, así que la "
+            "noche\ndebe protegerse en la decisión de la hora de dormir (tope de rescates esperados al dormir, «MPC "
+            "noche»),\nsin contar con rescates nocturnos. HUPA-0017 y HUPA-0023 tienen muy pocos episodios nocturnos.")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.96))
+    S.save(fig, "eda_clave_1_duracion_noche.png")
+
+    # 2 · episodios con ingesta anotada, día y noche, todos los pacientes
+    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    w = 0.38
+    for xi, r in enumerate(allr):
+        ep = r["episodes"]
+        for side, flag in ((-1, False), (1, True)):
+            sub = ep.loc[ep["night"] == flag] if len(ep) else ep
+            xb = xi + side * w / 2
+            if len(sub) == 0:
+                ax.text(xb, 1, "sin\nepis.", ha="center", fontsize=6.5, color=S.INK2)
+                continue
+            v = 100 * sub["rescued"].mean()
+            ax.bar(xb, v, w, color=color_of(r["cod"]), alpha=0.85 if flag else 0.35, lw=0)
+            ax.text(xb, v + 1, f"{v:.0f} %", ha="center", fontsize=7, color=S.INK2)
+    ax.legend(handles=[Patch(color=S.REF_DARK, alpha=0.35, label="día (barra clara)"),
+                       Patch(color=S.REF_DARK, alpha=0.85, label="noche, 00–06 h (barra oscura)")], fontsize=7.5,
+              loc="upper right")
+    ax.set_xticks(range(len(allr)))
+    ax.set_xticklabels([f"{r['cod']}\nn = {int((~r['episodes']['night']).sum()) if len(r['episodes']) else 0} / "
+                        f"{int(r['episodes']['night'].sum()) if len(r['episodes']) else 0}" for r in allr], fontsize=7)
+    ax.set_ylim(0, 60)
+    ax.set_ylabel("Episodios con una ingesta anotada [%]")
+    ax.set_title("Ingesta anotada entre 15 min antes del inicio y el fin del episodio · n = episodios día / noche",
+                 fontsize=8, fontweight="normal", color=S.INK2)
+    _header(fig, "Resultado: de noche casi ningún episodio de hipoglicemia se rescata",
+            "Hipótesis H1 (rescates nocturnos): un plan que cuente con rescates durante la noche no se cumple en la "
+            "práctica. HUPA-0017 y HUPA-0023 tienen muy pocos episodios nocturnos;\nHUPA-0028 casi no anota "
+            "ingestas (176 comidas en 594 días).")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.96))
+    S.save(fig, "eda_clave_2_rescates_noche.png")
+
+    # 3 · respuesta del CGM a un rescate
+    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    for cod, r in resc.items():
+        grid, tr = r["grid"], r["trajs"]
+        on = np.median(r["onset"][np.isfinite(r["onset"])])
+        ax.fill_between(grid, np.percentile(tr, 25, 0), np.percentile(tr, 75, 0), color=COLORS[cod], alpha=0.15, lw=0)
+        ax.plot(grid, np.median(tr, 0), color=COLORS[cod],
+                label=f"{cod}: {len(tr)} ingestas, sube {ONSET_RISE:.0f} mg/dL a los {on:.0f} min")
+    ax.axvline(0, color=S.REF_DARK, lw=0.8)
+    ax.axhline(ONSET_RISE, color=S.REF, lw=0.8, ls="--")
+    ax.text(-29, ONSET_RISE + 1, f"+{ONSET_RISE:.0f} mg/dL", color=S.INK2, fontsize=7)
+    ax.set_xlabel("Minutos desde la ingesta tipo rescate (≤ 30 g, CGM < 80 mg/dL y bajando)")
+    ax.set_ylabel("CGM − CGM en la ingesta [mg/dL]")
+    ax.set_title("Mediana (línea) y p25–p75 (banda) de las trayectorias del CGM", fontsize=8, fontweight="normal",
+                 color=S.INK2)
+    ax.legend(fontsize=7.5, loc="upper left")
+    _header(fig, "Resultado: el CGM tarda 20–25 min en reflejar un rescate",
+            "Hipótesis H2 (retardo del CGM): el sensor mide la glucosa intersticial, que va atrasada respecto de la "
+            "sangre; el gemelo debe incluir un estado de retardo\n(dG_CGM/dt = (G − G_CGM)/τs) en vez de comparar "
+            "el CGM directamente con la glucosa en sangre.")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.96))
+    S.save(fig, "eda_clave_3_respuesta_rescate.png")
+
+    # 4 · demora observada vs gemelo según τs
+    fig, ax = plt.subplots(figsize=(8.5, 4.4))
+    for grams in sorted(onset_sim):
+        ax.plot(TAUS, [onset_sim[grams][t]["Gcgm"] for t in TAUS], color=S.INK2, ls=ls_for(grams), marker="o", ms=3,
+                label=f"gemelo, lectura del sensor (rescate de {grams:.0f} g)")
+    g_blood = onset_sim[min(onset_sim)][TAUS[0]]["G"]
+    ax.axhline(g_blood, color=S.REF, lw=1, ls=":")
+    ax.text(TAUS[0], g_blood - 1.8, f"gemelo, glucosa en sangre (sin sensor): {g_blood} min", color=S.INK2,
+            fontsize=7)
+    for cod, r in resc.items():
+        m = np.median(r["onset"][np.isfinite(r["onset"])])
+        ax.axhspan(m - 0.4, m + 0.4, color=COLORS[cod], alpha=0.9, lw=0)
+        ax.text(TAUS[0], m + 0.8, f"{cod} observado: {m:.0f} min", color=S.INK2, fontsize=7)
+    ax.axvline(TAU_MODEL, color=S.REF_DARK, lw=0.8, ls="--")
+    ax.text(TAU_MODEL + 0.4, 10.5, "τs del gemelo = 10 min", color=S.INK2, fontsize=7)
+    ax.set_xlabel("Retardo del sensor τs en el gemelo [min]")
+    ax.set_ylabel(f"Minutos hasta subir {ONSET_RISE:.0f} mg/dL tras el rescate")
+    ax.set_title("Absorción del rescate de 20 min (decisión M11); el cruce con lo observado da el τs compatible",
+                 fontsize=8, fontweight="normal", color=S.INK2)
+    ax.legend(fontsize=7.5, loc="upper left")
+    ons = [np.median(r["onset"][np.isfinite(r["onset"])]) for r in resc.values()]
+    th = [tau_from_onset(onset_sim[g], o) for g in onset_sim for o in ons]
+    _header(fig, f"Resultado: sin retardo el gemelo respondería demasiado rápido; lo observado pide τs ≈ "
+                 f"{min(th):.0f}–{max(th):.0f} min",
+            "Hipótesis H2 (retardo del CGM): τs es un hiperparámetro del gemelo. Los datos lo acotan (no se puede "
+            "ajustar por paciente sin glucemias capilares) y el valor\nusado, 10 min, queda en el extremo bajo del "
+            "rango compatible; su sensibilidad a 15 y 20 min se evaluó en la fase 3.")
+    fig.tight_layout(rect=(0, 0.1, 1, 0.96))
+    S.save(fig, "eda_clave_4_retardo_tau.png")
+
+
 def fig_stock(daily, daily_all):
     fig, axes = plt.subplots(1, 3, figsize=(15, 3.9), gridspec_kw={"width_ratios": [1.25, 1.25, 1]})
     for ax, col, cap, title in ((axes[0], "boluses", STOCK_BOLUSES, "A · Bolos por día (tope del stock: 8)"),
@@ -657,6 +792,7 @@ def main():
         print(f"  perfil τs {c}: {time.time() - t0:.0f} s")
     onset_sim = {g: gemelo_onset(g) for g in (15.0, 20.0)}
     fig_sensor({c: sens[c] for c in MAIN}, resc, taus, onset_sim)
+    key_figures(night, others_night, resc, onset_sim)
     fig_sensor_quality(sens)
 
     print("H3 · stock")
@@ -711,6 +847,28 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, d
       "proyecto para personalizar el gemelo. Los otros cuatro HUPA son cortos o tienen pocos registros de comidas y "
       "sirven de contraste.")
     w("")
+
+    w("## Figuras clave")
+    w("")
+    w("Cuatro figuras, cada una con un resultado (título) y la hipótesis que respalda (pie). El detalle está en "
+      "las secciones 1 y 2.")
+    w("")
+    w("| Figura | Resultado que muestra | Hipótesis que valida |")
+    w("|---|---|---|")
+    w("| [1](figuras/eda_clave_1_duracion_noche.png) | De noche los episodios < 70 mg/dL duran más que de día (6 "
+      "pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
+    w("| [2](figuras/eda_clave_2_rescates_noche.png) | De noche casi ningún episodio tiene una ingesta anotada (6 "
+      "pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |")
+    w("| [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 20–25 min en subir 10 mg/dL tras un rescate | "
+      "H2 · El gemelo necesita un estado de retardo del sensor |")
+    w("| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora solo se reproduce con un retardo τs de 9–22 min; sin "
+      "retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, "
+      "extremo bajo) |")
+    w("")
+    for f in ("eda_clave_1_duracion_noche", "eda_clave_2_rescates_noche", "eda_clave_3_respuesta_rescate",
+              "eda_clave_4_retardo_tau"):
+        w(f"![{f}](figuras/{f}.png)")
+        w("")
 
     # H1
     w("## 1. H1 · La hipoglicemia nocturna es más frecuente, dura más y no se rescata")
