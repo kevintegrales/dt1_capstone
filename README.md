@@ -83,6 +83,7 @@ python scripts/mpc_decision_figure.py     # figura de una decisión
 | [`docs/resultados_experimentos_mpc.md`](docs/resultados_experimentos_mpc.md) | Gemelo oráculo, stock de inyecciones e ingestas, y búsqueda de variantes del MPC (generado por `scripts/mpc_experiments.py`) |
 | [`docs/resultados_validacion.md`](docs/resultados_validacion.md) | Todos los números de validación (generado por `scripts/validation_report.py`) |
 | [`docs/resultados_plataforma.md`](docs/resultados_plataforma.md) | Validación con datos reales de la plataforma (HUPA-0027; generado por `scripts/platform_validation.py`) |
+| [`docs/resultados_eda_supuestos.md`](docs/resultados_eda_supuestos.md) | Análisis exploratorio de P001 y HUPA que respalda los supuestos: hipoglicemia nocturna, retardo del CGM, stock diario y días generados (generado por `scripts/eda_supuestos.py`) |
 | [`docs/pronostico_P001_octubre2026.md`](docs/pronostico_P001_octubre2026.md) | Pronóstico a 30–240 min de P001 (8 al 10 de octubre de 2026) con el filtro de Kalman ajustado al paciente |
 | [`docs/plan_implementacion_simulador.md`](docs/plan_implementacion_simulador.md) | Plan, correcciones a la guía hecha con IA y decisiones |
 | [`docs/README.md`](docs/README.md) | Índice de los documentos del proyecto (artículo, propuesta, informe) |
