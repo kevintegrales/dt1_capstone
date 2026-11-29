@@ -48,6 +48,7 @@ STOCK_BOLUSES = 8                            # SafetyConfig: ≤ 8 bolos al día
 STOCK_SNACKS = 4                             # SafetyConfig: ≤ 4 ingestas extra al día
 TAUS = (1, 5, 10, 15, 20, 30)                # min: retardo del sensor que se prueba en el gemelo
 TAU_MODEL = 10.0
+RESCUE_G = 20.0                              # g: rescate simulado en el gemelo ajustado (mediana real en ambos)
 ONSET_RISE = 10.0                            # mg/dL: subida que marca la respuesta a un rescate
 SIGMA_PLANNER = 12.0                         # mg/dL: escala del error del CGM que usa el planificador (FitSettings)
 
@@ -247,18 +248,21 @@ def rescue_response(cod, pre=30, post=90, step=5):
             "grams": np.array(grams)}
 
 
-def gemelo_onset(grams, taus=TAUS, rescue_tau=20.0):
+def gemelo_onset(grams, taus=TAUS, rescue_tau=20.0, fitted=None, basal_u_dia=None):
     """Minutos desde una ingesta de ``grams`` g hasta que la glucosa del gemelo sube ONSET_RISE mg/dL, en sangre
     (G) y en el sensor (Gcgm) para cada τs. Absorción de rescate de 20 min (mpc/config.py, decisión M11)."""
     from t1dsim.params import load_original, update
     from t1dsim.sensor import SensorModel
     from t1dsim.synthetic import synthetic_day
 
+    from t1dsim.inputs import ub_from_daily_basal
+
+    ub = ub_from_daily_basal(basal_u_dia) if basal_u_dia else None
     out = {}
     for tau in taus:
-        p = update(load_original("T1D-V1"), tau_s=float(tau))
+        p = update(load_original("T1D-V1"), tau_s=float(tau), **(fitted or {}))
         _, tr = synthetic_day(p, meals=[(120, grams, 1.0, rescue_tau)], boluses=[(0, 2.0)], n_minutes=400,
-                              sensor=SensorModel(noise="none"), G0=110)
+                              sensor=SensorModel(noise="none"), G0=110, ub=ub)
         on = {k: int(np.argmax(tr[k][120:] >= tr[k][120] + ONSET_RISE)) for k in ("G", "Gcgm")}
         out[tau] = on
     return out
@@ -281,12 +285,14 @@ def tau_profile(cod, pats, n_days=25, seed=0):
         fits = [fit_day(d, update(base, tau_s=float(tau)), settings) for d in sel]
         rmsd[tau] = np.array([f.rmsd for f in fits])
         if tau == TAU_MODEL:
+            fitted = {k: float(np.median([f.params[k] for f in fits])) for k in ("p1", "p3", "Gb")}
+            basal = float(np.median([d.info["basal_u_dia"] for d in sel if d.info.get("basal_u_dia")]))
             for f in fits:
                 r = np.asarray(f.residuals, float)
                 resid_sd.append(np.std(r))
                 resid_ac.append(np.corrcoef(r[:-1], r[1:])[0, 1])
     return {"cod": cod, "n_valid": len(valid), "n_days": len(sel), "rmsd": rmsd,
-            "resid_sd": np.array(resid_sd), "resid_ac": np.array(resid_ac)}
+            "resid_sd": np.array(resid_sd), "resid_ac": np.array(resid_ac), "fitted": fitted, "basal_u_dia": basal}
 
 
 # ---------------------------------------------------------------- H3: stock
@@ -533,9 +539,9 @@ def _header(fig, result, hypothesis):
     fig.text(0.01, 0.005, hypothesis, ha="left", va="bottom", fontsize=8, color=S.INK2)
 
 
-def key_figures(night, others_night, resc, onset_sim):
+def key_figures(night, others_night, resc, onset_fit, taus):
     """Las cuatro figuras clave, una por resultado, cada una con la hipótesis que valida."""
-    allr = list(night) + sorted(others_night, key=lambda r: r["cod"])
+    allr = list(night) + sorted((r for r in others_night if r["cod"] != "HUPA-0017"), key=lambda r: r["cod"])
 
     # 1 · duración de los episodios, día y noche, todos los pacientes
     fig, ax = plt.subplots(figsize=(8.5, 4.4))
@@ -570,10 +576,10 @@ def key_figures(night, others_night, resc, onset_sim):
     ax.set_ylabel("Duración del episodio < 70 mg/dL [min]")
     ax.set_title("n = episodios de día / de noche (≥ 15 min bajo 70 mg/dL)", fontsize=8, fontweight="normal",
                  color=S.INK2)
-    _header(fig, "Resultado: de noche, los episodios de hipoglicemia duran más que de día",
+    _header(fig, "De noche, los episodios de hipoglicemia duran más que de día",
             "Hipótesis H1 (rescates nocturnos): mientras la persona duerme nadie corrige la hipoglicemia, así que la "
             "noche\ndebe protegerse en la decisión de la hora de dormir (tope de rescates esperados al dormir, «MPC "
-            "noche»),\nsin contar con rescates nocturnos. HUPA-0017 y HUPA-0023 tienen muy pocos episodios nocturnos.")
+            "noche»),\nsin contar con rescates nocturnos. HUPA-0023 tiene muy pocos episodios nocturnos (3).")
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_1_duracion_noche.png")
 
@@ -601,9 +607,9 @@ def key_figures(night, others_night, resc, onset_sim):
     ax.set_ylabel("Episodios con una ingesta anotada [%]")
     ax.set_title("Ingesta anotada entre 15 min antes del inicio y el fin del episodio · n = episodios día / noche",
                  fontsize=8, fontweight="normal", color=S.INK2)
-    _header(fig, "Resultado: de noche casi ningún episodio de hipoglicemia se rescata",
+    _header(fig, "De noche casi ningún episodio de hipoglicemia se rescata",
             "Hipótesis H1 (rescates nocturnos): un plan que cuente con rescates durante la noche no se cumple en la "
-            "práctica. HUPA-0017 y HUPA-0023 tienen muy pocos episodios nocturnos;\nHUPA-0028 casi no anota "
+            "práctica. HUPA-0023 tiene muy pocos episodios nocturnos (3);\nHUPA-0028 casi no anota "
             "ingestas (176 comidas en 594 días).")
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_2_rescates_noche.png")
@@ -624,36 +630,34 @@ def key_figures(night, others_night, resc, onset_sim):
     ax.set_title("Mediana (línea) y p25–p75 (banda) de las trayectorias del CGM", fontsize=8, fontweight="normal",
                  color=S.INK2)
     ax.legend(fontsize=7.5, loc="upper left")
-    _header(fig, "Resultado: el CGM tarda 20–25 min en reflejar un rescate",
+    _header(fig, "El CGM tarda 20–25 min en reflejar un rescate",
             "Hipótesis H2 (retardo del CGM): el sensor mide la glucosa intersticial, que va atrasada respecto de la "
             "sangre; el gemelo debe incluir un estado de retardo\n(dG_CGM/dt = (G − G_CGM)/τs) en vez de comparar "
             "el CGM directamente con la glucosa en sangre.")
     fig.tight_layout(rect=(0, 0.1, 1, 0.96))
     S.save(fig, "eda_clave_3_respuesta_rescate.png")
 
-    # 4 · demora observada vs gemelo según τs
+    # 4 · demora observada vs gemelo ajustado a cada paciente, según τs
     fig, ax = plt.subplots(figsize=(8.5, 4.4))
-    for grams in sorted(onset_sim):
-        ax.plot(TAUS, [onset_sim[grams][t]["Gcgm"] for t in TAUS], color=S.INK2, ls=ls_for(grams), marker="o", ms=3,
-                label=f"gemelo, lectura del sensor (rescate de {grams:.0f} g)")
-    g_blood = onset_sim[min(onset_sim)][TAUS[0]]["G"]
-    ax.axhline(g_blood, color=S.REF, lw=1, ls=":")
-    ax.text(TAUS[0], g_blood - 1.8, f"gemelo, glucosa en sangre (sin sensor): {g_blood} min", color=S.INK2,
-            fontsize=7)
-    for cod, r in resc.items():
-        m = np.median(r["onset"][np.isfinite(r["onset"])])
+    grays = {"P001": S.INK2, "HUPA-0027": S.REF}
+    th = []
+    for cod in resc:
+        sim = onset_fit[cod]
+        m = np.median(resc[cod]["onset"][np.isfinite(resc[cod]["onset"])])
+        th.append(tau_from_onset(sim, m))
+        ax.plot(TAUS, [sim[t]["Gcgm"] for t in TAUS], color=grays[cod], marker="o", ms=3.5, lw=2.2,
+                label=f"gemelo ajustado a {cod}: sangre a los {sim[TAUS[0]]['G']} min; cruza lo observado en "
+                      f"τs ≈ {th[-1]:.0f} min")
         ax.axhspan(m - 0.4, m + 0.4, color=COLORS[cod], alpha=0.9, lw=0)
-        ax.text(TAUS[0], m + 0.8, f"{cod} observado: {m:.0f} min", color=S.INK2, fontsize=7)
+        ax.text(TAUS[-1], m + 0.8, f"{cod} observado: {m:.0f} min", color=S.INK2, fontsize=7, ha="right")
     ax.axvline(TAU_MODEL, color=S.REF_DARK, lw=0.8, ls="--")
-    ax.text(TAU_MODEL + 0.4, 10.5, "τs del gemelo = 10 min", color=S.INK2, fontsize=7)
+    ax.text(TAU_MODEL + 0.4, ax.get_ylim()[0] + 0.5, "τs del gemelo = 10 min", color=S.INK2, fontsize=7)
     ax.set_xlabel("Retardo del sensor τs en el gemelo [min]")
     ax.set_ylabel(f"Minutos hasta subir {ONSET_RISE:.0f} mg/dL tras el rescate")
-    ax.set_title("Absorción del rescate de 20 min (decisión M11); el cruce con lo observado da el τs compatible",
-                 fontsize=8, fontweight="normal", color=S.INK2)
+    ax.set_title(f"Rescate de {RESCUE_G:.0f} g (mediana real en ambos) con absorción de 20 min; gemelo con p1, p3 y "
+                 "Gb ajustados a cada paciente", fontsize=8, fontweight="normal", color=S.INK2)
     ax.legend(fontsize=7.5, loc="upper left")
-    ons = [np.median(r["onset"][np.isfinite(r["onset"])]) for r in resc.values()]
-    th = [tau_from_onset(onset_sim[g], o) for g in onset_sim for o in ons]
-    _header(fig, f"Resultado: sin retardo el gemelo respondería demasiado rápido; lo observado pide τs ≈ "
+    _header(fig, f"Sin retardo el gemelo respondería demasiado rápido; lo observado pide τs ≈ "
                  f"{min(th):.0f}–{max(th):.0f} min",
             "Hipótesis H2 (retardo del CGM): τs es un hiperparámetro del gemelo. Los datos lo acotan (no se puede "
             "ajustar por paciente sin glucemias capilares) y el valor\nusado, 10 min, queda en el extremo bajo del "
@@ -792,7 +796,9 @@ def main():
         print(f"  perfil τs {c}: {time.time() - t0:.0f} s")
     onset_sim = {g: gemelo_onset(g) for g in (15.0, 20.0)}
     fig_sensor({c: sens[c] for c in MAIN}, resc, taus, onset_sim)
-    key_figures(night, others_night, resc, onset_sim)
+    onset_fit = {c: gemelo_onset(RESCUE_G, fitted=taus[c]["fitted"], basal_u_dia=taus[c]["basal_u_dia"])
+                 for c in MAIN}
+    key_figures(night, others_night, resc, onset_fit, taus)
     fig_sensor_quality(sens)
 
     print("H3 · stock")
