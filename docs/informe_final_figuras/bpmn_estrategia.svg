@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1745" height="688" viewBox="0 0 1745 688"
+     font-family="Arial, 'Liberation Sans', FreeSans, sans-serif">
+  <defs>
+    <marker id="aK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f6aa8"/>
+    </marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b2d8e"/>
+    </marker>
+    <style>
+      .t  { font-size: 30px; font-weight: bold; text-anchor: middle; }
+      .s  { font-size: 25px; text-anchor: middle; fill: #444; }
+      .lane { font-size: 28px; font-weight: bold; text-anchor: middle; }
+      .lbl { font-size: 25px; font-weight: bold; }
+      .box { fill: #fff; stroke: #222; stroke-width: 2.5; }
+      .boxB { fill: #fff; stroke: #2f6aa8; stroke-width: 2.5; }
+      .boxP { fill: #fff; stroke: #7b2d8e; stroke-width: 2.5; }
+      .fK { fill: none; stroke: #333; stroke-width: 3; marker-end: url(#aK); }
+      .fB { fill: none; stroke: #2f6aa8; stroke-width: 3; marker-end: url(#aB); }
+      .fP { fill: none; stroke: #7b2d8e; stroke-width: 3; marker-end: url(#aP); }
+      .gw { fill: #fff; stroke: #2f6aa8; stroke-width: 2.5; }
+      .gwm { fill: none; stroke: #2f6aa8; stroke-width: 3.5; stroke-linecap: round; }
+      .badge { fill: #7b2d8e; stroke: #fff; stroke-width: 2.5; }
+      .bt { font-size: 22px; font-weight: bold; fill: #fff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- ================= Lanes ================= -->
+  <rect x="4" y="6"   width="1737" height="145" rx="10" fill="#f2e9f5"/>
+  <rect x="4" y="159" width="1737" height="145" rx="10" fill="#f2e9f5"/>
+  <rect x="4" y="312" width="1737" height="370" rx="10" fill="#e8eff8"/>
+  <text class="lane" fill="#7b2d8e" transform="translate(36,78) rotate(-90)">Paciente</text>
+  <text class="lane" fill="#7b2d8e" transform="translate(36,231) rotate(-90)">Datos</text>
+  <text class="lane" fill="#2f6aa8" transform="translate(36,497) rotate(-90)">Modelos</text>
+
+  <!-- ================= Paciente ================= -->
+  <circle cx="90" cy="78" r="24" fill="#fff" stroke="#2f6aa8" stroke-width="3"/>
+  <path class="fK" d="M114,78 L138,78"/>
+  <rect class="box" x="140" y="18" width="370" height="121" rx="10"/>
+  <text class="t" x="325" y="57">Reporta sus registros</text>
+  <text class="t" x="325" y="91">con nuestra web</text>
+  <text class="s" x="325" y="126">Comida y ejercicio</text>
+
+  <!-- Fin -->
+  <text x="1560" y="87" font-size="26" fill="#444" text-anchor="end">Recibe estrategia y reporte</text>
+  <circle cx="1600" cy="78" r="25" fill="#fff" stroke="#7b2d8e" stroke-width="6"/>
+
+  <!-- ================= Datos ================= -->
+  <path class="fK" d="M325,139 L325,180"/>
+  <rect class="box" x="205" y="182" width="240" height="95" rx="10"/>
+  <text class="t" x="325" y="222">Recibir datos</text>
+  <text class="s" x="325" y="258">Paciente</text>
+  <circle class="badge" cx="205" cy="182" r="20"/><text class="bt" x="205" y="190">1</text>
+
+  <path class="fK" d="M445,229 L493,229"/>
+  <rect class="box" x="495" y="182" width="240" height="95" rx="10"/>
+  <text class="t" x="615" y="222">Limpiar datos</text>
+  <text class="s" x="615" y="258">Excluir huecos</text>
+  <circle class="badge" cx="495" cy="182" r="20"/><text class="bt" x="495" y="190">2</text>
+
+  <!-- Limpiar -> Calibrar -->
+
+  <g transform="translate(0,30)">
+  <!-- Grupo 3: construir modelos -->
+  <rect x="62" y="296" width="978" height="330" rx="10" fill="#d6e3f1"/>
+  <circle class="badge" cx="98" cy="334" r="20"/><text class="bt" x="98" y="342">3</text>
+  <text class="lbl" fill="#7b2d8e" x="128" y="331">Construir</text>
+  <text class="lbl" fill="#7b2d8e" x="128" y="360">modelos</text>
+
+  <!-- ================= Modelos ================= -->
+  <!-- Calibrar gemelo -->
+  <rect class="boxB" x="82" y="445" width="280" height="90" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="222" y="483">Calibrar gemelo</text>
+  <text class="s" x="222" y="516">Modelo de Deichmann</text>
+  <path class="fB" d="M362,490 L410,490"/>
+
+  <!-- Gateway: ¿gemelo válido? -->
+  <polygon class="gw" points="442,460 472,490 442,520 412,490"/>
+  <path class="gwm" d="M433,481 L451,499 M451,481 L433,499"/>
+  <text x="442" y="405" font-size="25" font-weight="bold" text-anchor="middle" fill="#222">¿Gemelo válido?</text>
+  <text class="s" x="442" y="434">RMSD &lt; 25 mg/dL</text>
+  <!-- no: corregir -->
+  <path class="fP" d="M442,520 L442,575 L222,575 L222,537"/>
+  <text class="lbl" fill="#7b2d8e" x="332" y="608" text-anchor="middle">no: corregir modelo</text>
+  <!-- sí -->
+  <path class="fB" d="M472,490 L540,490"/>
+  <text class="lbl" fill="#2f6aa8" x="506" y="478" text-anchor="middle">sí</text>
+
+  <!-- Gateway paralelo (división) -->
+  <polygon class="gw" points="572,460 602,490 572,520 542,490"/>
+  <path class="gwm" d="M572,478 L572,502 M560,490 L584,490"/>
+  <path class="fB" d="M572,460 L572,375 L645,375"/>
+  <path class="fB" d="M602,490 L645,490"/>
+
+  <!-- Calculadora -->
+  <rect class="boxB" x="647" y="330" width="260" height="90" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="777" y="368">Calculadora</text>
+  <text class="s" x="777" y="401">Baseline clínico</text>
+  <!-- MPC -->
+  <rect class="boxB" x="647" y="445" width="260" height="90" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="777" y="483">MPC</text>
+  <text class="s" x="777" y="516">Evaluar escenarios</text>
+
+  <!-- Gateway paralelo (unión) -->
+  <path class="fB" d="M907,375 L982,375 L982,458"/>
+  <path class="fB" d="M907,490 L950,490"/>
+  <polygon class="gw" points="982,460 1012,490 982,520 952,490"/>
+  <path class="gwm" d="M982,478 L982,502 M970,490 L994,490"/>
+  <path class="fB" d="M1012,490 L1073,490"/>
+
+  <!-- 4 Validar y escoger -->
+  <rect class="boxB" x="1075" y="445" width="240" height="90" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="1195" y="483">Validar</text>
+  <text class="s" x="1195" y="516">y escoger modelo</text>
+  <circle class="badge" cx="1075" cy="445" r="20"/><text class="bt" x="1075" y="453">4</text>
+  <path class="fB" d="M1315,490 L1363,490"/>
+
+  <!-- Gateway: ¿supera a la calculadora? -->
+  <polygon class="gw" points="1395,460 1425,490 1395,520 1365,490"/>
+  <path class="gwm" d="M1386,481 L1404,499 M1404,481 L1386,499"/>
+  <text x="1395" y="405" font-size="25" font-weight="bold" text-anchor="middle" fill="#222">¿Supera a la</text>
+  <text x="1395" y="434" font-size="25" font-weight="bold" text-anchor="middle" fill="#222">calculadora?</text>
+  <path class="fB" d="M1425,490 L1498,490"/>
+  <text class="lbl" fill="#2f6aa8" x="1462" y="478" text-anchor="middle">sí</text>
+  <path class="fP" d="M1395,520 L1395,603 L1473,603"/>
+  <text class="lbl" fill="#7b2d8e" x="1372" y="572" text-anchor="middle">no</text>
+
+  <!-- 5 Entregar -->
+  <rect class="boxB" x="1500" y="445" width="200" height="90" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="1600" y="477">Entregar</text>
+  <text class="s" x="1600" y="503">estrategia y</text>
+  <text class="s" x="1600" y="527">reporte final</text>
+  <circle class="badge" cx="1500" cy="445" r="20"/><text class="bt" x="1500" y="453">5</text>
+  <path class="fK" d="M1600,445 L1600,75"/>
+
+  <!-- Revisar supuestos -->
+  <rect class="boxP" x="1475" y="565" width="250" height="76" rx="10"/>
+  <text x="1600" y="597" font-size="26" font-weight="bold" text-anchor="middle" fill="#7b2d8e">Revisar supuestos</text>
+  <text x="1600" y="628" font-size="23" text-anchor="middle" fill="#444">como hallazgo</text>
+  <path class="fP" d="M1650,565 L1650,537"/>
+  </g>
+  <!-- Limpiar -> Calibrar (encima del grupo) -->
+  <path class="fK" d="M615,277 L615,292 L320,292 L320,473"/>
+</svg>
