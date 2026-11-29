@@ -78,3 +78,12 @@ Para leer los .docx: `pandoc archivo.docx -t markdown --wrap=none`.
 4. Luego, recortar a ~8 páginas según indique Kevin.
 
 Rama de trabajo en git: `claude/nifty-mayer-4gw945` (repo `kevintegrales/dt1_capstone`).
+
+## 9. Avance posterior: primera versión en el Word
+
+- Se leyó `paper_entregado.pdf` completo. Ojo: el paper **reformula el objetivo específico** (600 personas virtuales, 300 en UVA/Padova y 300 en mGIPsim, 30 días cada una, con meta por persona S2), mientras que la sección 2 del Word (de otra persona) aún dice «al menos cinco pacientes».
+- Se generó la **primera versión completa** (sin omitir) de los capítulos 5 y 6 y de los Anexos A y B, insertada en el Informe Final: `docs/informe_final/salida/Informe_Final_UCChristus_v1.docx` (fuera de git; también enviado a Kevin). Cap. 5 ≈ 9 páginas, cap. 6 ≈ 12, anexos ≈ 3.
+- Lo que estaba escrito antes en el cap. 6 (6.3 Ejercicio, 6.4 Sensibilidad/oráculo, 6.5 Limitaciones) se movió al final del documento bajo el título **«Previo y pendiente de revisar»**; su contenido quedó incorporado y corregido en 6.2 y 6.6.
+- Fuentes editables en `docs/informe_final/fuente/`: `sec5.md`, `sec6.md`, `anexos.md` (Markdown con LaTeX) y `merge.py`, que los convierte con pandoc y los inserta en el Word original (estilos Heading2/3, Times New Roman, tablas con bordes, viñetas numId 2, imágenes). Las figuras salen del PDF del paper (`pdfimages`) y del BPMN; el ciclo del MPC (Fig. A.1) sale del Informe de Avance.
+- Índice actual: 5 (intro con calculadora de bolo), 5.1 Enfoque y BPMN, 5.2 Gemelo (Tabla 5.1 modificaciones), 5.3 Personalización y Kalman, 5.4 MPC (formulación, salvaguardas, reglas de la noche), 5.5 Evolución del MPC (Tablas 5.2–5.3), 5.6 RL, 5.7 Validación y evaluación (mundos, población, comparación, métricas, metas Tabla 5.5), 5.8 Herramientas y software. 6.1 Fases 3–6, 6.2 Ejercicio, 6.3 Prueba final, 6.4 Cohorte de Deichmann, 6.5 Datos reales, 6.6 Complementarios (Morris, oráculo, límite), 6.7 RL, 6.8 Discusión (objetivo, fortalezas, debilidades, limitaciones, mejoras). Anexo A (modelo, Kalman, formulación MPC), Anexo B (RL).
+- Pendiente: que Kevin revise y diga qué recortar para llegar a ~8 páginas; actualizar la sección 2 (objetivo) con el grupo; agregar a Referencias Hovorka et al. (2004), Grassi et al. (2019) si se citan; la vista previa con LibreOffice no muestra las ecuaciones (falta el módulo Math), en Word sí deberían verse.
