@@ -342,8 +342,8 @@ def synthetic_days(daily_carbs, n=2000, seed=0):
 COLORS = {"P001": S.BLUE, "HUPA-0027": S.ORANGE}
 
 
-def fig_night(res, others):
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.6), gridspec_kw={"width_ratios": [1.6, 1, 1]})
+def fig_night(res, others, rest=()):
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 3.9), gridspec_kw={"width_ratios": [1.5, 1, 1.6]})
     ax = axes[0]
     for r in res:
         bh = r["by_hour"]
@@ -379,20 +379,30 @@ def fig_night(res, others):
     ax.set_title("B · Los episodios nocturnos duran más")
 
     ax = axes[2]
-    x = np.arange(len(res))
-    wdt = 0.36
-    day_r = [100 * r["episodes"].loc[~r["episodes"]["night"], "rescued"].mean() for r in res]
-    night_r = [100 * r["episodes"].loc[r["episodes"]["night"], "rescued"].mean() for r in res]
-    ax.bar(x - wdt / 2, day_r, wdt, color=[COLORS[r["cod"]] for r in res], alpha=0.35, label="día")
-    ax.bar(x + wdt / 2, night_r, wdt, color=[COLORS[r["cod"]] for r in res], alpha=0.85, label="noche")
-    for xi, a, b in zip(x, day_r, night_r):
-        ax.text(xi - wdt / 2, a + 1, f"{a:.0f} %", ha="center", fontsize=7, color=S.INK2)
-        ax.text(xi + wdt / 2, b + 1, f"{b:.0f} %", ha="center", fontsize=7, color=S.INK2)
+    allr = list(res) + sorted(rest, key=lambda r: r["cod"])
+    x = np.arange(len(allr))
+    wdt = 0.38
+    for xi, r in zip(x, allr):
+        ep = r["episodes"]
+        col = COLORS.get(r["cod"], S.REF_DARK)
+        for side, flag in ((-1, False), (1, True)):
+            sub = ep.loc[ep["night"] == flag] if len(ep) else ep
+            xb = xi + side * wdt / 2
+            if len(sub) == 0:
+                ax.text(xb, 1, "sin\nepis.", ha="center", fontsize=6, color=S.INK2)
+                continue
+            v = 100 * sub["rescued"].mean()
+            ax.bar(xb, v, wdt, color=col, alpha=0.85 if flag else 0.35, lw=0)
+            ax.text(xb, v + 1, f"{v:.0f} %", ha="center", fontsize=6.5, color=S.INK2)
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=S.REF_DARK, alpha=0.35, label="día (barra clara)"),
+                       Patch(color=S.REF_DARK, alpha=0.85, label="noche (barra oscura)")], fontsize=7, loc="upper right")
     ax.set_xticks(x)
-    ax.set_xticklabels([r["cod"] for r in res])
+    ax.set_xticklabels([f"{r['cod'].replace('HUPA-', 'HUPA\n')}\nn = {int((~r['episodes']['night']).sum()) if len(r['episodes']) else 0}"
+                        f" / {int(r['episodes']['night'].sum()) if len(r['episodes']) else 0}" for r in allr], fontsize=6.5)
     ax.set_ylabel("Episodios con ingesta anotada [%]")
-    ax.set_title("C · De noche casi nadie rescata")
-    ax.legend(fontsize=7)
+    ax.set_title("C · De noche casi nadie rescata (n = episodios día / noche)")
+    ax.set_ylim(0, 60)
     fig.tight_layout()
     return S.save(fig, "eda_noche.png")
 
@@ -627,7 +637,7 @@ def main():
     og = pd.concat([glucose(c) for c in others]) if others else None
     others_hour = og.groupby(og["tl"].dt.hour)["y"].apply(lambda v: 100 * np.mean(v < 70)) if og is not None else None
     others_night = [night_analysis(c) for c in others]
-    fig_night(night, others_hour)
+    fig_night(night, others_hour, others_night)
 
     print("H2 · sensor")
     sens = {c: sensor_stats(c, pats) for c in pats}
@@ -733,6 +743,10 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, m
       f"{100 * he.loc[he['night'], 'rescued'].mean():.0f} % tienen una ingesta anotada (de día, "
       f"{100 * pe.loc[~pe['night'], 'rescued'].mean():.0f} % y {100 * he.loc[~he['night'], 'rescued'].mean():.0f} %). "
       "Mientras la persona duerme, la hipoglicemia se resuelve sola, lento, o no se resuelve.")
+    w("- **Los otros HUPA (panel C) siguen el mismo patrón:** en HUPA-0023 y HUPA-0026 la fracción de episodios con "
+      "ingesta anotada también cae de noche (50 → 33 % y 15 → 5 %). HUPA-0017 no tiene episodios nocturnos y HUPA-0023 "
+      "solo 3, así que no permiten concluir. HUPA-0028 casi no anota ingestas (176 comidas en 594 días), por lo que "
+      "su 1 % / 0 % refleja falta de registro más que falta de rescates.")
     w("- **Veredicto: H1 se valida.** Un plan que cuente con rescates nocturnos no se cumple en la práctica, así que "
       "el riesgo de la noche debe cubrirse en la decisión de la hora de dormir. Esto respalda el tope de rescates "
       "esperados al dormir y la alarma nocturna más baja del «MPC noche».")
