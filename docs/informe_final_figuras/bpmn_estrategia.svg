@@ -80,8 +80,9 @@
   <!-- Gateway: ¿gemelo válido? -->
   <polygon class="gw" points="442,460 472,490 442,520 412,490"/>
   <path class="gwm" d="M433,481 L451,499 M451,481 L433,499"/>
-  <text x="442" y="405" font-size="25" font-weight="bold" text-anchor="middle" fill="#222">¿Gemelo válido?</text>
-  <text class="s" x="442" y="434">RMSD &lt; 25 mg/dL</text>
+  <text x="442" y="380" font-size="25" font-weight="bold" text-anchor="middle" fill="#222">¿Gemelo válido?</text>
+  <text x="442" y="408" font-size="22" text-anchor="middle" fill="#444">Pronostica mejor</text>
+  <text x="442" y="434" font-size="22" text-anchor="middle" fill="#444">que la persistencia</text>
   <!-- no: corregir -->
   <path class="fP" d="M442,520 L442,575 L222,575 L222,537"/>
   <text class="lbl" fill="#7b2d8e" x="332" y="608" text-anchor="middle">no: corregir modelo</text>
