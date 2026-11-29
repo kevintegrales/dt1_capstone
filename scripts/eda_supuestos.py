@@ -340,6 +340,11 @@ def synthetic_days(daily_carbs, n=2000, seed=0):
 # ---------------------------------------------------------------- figuras
 
 COLORS = {"P001": S.BLUE, "HUPA-0027": S.ORANGE}
+OTHER_GRAYS = {"HUPA-0017": "#d6d5d0", "HUPA-0023": "#b3b2ac", "HUPA-0026": "#8a8983", "HUPA-0028": "#5f5e59"}
+
+
+def color_of(cod):
+    return COLORS.get(cod) or OTHER_GRAYS.get(cod, S.REF)
 
 
 def fig_night(res, others, rest=()):
@@ -506,10 +511,12 @@ def fig_sensor_quality(sens):
     ax.set_title("A · P001 (Chile, LibreView): el intervalo del sensor cambia en el tiempo")
     ax.legend(fontsize=7, loc="lower left")
     ax = axes[1]
-    for cod in ("P001", "HUPA-0027"):
+    for cod in ["P001", "HUPA-0027"] + sorted(c for c in sens if c not in COLORS):
         gaps = sens[cod]["gaps"]
         gaps = np.sort(gaps[gaps > 30])
-        ax.plot(gaps / 60, 1 - np.arange(len(gaps)) / len(gaps), color=COLORS[cod],
+        if len(gaps) < 5:
+            continue
+        ax.plot(gaps / 60, 1 - np.arange(len(gaps)) / len(gaps), color=color_of(cod), lw=2 if cod in COLORS else 1.3,
                 label=f"{cod}: {sens[cod]['gaps_gt2h_per_month']:.1f} huecos > 2 h al mes")
     ax.set_xscale("log")
     ax.set_xlabel("Hueco sin lecturas [h]")
@@ -520,21 +527,22 @@ def fig_sensor_quality(sens):
     return S.save(fig, "eda_sensor_calidad.png")
 
 
-def fig_stock(daily):
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 3.6))
+def fig_stock(daily, daily_all):
+    fig, axes = plt.subplots(1, 3, figsize=(15, 3.9), gridspec_kw={"width_ratios": [1.25, 1.25, 1]})
     for ax, col, cap, title in ((axes[0], "boluses", STOCK_BOLUSES, "A · Bolos por día (tope del stock: 8)"),
                                 (axes[1], "snacks", STOCK_SNACKS, "B · Ingestas sin bolo por día (tope: 4)")):
-        bins = np.arange(-0.5, max(cap, max(d[col].max() for d in daily.values())) + 1.5)
-        w = 0.4
-        for k, (cod, d) in enumerate(daily.items()):
+        bins = np.arange(-0.5, max(cap, max(d[col].max() for d in daily_all.values())) + 1.5)
+        n = len(daily_all)
+        w = 0.84 / n
+        for k, (cod, d) in enumerate(daily_all.items()):
             h, _ = np.histogram(d[col], bins=bins)
-            ax.bar(bins[:-1] + 0.5 + (k - 0.5) * w, 100 * h / len(d), w, color=COLORS[cod],
-                   label=f"{cod}: media {d[col].mean():.1f}, p95 {d[col].quantile(.95):.0f}")
+            ax.bar(bins[:-1] + 0.5 + (k - (n - 1) / 2) * w, 100 * h / len(d), w, color=color_of(cod), lw=0,
+                   label=f"{cod} ({len(d)} d): media {d[col].mean():.1f}, p95 {d[col].quantile(.95):.0f}")
         ax.axvline(cap + 0.5, color=S.REF_DARK, lw=1, ls="--")
         ax.set_xlabel("Cantidad por día (6:00 a 6:00)")
         ax.set_ylabel("Días [%]")
         ax.set_title(title)
-        ax.legend(fontsize=7)
+        ax.legend(fontsize=6.5)
     ax = axes[2]
     for cod, d in daily.items():
         d = d.sort_values("day")
@@ -655,7 +663,13 @@ def main():
     daily, meals_by = {}, {}
     for c in MAIN:
         daily[c], meals_by[c] = daily_counts(c)
-    fig_stock(daily)
+    daily_all = dict(daily)
+    for c in sorted(pats):
+        if c not in daily_all:
+            d, _ = daily_counts(c)
+            if len(d) >= 5:
+                daily_all[c] = d
+    fig_stock(daily, daily_all)
 
     print("G · datos generados")
     synth = {}
@@ -665,10 +679,11 @@ def main():
         synth[c] = {"hours": h, "grams": gr, "totals": tot, "daily": dc}
     fig_generated(meals_by, daily, synth)
 
-    write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, meals_by, synth, time.time() - t_start)
+    write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, daily_all, meals_by, synth,
+                 time.time() - t_start)
 
 
-def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, meals_by, synth, elapsed):
+def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, daily_all, meals_by, synth, elapsed):
     L = []
     w = L.append
     w("# Análisis exploratorio: datos que respaldan los supuestos del gemelo y del MPC")
@@ -880,7 +895,7 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, m
       "(p95) | Días dentro del tope de bolos / ingestas extra | Carbohidratos [g/día] mediana (CV entre días) | Insulina "
       "rápida [U/día] mediana (CV) |")
     w("|---|---|---|---|---|---|---|---|")
-    for c, d in daily.items():
+    for c, d in daily_all.items():
         w(f"| {c} | {len(d)} | {d['boluses'].mean():.1f} ({d['boluses'].median():.0f}, {d['boluses'].quantile(.95):.0f}, "
           f"{d['boluses'].max()}) | {d['intakes'].mean():.1f} ({d['intakes'].median():.0f}, "
           f"{d['intakes'].quantile(.95):.0f}) | {d['snacks'].mean():.1f} ({d['snacks'].quantile(.95):.0f}) | "
@@ -897,6 +912,14 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, m
       f"{STOCK_BOLUSES} cubre el {100 * np.mean(dp['boluses'] <= STOCK_BOLUSES):.0f} % de los días de P001 y el "
       f"{100 * np.mean(dh['boluses'] <= STOCK_BOLUSES):.0f} % de los de HUPA-0027. El stock no restringe a la persona: impide que el MPC recomiende más inyecciones de las que "
       "alguien con lápiz acepta en la práctica.")
+    rest = {c: d for c, d in daily_all.items() if c not in daily}
+    if rest:
+        w(f"- **Los otros HUPA confirman el rango** (paneles A y B; {sum(len(d) for d in rest.values())} días con "
+          f"registro en total): {min(d['boluses'].mean() for d in rest.values()):.1f}–"
+          f"{max(d['boluses'].mean() for d in rest.values()):.1f} bolos al día, máximo "
+          f"{max(d['boluses'].max() for d in rest.values())}, y {min(d['snacks'].mean() for d in rest.values()):.1f}–"
+          f"{max(d['snacks'].mean() for d in rest.values()):.1f} ingestas sin bolo; todos sus días quedan dentro de "
+          "ambos topes. Son historiales cortos (12 a 44 días con registro), así que pesan menos que P001 y HUPA-0027.")
     w(f"- Las ingestas sin bolo son frecuentes en P001 ({dp['snacks'].mean():.1f} al día) y el tope de "
       f"{STOCK_SNACKS} cubre el {100 * np.mean(dp['snacks'] <= STOCK_SNACKS):.0f} % de sus días "
       f"({100 * np.mean(dh['snacks'] <= STOCK_SNACKS):.0f} % en HUPA-0027): es un recurso que se gasta y conviene "

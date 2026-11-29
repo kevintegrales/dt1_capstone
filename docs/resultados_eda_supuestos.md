@@ -104,10 +104,15 @@ y el ruido del sensor es autocorrelado (Breton y Kovatchev 2008: $e_k = 0.7\,(e_
 |---|---|---|---|---|---|---|---|
 | P001 | 379 | 2.7 (3, 4, 5) | 4.3 (4, 7) | 1.9 (5) | 100 % / 94 % | 205 (28 %) | 10.0 (58 %) |
 | HUPA-0027 | 645 | 3.9 (4, 6, 8) | 3.5 (3, 6) | 2.0 (5) | 100 % / 94 % | 125 (44 %) | 28.0 (34 %) |
+| HUPA-0017 | 12 | 3.0 (3, 4, 4) | 2.8 (3, 3) | 0.1 (0) | 100 % / 100 % | 128 (21 %) | 18.0 (29 %) |
+| HUPA-0023 | 13 | 3.1 (3, 4, 4) | 4.7 (5, 5) | 1.6 (2) | 100 % / 100 % | 270 (18 %) | 11.0 (28 %) |
+| HUPA-0026 | 43 | 3.4 (3, 4, 5) | 3.3 (4, 5) | 1.0 (2) | 100 % / 100 % | 170 (49 %) | 24.0 (16 %) |
+| HUPA-0028 | 44 | 3.9 (4, 5, 5) | 3.9 (4, 5) | 0.7 (3) | 100 % / 100 % | 120 (23 %) | 13.5 (20 %) |
 
 **Lectura.**
 
 - Las personas reales usan pocas inyecciones: 2.7 bolos al día en P001 y 3.9 en HUPA-0027 (máximo 5 y 8), y el tope de 8 cubre el 100 % de los días de P001 y el 100 % de los de HUPA-0027. El stock no restringe a la persona: impide que el MPC recomiende más inyecciones de las que alguien con lápiz acepta en la práctica.
+- **Los otros HUPA confirman el rango** (paneles A y B; 112 días con registro en total): 3.0–3.9 bolos al día, máximo 5, y 0.1–1.6 ingestas sin bolo; todos sus días quedan dentro de ambos topes. Son historiales cortos (12 a 44 días con registro), así que pesan menos que P001 y HUPA-0027.
 - Las ingestas sin bolo son frecuentes en P001 (1.9 al día) y el tope de 4 cubre el 94 % de sus días (94 % en HUPA-0027): es un recurso que se gasta y conviene repartirlo en el día, la idea del stock.
 - Los totales diarios varían bastante entre días (CV de los carbohidratos 28 % en P001 y 44 % en HUPA-0027) y poco se parecen al día anterior (correlación entre días seguidos 0.14 y 0.07), pero su media de 28 días se mueve lento: 159–247 g/día en P001 y 38–160 g/día en HUPA-0027 a lo largo de meses (panel C). El día es la escala natural para un presupuesto: lo que se gasta en la mañana no vuelve hasta el día siguiente, con reservas para las comidas que faltan. Como el nivel cambia en meses, el patrón de comidas y los topes se reaprenden de una ventana reciente y no se fijan una vez.
 - **Veredicto: H3 se valida.** Los topes del stock están por sobre el uso real en casi todos los días, así que no deforman la conducta, y hacen explícita una restricción de capacidad que el MPC sin stock ignoraba.
