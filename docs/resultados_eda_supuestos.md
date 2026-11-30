@@ -1,6 +1,6 @@
 # Análisis exploratorio: datos que respaldan los supuestos del gemelo y del MPC
 
-> Generado por `scripts/eda_supuestos.py` el 2026-11-29 (1 min). No editar a mano. Solo resultados agregados: ningún dato crudo de los pacientes está en el repositorio.
+> Generado por `scripts/eda_supuestos.py` el 2026-11-30 (1 min). No editar a mano. Solo resultados agregados: ningún dato crudo de los pacientes está en el repositorio.
 
 **Datos.** Plataforma del equipo (servidor MCP «Gemelo P7»), solo pacientes autorizados para uso con IA. P001 es un paciente real de la plataforma (Chile, FreeStyle Libre vía LibreView). Los HUPA son del conjunto público HUPA-UCM: Hidalgo, J. I., Alvarado, J., Botella, M., Aramendi, A., Velasco, J. M., & Garnica, O. (2024). *HUPA-UCM Diabetes Dataset* (V1). Mendeley Data. https://doi.org/10.17632/3hbcscwz44.1 (CC BY 4.0). Solo se usan lecturas medidas del CGM (`observado = True`), nunca las interpoladas.
 
@@ -26,7 +26,7 @@ Cuatro figuras, cada una con un resultado (título) y la hipótesis que respalda
 | [1](figuras/eda_clave_1_duracion_noche.png) | De noche los episodios < 70 mg/dL duran más que de día (5 pacientes; sin HUPA-0017, que no tiene episodios nocturnos) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |
 | [2](figuras/eda_clave_2_rescates_noche.png) | De noche casi ningún episodio tiene una ingesta anotada (5 pacientes) | H1 · Proteger la noche al dormir, sin contar con rescates nocturnos |
 | [3](figuras/eda_clave_3_respuesta_rescate.png) | El CGM tarda 12–28 min en subir 10 mg/dL tras un rescate (P001 y HUPA-0023, 0026, 0027 y 0028) | H2 · El gemelo necesita un estado de retardo del sensor |
-| [4](figuras/eda_clave_4_retardo_tau.png) | Esa demora se reproduce con τs ≈ 3–22 min (9–22 solo con P001 y HUPA-0027); sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, dentro del rango) |
+| [4](figuras/eda_clave_4_retardo_tau.png) | Con las mismas demoras de la figura 3, el gemelo las reproduce con τs ≈ 11–29 min en P001 y HUPA-0027 (0–29 min con todos; HUPA-0026 responde sin retardo); sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, borde inferior) |
 
 ![eda_clave_1_duracion_noche](figuras/eda_clave_1_duracion_noche.png)
 
