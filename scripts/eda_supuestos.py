@@ -48,6 +48,7 @@ STOCK_BOLUSES = 8                            # SafetyConfig: ≤ 8 bolos al día
 STOCK_SNACKS = 4                             # SafetyConfig: ≤ 4 ingestas extra al día
 TAUS = (1, 5, 10, 15, 20, 30)                # min: retardo del sensor que se prueba en el gemelo
 TAU_MODEL = 10.0
+KEY_RESCUE_G = 15.0                          # g: rescate del gemelo en la figura clave 4 (la regla de los 15)
 MIN_RESCUES = 5                              # ingestas tipo rescate mínimas para usar la demora de un paciente
 ONSET_RISE = 10.0                            # mg/dL: subida que marca la respuesta a un rescate
 SIGMA_PLANNER = 12.0                         # mg/dL: escala del error del CGM que usa el planificador (FitSettings)
@@ -655,18 +656,17 @@ def key_figures(night, others_night, resc, onset_sim):
 
     # 4 · demora observada (los mismos cruces de +10 mg/dL de la figura 3) vs gemelo según τs
     fig, ax = plt.subplots(figsize=(8.5, 4.8))
-    for grams in sorted(onset_sim):
-        ax.plot(TAUS, [onset_sim[grams][t]["Gcgm"] for t in TAUS], color=S.INK2, ls=ls_for(grams), lw=1.8,
-                label=f"gemelo, lectura del sensor (rescate de {grams:.0f} g)")
-    g_blood = onset_sim[min(onset_sim)][TAUS[0]]["G"]
+    sim15 = onset_sim[KEY_RESCUE_G]
+    ax.plot(TAUS, [sim15[t]["Gcgm"] for t in TAUS], color=S.INK2, lw=1.8,
+            label=f"gemelo, lectura del sensor (rescate de {KEY_RESCUE_G:.0f} g)")
+    g_blood = sim15[TAUS[0]]["G"]
     ax.axhline(g_blood, color=S.REF, lw=1, ls=":")
     ax.text(TAUS[0], g_blood - 1.8, f"gemelo, glucosa en sangre (sin sensor): {g_blood} min", color=S.INK2,
             fontsize=7)
     tau_of = {}
     for cod, x in sorted(cross.items(), key=lambda kv: kv[1]):
         r = resc[cod]
-        grams = min(onset_sim, key=lambda g: abs(g - np.median(r["grams"])))   # curva de los gramos más cercanos
-        t_hat = tau_from_onset(onset_sim[grams], x)
+        t_hat = tau_from_onset(sim15, x)
         tau_of[cod] = t_hat
         main = cod in COLORS
         ax.axhline(x, color=color_of(cod), lw=1.6 if main else 1.0, zorder=1)
@@ -685,7 +685,7 @@ def key_figures(night, others_night, resc, onset_sim):
     ax.set_xlabel("Retardo del sensor τs en el gemelo [min]")
     ax.set_ylabel(f"Minutos hasta subir {ONSET_RISE:.0f} mg/dL tras el rescate")
     ax.set_title("Línea horizontal: demora observada (figura 3) · punto: τs del gemelo que la reproduce, con la "
-                 "curva de los gramos típicos del paciente", fontsize=7.5, fontweight="normal", color=S.INK2)
+                 f"curva del rescate de {KEY_RESCUE_G:.0f} g", fontsize=7.5, fontweight="normal", color=S.INK2)
     ax.legend(fontsize=7.5, loc="upper left", bbox_to_anchor=(0, 0.93), framealpha=0.9)
     th = [t for c, t in tau_of.items() if len(resc[c]["trajs"]) >= MIN_RESCUES]
     th_main = [tau_of[c] for c in COLORS if c in tau_of]
@@ -912,8 +912,9 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, d
       "y HUPA-0023, 0026, 0027 y 0028) | "
       "H2 · El gemelo necesita un estado de retardo del sensor |")
     w("| [4](figuras/eda_clave_4_retardo_tau.png) | Con las mismas demoras de la figura 3, el gemelo las reproduce con "
-      "τs ≈ 11–29 min en P001 y HUPA-0027 (0–29 min con todos; HUPA-0026 responde sin retardo); sin retardo el gemelo "
-      "respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, borde inferior) |")
+      "τs ≈ 7–19 min en P001 y HUPA-0027 (0–19 min con todos; HUPA-0026 responde sin retardo), con un rescate de 15 g; "
+      "sin retardo el gemelo respondería a los 12 min | H2 · τs es un hiperparámetro acotado por los datos (10 min, "
+      "dentro del rango) |")
     w("")
     for f in ("eda_clave_1_duracion_noche", "eda_clave_2_rescates_noche", "eda_clave_3_respuesta_rescate",
               "eda_clave_4_retardo_tau"):
