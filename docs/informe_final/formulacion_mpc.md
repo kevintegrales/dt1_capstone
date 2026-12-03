@@ -1,10 +1,12 @@
 ---
-title: "Formulación del MPC entregado"
-subtitle: "Problema de optimización que se resuelve en cada evento"
+title: "Formulación del MPC y del ajuste del gemelo"
+subtitle: "Parte I: el problema que resuelve el MPC en cada evento. Parte II: cómo se ajustan los parámetros del gemelo"
 lang: es
 ---
 
-Este documento resume el problema de optimización que resuelve el MPC entregado ("MPC" en los resultados; preset `MPC noche` con los valores de la noche elegidos en la fase 1). Las referencias al código están entre corchetes.
+Este documento resume, en la Parte I, el problema de optimización que resuelve el MPC entregado ("MPC" en los resultados; preset `MPC noche` con los valores de la noche elegidos en la fase 1). Las referencias al código están entre corchetes.
+
+# Parte I. El MPC
 
 # 1. Cuándo se resuelve
 
@@ -123,3 +125,110 @@ No hay solver: $\mathcal A_{\text{esc}}$ es finito (≈ 200 acciones), así que 
 | Revisiones | Cada 30 min; esperar es una acción más |
 | Tope y anclaje | $u\le$ receta titulada ($\times1{,}0$); ICR y CF en $[0{,}8;\,1{,}25]\times$ titulados |
 | Escenarios (desv. log) | Gramos 0,25; $f$ 0,2; $\tau_m$ 0,25; ejercicio 0,15; $p_1,p_3$ 0,25 |
+
+# Parte II. El ajuste de los parámetros del gemelo
+
+# 9. Qué se ajusta y qué queda fijo
+
+El gemelo de Deichmann tiene unos 40 parámetros, pero el CGM solo permite determinar unos pocos. Se ajustan por mínimos cuadrados contra las lecturas del sensor [`t1dsim/fit.py`]:
+
+| Símbolo | Significado | Cotas |
+|:--|:--|:--|
+| $p_1$ | Efectividad de la glucosa [1/min] | $[0;\ 0{,}05]$ |
+| $p_3$ | Sensibilidad a la insulina [mL/(μU·min²)] | $[10^{-6};\ 10^{-4}]$ |
+| $G_b$ | Glucosa basal [mg/dL] | $[30;\ 250]$ |
+| $f_j$ | Fracción absorbida de la comida $j$ | $[0;\ 3]$ |
+| $\tau_j$ | Tiempo de máxima aparición de la comida $j$ [min] | $[10;\ 150]$ |
+
+**Queda fijo:**
+
+- **En sus valores poblacionales:** los parámetros del ejercicio y de la cinética de la insulina.
+- **Según lo que se conoce de la persona:** el peso, la basal (y con ella la insulina basal $I_b$, desde el equilibrio), y las dosis, los gramos anotados y la actividad del reloj (estos tres son entradas registradas).
+
+Cada comida $j$, anotada con $D_j$ gramos en el minuto $t_j$, entra al modelo como
+
+$$R_a(t)=\sum_j f_j\,D_j\,\frac{t-t_j}{\tau_j^{2}}\,e^{-(t-t_j)/\tau_j}\qquad (t\ge t_j).$$
+
+Por eso $f_j$ corrige un error en los gramos anotados ($f_j>1$: comió más de lo anotado) y $\tau_j$ corrige una absorción más rápida o más lenta.
+
+# 10. El problema de ajuste de una ventana
+
+**Notación.**
+
+| Símbolo | Significado |
+|:--|:--|
+| $d=1,\dots,w$ | Días de la ventana ($w=3$ para el gemelo dosificador) |
+| $y_{dk}$ | Lectura $k$ del CGM el día $d$ (solo las medidas, sin interpolar) |
+| $\hat y_{dk}(\theta)$ | La glucosa del sensor simulada en ese minuto ($G_{\text{cgm}}$, con el retardo del sensor) |
+| $\theta$ | Todo lo que se ajusta: $(p_1,p_3)$ comunes a la ventana; $G_{b,d}$ de cada día; $(f_{dj},\tau_{dj})$ de cada comida |
+| $\sigma=12$ mg/dL | Escala del error del sensor |
+| $f_{\text{ref}}=1,\ \tau_{\text{ref}}=45$ min | Comida «típica» hacia la que tira el resorte |
+| $\sigma_f=0{,}3,\ \sigma_\tau=0{,}4$ | Fuerza del resorte (desviación de $f$ y de $\ln\tau$) |
+
+**Problema** (gemelo dosificador, decisión M12b):
+
+$$\boxed{\;\min_{\theta}\ \ \underbrace{\sum_{d=1}^{w}\sum_{k}\big(\hat y_{dk}(\theta)-y_{dk}\big)^2}_{\text{error contra el CGM}}\;+\;\underbrace{\sigma^2\sum_{d,j}\left[\Big(\frac{f_{dj}-f_{\text{ref}}}{\sigma_f}\Big)^{2}+\Big(\frac{\ln\tau_{dj}-\ln\tau_{\text{ref}}}{\sigma_\tau}\Big)^{2}\right]}_{\text{resorte sobre las comidas}}\;}$$
+
+sujeto a las cotas de la Sección 9 y a que $\hat y_{dk}(\theta)$ sale de simular el gemelo con las entradas registradas de cada día.
+
+- **Por qué varios días.** Una subida de glucosa se explica igual con más comida ($f$ grande) o con menos sensibilidad ($p_3$ chico). Si $p_1$ y $p_3$ son comunes a 3 días, deben explicar todas las comidas a la vez, y el error típico de $p_3$ baja de 30 % (1 día) a 10 %.
+- **Por qué el resorte.** Sin él, cada comida puede «absorber» lo que no explica $p_3$. El resorte cobra por alejarse de la comida típica. Dividir todo por $\sigma^2$ muestra que es un ajuste de máximo a posteriori: el error del CGM se mide en unidades de $\sigma$ y cada $f$ y $\ln\tau$ tiene una distribución previa normal.
+
+**Cómo se resuelve.**
+
+- **Método:** `scipy.optimize.least_squares`, de región de confianza con cotas (`trf`), desde 3 puntos de partida: la población ($p_1,p_3$ poblacionales, $G_b=120$) y 2 al azar. Se queda el de menor costo.
+- **Escala:** $p_3$ se ajusta en escala logarítmica, $\ln(p_3/10^{-5})$, y los demás se escalan para que sean números de orden 1.
+- **Jacobiano:** se calcula por diferencias finitas, con todas las perturbaciones simuladas en un solo lote.
+- **Incertidumbre:** la covarianza aproximada es $\hat s^{2}\,\frac{1+\rho}{1-\rho}\,(J^\top J)^{+}$, con $\hat s^2$ la varianza de los residuos y $\rho$ su autocorrelación (las lecturas seguidas no son independientes).
+- **Comidas sospechosas:** se marcan las de $f_j>2$ o en una cota, y no se usan para la absorción de referencia.
+
+# 11. Dos gemelos: uno pronostica, otro dosifica
+
+| | Gemelo **pronosticador** (D11) | Gemelo **dosificador** (M12b) |
+|:--|:--|:--|
+| Para qué | Predecir la glucosa del día siguiente (validación contra la persistencia) | Decidir dosis en el MPC |
+| Datos | 1 ventana de 14 días | 28 días de historial: 9 ventanas de 3 días (días 1–3, 4–6, …, 25–27) |
+| Comidas | Un solo $f$ y un solo $\tau$ para todas (no se conocen las comidas futuras) | Cada comida con su $f_j,\tau_j$, con resorte |
+| $G_b$ | Uno para los 14 días | Uno por día |
+| Resultado | Los valores ajustados | La **mediana** de las 9 ventanas para $p_1$, $p_3$ y $G_b$; $f$ y $\tau$ de referencia = mediana de las comidas no sospechosas |
+
+**Por qué dos.** Con gramos anotados imprecisos y un solo $f$, el ajuste concluye que la comida y la insulina explican poco, y $p_3$ se achica (**atenuación**). En HUPA-0027, $p_3$ vale $1{,}7\cdot10^{-6}$ con D11 y $5$–$7\cdot10^{-6}$ con comidas libres. Ese $p_3$ chico sirve para pronosticar, pero un gemelo con él cree que la insulina casi no baja la glucosa y pediría dosis mayores.
+
+**Qué se hace con el gemelo dosificador.** Se ajusta **una vez** y no se reajusta durante la evaluación. Durante el día, lo que cambia lo sigue el filtro de Kalman con $d$ (perturbación) y $s$ (sensibilidad relativa: $p_3\,s$). Con el gemelo se calibra la **calculadora del gemelo**: se busca en una grilla de $\text{ICR}=500/\text{TDD}\times\{0{,}15,\dots,2\}$ y luego de $\text{CF}=1800/\text{TDD}\times\{0{,}35,\dots,2{,}8\}$, en 4 días de calibración (sin ejercicio, aeróbico suave, aeróbico intenso e intervalos), la de más TIR con tiempo bajo 70 $\le 4\,\%$ [`mpc/calibration.py`]. Esa calculadora, anclada a $[0{,}8;\,1{,}25]\times$ la receta titulada, es la política base del MPC.
+
+**La receta titulada** [`mpc/practice.py: titrate`]. Simula al equipo clínico. Parte de $\text{ICR}=500/\text{TDD}$ y $\text{CF}=1800/\text{TDD}$, con $\text{TDD}=2\times$ basal. Cada semana mira el CGM:
+
+- Si el tiempo bajo 70 supera 4 % o el tiempo bajo 54 supera 1 %, baja la dosis (paso $\times1{,}3$).
+- Si no, y el tiempo sobre 180 supera 25 %, la sube.
+- Si cumple todo, la deja y termina.
+
+El paso se achica ($\sqrt{\cdot}$) cuando cambia de sentido, y hay a lo más 12 visitas.
+
+# 12. Cómo se hizo en cada mundo de la prueba final
+
+En los tres mundos cada persona sigue el mismo orden [`mpc/practice.py: prepare`]: el equipo titula la receta, la persona vive 28 días de historial con esa receta, se ajusta el gemelo dosificador y se calibran las calculadoras. Lo que cambia es de dónde sale la persona y qué se ajusta.
+
+**Lo que queda registrado de cada día del historial** (como en la plataforma real):
+
+- Las lecturas del CGM de la persona.
+- Los gramos anunciados, con el error de la foto, a una hora aproximada ($\pm10$ min).
+- Los bolos inyectados, y los rescates y colaciones recomendados, exactos.
+- El peso, la basal y la actividad del reloj.
+- Lo que **no** queda registrado: en un 30 % de los días hay una colación de 10–25 g sin anunciar ni bolo.
+
+**UVA/Padova (simglucose).** La persona es un paciente del modelo UVA/Padova, sorteado alrededor de los pacientes virtuales publicados (población amplia), y sin ejercicio. Su fisiología es **otra** que la del gemelo, así que no existen «parámetros verdaderos» de Deichmann que recuperar. El gemelo dosificador se ajusta con las 9 ventanas de 3 días de su historial, partiendo de los valores poblacionales. Como no hay ejercicio, la actividad es cero y los parámetros del ejercicio no influyen. La calidad del gemelo se mide comparando el ICR y el CF de la calculadora calibrada en el gemelo con los de la receta titulada.
+
+**mGIPsim (Hovorka extendido).** El procedimiento es el mismo, pero la persona es un adulto del modelo de Hovorka de py-mgipsim, también sorteado alrededor de sus pacientes publicados, y el historial incluye días de los 5 tipos de sesión. La frecuencia cardíaca de mGIPsim entra al gemelo por la conversión FC → %VO₂máx → cuentas (modificación 1), y los parámetros del ejercicio del gemelo quedan en sus valores poblacionales: la diferencia de fisiología del ejercicio no se corrige con el ajuste, y por eso mGIPsim es la prueba más dura. El residuo anaeróbico no se ajusta a mGIPsim: el MPC recibe una biblioteca de sesiones previas sorteada ($A$ y $T$ en rangos fijos).
+
+**Deichmann (cohorte).** Aquí **no hay ajuste**. El gemelo del MPC son los parámetros nominales de la persona en el mismo modelo de Deichmann. La persona «real» de cada día parte de ellos con:
+
+- $p_1$ y $p_3$ multiplicados por $e^{\mathcal N(0,\,0{,}25^2)}$ y $G_b+\mathcal N(0,10^2)$;
+- los efectos ocultos que el gemelo no conoce: contrarregulación por glucagón, sensibilidad que cambia en el día, absorción de insulina acelerada por el ejercicio y un sensor más ruidoso.
+
+La receta titulada se obtiene igual que en los otros mundos (12 semanas como máximo) y las calculadoras se calibran en el gemelo. Como el MPC conoce la estructura del modelo y el centro de los parámetros, este mundo es **optimista**: se reporta aparte y no cuenta para concluir.
+
+| Mundo | Persona | ¿Se ajusta el gemelo? | Con qué |
+|:--|:--|:--|:--|
+| UVA/Padova | Otro modelo, sin ejercicio | Sí (dosificador, M12b) | 28 días de historial, 9 ventanas de 3 días, mediana |
+| mGIPsim | Otro modelo, con ejercicio | Sí (dosificador, M12b) | Igual; el ejercicio queda con valores poblacionales |
+| Deichmann | Mismo modelo + efectos ocultos | No | Parámetros nominales de la persona |
