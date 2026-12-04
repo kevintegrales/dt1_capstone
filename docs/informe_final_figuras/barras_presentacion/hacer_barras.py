@@ -27,10 +27,10 @@ for mundo, vals in DATOS.items():
         fig, ax = plt.subplots(figsize=(6.2, 2.5), dpi=200)
         calc, mpc = vals[clave]
         for y, v, c in ((1, calc, GRIS), (0, mpc, MORADO)):
-            ax.barh(y, v, height=0.55, color=c)
-            ax.text(v + vmax * 0.02, y, fmt(v, dec), va="center", ha="left", fontsize=17, fontweight="bold",
+            ax.barh(y, v, height=0.62, color=c)
+            ax.text(v + vmax * 0.02, y, fmt(v, dec), va="center", ha="left", fontsize=30, fontweight="bold",
                     color="#222")
-        ax.set_xlim(0, vmax * 1.15)
+        ax.set_xlim(0, vmax * 1.3)
         ax.set_ylim(-0.5, 1.5)
         ax.axis("off")
         fig.text(0.03, 0.93, titulo, fontsize=14, fontweight="bold", color="#111", va="top")
