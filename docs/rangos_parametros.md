@@ -1,6 +1,6 @@
 # Rangos razonables para los parámetros por persona
 
-*Rama `rangos-parametros`. Revisión breve de la literatura (~20 min de búsqueda) y una prueba rápida en mGIPsim. Las fuentes de PMC no se pudieron abrir desde esta red: se citan por PubMed, el editor o copias de las sociedades. Donde la cifra viene solo de un resumen o de material secundario, se marca con confianza **media** o **baja**.*
+*Revisión breve de la literatura (~20 min de búsqueda) y una prueba rápida en mGIPsim. Las fuentes de PMC no se pudieron abrir desde esta red: se citan por PubMed, el editor o copias de las sociedades. Donde la cifra viene solo de un resumen o de material secundario, se marca con confianza **media** o **baja**.*
 
 **Resumen.** Los supuestos actuales del asistente (rescate de 15 g bajo 70 con revisión a los 15 min, colación al dormir bajo 120, umbral de corrección 200, dormir a las 22:30) caen dentro de lo que dicen las guías. La alarma nocturna en 70 mg/dL es defendible: 70 es el valor de fábrica de los CGM y el umbral de hipoglucemia de nivel 1; bajar de 65 ya no tiene respaldo. El anclaje × [0,8; 1,25] equivale a uno o dos pasos de titulación clínica (10–20 % cada uno), así que es razonable. En la prueba rápida, un resorte sobre p3 informado por la literatura **no ayuda** (sección 3).
 

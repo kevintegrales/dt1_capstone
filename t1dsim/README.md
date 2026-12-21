@@ -7,6 +7,7 @@ desde la frecuencia cardíaca y ajuste a cada persona. Corresponde a la sección
 | Archivos | Qué hacen |
 |---|---|
 | `model.py`, `params.py`, `layout.py`, `config.py` | Ecuaciones, parámetros y opciones del modelo |
+| `_numba.py` | Usa numba si está disponible; si no, Python puro (más lento) |
 | `integrate.py`, `steady_state.py`, `simulator.py` | Avanzan la simulación. `Simulator` es la interfaz principal |
 | `inputs.py`, `insulin_carbs.py`, `bolus_calculator.py` | Convierten bolos y comidas en entradas; insulina y carbohidratos activos |
 | `sensor.py` | Sensor de glucosa con retardo y ruido |

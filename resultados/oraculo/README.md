@@ -1,6 +1,6 @@
 # Experimento oráculo (sección 6.4 del informe)
 
-**Qué se hizo.** Se le dio al MPC información que en la vida real no tendría, como el estado exacto de la persona o lo
+**Qué se hizo.** Se le dio al MPC (la versión `MPC final`, el «MPC v3» del informe) información que en la vida real no tendría, como el estado exacto de la persona o lo
 que va a pasar, para saber cuánto podría mejorar y qué lo limita.
 
 | Archivo | Contenido |

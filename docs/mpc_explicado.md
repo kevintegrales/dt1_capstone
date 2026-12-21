@@ -6,6 +6,10 @@ Los números se generan con scripts: si cambia el código, se vuelven a calcular
 
 ---
 
+> **Las cifras de este documento son de la etapa de diseño** (pocas personas simuladas, versiones anteriores del
+> MPC). Los resultados que respaldan el informe están en
+> [`resultados/prueba_final/`](../resultados/prueba_final/README.md).
+
 ## 0. En una página
 
 **Qué es.** Un paquete de Python, `mpc`, que en cada evento del día recomienda cuánta insulina

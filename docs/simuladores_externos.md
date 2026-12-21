@@ -141,7 +141,7 @@ distintos y el historial no alcanza para separar los efectos:
 
 ## Correr las simulaciones
 
-Nada de esto se corrió todavía: el código y la estructura están listos. La primera corrida de cada persona hace
+Las corridas con mGIPsim que respaldan el informe están en `resultados/prueba_final/`. Para correr otras: la primera corrida de cada persona hace
 la titulación, el historial y el ajuste del gemelo (minutos por persona) y lo guarda en
 `datos_locales/mgipsim_gemelo/` (caché local, git la ignora).
 

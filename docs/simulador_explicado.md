@@ -406,7 +406,8 @@ Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta cor
 - `t1dsim/data/mcp_client.py` lee el servidor MCP de la plataforma, en modo solo lectura. Las credenciales se pasan por el entorno y nunca entran al repositorio.
 - `t1dsim/data/platform.py` arma un `DayData` por día.
 - `scripts/gemelo/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](../resultados/gemelo_datos_reales/resultados_plataforma.md).
-- Hay dos pacientes autorizados para IA:
+- Hay dos pacientes autorizados para IA en la plataforma (las demás personas de HUPA-UCM se leen del conjunto
+  público, no de la plataforma):
   - **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos (y luego una segunda, para el Hallazgo 4).
   - **P001**, un paciente real de la plataforma, autorizado desde el 31-10-2026: 659 días entre enero de 2025 y octubre de 2026, con un sensor de 15 min que desde mediados de 2026 agrega tramos de 5 min, y 59 actividades con FC (Hallazgo 5).
 
@@ -753,10 +754,7 @@ Todo lo que el MPC y el RL necesitan del simulador ya existe:
 escenarios con eventos verdaderos e informados, pacientes virtuales, filtro de Kalman (UKF) con
 test NIS, escudo de seguridad y calculadora con reducciones de Riddell.
 
-Lo que falta es del RL (Anexo B del Informe):
-
-- entorno Gymnasium;
-- muestreador de pacientes virtuales y currículo para entrenar.
+El RL (Anexo B del Informe) también está implementado, en `rl/`; ver [`rl_explicado.md`](rl_explicado.md).
 
 ---
 
@@ -772,7 +770,6 @@ Lo que falta es del RL (Anexo B del Informe):
 | D7 | Basal constante (Informe); la limitación con glargina queda documentada. |
 | D8 | Ruido de Breton-Kovatchev con parámetros de simglucose y retardo de 10 min; calibrar para Libre 2 con datos. |
 | D9 | Dos configuraciones de ajuste con nombre: `PAPER_SETTINGS` (como el artículo) y `RECOMMENDED_SETTINGS` (resorte en comidas), con ventana de 3 días. Las comidas futuras usan la mediana de las comidas ajustadas del paciente. |
-| D10 | Merge a `main` al terminar con todas las pruebas en verde (instrucción del usuario). |
 | D11 | **Para predecir, ajustar igual que se predice:** ventana de 14 días con un solo $f$, un solo $\tau_m$ y un solo $G_b$ para toda la ventana (`PREDICTION_SETTINGS`, `share_unknowns=True`). `RECOMMENDED_SETTINGS` (D9) queda para describir días ya vistos. El pronóstico a horizonte corrige nivel y tendencia con el CGM. Validado con dos ventanas de HUPA-0027 (Hallazgo 4). Sirve para pronosticar; para dosificar, $p_3$ sale del ajuste con comidas libres (atenuación, Hallazgo 4). |
 | D12 | **Intervalo del sensor por día y cobertura por casillas** (`t1dsim/data/platform.py`: `day_sensor_interval`, `slot_coverage`). Cada día usa el mayor intervalo estándar (1, 5 o 15 min) presente en al menos un 25 % de sus separaciones, y la cobertura es la fracción de casillas de ese intervalo con al menos una lectura. `DayRules(sensor_interval_min=…)` sigue fijando uno para todos los días. Con HUPA-0027 no cambia nada (528 días válidos); con P001 corrige coberturas que llegaban a 270 %. |
 | C16 | Se usa numba: la personalización lo necesita para ser rápida. Sin numba, el código sigue funcionando, más lento. |
@@ -780,7 +777,7 @@ Lo que falta es del RL (Anexo B del Informe):
 
 ---
 
-## 15. Limitaciones y próximos pasos
+## 15. Limitaciones y próximos pasos (al cierre de esta fase)
 
 1. **Datos reales del proyecto.**
    - La plataforma ya está conectada y se validó con HUPA-0027 (Hallazgo 3) y P001 (Hallazgo 5).

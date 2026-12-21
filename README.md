@@ -68,21 +68,30 @@ pytest
 
 Las pruebas toman cerca de un minuto. Las del aprendizaje reforzado necesitan, además, `pip install -e ".[rl]"`.
 
-Un ejemplo de recomendación para una comida de 45 g:
+Así se le pide una recomendación a la versión entregada, para una comida de una persona **simulada**:
 
 ```python
-from mpc import MPCStrategy, Event
-from mpc.virtual_patients import hupa_0027
+from dataclasses import replace
+from mpc import MPCConfig, MPCStrategy, Event
 from mpc.calibration import calibrate_calculator
+from mpc.presets import get_preset
+from mpc.virtual_patients import hupa_0027
 
 p = hupa_0027()                               # persona simulada
 p = p.with_calc(calibrate_calculator(p)[0])   # su calculadora de bolo
-mpc = MPCStrategy(p)
+v = get_preset("MPC noche")                   # el «MPC» del informe
+cfg = MPCConfig(**{**v.cfg, "rescue_limit_night": 0.05})   # el valor elegido en la prueba final
+p = p.with_calc(replace(p.calc, **v.calc_over))
+
+mpc = MPCStrategy(p, cfg=cfg, safety=v.safety)
 mpc.start(tod0=720.0, G0=140.0)               # 12:00, glucosa de 140 mg/dL
 mpc.observe(0, 140.0)                         # lectura del sensor
-mpc.announce_meal(0, 45.0)
+mpc.announce_meal(0, 45.0)                    # comida de 45 g
 print(mpc.decide(Event("meal", 0, meal_grams=45.0)).text)
 ```
+
+Imprime la recomendación, la glucosa que prevé y el riesgo de hipoglicemia que calcula. Sin `cfg` ni `safety`, la
+estrategia usa la configuración de la Propuesta, que es más prudente y no es la que se evaluó.
 
 ## Datos y privacidad
 

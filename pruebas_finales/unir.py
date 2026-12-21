@@ -9,7 +9,7 @@ Antes de juntar revisa que:
 
 Después, el análisis es **por prueba** (``pruebas_finales/METAS.md``), no con todas las estrategias juntas.
 
-Uso:  python pruebas_finales/unir.py [--carpeta final]
+Uso:  python pruebas_finales/unir.py [--carpeta prueba_final]
 """
 
 import argparse

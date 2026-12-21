@@ -1095,7 +1095,8 @@ def write_report(inv, night, others_night, sens, resc, taus, onset_sim, daily, d
     w("")
     w(f"**Supuesto del modelo.** El MPC administra un stock por día, que empieza a las 6:00: como máximo "
       f"{STOCK_BOLUSES} bolos contando los de comida, con inyecciones reservadas para las comidas que faltan, y "
-      f"{STOCK_SNACKS} ingestas extra (colaciones, pre-ejercicio, rescates), una guardada para un rescate.")
+      f"{STOCK_SNACKS} ingestas extra (colaciones, pre-ejercicio, rescates), una guardada para un rescate. "
+      "(Topes de la configuración de esa fecha; la versión entregada usa 6 bolos y 2 colaciones.)")
     w("")
     w("![Stock diario](figuras/eda_stock.png)")
     w("")

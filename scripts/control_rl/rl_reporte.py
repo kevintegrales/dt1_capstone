@@ -2,12 +2,13 @@
 
 Lee lo ya simulado (no simula nada):
 
-* RL: ``resultados/rl/runs.csv`` (Deichmann) y ``uva_runs.csv`` (UVA/Padova); progreso del entrenamiento en
+* RL: ``resultados/rl/runs.csv`` (Deichmann); ``uva_runs.csv`` (UVA/Padova) no está en el repositorio, así que esa
+  tabla sale sin filas del RL. Progreso del entrenamiento en
   ``resultados/rl/<nombre>_progreso.csv``.
 * MPC y calculadoras: ``resultados/diseno_mpc/runs.csv`` y ``resultados/diseno_mpc/uva_gemelo/runs.csv``.
 
 Uso:  python scripts/control_rl/rl_reporte.py [--rl "RL v1;RL v2"] [--entrenamientos v1,v2]
-Escribe ``resultados/rl/resultados_rl.md`` (tablas) y ``resultados/rl/figuras/rl_*.png``.
+Escribe ``resultados/rl/tablas.md`` y ``resultados/rl/figuras/rl_*.png``.
 """
 
 import argparse

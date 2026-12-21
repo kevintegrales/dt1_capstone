@@ -2,7 +2,6 @@
 
     python pruebas_finales/analizar.py --carpeta prueba_final/fase1          # resultado preliminar de una fase
     python pruebas_finales/analizar.py --carpeta prueba_final/todo           # después de unir.py
-    python pruebas_finales/analizar.py --carpeta s0/noche --semillas ajuste   # validación (S0)
 
 Escribe ``resultados/<carpeta>/analisis.md``. Para cada prueba compara solo sus estrategias con sus
 comparadores, en los días que tienen todos (no con todas las estrategias juntas):

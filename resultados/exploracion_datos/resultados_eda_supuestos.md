@@ -113,7 +113,7 @@ y el ruido del sensor es autocorrelado (Breton y Kovatchev 2008: $e_k = 0.7\,(e_
 
 ## 3. H3 · Comidas y bolos diarios estables y acotados: stock diario
 
-**Supuesto del modelo.** El MPC administra un stock por día, que empieza a las 6:00: como máximo 8 bolos contando los de comida, con inyecciones reservadas para las comidas que faltan, y 4 ingestas extra (colaciones, pre-ejercicio, rescates), una guardada para un rescate.
+**Supuesto del modelo.** El MPC administra un stock por día, que empieza a las 6:00: como máximo 8 bolos contando los de comida, con inyecciones reservadas para las comidas que faltan, y 4 ingestas extra (colaciones, pre-ejercicio, rescates), una guardada para un rescate. (Topes de la configuración de esa fecha; la versión entregada usa 6 bolos y 2 colaciones.)
 
 ![Stock diario](figuras/eda_stock.png)
 

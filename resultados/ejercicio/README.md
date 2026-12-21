@@ -1,6 +1,6 @@
 # Ejercicio (sección 6.3 del informe)
 
-**Qué se hizo.** Se probó si ayuda avisarle al MPC de una sesión de ejercicio, con cuánta anticipación y con cuánto
+**Qué se hizo.** Se probó, con la versión `MPC final` (el «MPC v3» del informe), si ayuda avisarle al MPC de una sesión de ejercicio, con cuánta anticipación y con cuánto
 detalle, y qué pasa si la sesión se atrasa o no ocurre.
 
 | Archivo | Contenido |

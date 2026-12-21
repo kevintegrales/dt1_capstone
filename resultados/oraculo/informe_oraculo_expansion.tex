@@ -1,6 +1,6 @@
 % Informe de la expansión del experimento del gemelo oráculo (M29).
 % Compilar desde docs/:  latexmk -pdf informe_oraculo_expansion.tex
-% Los números salen de scripts/mpc/oraculo_expansion.py (tablas en resultados_oraculo_expansion.md).
+% Los números salen de scripts/control_mpc/oraculo_expansion.py (tablas en resultados_oraculo_expansion.md).
 \documentclass[10pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -29,7 +29,7 @@
 
 \begin{sloppypar}\noindent Expansión del experimento del gemelo oráculo de la decisión M29. Los números salen de
 \texttt{scripts/oraculo\_expansion.py}; las tablas completas están en
-\texttt{docs/resultados\_oraculo\_expansion.md}. Todos los resultados son \textbf{en simulación}; ninguno es una
+\texttt{resultados\_oraculo\_expansion.md}. Todos los resultados son \textbf{en simulación}; ninguno es una
 prueba clínica.\end{sloppypar}
 
 \section*{Resumen}
@@ -318,9 +318,9 @@ exploró, y queda abierta.
 {\small
 \begin{verbatim}
 # simulaciones (se pueden cortar y retomar) y tablas
-python scripts/mpc/oraculo_expansion.py --procesos 4
+python scripts/control_mpc/oraculo_expansion.py --procesos 4
 # solo el resumen y la figura
-python scripts/mpc/oraculo_expansion_reporte.py
+python scripts/control_mpc/oraculo_expansion_reporte.py
 # este informe
 cd docs && latexmk -pdf informe_oraculo_expansion.tex
 \end{verbatim}}

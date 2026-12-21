@@ -117,7 +117,7 @@ Reglas:
    - un problema de seguridad grave: bajo 54 promedio > 3 % o más de 20 % de las personas fuera de S1 en algún
      mundo.
 
-   No se elige ni se afina nada con la fase 1.
+   Fuera de la elección de la noche (regla 5), no se afina nada con la fase 1.
 2. **Si se detiene y se cambia el MPC,** la fase 1 pasa a ser validación y se declara así. La conclusión sale solo de
    la fase 2 en adelante, con personas que el cambio no vio. La fase 2 sola (200 por mundo) basta para las metas.
 3. **Si no se cambia nada,** todas las fases se juntan y el análisis usa todas las personas.
@@ -146,4 +146,4 @@ Reglas:
 - **[E]** *Características clínicas, esquemas de tratamiento, grado de control y variables asociadas a este en una
   cohorte de adultos con diabetes mellitus tipo 1 en un centro terciario.* Rev Med Chile 2019;147(4):451.
   https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872019000400451 (cifras tomadas del resumen; el
-  texto completo no se pudo abrir desde la sesión).
+  texto completo no se pudo abrir).
