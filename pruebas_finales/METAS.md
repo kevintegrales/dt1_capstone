@@ -14,11 +14,11 @@ Todo lo que se mide es **simulado**. Las fuentes con número entre corchetes, co
 | Qué | Regla | Respaldo |
 |---|---|---|
 | Unidad de evaluación | la **persona**: sus métricas son el promedio de sus días | el consenso de CGM define las metas por persona [5] |
-| Días por persona | **30**. En mGIPsim, 6 por cada tipo de día. T4–T6 usan solo los días con ejercicio | el consenso pide ≥ 14 días de CGM para que las métricas de una persona sean confiables [5]. Con 3–5 días, el 64–100 % de la variación entre personas era ruido (`REVISION.md`, I4) |
-| Glucosa | en sangre, por minuto, la misma en los tres mundos | `REVISION.md`, sección 3 |
-| Día y noche | el día va de 6:00 a 6:00. La noche va de la hora de dormir a la de despertar | `PLAN.md` 2.3 |
+| Días por persona | **30**. En mGIPsim, 6 por cada tipo de día. T4–T6 usan solo los días con ejercicio | el consenso pide ≥ 14 días de CGM para que las métricas de una persona sean confiables [5]. Con 3–5 días, el 64–100 % de la variación entre personas era ruido |
+| Glucosa | en sangre, por minuto, la misma en los tres mundos | decisión de diseño: así los tres mundos se comparan igual |
+| Día y noche | el día va de 6:00 a 6:00. La noche va de la hora de dormir a la de despertar | decisión de diseño |
 | Evento de hipoglucemia de nivel 2 | ≥ 15 min seguidos bajo 54 mg/dL | nivel 2, clínicamente importante [A]. Duración mínima del consenso [5] |
-| Despertar | cualquier alarma después de la hora de dormir, termine o no en rescate | `PLAN.md` 2.2 |
+| Despertar | cualquier alarma después de la hora de dormir, termine o no en rescate | decisión de diseño |
 | Comparación | pareada: mismas personas y mismos días. Los intervalos de 95 % remuestrean personas completas | `mpc/bench.py: paired` |
 | Proporción de personas | intervalo de Wilson al 95 % | intervalo estándar para proporciones |
 
@@ -50,7 +50,7 @@ orden jerárquico, o *gatekeeping*, que se usa para varias metas sin inflar los 
 |---|---|---|
 | E1 (**pregunta principal**) | Δ TIR del MPC contra la **★ realista** con **cota inferior del IC 95 % > −2 puntos** (no inferioridad). Si además la cota inferior es > 0, el MPC es mejor. Si la diferencia es ≥ +5 puntos, la mejora es clínicamente relevante | cada 5 puntos de TIR (≈ 1 h al día) se asocian a beneficios clínicos [5]. El margen de −2 puntos (≈ 30 min al día) es menos de la mitad de eso. Es una decisión propia |
 | E2 | La proporción de personas con **TIR > 70 %** no es menor que con la ★ realista | meta de TIR por persona del consenso [5] |
-| E3 | Δ TIR contra su **propia política base anclada**: cuánto agrega el MPC sobre la receta titulada | si solo la empata, el MPC no aporta (`archivo/planes_y_bitacoras/pruebas_finales/PLAN.md`, metodología) |
+| E3 | Δ TIR contra su **propia política base anclada**: cuánto agrega el MPC sobre la receta titulada | si solo la empata, el MPC no aporta |
 
 **Se reportan sin ser metas:** TAR > 180 (consenso < 25 %) y > 250 (< 5 %) [5]; CV (≤ 36 %) [B]; insulina y
 carbohidratos al día; % de decisiones certificadas; % de días sobre 4 % bajo 70.
@@ -65,7 +65,7 @@ carbohidratos al día; % de decisiones certificadas; % de días sobre 4 % bajo 7
 
 Las calculadoras sin alarma también tienen un **despertar espontáneo**: con 20 min bajo 54, la persona despierta, come
 15 g y cuenta como despertar. Así, ninguna estrategia gana noches sin despertar dejando una hipoglucemia severa sin
-tratar (`REVISION.md`, I3).
+tratar.
 
 ## 4. Cómo se usan en cada etapa
 
@@ -147,5 +147,3 @@ Reglas:
   cohorte de adultos con diabetes mellitus tipo 1 en un centro terciario.* Rev Med Chile 2019;147(4):451.
   https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872019000400451 (cifras tomadas del resumen; el
   texto completo no se pudo abrir desde la sesión).
-
-`PLAN.md` y `REVISION.md`, citados arriba, están en `archivo/planes_y_bitacoras/pruebas_finales/`.

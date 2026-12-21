@@ -1,6 +1,6 @@
 # Replay con datos reales: Deichmann, UVA/Padova y mGIPsim (R1)
 
-Generado por `scripts/gemelo/replay_real.py` (`archivo/planes_y_bitacoras/pruebas_finales/PLAN.md`, sección R1) con las personas autorizadas para uso con IA en la plataforma dm1lab.cl. Todo es error de **predicción**: cada día de prueba se predice con parámetros ajustados solo con los 14 días anteriores. Error típico en mg/dL (RMSD; menor es mejor). Solo resultados agregados: ninguna serie de ninguna persona.
+Generado por `scripts/gemelo/replay_real.py` con las personas autorizadas para uso con IA en la plataforma dm1lab.cl. Todo es error de **predicción**: cada día de prueba se predice con parámetros ajustados solo con los 14 días anteriores. Error típico en mg/dL (RMSD; menor es mejor). Solo resultados agregados: ninguna serie de ninguna persona.
 
 ## Cómo se comparan los modelos
 

@@ -178,7 +178,7 @@ veredicto porque no es una de las metas.
 **Qué hay en `gemelo.csv`.** El RMSD del ajuste del gemelo a los 28 días de historial (solo en UVA/Padova y mGIPsim;
 la cohorte no se ajusta), y el ICR y el CF de la calculadora calibrada en el gemelo, divididos por los de la receta
 titulada (cerca de 1: el gemelo «entiende» la insulina de la persona). **El pronóstico a 2 h contra la persistencia y
-la respuesta a 1 U que pedía `PLAN.md` (R2) no se guardaron**, así que no se pueden cruzar. El RMSD es un error dentro
+la respuesta a 1 U no se guardaron**, así que no se pueden cruzar. El RMSD es un error dentro
 de la muestra del ajuste, no una validación fuera de muestra.
 
 Correlación de Spearman por persona, con `MPC noche`:

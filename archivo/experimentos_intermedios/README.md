@@ -14,7 +14,7 @@ Simulaciones de prueba, con pocas personas, que sirvieron para tomar decisiones 
 | `fase6/` | MPC en una cohorte más grande | [`resultados_fase6.md`](resultados_fase6.md) |
 | `rangos_parametros/` | Rangos de parámetros por persona | [`docs/rangos_parametros.md`](../../docs/rangos_parametros.md) |
 | `replay_perfiles/` | Pronóstico según el perfil de ejercicio | [Deichmann](resultados_replay_perfiles.md), [mGIPsim](replay_perfiles_mgipsim.md) |
-| `revision/`, `s0/` | Revisión previa a la prueba final y elección del tope de dosis | [`REVISION.md`](../planes_y_bitacoras/pruebas_finales/REVISION.md) |
+| `revision/`, `s0/` | Revisión previa a la prueba final y elección del tope de dosis | — |
 | `prueba_final_piloto/` | Ensayo de la prueba final con 3 personas por simulador | — |
 | `figuras/` | Figuras de estos documentos | — |
 

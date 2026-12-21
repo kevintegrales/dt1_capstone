@@ -24,6 +24,5 @@ las rutas de antes:
 | `docs/experimentos_mpc/` | `resultados/diseno_mpc/` y `resultados/oraculo/` |
 | `docs/experimentos_rl/` | `resultados/rl/` |
 | `docs/uva_gemelo/` | `resultados/diseno_mpc/uva_gemelo/` |
-| `docs/paper/`, `docs/explicacion/`, `docs/resumen_estado/`, `docs/resumen_p3/` | `archivo/documentos_previos/` |
-| `docs/presentacion_final/` | `archivo/presentaciones/` |
+| `docs/explicacion/`, `docs/resumen_estado/`, `docs/resumen_p3/` | `archivo/documentos_previos/` |
 | `scripts/` (programas sueltos) | `scripts/<tema>/`, `pruebas_finales/` o `archivo/scripts/` |

@@ -5,7 +5,7 @@
     python pruebas_finales/analizar.py --carpeta s0/noche --semillas ajuste   # validación (S0)
 
 Escribe ``resultados/<carpeta>/analisis.md``. Para cada prueba compara solo sus estrategias con sus
-comparadores, en los días que tienen todos (no con todas las estrategias juntas: ``REVISION.md``, B2):
+comparadores, en los días que tienen todos (no con todas las estrategias juntas):
 
 * **Nivel 1, seguridad**: S1 (promedio bajo 70 ≤ 4 % y bajo 54 ≤ 1 %); S2 (≥ 95 % de las personas cumplen S1, con
   la cota inferior de Wilson ≥ 90 %); S3 (noches con un evento bajo 54 ≤ 8,5 %).

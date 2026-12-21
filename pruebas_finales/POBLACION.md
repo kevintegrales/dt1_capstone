@@ -72,7 +72,7 @@ fases anteriores, ni la titulación ni el historial (≈ 0,7–7,7 millones), y 
 - **Niños en mGIPsim:** el modelo es de adultos.
 - Fenómeno del alba, gastroparesia, embarazo, adultos mayores de 75 y obesidad severa (IMC > 42).
 - La conducta (errores al contar carbohidratos, bolos olvidados) no es parte de la población: son pruebas de
-  robustez aparte (`REVISION.md`, sección 4).
+  robustez aparte.
 
 ## Fuentes
 

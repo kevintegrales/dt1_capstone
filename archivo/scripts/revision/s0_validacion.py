@@ -1,4 +1,4 @@
-"""S0: elegir el tope de dosis (B1) y los parámetros de «MPC noche» con días de AJUSTE (archivo/planes_y_bitacoras/pruebas_finales/PLAN.md, S0).
+"""S0: elegir el tope de dosis (B1) y los parámetros de «MPC noche» con días de AJUSTE.
 
     QUE=tope   → mGIPsim (población amplia, personas 0–11, 6 días por tipo): MPC final sin tope y con tope. Las
                  variantes «tope» se corrieron midiendo el tope contra la política base; «receta», contra la receta

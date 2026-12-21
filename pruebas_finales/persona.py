@@ -87,7 +87,7 @@ def simular_persona(mundo, k, semillas, dias=None, prioridades="ABC", poblacion=
 
 
 def calidad_gemelo(world, subject, name, mundo, k):
-    """R2 (PLAN.md): qué tan bien imita el gemelo a la persona, para cruzarlo con la ganancia del MPC.
+    """R2: qué tan bien imita el gemelo a la persona, para cruzarlo con la ganancia del MPC.
 
     ICR y CF de la calculadora calibrada en el gemelo, divididos por los de la receta titulada (que se probó en la
     persona): cerca de 1, el gemelo «entiende» la insulina de la persona; muy bajo (como 0,2 en mGIPsim 1), el
