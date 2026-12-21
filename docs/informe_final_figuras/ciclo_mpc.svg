@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1790" height="672" viewBox="0 0 1790 672"
+     font-family="Arial, 'Liberation Sans', FreeSans, sans-serif">
+  <defs>
+    <marker id="aK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f6aa8"/>
+    </marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7b2d8e"/>
+    </marker>
+    <style>
+      .t  { font-size: 27px; font-weight: bold; text-anchor: middle; }
+      .s  { font-size: 23px; text-anchor: middle; fill: #444; }
+      .lane { font-size: 28px; font-weight: bold; text-anchor: middle; }
+      .box  { fill: #fff; stroke: #222; stroke-width: 2.5; }
+      .boxB { fill: #fff; stroke: #2f6aa8; stroke-width: 2.5; }
+      .boxP { fill: #fff; stroke: #7b2d8e; stroke-width: 2.5; }
+      .fK { fill: none; stroke: #333; stroke-width: 3; marker-end: url(#aK); }
+      .fB { fill: none; stroke: #2f6aa8; stroke-width: 3; marker-end: url(#aB); }
+      .fP { fill: none; stroke: #7b2d8e; stroke-width: 3; marker-end: url(#aP); }
+      .badge { fill: #7b2d8e; stroke: #fff; stroke-width: 2.5; }
+      .bt { font-size: 22px; font-weight: bold; fill: #fff; text-anchor: middle; }
+      .clk { fill: #fff; stroke: #7b2d8e; stroke-width: 3; }
+      .hand { stroke: #7b2d8e; stroke-width: 3; stroke-linecap: round; }
+      .tl { font-size: 20px; font-weight: bold; fill: #7b2d8e; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Lanes -->
+  <rect x="4" y="6"   width="1782" height="145" rx="10" fill="#f2e9f5"/>
+  <rect x="4" y="159" width="1782" height="145" rx="10" fill="#f6f0f8"/>
+  <rect x="4" y="312" width="1782" height="354" rx="10" fill="#e8eff8"/>
+  <text class="lane" fill="#7b2d8e" transform="translate(36,78) rotate(-90)">Paciente</text>
+  <text class="lane" fill="#7b2d8e" transform="translate(36,231) rotate(-90)">App</text>
+  <text class="lane" fill="#2f6aa8" transform="translate(36,489) rotate(-90)">Gemelo digital</text>
+
+  <!-- Paciente: 1 Avisa un evento -->
+  <circle cx="92" cy="80" r="24" fill="#fff" stroke="#2f6aa8" stroke-width="3"/>
+  <path class="fK" d="M116,80 L148,80"/>
+  <rect class="box" x="150" y="22" width="270" height="115" rx="10"/>
+  <text class="t" x="285" y="60">Avisa un evento</text>
+  <text class="s" x="285" y="92">comida o ejercicio</text>
+  <text class="s" x="285" y="119">planificado</text>
+  <circle class="badge" cx="150" cy="22" r="20"/><text class="bt" x="150" y="30">1</text>
+
+  <!-- App: Recibe el evento -->
+  <path class="fK" d="M285,137 L285,180"/>
+  <rect class="box" x="175" y="182" width="290" height="100" rx="10"/>
+  <text class="t" x="320" y="222">Recibe el evento</text>
+  <text class="s" x="320" y="258">+ CGM, Strava y lápiz</text>
+  <!-- temporizador: cada 30 min o alarma -->
+  <circle class="clk" cx="112" cy="215" r="24"/>
+  <path class="hand" d="M112,215 L112,201 M112,215 L122,221"/>
+  <path class="fK" d="M136,215 L173,215"/>
+  <text class="tl" x="112" y="263">cada 30 min</text>
+  <text class="tl" x="112" y="286">o alarma</text>
+
+  <!-- Recibe -> Estima -->
+  <path class="fK" d="M465,232 L520,232 L520,393"/>
+
+  <!-- Gemelo: 2 Estima el estado -->
+  <rect class="boxB" x="395" y="395" width="250" height="100" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="520" y="436">Estima el estado</text>
+  <text class="s" x="520" y="470">actual del cuerpo</text>
+  <circle class="badge" cx="395" cy="395" r="20"/><text class="bt" x="395" y="403">2</text>
+  <path class="fB" d="M645,445 L678,445"/>
+
+  <!-- 3 Arma opciones -->
+  <rect class="boxB" x="680" y="395" width="250" height="100" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="805" y="428">Arma opciones</text>
+  <text class="s" x="805" y="459">dosis, carbohidratos</text>
+  <text class="s" x="805" y="485">y momento</text>
+  <circle class="badge" cx="680" cy="395" r="20"/><text class="bt" x="680" y="403">3</text>
+  <path class="fB" d="M930,445 L963,445"/>
+
+  <!-- 4 Simula cada una -->
+  <rect class="boxB" x="965" y="395" width="250" height="100" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="1090" y="428">Simula cada una</text>
+  <text class="s" x="1090" y="459">y descarta las que</text>
+  <text class="s" x="1090" y="485">bajan de 70 mg/dL</text>
+  <circle class="badge" cx="965" cy="395" r="20"/><text class="bt" x="965" y="403">4</text>
+  <path class="fB" d="M1215,445 L1248,445"/>
+
+  <!-- 5 Elige la mejor -->
+  <rect class="boxB" x="1250" y="395" width="250" height="100" rx="10"/>
+  <text class="t" fill="#2f6aa8" x="1375" y="428">Elige la mejor</text>
+  <text class="s" x="1375" y="459">más tiempo en rango</text>
+  <text class="s" x="1375" y="485">(70–180 mg/dL)</text>
+  <circle class="badge" cx="1250" cy="395" r="20"/><text class="bt" x="1250" y="403">5</text>
+  <path class="fB" d="M1375,395 L1375,284"/>
+
+  <!-- App: Muestra sugerencia -->
+  <rect class="box" x="1230" y="182" width="290" height="100" rx="10"/>
+  <text class="t" x="1375" y="222">Muestra sugerencia</text>
+  <text class="s" x="1375" y="258">y glucosa prevista</text>
+  <path class="fK" d="M1375,182 L1375,139"/>
+
+  <!-- Paciente: 6 Revisa y decide -> Aplica -> fin -->
+  <rect class="boxP" x="1250" y="22" width="250" height="115" rx="10"/>
+  <text class="t" fill="#7b2d8e" x="1375" y="70">Revisa y decide</text>
+  <text class="s" x="1375" y="104">la decisión es suya</text>
+  <circle class="badge" cx="1250" cy="22" r="20"/><text class="bt" x="1250" y="30">6</text>
+  <path class="fK" d="M1500,80 L1533,80"/>
+  <rect class="box" x="1535" y="22" width="180" height="115" rx="10"/>
+  <text class="t" x="1625" y="70">Aplica</text>
+  <text class="s" x="1625" y="104">dosis o comida</text>
+  <path class="fK" d="M1715,80 L1730,80"/>
+  <circle cx="1756" cy="80" r="24" fill="#fff" stroke="#7b2d8e" stroke-width="6"/>
+
+  <!-- Gemelo: ajuste con 9 ventanas de 3 días sobre 28 días -->
+  <circle class="clk" cx="112" cy="580" r="24"/>
+  <path class="hand" d="M112,580 L112,566 M112,580 L122,586"/>
+  <path class="fP" d="M136,580 L173,580"/>
+  <text class="tl" x="112" y="628">28 días de</text>
+  <text class="tl" x="112" y="651">historial</text>
+  <rect class="boxP" x="175" y="520" width="300" height="120" rx="10"/>
+  <text class="t" fill="#7b2d8e" x="325" y="557">Ajusta el gemelo</text>
+  <text class="s" x="325" y="591">9 ventanas de 3 días,</text>
+  <text class="s" x="325" y="619">mediana de los ajustes</text>
+  <path class="fP" d="M475,580 L520,580 L520,497"/>
+</svg>
