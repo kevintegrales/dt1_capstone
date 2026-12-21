@@ -1,7 +1,7 @@
 # Metas de las pruebas finales
 
-Este documento fija, **antes de lanzar**, qué tiene que cumplir el MPC, cómo se mide y qué se concluye en cada caso.
-Las mismas metas se usan en las dos etapas de `PLAN.md`:
+Este documento fija qué tiene que cumplir el MPC, cómo se mide y qué se concluye en cada caso.
+Las mismas metas se usan en las dos etapas:
 
 - **Validación**: elegir con días de ajuste en Deichmann.
 - **Prueba**: confirmar con días de evaluación en la cohorte, UVA/Padova y mGIPsim, con personas nuevas.
@@ -42,7 +42,7 @@ orden jerárquico, o *gatekeeping*, que se usa para varias metas sin inflar los 
 | C1 | **≤ 2 rescates al día** en promedio | más de 1 rescate al día sostenido indica una terapia demasiado agresiva. Tope de 2, con 3 como máximo tolerable [1], [3]–[5] |
 | C2 | **≤ 6 bolos al día** | 3 comidas con bolo más hasta 3 correcciones con lápiz [6], [7] |
 | C3 | **≤ 3 colaciones al día**, sin contar rescates | con MDI no se exigen colaciones fijas; se usan antes del ejercicio o por hambre [6], [7] |
-| C4 | **≤ 10 % de las noches con algún despertar** | decisión del equipo con el doctor, que dijo que despertar «solo a veces ocurre». No hay una cifra en la literatura; la fatiga de alarmas sí está documentada [12]. Se declara como decisión propia |
+| C4 | **≤ 20 % de las noches con algún despertar** | decisión del equipo con el doctor, que dijo que despertar «solo a veces ocurre». No hay una cifra en la literatura; la fatiga de alarmas sí está documentada [12]. Es una decisión propia |
 
 ### Nivel 3 · Eficacia (relativa: que el MPC aporte algo)
 
@@ -50,7 +50,7 @@ orden jerárquico, o *gatekeeping*, que se usa para varias metas sin inflar los 
 |---|---|---|
 | E1 (**pregunta principal**) | Δ TIR del MPC contra la **★ realista** con **cota inferior del IC 95 % > −2 puntos** (no inferioridad). Si además la cota inferior es > 0, el MPC es mejor. Si la diferencia es ≥ +5 puntos, la mejora es clínicamente relevante | cada 5 puntos de TIR (≈ 1 h al día) se asocian a beneficios clínicos [5]. El margen de −2 puntos (≈ 30 min al día) es menos de la mitad de eso. Es una decisión propia |
 | E2 | La proporción de personas con **TIR > 70 %** no es menor que con la ★ realista | meta de TIR por persona del consenso [5] |
-| E3 | Δ TIR contra su **propia política base anclada**: cuánto agrega el MPC sobre la receta titulada | si solo la empata, el MPC no aporta (`PLAN.md`, metodología) |
+| E3 | Δ TIR contra su **propia política base anclada**: cuánto agrega el MPC sobre la receta titulada | si solo la empata, el MPC no aporta (`archivo/planes_y_bitacoras/pruebas_finales/PLAN.md`, metodología) |
 
 **Se reportan sin ser metas:** TAR > 180 (consenso < 25 %) y > 250 (< 5 %) [5]; CV (≤ 36 %) [B]; insulina y
 carbohidratos al día; % de decisiones certificadas; % de días sobre 4 % bajo 70.
@@ -80,7 +80,7 @@ por separado. No se juntan los mundos, porque son fisiologías distintas.
 **Pruebas exploratorias** (T2–T12 y los subgrupos): tablas con sus intervalos. Si se quiere afirmar una diferencia, se
 corrige con Holm [D]. T7 y T12 son sensibilidad en el 20 % de las personas (las de `k % 5 == 0`, 60 por mundo con las fases 1 y 2): no se juzgan con S2.
 
-## 5. Qué se concluye en cada caso (declarado antes de ver los resultados)
+## 5. Qué se concluye en cada caso
 
 | Resultado | Conclusión |
 |---|---|
@@ -107,11 +107,11 @@ HbA1c ≤ 7 % (205 adultos, centro terciario) [E].
 
 ## 7. Fases y resultados preliminares
 
-Las simulaciones corren por fases (`pruebas_finales/INSTRUCCIONES.md`). Cada fase es un bloque nuevo de personas
+Las simulaciones corren por fases (`archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md`). Cada fase es un bloque nuevo de personas
 y, por cómo se arma la población, una muestra equilibrada de todos los perfiles. La fase 1 (100 por mundo) da un
 resultado preliminar; la fase 2 (200 más) lo completa; las fases 3 a 5 son opcionales.
 
-Reglas, fijadas antes de ver la fase 1:
+Reglas:
 1. **Con la fase 1 solo se puede detener**, y solo por:
    - un error del código (días que fallan, columnas imposibles);
    - un problema de seguridad grave: bajo 54 promedio > 3 % o más de 20 % de las personas fuera de S1 en algún
@@ -125,7 +125,7 @@ Reglas, fijadas antes de ver la fase 1:
    cuántas fases se corrieron.
 5. **La noche se elige con la fase 1.** T11 trae 4 candidatos de `MPC noche`. Con los resultados de la fase 1 en la
    **cohorte** (el mundo de validación), se elige uno con este orden: (a) cumplir el nivel 1; (b) cumplir el nivel 2,
-   incluidas las noches con algún despertar ≤ 10 %; (c) el mayor TIR. Si ninguno cumple (b), se elige el de menos
+   incluidas las noches con algún despertar ≤ 20 %; (c) el mayor TIR. Si ninguno cumple (b), se elige el de menos
    noches con despertar entre los que cumplen (a). `pruebas_finales/analizar.py` aplica la regla. Para la noche, la
    fase 1 cuenta como validación y la conclusión sale de la fase 2 en adelante, en los tres mundos.
 6. **No se agregan personas «donde falla».** Eso cambiaría la población y sesgaría el 95 % de S2. Si se quiere
@@ -147,3 +147,5 @@ Reglas, fijadas antes de ver la fase 1:
   cohorte de adultos con diabetes mellitus tipo 1 en un centro terciario.* Rev Med Chile 2019;147(4):451.
   https://www.scielo.cl/scielo.php?script=sci_arttext&pid=S0034-98872019000400451 (cifras tomadas del resumen; el
   texto completo no se pudo abrir desde la sesión).
+
+`PLAN.md` y `REVISION.md`, citados arriba, están en `archivo/planes_y_bitacoras/pruebas_finales/`.

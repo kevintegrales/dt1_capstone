@@ -2,7 +2,7 @@
 
 > **Estado (24-10-2026): implementado.** Las 10 fases están programadas en el paquete `t1dsim/` y sus 121 pruebas pasan. Qué se hizo y cómo se comprobó: [`simulador_explicado.md`](../../docs/simulador_explicado.md). Números: [`resultados_validacion.md`](../../resultados/validacion_simulador/resultados_validacion.md). Las decisiones abiertas se tomaron como indica la sección 11.
 > **Fecha del plan:** 24 de octubre de 2026.
-> **Documentos base:** artículo de Deichmann et al. (2023), Propuesta de modelamiento, Informe de Avance oficial y la guía de implementación hecha con IA (todos en [`docs/`](README.md)).
+> **Documentos base:** artículo de Deichmann et al. (2023), Propuesta de modelamiento, Informe de Avance oficial y la guía de implementación hecha con IA (los tres primeros, en [`docs/`](../../docs/README.md)).
 
 ---
 
@@ -55,7 +55,7 @@ Cuando dos fuentes no coinciden, se sigue este orden:
 
 - Ningún dato de participantes (Paciente 1 ni pacientes reclutados) se sube al repositorio.
 - Los datos del Paciente 1 no se procesan con IA hasta anonimizarlos formalmente. El código se prueba con datos sintéticos y públicos. El equipo lo corre sobre los datos del Paciente 1 en su servidor.
-- **Actualización (noviembre de 2026).** La plataforma autorizó para uso con IA a P001, un paciente real, el 31-10-2026; el filtro lo aplica la base de datos del servidor MCP. Sus datos se leen con el adaptador y quedan solo en `datos_locales/` (ignorada por git). Por decisión del equipo, `docs/pronostico_P001_octubre2026.md` incluye figuras con su CGM, comidas y bolos del 8 al 10 de octubre de 2026; el resto de lo que llega al repositorio son resultados agregados.
+- **Actualización (noviembre de 2026).** La plataforma autorizó para uso con IA a P001, un paciente real, el 31-10-2026; el filtro lo aplica la base de datos del servidor MCP. Sus datos se leen con el adaptador y quedan solo en `datos_locales/` (ignorada por git). Al repositorio llegan solo resultados agregados.
 - Datos públicos que sí se pueden usar: los del repositorio de Deichmann (estudios de validación digitalizados y datos de 5 niños, licencia CC BY-NC 4.0, uso académico con atribución) y HUPA-UCM (CC BY 4.0, autorizado para uso con IA).
 
 ---

@@ -48,7 +48,7 @@ errores y relanzamientos, avance cada 2 horas. Ver `PLAN.md`.
 
 ## 2026-11-22 03:10 UTC · S0 TERMINADA
 
-Rama `pruebas-finales` lista para las fases (`pruebas_finales/INSTRUCCIONES.md`). Población amplia, 30 días por
+Rama `pruebas-finales` lista para las fases (`archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md`). Población amplia, 30 días por
 persona, MPC con tope de dosis contra la receta (×1,0), anclaje en todos los mundos, despertar espontáneo, T11 con 4
 candidatos de la noche (los elige la fase 1) y T12. Metas y reglas: `pruebas_finales/METAS.md`.
 
@@ -246,5 +246,5 @@ en el informe; el tope según la calidad del gemelo queda como trabajo futuro.
   mundo según `METAS.md`, despertares por causa (C4), R2 cruzado con la ganancia del MPC, subgrupos y exploratorias.
   Cohorte y UVA/Padova cumplen el nivel 1 y fallan el 2 solo por C4; mGIPsim falla S2 (79 %). La calidad del gemelo
   guardada no explica quién falla en mGIPsim.
-- Presentación: `docs/presentaciones/resultados_pruebas_finales/diapositivas.pdf`. Paper: `archivo/documentos_previos/paper/paper.pdf`.
+- Presentación: `archivo/presentaciones/resultados_pruebas_finales/diapositivas.pdf`. Paper: `archivo/documentos_previos/paper/paper.pdf`.
 - No se subió `resultados/prueba_final/todo/runs.csv` (> 100 MB).

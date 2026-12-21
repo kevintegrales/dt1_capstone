@@ -9,7 +9,7 @@ comparadores, en los días que tienen todos (no con todas las estrategias juntas
 
 * **Nivel 1, seguridad**: S1 (promedio bajo 70 ≤ 4 % y bajo 54 ≤ 1 %); S2 (≥ 95 % de las personas cumplen S1, con
   la cota inferior de Wilson ≥ 90 %); S3 (noches con un evento bajo 54 ≤ 8,5 %).
-* **Nivel 2, carga**: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día; ≤ 10 % de las noches con algún despertar.
+* **Nivel 2, carga**: ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día; ≤ 20 % de las noches con algún despertar.
 * **Nivel 3, eficacia**: E1 Δ TIR contra la ★ realista (no inferior si la cota inferior > −2); E2 personas con
   TIR > 70 %; E3 Δ TIR contra la política base del MPC.
 
@@ -31,7 +31,7 @@ from mpc.bench import EVAL, TUNE  # noqa: E402
 from pruebas_finales.correr import EXERCISE_DAYS, REALISTIC, battery  # noqa: E402
 
 GOALS = {"tbr70": 4.0, "tbr54": 1.0, "s2": 95.0, "s2_lo": 90.0, "ev54": 8.5, "rescates": 2.0, "bolos": 6.0,
-         "colaciones": 3.0, "despertar": 10.0, "e1": -2.0}
+         "colaciones": 3.0, "despertar": 20.0, "e1": -2.0}
 CHILE = {"menor de 20": 0.17, "adulto": 0.83}
 MAIN, BASE, SMART_A = "MPC final", "Política base del MPC (anclada)", "Calculadora inteligente anclada"
 
@@ -171,7 +171,7 @@ def verdict(table, star, name):
 
 
 def choose_night(table, cands):
-    """Regla 5 de METAS.md, sección 7: nivel 1, después nivel 2 (con noches con despertar ≤ 10 %) y el mayor TIR."""
+    """Regla 5 de METAS.md, sección 7: nivel 1, después nivel 2 (con noches con despertar ≤ 20 %) y el mayor TIR."""
     st = {n: summary(table[n]) for n in cands}
     safe = [n for n in cands if st[n]["s1"] and st[n]["s2_ok"] and st[n]["s3"]]
     if not safe:

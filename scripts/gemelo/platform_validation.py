@@ -272,7 +272,7 @@ def write_report(c):
     title = "# Resultados con datos de la plataforma" + ("" if args.ventana == 1 else f" (ventana {args.ventana})")
     out = [
         title + "\n",
-        f"> Generado por `scripts/platform_validation.py{'' if args.ventana == 1 else f' --ventana {args.ventana}'}` "
+        f"> Generado por `scripts/gemelo/platform_validation.py{'' if args.ventana == 1 else f' --ventana {args.ventana}'}` "
         f"el {date.today().isoformat()} ({c['elapsed'] / 60:.0f} min). No editar a mano. Solo resultados agregados: "
         "ningún dato crudo del paciente está en el repositorio.\n",
         f"**Paciente:** `{args.codigo}` (único autorizado para IA en la plataforma a la fecha). "

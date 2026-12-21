@@ -1,4 +1,4 @@
-"""Figuras para las diapositivas de la P3 (docs/presentaciones/presentacion_3/figuras/), con los colores de la P2.
+"""Figuras para las diapositivas de la P3 (archivo/presentaciones/presentacion_3/figuras/), con los colores de la P2.
 
 Uso:  python archivo/scripts/p3_diapos_figuras.py
 

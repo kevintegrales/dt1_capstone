@@ -1,8 +1,7 @@
 # Instrucciones para correr las pruebas finales
 
 Para quien corre las simulaciones (Vicente). Léelo entero una vez antes de empezar: primero viene el panorama, y
-después los pasos uno por uno. Puedes trabajar con una IA (Claude Code u otra). Al final hay un mensaje para
-pegarle. Igual conviene que tú entiendas qué está pasando, para decidir cuándo seguir, cuándo parar y qué reportar.
+después los pasos uno por uno. Conviene que tú entiendas qué está pasando, para decidir cuándo seguir, cuándo parar y qué reportar.
 
 ---
 
@@ -304,27 +303,3 @@ que las ramas no chocan. No partas un mismo mundo entre dos computadores.
 En la bitácora, una entrada por fase: fecha y hora, comando, personas, días, errores, horas, costo estimado y costo
 real (de modal.com → Usage).
 
----
-
-## 12. Mensaje para tu IA
-
-Pega esto en Claude Code (u otra IA con acceso a una terminal) **dentro de la carpeta del repositorio**:
-
-```text
-Eres mi asistente para correr las pruebas finales de un capstone (asistente de insulina con MPC, todo simulado).
-Lee primero pruebas_finales/INSTRUCCIONES.md completo, y después METAS.md, POBLACION.md y la sección 4 de PLAN.md.
-Tu trabajo es ejecutar las fases EXACTAMENTE como dicen las instrucciones, en orden, y explicarme en una o dos frases
-qué hace cada comando antes de correrlo.
-Reglas:
-1. No cambies código, estrategias ni configuraciones. Si algo falla, detente, muéstrame el error, anótalo en
-   archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md (fecha, hora, comando, error) y espera mis instrucciones.
-2. Nunca uses --forzar. Nunca subas datos_locales/, .env, secrets/ ni el token de Modal.
-3. Después de cada fase: corre fases.py --listar y unir.py --carpeta final/fase<N>, escribe una entrada en la
-   bitácora (personas, días, errores, horas y costo estimado) y haz commit y push solo de resultados/final*,
-   y la bitácora, en la rama pruebas-finales/resultados.
-4. Antes de la fase 1, confirma conmigo que Kevin escribió «S0 TERMINADA» en la bitácora de origin/pruebas-finales.
-5. Antes de cada fase opcional, pregúntame si seguimos: dime cuántas horas quedan del presupuesto de 48 h y cuánto
-   crédito de Modal estimas que queda.
-6. Si una fase se corta, relanza el mismo comando. No borres resultados a mano.
-Al final de cada fase, dame un resumen de 5 líneas: qué corrió, cuántas personas y días, errores, tiempo y costo.
-```

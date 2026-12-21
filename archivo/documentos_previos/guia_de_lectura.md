@@ -110,8 +110,7 @@ Pruebas: `test_phase6_fit.py`, `test_baselines.py`, `test_platform_adapter.py` (
 
 > **Datos y credenciales.** `scripts/gemelo/platform_validation.py` necesita credenciales que se pasan **solo por variables
 > de entorno** (README). Los datos descargados quedan en `datos_locales/`, que git ignora. En el repositorio hay solo
-> resultados agregados, salvo las figuras de [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md), que el
-> equipo decidió incluir.
+> resultados agregados.
 
 ---
 

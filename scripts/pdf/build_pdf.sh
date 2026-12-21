@@ -1,19 +1,21 @@
 #!/usr/bin/env bash
-# Genera el PDF de un documento de docs/ (por defecto, los dos explicativos y la guía de lectura).
+# Genera el PDF de uno o más documentos Markdown, al lado del original.
 # Requiere pandoc y Node con Playwright (Chromium).
-# Uso: bash scripts/pdf/build_pdf.sh [simulador_explicado | mpc_explicado ...]
+# Uso: bash scripts/pdf/build_pdf.sh [docs/simulador_explicado.md docs/mpc_explicado.md ...]
+#      (sin argumentos: los dos documentos explicativos de docs/)
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+AQUI="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$AQUI/../.." && pwd)"
 DOCS=("$@")
-if [ ${#DOCS[@]} -eq 0 ]; then DOCS=(simulador_explicado mpc_explicado guia_de_lectura); fi
-cd "$ROOT/docs"
-for NAME in "${DOCS[@]}"; do
+if [ ${#DOCS[@]} -eq 0 ]; then DOCS=("$ROOT/docs/simulador_explicado.md" "$ROOT/docs/mpc_explicado.md"); fi
+for DOC in "${DOCS[@]}"; do
+  DOC="$(realpath "$DOC")"
   TMP="$(mktemp -d)"
-  TITLE="$(head -1 "$NAME.md" | sed 's/^# //')"
-  pandoc "$NAME.md" --from gfm+tex_math_dollars --to html5 --standalone --mathml \
-    --embed-resources --metadata title="$TITLE" \
-    --css "$ROOT/scripts/pdf.css" -o "$TMP/doc.html"
-  node "$ROOT/scripts/html_to_pdf.js" "$TMP/doc.html" "$ROOT/docs/$NAME.pdf"
+  TITLE="$(head -1 "$DOC" | sed 's/^# //')"
+  # pandoc corre en la carpeta del documento: ahí se resuelven sus figuras
+  (cd "$(dirname "$DOC")" && pandoc "$DOC" --from gfm+tex_math_dollars --to html5 --standalone --mathml \
+    --embed-resources --metadata title="$TITLE" --css "$AQUI/pdf.css" -o "$TMP/doc.html")
+  node "$AQUI/html_to_pdf.js" "$TMP/doc.html" "${DOC%.md}.pdf"
   rm -rf "$TMP"
-  echo "Listo: docs/$NAME.pdf"
+  echo "Listo: ${DOC%.md}.pdf"
 done

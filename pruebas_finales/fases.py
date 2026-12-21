@@ -1,4 +1,4 @@
-"""Fases de las pruebas finales (``pruebas_finales/INSTRUCCIONES.md``): qué personas corre cada una, qué falta y
+"""Fases de las pruebas finales (``archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md``): qué personas corre cada una, qué falta y
 dónde se guarda. Corre una fase en este computador (``--local``); en Modal se usa ``pruebas_finales/modal_app.py``,
 que llama a las mismas funciones.
 

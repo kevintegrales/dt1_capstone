@@ -1,4 +1,4 @@
-"""Pruebas finales: corre la batería de pruebas (archivo/planes_y_bitacoras/pruebas_finales/PLAN.md, paso 6) en un tramo de pacientes de un mundo.
+"""Pruebas finales: corre la batería de pruebas en un tramo de pacientes de un mundo (guía: ``archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md``).
 
 Todas las estrategias de la batería viven los mismos días; un día de una estrategia se simula una sola vez aunque
 sirva a varias pruebas (T1 a T10 son agrupaciones para el análisis). Los resultados quedan en

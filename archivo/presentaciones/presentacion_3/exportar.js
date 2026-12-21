@@ -1,5 +1,5 @@
 // Exporta diapositivas.html a PDF (1920×1080) y a un PNG por diapositiva (para Canva).
-// Uso: node docs/presentaciones/presentacion_3/exportar.js
+// Uso: node archivo/presentaciones/presentacion_3/exportar.js
 const { chromium } = require("playwright");
 const path = require("path");
 

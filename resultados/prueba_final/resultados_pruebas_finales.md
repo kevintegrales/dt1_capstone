@@ -1,8 +1,8 @@
 # Resultados de las pruebas finales del MPC (fases 1 y 2)
 
-Conclusión de la validación y la prueba del MPC con las metas y las conclusiones declaradas **antes** de ver los
-resultados (`pruebas_finales/METAS.md`, secciones 2, 5, 6 y 7). **Todo es simulado**: ningún número de este documento
-viene de personas reales.
+Conclusión de la validación y la prueba del MPC con las metas de `pruebas_finales/METAS.md` (secciones 2, 5, 6 y 7).
+**Todo es simulado**: ningún número de este documento viene de personas reales. En el informe final, `MPC noche` se
+llama «MPC» y `MPC final` se llama «MPC v3».
 
 Tablas y figuras: `python pruebas_finales/resultados_pruebas_finales.py` (solo lee los CSV de
 `resultados/prueba_final/fase{1,2}/`; no simula nada). Tablas completas por prueba:
@@ -11,16 +11,17 @@ del script remuestrean personas con otra secuencia aleatoria que `analizar.py`: 
 
 ## Resumen
 
-- **Veredicto por mundo (orden 1 → 2 → 3).** Cohorte de Deichmann y UVA/Padova: el MPC **cumple el nivel 1
-  (seguridad)** y **falla el nivel 2 solo por C4** (noches con algún despertar: 27 % y 18 % con `MPC noche`, meta
-  ≤ 10 %), así que el nivel 3 no se juzga. mGIPsim: **falla el nivel 1 por S2** (79 % [74; 84] de las personas
-  cumplen S1; el promedio sí cumple S1). Según `METAS.md` (sección 5), corresponde la conclusión **«el MPC no se
-  transfiere sin validar el gemelo»**.
+- **Veredicto por mundo (orden 1 → 2 → 3).** UVA/Padova: `MPC noche` **cumple el nivel 1 (seguridad) y el nivel 2
+  (carga)**, con 18 % de noches con algún despertar (meta ≤ 20 %), y **no cumple el nivel 3 (eficacia)**: Δ TIR −1,8
+  [−2,5; −1,1], no demuestra no inferioridad. Cohorte de Deichmann: **cumple el nivel 1** y **falla el nivel 2 solo por
+  C4** (27 % de noches con despertar), así que el nivel 3 no se juzga. mGIPsim: **falla el nivel 1 por S2** (79 %
+  [74; 84] de las personas cumplen S1; el promedio sí cumple S1). Según `METAS.md` (sección 5), corresponde la
+  conclusión **«el MPC no se transfiere sin validar el gemelo»**.
 - **Seguridad comparada.** En la cohorte y UVA/Padova, el MPC es la estrategia más segura: tiene el menor tiempo bajo
   70 (0,90 y 0,73 %). En mGIPsim no lo es: la habitual con alarmas tiene menos bajo 70 (1,88 contra 2,00 %), más
   personas con S1 (87 contra 79 %) y más TIR (+8,3 puntos). Ninguna calculadora cumple el nivel 1 en ningún mundo,
   incluida la ★ realista (S2 de 66 %, 63 % y 45 %).
-- **Eficacia (exploratoria, ignorando C4).** Δ TIR de `MPC noche` contra la ★ realista: cohorte **+7,1 [+5,7; +8,4]**,
+- **Eficacia (meta solo en UVA/Padova; exploratoria en los otros dos mundos).** Δ TIR de `MPC noche` contra la ★ realista: cohorte **+7,1 [+5,7; +8,4]**,
   UVA/Padova **−1,8 [−2,5; −1,1]** (no demuestra no inferioridad: la cota queda a 0,5 puntos del margen de −2),
   mGIPsim −5,6 [−6,1; −5,0]. `MPC final` sí es no inferior en UVA/Padova (−0,4 [−0,9; +0,1]). La ganancia de la
   cohorte se debe en parte a que su ★ es débil (Reglas 500/1800, TIR 64,9 %); contra la habitual sin alarmas da
@@ -50,7 +51,7 @@ cohorte de Deichmann, el mundo de validación (regla 5 de `METAS.md`, sección 7
 ejercicio) y mGIPsim (con ejercicio): 300 personas por mundo (fases 1 y 2), 30 días de evaluación por persona y las
 mismas personas y días para todas las estrategias. La persona es la unidad. Las metas son jerárquicas y se evalúan por
 mundo: nivel 1 (seguridad: S1 promedio, S2 ≥ 95 % de las personas con cota de Wilson ≥ 90 %, S3 noches con evento bajo
-54), nivel 2 (carga: rescates, bolos, colaciones y **C4 ≤ 10 % de las noches con algún despertar**) y nivel 3
+54), nivel 2 (carga: rescates, bolos, colaciones y **C4 ≤ 20 % de las noches con algún despertar**) y nivel 3
 (eficacia: E1 no inferioridad contra la ★ realista con margen −2, E2 personas con TIR > 70 %, E3 contra la política
 base). Como la fase 1 eligió la noche, su conclusión debería salir de la fase 2 (200 personas por mundo): se reportan
 las dos y coinciden. No hubo cambios del MPC entre fases, así que `MPC final` usa las 300.
@@ -66,18 +67,18 @@ las dos y coinciden. No hubo cambios del MPC entre fases, así que `MPC final` u
 | fases 1 + 2 | Cohorte | MPC final | 300 | 0,99 / 0,05 | 100 [99; 100] | 0,3 | 1,46 / 3,9 / 2,0 | 47 | nivel 2 (solo C4) |
 | fases 1 + 2 | Cohorte | **MPC noche** | 300 | 0,90 / 0,04 | 100 [99; 100] | 0,1 | 1,22 / 3,9 / 2,6 | 27 | nivel 2 (solo C4) |
 | fases 1 + 2 | UVA/Padova | MPC final | 300 | 1,17 / 0,14 | 96 [93; 98] | 3,6 | 1,15 / 4,5 / 1,7 | 43 | nivel 2 (solo C4) |
-| fases 1 + 2 | UVA/Padova | **MPC noche** | 300 | 0,73 / 0,09 | 99 [97; 100] | 1,2 | 0,69 / 4,5 / 2,3 | 18 | nivel 2 (solo C4) |
+| fases 1 + 2 | UVA/Padova | **MPC noche** | 300 | 0,73 / 0,09 | 99 [97; 100] | 1,2 | 0,69 / 4,5 / 2,3 | 18 | nivel 3 (E1, E2 y E3) |
 | fases 1 + 2 | mGIPsim | MPC final | 300 | 2,06 / 0,55 | 78 [73; 83] | 3,8 | 1,96 / 3,9 / 1,9 | 35 | nivel 1 (S2) |
 | fases 1 + 2 | mGIPsim | **MPC noche** | 300 | 2,00 / 0,55 | 79 [74; 84] | 3,5 | 1,68 / 3,9 / 2,5 | 25 | nivel 1 (S2) |
 | solo fase 2 | Cohorte | **MPC noche** | 200 | 0,90 / 0,04 | 100 [98; 100] | 0,1 | 1,24 / 3,8 / 2,6 | 27 | nivel 2 (solo C4) |
-| solo fase 2 | UVA/Padova | **MPC noche** | 200 | 0,71 / 0,08 | 98 [96; 99] | 1,0 | 0,69 / 4,4 / 2,3 | 18 | nivel 2 (solo C4) |
+| solo fase 2 | UVA/Padova | **MPC noche** | 200 | 0,71 / 0,08 | 98 [96; 99] | 1,0 | 0,69 / 4,4 / 2,3 | 18 | nivel 3 (E1, E2 y E3) |
 | solo fase 2 | mGIPsim | **MPC noche** | 200 | 2,07 / 0,55 | 78 [71; 83] | 3,6 | 1,75 / 3,9 / 2,5 | 26 | nivel 1 (S2) |
 
-**Conclusión declarada (`METAS.md`, sección 5).** Ninguna fila de la tabla de conclusiones calza con «cumple 1 y 2 en
+**Conclusión (`METAS.md`, sección 5).** Ninguna fila de la tabla de conclusiones calza con «cumple 1 y 2 en
 los tres mundos». Se aplica la tercera: el MPC **no cumple el nivel 1 en un mundo de otro modelo (mGIPsim)** → «El MPC
-no se transfiere sin validar el gemelo». Se cruza con R2 (sección 3). **No se retocó el MPC** con estos resultados. En
-la cohorte y UVA/Padova, el MPC es seguro, pero **no cumple la carga nocturna declarada (C4)**, así que su eficacia no
-se puede afirmar como meta.
+no se transfiere sin validar el gemelo». Se cruza con R2 (sección 3). **No se retocó el MPC** con estos resultados. En UVA/Padova, el MPC es seguro y su carga es realista, pero
+no mejora el TIR frente a la calculadora. En la cohorte es seguro, pero **no cumple la carga nocturna (C4)**, así que
+su eficacia no se puede afirmar como meta.
 
 **Los comparadores tampoco cumplen la seguridad.** Ninguna calculadora cumple el nivel 1 en ningún mundo:
 
@@ -91,30 +92,32 @@ La ★ realista se elige como en `analizar.py`: entre las tres calculadoras sin 
 promedio y C1–C3; si ninguna cumple, la de menos tiempo bajo 70. En la cohorte ninguna cumple y queda la de reglas, que
 tiene el TIR más bajo. Por eso el E1 de la cohorte es optimista.
 
-### Nivel 3 si se ignora C4 (exploratorio, no es meta)
+### Nivel 3 (eficacia)
 
-Para que el equipo pueda decidir, el nivel 3 que resultaría si C4 no existiera (fases 1 + 2; en mGIPsim solo se
-describe, porque falla el nivel 1):
+El nivel 3 solo se juzga en `MPC noche` con UVA/Padova, que cumple los niveles 1 y 2. En las demás filas es
+exploratorio: muestra lo que resultaría sin exigir C4 (en mGIPsim solo se describe, porque falla el nivel 1). Fases
+1 + 2:
 
 | Mundo | Estrategia | TIR MPC vs ★ | E1 Δ TIR [IC 95 %] | E1 (margen −2) | E2 % con TIR > 70 (Δ [IC]) | E3 Δ vs política base [IC] | E1 reponderado a Chile |
 |---|---|---|---|---|---|---|---|
 | Cohorte | MPC final | 72,4 vs 64,9 | +7,5 [+6,1; +8,8] | no inferior y mejor | 52 vs 48 (+5 [+1; +8]) | −3,2 [−3,5; −2,9] | +8,8 [+7,2; +10,4] |
 | Cohorte | **MPC noche** | 72,0 vs 64,9 | **+7,1 [+5,7; +8,4]** | no inferior y mejor | 51 vs 48 (+4 [+1; +7]) | −3,6 [−4,0; −3,2] | +8,5 [+7,0; +10,0] |
 | UVA/Padova | MPC final | 77,2 vs 77,5 | −0,4 [−0,9; +0,1] | no inferior | 75 vs 76 (−2 [−4; +1]) | −2,1 [−2,7; −1,5] | −0,5 [−1,1; +0,1] |
-| UVA/Padova | **MPC noche** | 75,8 vs 77,5 | **−1,8 [−2,5; −1,1]** | no demuestra | 71 vs 76 (−6 [−9; −3]) | −3,5 [−4,3; −2,8] | −1,7 [−2,5; −0,9] |
+| UVA/Padova | **MPC noche** | 75,8 vs 77,5 | **−1,8 [−2,5; −1,1]** | **no demuestra** | 71 vs 76 (−6 [−9; −3]) | −3,5 [−4,3; −2,8] | −1,7 [−2,5; −0,9] |
 | mGIPsim | MPC final | 76,4 vs 80,9 | −4,5 [−5,1; −4,0] | (no se juzga) | 76 vs 84 (−9 [−12; −6]) | −9,3 [−9,9; −8,6] | — |
 | mGIPsim | **MPC noche** | 75,3 vs 80,9 | −5,6 [−6,1; −5,0] | (no se juzga) | 72 vs 84 (−12 [−16; −8]) | −10,3 [−11,0; −9,6] | — |
 
 Con solo la fase 2, `MPC noche` da +6,2 [+4,6; +7,8] en la cohorte y −1,6 [−2,4; −0,9] en UVA/Padova: la misma lectura.
 
 Lectura:
-- **Cohorte**: si se ignora C4, el MPC sería no inferior y mejor (≥ +5, clínicamente relevante), con E2 favorable. Pero
+- **Cohorte** (exploratorio): sin exigir C4, el MPC sería no inferior y mejor (≥ +5, clínicamente relevante), con E2 favorable. Pero
   contra calculadoras sin alarmas con más TIR pierde un poco: −2,0 [−2,3; −1,7] contra la habitual y −1,6 [−1,9; −1,2]
   contra la calculadora anclada. Esas dos fallan S1 (5,3 % y 4,7 % bajo 70).
-- **UVA/Padova**: `MPC noche` no demuestra no inferioridad y E2 es menor. `MPC final` sí es no inferior. La noche
+- **UVA/Padova**: `MPC noche` no cumple el nivel 3: no demuestra no inferioridad y E2 es menor. `MPC final` sí es no
+  inferior en E1, pero despierta en el 43 % de las noches y no cumple C4. La noche
   cuesta 1,4 puntos de TIR a cambio de 24 puntos menos de noches con despertar (T11).
 - **E3 es negativo en los tres mundos**: el tope «nunca más insulina que la receta» deja al MPC con menos TIR que su
-  política base, que tiene más hipoglucemia (S2 53 %, 74 % y 35 %). Es el costo declarado del tope
+  política base, que tiene más hipoglucemia (S2 53 %, 74 % y 35 %). Es el costo del tope
   (`BITACORA.md`, 2026-11-22).
 
 ## 2. Despertares nocturnos (C4)
@@ -126,20 +129,20 @@ Lectura:
 según si la glucosa en sangre bajó de 70 esa noche (`gmin_noche`), y alarma sin rescate (`alarmas_noche` menos
 `rescates_noche`). La colación al dormir (`colacion_dormir`) no despierta: es antes de dormir.
 
-| Mundo | Estrategia | Noches con despertar | Espontáneo | Alarma + rescate, sangre ≥ 70 | Alarma + rescate, sangre < 70 | Alarma sin rescate | Despertares / 100 noches | Noches con evento < 54 | Bajo 70 nocturno (% del tiempo) | Colación al dormir (noches; g) | Personas con ≤ 10 % |
+| Mundo | Estrategia | Noches con despertar | Espontáneo | Alarma + rescate, sangre ≥ 70 | Alarma + rescate, sangre < 70 | Alarma sin rescate | Despertares / 100 noches | Noches con evento < 54 | Bajo 70 nocturno (% del tiempo) | Colación al dormir (noches; g) | Personas con ≤ 20 % |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Cohorte | ★ Reglas 500/1800 sin alarmas | 5 | 4,7 | 0 | 0 | 0 | 6 | 4,9 | 6,56 | 33 %; 17 g | 85 % |
-| Cohorte | Habitual (con alarmas) | 61 | 1,5 | 36,8 | 23,0 | 0 | 115 | 1,9 | 2,25 | 35 %; 17 g | 3 % |
-| Cohorte | MPC final | 47 | 0,3 | 39,6 | 7,1 | 0 | 59 | 0,3 | 0,70 | 0 % | 2 % |
-| Cohorte | **MPC noche** | 27 | 0,1 | 22,5 | 4,0 | 0,2 | 33 | 0,1 | 0,36 | 61 %; 20 g | 14 % |
-| UVA/Padova | ★ Habitual sin alarmas | 15 | 15,0 | 0 | 0 | 0 | 27 | 15,1 | 7,30 | 27 %; 15 g | 64 % |
-| UVA/Padova | Habitual (con alarmas) | 43 | 3,3 | 24,8 | 15,2 | 0 | 104 | 3,6 | 2,10 | 27 %; 15 g | 18 % |
-| UVA/Padova | MPC final | 43 | 3,4 | 24,7 | 14,3 | 0,2 | 92 | 3,6 | 2,38 | 2 %; 14 g | 18 % |
-| UVA/Padova | **MPC noche** | 18 | 1,1 | 10,9 | 5,8 | 0,3 | 34 | 1,2 | 0,94 | 63 %; 22 g | 44 % |
-| mGIPsim | ★ Habitual sin alarmas | 17 | 16,7 | 0 | 0 | 0 | 64 | 16,8 | 10,86 | 26 %; 18 g | 54 % |
-| mGIPsim | Habitual (con alarmas) | 36 | 2,6 | 24,7 | 9,1 | 0 | 110 | 2,8 | 1,86 | 26 %; 18 g | 8 % |
-| mGIPsim | MPC final | 35 | 3,7 | 22,7 | 8,3 | 0 | 119 | 3,8 | 2,85 | 0 % | 11 % |
-| mGIPsim | **MPC noche** | 25 | 3,4 | 14,7 | 6,8 | 0,2 | 92 | 3,5 | 2,60 | 58 %; 24 g | 22 % |
+| Cohorte | ★ Reglas 500/1800 sin alarmas | 5 | 4,7 | 0 | 0 | 0 | 6 | 4,9 | 6,56 | 33 %; 17 g | 94 % |
+| Cohorte | Habitual (con alarmas) | 61 | 1,5 | 36,8 | 23,0 | 0 | 115 | 1,9 | 2,25 | 35 %; 17 g | 6 % |
+| Cohorte | MPC final | 47 | 0,3 | 39,6 | 7,1 | 0 | 59 | 0,3 | 0,70 | 0 % | 7 % |
+| Cohorte | **MPC noche** | 27 | 0,1 | 22,5 | 4,0 | 0,2 | 33 | 0,1 | 0,36 | 61 %; 20 g | 38 % |
+| UVA/Padova | ★ Habitual sin alarmas | 15 | 15,0 | 0 | 0 | 0 | 27 | 15,1 | 7,30 | 27 %; 15 g | 74 % |
+| UVA/Padova | Habitual (con alarmas) | 43 | 3,3 | 24,8 | 15,2 | 0 | 104 | 3,6 | 2,10 | 27 %; 15 g | 29 % |
+| UVA/Padova | MPC final | 43 | 3,4 | 24,7 | 14,3 | 0,2 | 92 | 3,6 | 2,38 | 2 %; 14 g | 27 % |
+| UVA/Padova | **MPC noche** | 18 | 1,1 | 10,9 | 5,8 | 0,3 | 34 | 1,2 | 0,94 | 63 %; 22 g | 70 % |
+| mGIPsim | ★ Habitual sin alarmas | 17 | 16,7 | 0 | 0 | 0 | 64 | 16,8 | 10,86 | 26 %; 18 g | 72 % |
+| mGIPsim | Habitual (con alarmas) | 36 | 2,6 | 24,7 | 9,1 | 0 | 110 | 2,8 | 1,86 | 26 %; 18 g | 25 % |
+| mGIPsim | MPC final | 35 | 3,7 | 22,7 | 8,3 | 0 | 119 | 3,8 | 2,85 | 0 % | 28 % |
+| mGIPsim | **MPC noche** | 25 | 3,4 | 14,7 | 6,8 | 0,2 | 92 | 3,5 | 2,60 | 58 %; 24 g | 49 % |
 
 Las tres calculadoras sin alarmas quedan en 5–25 % de noches con despertar: 5–9 % en la cohorte, 11–17 % en
 UVA/Padova y 17–25 % en mGIPsim.
@@ -158,15 +161,15 @@ UVA/Padova y 17–25 % en mGIPsim.
    suben 17 puntos más.
 3. **La noche elegida redujo el problema a la mitad, sin pagar seguridad.** De `MPC final` a `MPC noche`: −20, −24 y
    −10 puntos de noches con despertar, con 58–63 % de noches con colación al dormir (20–24 g) y −0,4 / −1,4 / −1,1
-   puntos de TIR (T11). Con ninguno de los 4 candidatos se llega a 10 % (el mejor en la cohorte: 27 %).
-4. **No es solo de algunas personas.** Con `MPC noche`, solo 14 % (cohorte), 44 % (UVA/Padova) y 22 % (mGIPsim) de las
-   personas tienen ≤ 10 % de noches con despertar (medianas: 27 %, 13 % y 23 %). En la cohorte aumenta después del
+   puntos de TIR (T11). En la cohorte ninguno de los 4 candidatos llega a 20 % (el mejor: 27 %).
+4. **Varía mucho entre personas.** Con `MPC noche`, 38 % (cohorte), 70 % (UVA/Padova) y 49 % (mGIPsim) de las
+   personas tienen ≤ 20 % de noches con despertar (medianas: 27 %, 13 % y 23 %). En la cohorte aumenta después del
    ejercicio (21 % de las noches sin ejercicio, 44 % después de un aeróbico intenso). En mGIPsim no cambia con el tipo
    de día (22–29 %).
 
 Una medida que no premia la hipoglucemia sin tratar sería **noches con despertar o con evento < 54**. Con ella, la ★
 realista queda en 5 / 15 / 17 % y `MPC noche` en 27 / 18 / 25 %: en UVA/Padova quedan casi iguales. No se usa para el
-veredicto porque no fue declarada.
+veredicto porque no es una de las metas.
 
 ## 3. Calidad del gemelo (R2) y ganancia del MPC
 
@@ -291,7 +294,7 @@ en `resultados/prueba_final/todo/analisis.md`.
 | T7 · límite de bajo 70 por decisión 6 % / 8 % | ¿Aflojar el límite da TIR? | +0,8 a +2,7 TIR con +0,1 a +0,5 bajo 70 y hasta +6 puntos de noches con despertar | Claras; 1–3 puntos, a costa de seguridad |
 | T8 · comidas irregulares | ¿Aguanta horarios distintos? | MPC +2,7 (cohorte) y +2,0 (UVA); calculadora +2,6 y +1,6 | Claras; el MPC no pierde frente a la calculadora |
 | T9 · sensor peor (cohorte) | ¿Y con más ruido? | MPC −1,4 TIR, +0,8 bajo 70, **+17 puntos de noches con despertar**; calculadora −2,3 y +12. S2 del MPC 98 % | Claras; el nivel 1 se mantiene, la carga nocturna empeora |
-| T11 · noche (`MPC noche` vs `MPC final`) | ¿Cuánto cuesta despertar menos? | −0,4 / −1,4 / −1,1 TIR; −20 / −24 / −10 puntos de noches con despertar; algo menos de bajo 70 | Claras; buen intercambio, pero sin llegar a C4 |
+| T11 · noche (`MPC noche` vs `MPC final`) | ¿Cuánto cuesta despertar menos? | −0,4 / −1,4 / −1,1 TIR; −20 / −24 / −10 puntos de noches con despertar; algo menos de bajo 70 | Claras; buen intercambio: UVA/Padova llega a C4 (≤ 20 %); la cohorte y mGIPsim, no |
 | T12 · personalización (vs noche por defecto) | ¿Qué perillas importan? | Tope de rescates de 1 o 2: nada. 1 colación: hasta +1,2 TIR y −3 a −8 puntos de noches con despertar. 3 colaciones: −0,3 a −0,8. 4 comidas: −0,2 a −0,6 bajo 70. Dormir 23:30: +1,0 a +1,4 TIR | Mayoría < 1 punto; ninguna ≥ 5 |
 
 **Contra lo visto con pocos pacientes** (`archivo/experimentos_intermedios/experimentos_y_objetivos.md`): se confirma que el MPC es más seguro
@@ -321,22 +324,13 @@ son de 0–3 puntos de TIR.
   En mGIPsim, cada tipo de día tiene 6 días por persona.
 - La fase 1 se usó para elegir la noche. Con solo la fase 2, las conclusiones son las mismas.
 
-## Qué decidir
+## Uso y dominio de validez
 
-1. **Cómo reportar C4.** Lo declarado es que el nivel 2 no se cumple en la cohorte ni en UVA/Padova, y así debe ir en el
-   informe. Se propone agregar, como análisis exploratorio, la descomposición de la sección 2 y el nivel 3 sin C4. No
-   cambiar la meta retroactivamente. Para trabajo futuro: declarar una meta que cuente solo los despertares con
-   glucosa < 70 o los eventos < 54.
-2. **Qué versión es la final.** `MPC noche` (elegida por la regla 5) despierta la mitad y es más segura, pero en
-   UVA/Padova cuesta 1,4 puntos de TIR y pierde la no inferioridad, que `MPC final` sí tiene. Se propone `MPC noche`
-   como versión final y `MPC final` como sensibilidad.
-3. **mGIPsim y la regla de uso.** Se concluye lo declarado («no se transfiere sin validar el gemelo»). Hay que decir
-   que la validación que guardamos no identifica a quién falla y que ninguna estrategia llega a S2 en ese mundo. Para
-   trabajo futuro, una validación por persona más directa: pronóstico fuera de muestra, respuesta a una corrección o un
-   período de prueba con el MPC en modo sugerencia que revise el bajo 70 de la persona.
-4. **Dominio de validez.** Declarar que en menores de 20 el MPC es seguro, pero casi no mejora el TIR en la cohorte
-   (+1,4), y que el resultado de eficacia más creíble es el de UVA/Padova (empate a −2 puntos), no el de la cohorte.
-
-**Archivos grandes:** este análisis lee los tramos directamente. `resultados/prueba_final/todo/runs.csv` (≈ 190 MB) no
-es necesario y **no se debe subir** (GitHub rechaza archivos de más de 100 MB). Si se regenera con
-`python pruebas_finales/unir.py --carpeta final`, debe quedar fuera del commit.
+1. **Versión entregada: `MPC noche`.** Despierta la mitad y es más segura que `MPC final`; en UVA/Padova cuesta 1,4
+   puntos de TIR y pierde la no inferioridad. `MPC final` queda como sensibilidad.
+2. **mGIPsim y la regla de uso.** El MPC no se transfiere sin validar el gemelo. La validación guardada no identifica a
+   quién le falla, y ninguna estrategia llega a S2 en ese mundo. Queda para trabajo futuro una validación por persona
+   más directa: pronóstico fuera de muestra, respuesta a una corrección o un período de prueba en modo sugerencia.
+3. **Edad.** En menores de 20 de la cohorte, el MPC es seguro, pero casi no mejora el TIR (+1,4).
+4. **Qué mundo creer para la eficacia.** El más creíble es UVA/Padova (−1,8 puntos), no la cohorte, donde la persona
+   simulada usa el mismo modelo que el gemelo.

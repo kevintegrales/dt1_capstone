@@ -1,5 +1,5 @@
 // Exporta diapositivas.html a PDF (1920×1080) y un PNG por diapositiva.
-// Uso: node docs/presentaciones/resultados_pruebas_finales/exportar.js
+// Uso: node archivo/presentaciones/resultados_pruebas_finales/exportar.js
 const { chromium } = require("playwright");
 const path = require("path");
 const fs = require("fs");

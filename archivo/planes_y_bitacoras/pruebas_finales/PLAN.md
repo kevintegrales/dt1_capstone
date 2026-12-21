@@ -13,7 +13,7 @@ Rama de trabajo: **`pruebas-finales`**. Plazo: **48 horas de reloj**. Las simula
 | **Fases 3 a 5 · opcionales** | Vicente | 200 más por mundo cada una, mientras alcancen el tiempo y el crédito | si sobra |
 | **SR · replay con datos reales** | Kevin | Sección R1: los tres modelos contra datos de la plataforma dm1lab.cl | en paralelo; necesita las credenciales en el ambiente |
 
-**Vicente: tu guía es `pruebas_finales/INSTRUCCIONES.md`**: el panorama, los comandos, qué revisar y un mensaje para
+**Vicente: tu guía es `archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md`**: el panorama, los comandos, qué revisar y un mensaje para
 tu IA. Las metas y las reglas para los resultados preliminares están en `pruebas_finales/METAS.md`.
 
 Todo lo que se mide aquí es **simulado**. Ningún resultado de este plan es una prueba clínica.
@@ -62,18 +62,6 @@ lanzar. En resumen, por mundo y en este orden:
    agregado sobre su propia política base anclada.
 
 Cada persona se evalúa en **30 días** (el consenso pide al menos 14).
-
-> **Para la IA (reglas que valen en todas las sesiones)**
-> - Antes de empezar, lee este archivo completo, `archivo/experimentos_intermedios/experimentos_y_objetivos.md`, `archivo/planes_y_bitacoras/tareas_pendientes.md`,
->   `docs/simuladores_externos.md` y `resultados/ejercicio/ejercicio_resumen.md`.
-> - **Nunca** subas a git `datos_locales/`, `secrets/`, `.env` ni datos de participantes. Solo resultados agregados
->   (`resultados/**/runs.csv`, documentos y figuras).
-> - Las pruebas finales usan semillas de **evaluación**. Las de **ajuste** (`--semillas ajuste`) son solo para elegir
->   o arreglar algo antes, en S0, y así queda escrito.
-> - No cambies una estrategia después de ver sus resultados de evaluación. Si algo está roto, detente, anótalo en
->   `archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md` y pregunta.
-> - Anota en la bitácora cada decisión, error y relanzamiento, con fecha y hora.
-> - Commit y push al menos cada 2 horas. Las corridas se reanudan donde quedaron.
 
 ---
 
@@ -163,30 +151,6 @@ documentados en `archivo/planes_y_bitacoras/tareas_pendientes.md`, sección 5:
 
 Necesario en el código: que `make_day_plan` acepte el número de comidas y la hora de dormir y despertar, y que
 `quiet_night`, el horizonte de la noche y las métricas nocturnas usen la hora de la persona, no constantes.
-
-> **Para la IA (S0)**
-> 1. Implementa 2.1, 2.2 y 2.3 sin cambiar el comportamiento por defecto: todas las pruebas existentes deben seguir
->    pasando y `MPC final` debe dar exactamente los mismos resultados que antes. Agrega pruebas nuevas.
-> 2. **Elige los parámetros de la noche con días de AJUSTE**: 30 pacientes de la cohorte (población amplia, 0–29), 10 días cada uno, con
->    variantes de `wake_limit_night` (0,05, 0,1 y 0,2), `wake_weight`, colación reservada sí o no y umbral nocturno
->    75, 70 y 65.
->    Criterio: las metas de `pruebas_finales/METAS.md` (sección 4, validación), en orden: seguridad, carga
->    (incluidas las noches con algún despertar ≤ 10 %) y TIR. **Solo en Deichmann**: es la validación. No mires mGIPsim ni UVA/Padova para elegir.
->    Escribe la elección y la tabla en la bitácora y congélala como preset **`MPC noche`**.
-> 3. Verifica el anclaje en mGIPsim con días de ajuste: personas 0, 2, 6 y 11 (las del diagnóstico de
->    `docs/compatibilidad_mpc_mgipsim.md`), T1 y T2. Criterio: con `MPC final anclado`, bajo 70 promedio ≤ 4 %. Si no
->    se cumple, detente y pregunta. Revisa también que las personas sorteadas de UVA/Padova tengan glucosa basal entre
->    80 y 180 mg/dL y que su terapia titulada no deje más de 10 % bajo 70 en su historial. Reemplaza las que no
->    cumplan y anota cuántas fueron.
-> 4. Agrega a `battery()` en `pruebas_finales/correr.py`:
->    - en T1, las calculadoras de reglas y la habitual **sin alarmas de noche** como comparador principal;
->    - **T11** (prioridad A): `MPC noche` y «calculadora + colación al dormir»;
->    - **T12** (prioridad B): sensibilidad de los parámetros elegidos. Las variantes de 2.3, de a una, sobre
->      `MPC noche` y sobre la calculadora inteligente, **solo en el 20 % de las personas** (`k % 5 == 0`). Ya está
->      el mecanismo: las pruebas en `SMALL_TESTS` de `correr.py` corren solo donde `is_small(k)`.
-> 5. Corre el **piloto** (fase 0, paso 3) y revisa el costo.
-> 6. `pytest`, commit y push a `pruebas-finales`. Escribe en la bitácora «S0 TERMINADA» y avisa a Kevin para
->    que se lancen las fases (`INSTRUCCIONES.md`).
 
 ### 2.3b Qué usar de la literatura (`docs/rangos_parametros.md`)
 
@@ -309,14 +273,6 @@ Después, en el análisis, se cruza la **calidad del gemelo** con la **ganancia 
 Si la ganancia cae cuando el gemelo es malo, el resultado es honesto y explicable. Además sugiere una regla práctica:
 «usar el MPC solo si el gemelo pasa una validación».
 
-> **Para la IA**
-> - **R2** lo implementa S0, porque toca la preparación de las personas: agrega esas métricas a la preparación de
->   `ExternalWorld` y una columna por persona en el CSV o un archivo aparte por tramo. Las fases lo
->   generan solas.
-> - **R1** es una sesión aparte, **SR (Kevin)**, que se puede correr en paralelo con las fases porque no usa los mismos
->   mundos. Necesita las credenciales como variables de entorno. Entregable: `resultados/gemelo_datos_reales/resultados_replay_real.md`, con
->   una tabla por modelo y persona y una conclusión de qué modelo se parece más a los datos reales y en qué.
-
 ---
 
 ## 3. Costos, piloto y N
@@ -367,14 +323,6 @@ Con Modal, las fases 0 a 2 caben con holgura en las 48 h (≈ 7–13 h de reloj)
 de 30 USD al mes (`INSTRUCCIONES.md`, paso 6). Sin Modal, una sesión de 4 núcleos por mundo hace la fase 1 y, con
 suerte, parte de la 2.
 
-> **Para la IA (S0)**
-> 1. Cuando el MPC final esté listo (noche, B1, anclaje, T11, T12), corre la fase 0 en este computador:
->    `python pruebas_finales/fases.py --fase 0 --local --procesos 4`.
-> 2. Revisa `resultados/prueba_final_piloto/fase0/*/personas.csv`. Si la CPU por persona supera el doble de la
->    medición de arriba, anótalo en la bitácora y ajusta la tabla. No bajes los 30 días: las metas por persona los
->    necesitan.
-> 3. Escribe «S0 TERMINADA» en la bitácora y haz push a `pruebas-finales`.
-
 ---
 
 ## 4. La batería de pruebas
@@ -418,7 +366,7 @@ ninguna decisión del MPC mira más allá del día (su horizonte más largo term
 
 ## 5. Lanzar las fases
 
-Todo está en **`pruebas_finales/INSTRUCCIONES.md`**:
+Todo está en **`archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md`**:
 - la preparación del computador y de Modal;
 - los comandos de cada fase y qué revisar;
 - el calendario de 48 h;
@@ -428,22 +376,6 @@ Todo está en **`pruebas_finales/INSTRUCCIONES.md`**:
 Resultados: `resultados/prueba_final/fase<N>/<mundo>_<desde>-<hasta>/`, en la rama `pruebas-finales/resultados`.
 
 ## 6. Al final: unir y analizar (una sesión, después de las 48 h)
-
-> **Para la IA**
-> 1. Fusiona en `pruebas-finales` la rama `pruebas-finales/resultados` (y las de cada mundo, si se corrió sin Modal).
-> 2. `python pruebas_finales/unir.py` y `python pruebas_finales/analizar.py --carpeta final/todo`. El análisis es
->    **por prueba** y con las metas de `METAS.md`: no uses el reporte global de `scripts/control_mpc/bench.py`, que junta todas
->    las estrategias (`REVISION.md`, B2).
-> 3. Para cada prueba y mundo: TIR, bajo 70 promedio y del peor 10 % de los pacientes, bajo 54, rescates,
->    colaciones, bolos, **noches con algún despertar** y despertares por 100 noches, Δ TIR con intervalo de 95 %. En
->    T4 a T6, además, bajo 70 en la ventana del ejercicio: desde que empieza la sesión hasta 4 h después.
-> 4. Separa por subgrupo: perfil de ejercicio en `cohorte`, grupo de edad en `uva`, tipo de sesión en `mgipsim`.
-> 5. Escribe `resultados/prueba_final/resultados_pruebas_finales.md`, con una sección por prueba: qué se preguntaba, la tabla, la
->    respuesta en una frase y si confirma lo visto con pocos pacientes (`archivo/experimentos_intermedios/experimentos_y_objetivos.md`). Agrega
->    figuras como las de `archivo/scripts/informe_final_figuras.py`.
-> 6. Con cientos de pacientes los intervalos se achican: distingue las diferencias estadísticamente claras de las
->    clínicamente relevantes, como menos de 1 punto de TIR.
-> 7. Actualiza `archivo/planes_y_bitacoras/tareas_pendientes.md` y abre un PR de `pruebas-finales` a `main`.
 
 ---
 

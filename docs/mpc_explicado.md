@@ -214,8 +214,7 @@ Para P001 la configuración de HUPA-0027 ya estaba casi en el óptimo: las cinco
 combinaciones quedan a menos de 0,1 mg/dL entre sí, y el ajuste solo mejora a 60 min. Por eso no
 se agregó una configuración fija de P001 en `mpc/config.py`: la función queda para pacientes cuyo
 sensor o registro difieran más. El pronóstico del 8 al 10 de octubre con este filtro, para las
-configuraciones A, 3 días, 7 días y D11, está en
-[`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md): con D11, 15,9 / 23,3 / 26,6 /
+configuraciones A, 3 días, 7 días y D11, dio, con D11, 15,9 / 23,3 / 26,6 /
 28,4 mg/dL a 30 / 60 / 120 / 240 min, contra 16,5 / 25,2 / 34,6 / 43,4 de la persistencia.
 
 En el lazo cerrado de la secc. 9 se mantienen los valores por defecto. Allí las lecturas llegan

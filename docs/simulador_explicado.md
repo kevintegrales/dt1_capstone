@@ -516,8 +516,7 @@ primero y que **no se usó para decidir** nada: es la prueba independiente
 ### Hallazgo 5: un segundo paciente real (P001)
 
 **Qué se hizo.** Los mismos análisis con P001, solo con resultados agregados (los scripts de
-análisis no están en el repositorio; el documento con sus figuras sí:
-[`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md)).
+análisis no están en el repositorio).
 
 **1. Un día no alcanza (igual que en HUPA-0027).** Ajustar con el día anterior y predecir el
 siguiente (como el artículo) falla:
@@ -555,8 +554,7 @@ a la persistencia en todos los horizontes: 17.1 / 25.7 / 31.0 / 31.5 contra 18.9
 P001 (`mpc/tuning.py`; ver [`mpc_explicado.md`](mpc_explicado.md), secc. 5). RMSD medio de los
 cuatro horizontes: A 32.3, 3 días 25.8, 7 días 25.1 y **D11 23.5 mg/dL**. D11 con la $p_3$ de 7
 días fija (`FitSettings(fit_p3=False)`) da lo mismo que D11 libre (23.7). En octubre, D11 no dejó
-$p_3$ en la cota (1.0–1.2·10⁻⁵, dentro del intervalo de la de 7 días). Detalle por día y
-horizonte en [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md).
+$p_3$ en la cota (1.0–1.2·10⁻⁵, dentro del intervalo de la de 7 días).
 
 **Recomendación (P001).**
 
@@ -796,7 +794,7 @@ Lo que falta es del RL (Anexo B del Informe):
 2. **Alta intensidad y anaeróbico.** Necesitan sesiones reales para validarse por tipo de sesión.
 3. **Predicción a horizonte.** Ya se midió con el filtro de Kalman del MPC y los parámetros D11: gana a la persistencia en todos los horizontes en HUPA-0027 (Hallazgo 4) y en P001 (Hallazgo 5). El filtro ahora se ajusta a cada paciente (`mpc/tuning.py`, decisión M34). Con P001 la configuración ajustada quedó casi igual a `PLATFORM_15MIN`. Falta probarlo con un paciente que mida siempre cada 5 min.
 4. **Sensibilidad a la insulina para dosificar.** Con D11, $p_3$ sale 3 a 6 veces menor que con las comidas libres, y en HUPA-0027 (y en P001 en mayo) queda a menudo en la cota inferior (atenuación por registros imprecisos). El MPC debe tomar $p_3$ del ajuste con comidas libres o muestrear escenarios que cubran ambos (Hallazgo 4). Con P001, un ajuste de 7 días con comidas libres da una $p_3$ estable (Hallazgo 5); falta pasar esa ventana al gemelo que usa el MPC (`mpc/virtual_patients.py` usa hoy ajustes de 3 días) y sumar P001 a la cohorte.
-5. **Privacidad.** Los datos de la plataforma se descargan solo a `datos_locales/` (ignorada por git) y al repositorio llegan resultados agregados. Única excepción, por decisión del equipo: las figuras de [`pronostico_P001_octubre2026.md`](pronostico_P001_octubre2026.md), que muestran el CGM, las comidas y los bolos de P001 del 8 al 10 de octubre de 2026.
+5. **Privacidad.** Los datos de la plataforma se descargan solo a `datos_locales/` (ignorada por git) y al repositorio llegan resultados agregados.
 
 ---
 
