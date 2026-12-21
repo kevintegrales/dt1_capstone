@@ -1,5 +1,5 @@
 """Junta los resultados de las pruebas finales: todas las carpetas ``<mundo>_<desde>-<hasta>/runs.csv`` bajo
-``docs/experimentos/final`` (también las de cada fase, ``final/fase<N>/…``) → ``final/todo/runs.csv``.
+``resultados/prueba_final`` (también las de cada fase, ``prueba_final/fase<N>/…``) → ``prueba_final/todo/runs.csv``.
 
 Antes de juntar revisa que:
 * los encabezados coincidan;
@@ -19,12 +19,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "experimentos"
+OUT = ROOT / "resultados"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--carpeta", default="final")
+    ap.add_argument("--carpeta", default="prueba_final")
     args = ap.parse_args()
     base = OUT / args.carpeta
     parts = sorted(p for p in base.rglob("*_*-*/runs.csv") if "todo" not in p.parts)

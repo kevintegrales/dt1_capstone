@@ -9,7 +9,7 @@ Formato (separador ``;``, una fila cada 5 min, hora local sin zona)::
 
     time;glucose;calories;heart_rate;steps;basal_rate;bolus_volume_delivered;carb_input
 
-Supuestos (se revisan con ``scripts/hupa_personas.py``, que compara a HUPA-0027 con la plataforma):
+Supuestos (se revisan con ``scripts/datos/hupa_personas.py``, que compara a HUPA-0027 con la plataforma):
 
 * **glucose** [mg/dL] viene en una grilla de 5 min; el FreeStyle Libre 2 informa cada 15 min, así que dos de cada
   tres valores son interpolados. Se usa una lectura cada ``sensor_min`` = 15 min y se descartan los tramos rectos

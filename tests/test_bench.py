@@ -9,7 +9,7 @@ from mpc import bench
 from mpc.bench import EVAL, DeichmannWorld, best_calculator, paired, resolve, select, stats, variant
 
 ROOT = Path(__file__).resolve().parent.parent
-OLD = ROOT / "docs" / "experimentos_mpc" / "runs.csv"
+OLD = ROOT / "resultados" / "diseno_mpc" / "runs.csv"
 
 
 def old_row(etapa, variante, seed):

@@ -1,7 +1,7 @@
 # El MPC explicado paso a paso
 
 Este documento explica **qué se programó en `mpc/`, por qué y cómo sabemos que funciona**.
-Acompaña al [plan del MPC](plan_mpc.md) y a los [resultados en lazo cerrado](resultados_mpc.md).
+Acompaña al [plan del MPC](../archivo/planes_y_bitacoras/plan_mpc.md) y a los [resultados en lazo cerrado](../resultados/diseno_mpc/resultados_mpc.md).
 Los números se generan con scripts: si cambia el código, se vuelven a calcular.
 
 ---
@@ -50,7 +50,7 @@ sin cambiar sus ecuaciones.
 | `mpc/shield.py` | Escudo de seguridad: qué acciones se descartan y por qué |
 | `mpc/estimation.py` | Estimación del estado: reconstrucción + UKF + test NIS + observabilidad |
 | `mpc/forecast.py` | Pronóstico con el UKF sobre días de datos reales |
-| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M34; `scripts/tune_estimator.py`) |
+| `mpc/tuning.py` | Ajuste del UKF a cada paciente con sus datos reales (M34; `scripts/gemelo/tune_estimator.py`) |
 | `mpc/scenarios.py` | Escenarios con números aleatorios comunes |
 | `mpc/rollout.py` | Simula acciones × escenarios con la política base, por lotes |
 | `mpc/controller.py` | Selección en dos etapas con Clopper–Pearson, desempate y explicación |
@@ -59,9 +59,9 @@ sin cambiar sus ecuaciones.
 | `mpc/virtual_patients.py` | Cohorte de evaluación y su paciente «real» |
 | `mpc/practice.py` | Validación «como en la práctica»: personas fijas, titulación, historial y gemelo ajustado |
 | `mpc/uva_padova.py` | Persona de otro modelo (UVA/Padova de *simglucose*, MIT; datos en `mpc/data/uva_padova/`) |
-| `scripts/mpc_evaluation.py` | Evaluación completa → `docs/resultados_mpc.md` |
-| `scripts/mpc_validacion_practica.py` | Validación práctica → `docs/resultados_mpc_practica.md` (con `--uva`, `..._uva.md`) |
-| `scripts/mpc_decision_figure.py` | Figura de una decisión |
+| `scripts/control_mpc/mpc_evaluation.py` | Evaluación completa → `resultados/diseno_mpc/resultados_mpc.md` |
+| `archivo/scripts/mpc_validacion_practica.py` | Validación práctica → `archivo/experimentos_intermedios/resultados_mpc_practica.md` (con `--uva`, `..._uva.md`) |
+| `scripts/control_mpc/mpc_decision_figure.py` | Figura de una decisión |
 | `tests/test_mpc_*.py` | Pruebas automáticas del MPC |
 
 ---
@@ -172,8 +172,8 @@ la elección en la primera mitad de la ventana 1 (M19). Con lecturas cada 15 min
 casi del todo en cada lectura, y que $d$ siga la tendencia y se apague rápido. Eso es la
 configuración `PLATFORM_15MIN`: R = 4², ruido de $d$ de 0,8 y $τ_d$ = 15 min.
 
-RMSD [mg/dL] en días no usados para elegirla ([`resultados_plataforma.md`](resultados_plataforma.md)
-y [`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md), secc. 4):
+RMSD [mg/dL] en días no usados para elegirla ([`resultados_plataforma.md`](../resultados/gemelo_datos_reales/resultados_plataforma.md)
+y [`resultados_plataforma_ventana2.md`](../resultados/gemelo_datos_reales/resultados_plataforma_ventana2.md), secc. 4):
 
 | Pronóstico | 30 min | 60 min | 120 min | 240 min |
 |---|---|---|---|---|
@@ -195,7 +195,7 @@ puede tener otro sensor (5 o 15 min), otra calidad de registro y otra variabilid
 deslizante, elige por grilla $R$, el ruido de $d$, el ruido de proceso de la glucosa y $τ_d$ con
 el mismo criterio (pronóstico a 30–240 min) en los primeros días predichos, y compara en los
 últimos contra los valores por defecto, `PLATFORM_15MIN` y la persistencia. El script
-`scripts/tune_estimator.py --codigo <paciente> --desde … --hasta …` lo corre con los datos de la
+`scripts/gemelo/tune_estimator.py --codigo <paciente> --desde … --hasta …` lo corre con los datos de la
 plataforma y escribe un reporte con resultados agregados. La grilla corre en un solo proceso
 (~0,05 s por día y configuración); solo los ajustes D11 se reparten en procesos.
 
@@ -302,7 +302,7 @@ Con un evento se cuenta igual una hora bajo 70 que 15 min; con el tiempo esperad
 hipoglicemia breve y poco probable pesa poco. Así la restricción mide lo mismo que la meta
 clínica.
 
-**La explicación** que vería el paciente (ejemplo real de `scripts/mpc_decision_figure.py`):
+**La explicación** que vería el paciente (ejemplo real de `scripts/control_mpc/mpc_decision_figure.py`):
 
 > Comida: inyectar 9 U ahora. Con esta acción, la glucosa prevista se mantiene entre 94 y 352 mg/dL en las próximas 5.0 h (80 % de los escenarios); tiempo esperado sobre 180: 181 min. Probabilidad de una hipoglicemia (15 min o más bajo 70 mg/dL): menor que 2.3 % (cota al 95 %).
 
@@ -312,7 +312,7 @@ clínica.
 
 ## 9. Evaluación en lazo cerrado
 
-**Cómo se evaluó** (Informe 5.4; `scripts/mpc_evaluation.py`):
+**Cómo se evaluó** (Informe 5.4; `scripts/control_mpc/mpc_evaluation.py`):
 
 - **6 pacientes virtuales:** los 5 niños del artículo (parámetros personalizados por Deichmann et al.) y HUPA-0027 (con los parámetros que se le ajustaron, ya publicados en `resultados_plataforma.md`).
 - **El paciente «real» no es el gemelo.** Sus $p_1$, $p_3$ y $G_b$ se muestrean alrededor de los del gemelo. Además tiene glucagón, sensibilidad que cambia en el día, absorción de insulina acelerada por el ejercicio, residuo anaeróbico en intervalos y fuerza, y un sensor más ruidoso. El gemelo no conoce nada de eso.
@@ -322,7 +322,7 @@ clínica.
   - Cada día es **idéntico para todas las estrategias** y usa semillas que no se usaron para elegir ε ni para calibrar la calculadora.
 - **Estrategias:** la calculadora calibrada; el MPC con ε = 5, 20 y 40 %; y el MPC con ε = 20 % sin UKF (ablación). Las variantes con pre-bolo y con la restricción en TBR están más abajo, con los mismos días.
 
-**Promedio de los 6 pacientes** (detalle por paciente y por tipo de sesión en [`resultados_mpc.md`](resultados_mpc.md)):
+**Promedio de los 6 pacientes** (detalle por paciente y por tipo de sesión en [`resultados_mpc.md`](../resultados/diseno_mpc/resultados_mpc.md)):
 
 | Estrategia | TIR 70–180 | TBR < 70 (máx. por paciente) | TBR < 54 | TAR > 180 | TAR > 250 |
 |---|---|---|---|---|---|
@@ -332,9 +332,9 @@ clínica.
 | MPC, ε = 40 % | 69,4 % | 0,6 % (1,6 %) | **0 %** | 30,0 % | 16,3 % |
 | MPC, ε = 20 %, sin UKF | 66,5 % | 0,8 % (2,5 %) | **0 %** | 32,7 % | 18,4 % |
 
-![Por paciente](figuras/mpc_pacientes.png)
+![Por paciente](../resultados/diseno_mpc/figuras/mpc_pacientes.png)
 
-![Ejemplo](figuras/mpc_ejemplo.png)
+![Ejemplo](../resultados/diseno_mpc/figuras/mpc_ejemplo.png)
 
 **Qué muestran.**
 
@@ -371,14 +371,14 @@ calculadora. Se probaron con los mismos 60 días:
 | MPC, ε = 40 %, pre-bolo | 73,1 % | 0,5 % (0,9 %) | **0 %** | 26,5 % | 13,2 % |
 | MPC, TBR ≤ 4 %, pre-bolo | 74,2 % | 0,7 % (1,1 %) | **0 %** | 25,1 % | 12,6 % |
 
-![Con pre-bolo](figuras/mpc_prebolo.png)
+![Con pre-bolo](../resultados/diseno_mpc/figuras/mpc_prebolo.png)
 
 **Qué muestran.**
 
 1. **La restricción en TBR da la mejor versión del MPC.** Sin pre-bolo, el TIR es 71,2 % (69,4 % con ε = 40 %), con 0,7 % bajo 70 y 0,0 % bajo 54. Queda a 1,3 puntos de TIR de la calculadora, con una sexta parte de su hipoglicemia. Da más TIR que la calculadora en los niños 1, 3 y 4. Usa la holgura que le da la restricción: inyecta 22,5 U/día (17,4 con ε = 20 %) y da 122 g/día de carbohidratos extra.
 2. **Metas clínicas: 3 de 6 pacientes** (niños 2 y 3, HUPA-0027), contra 1 de 6 de la calculadora. El criterio completo del Informe (además, más TIR sin más hipoglicemia) lo cumple en el niño 3, con y sin pre-bolo. En los niños 1 y 5 nadie llega a TAR ≤ 25 %, tampoco la calculadora.
 3. **El pre-bolo sube el TIR de todas las estrategias en 3 a 4 puntos**, sin más hipoglicemia. Con pre-bolo, el MPC con la restricción en TBR queda a 1,9 puntos de la calculadora (74,2 % contra 76,1 %), con 0,7 % bajo 70 contra 3,9 %. En el niño 4 queda en 25,1 % sobre 180, justo encima de la meta.
-4. **Por tipo de sesión** ([`resultados_mpc.md`](resultados_mpc.md), secc. 4):
+4. **Por tipo de sesión** ([`resultados_mpc.md`](../resultados/diseno_mpc/resultados_mpc.md), secc. 4):
    - en **intervalos**, el MPC con la restricción en TBR gana en TIR y en hipoglicemia, con y sin pre-bolo (sin pre-bolo, 75,3 % contra 71,2 % de TIR y 0,3 % contra 3,3 % bajo 70);
    - con **aeróbico intenso** y **fuerza**, la calculadora deja 7,1 % y 5,3 % bajo 70 (2,1 % y 0,9 % bajo 54), y el MPC 0,6 % y 0,9 % (0 % bajo 54), con 1,6 y 0,5 puntos menos de TIR.
 
@@ -395,7 +395,7 @@ decisión clínica.
 cada día), el gemelo nunca se ajusta con datos y la calculadora es la mejor posible para ese
 gemelo. Eso hace justa la comparación entre estrategias, pero no dice cómo funcionarían con una
 persona. Aquí se hace como en la práctica (decisión M27; `mpc/practice.py`,
-`scripts/mpc_validacion_practica.py`):
+`archivo/scripts/mpc_validacion_practica.py`):
 
 ```
 persona «real» fija ──► terapia habitual titulada ──► historial de 28 días ──► gemelo ajustado
@@ -423,7 +423,7 @@ persona «real» fija ──► terapia habitual titulada ──► historial de
 | MPC con gemelo exacto | Referencia no realizable: cuánto cuesta equivocarse en el ajuste |
 
 **¿Se parecen las personas simuladas a las reales?** Bastante, con matices
-([`resultados_mpc_practica.md`](resultados_mpc_practica.md), secc. 1). La persona de HUPA-0027
+([`resultados_mpc_practica.md`](../archivo/experimentos_intermedios/resultados_mpc_practica.md), secc. 1). La persona de HUPA-0027
 termina con 77 % de TIR, 2,0 % bajo 70, 40 U/día de bolo y 4,0 g de comida por unidad. Sus
 datos reales: 87 %, 3,7 %, 33 U/día y 3,9 g/U. Las de los niños comen más que en sus dos días
 reales (el registro incluye rescates y colaciones) y tienen menos hipoglicemia.
@@ -443,9 +443,9 @@ reales (el registro incluye rescates y colaciones) y tienen menos hipoglicemia.
 | MPC, límite nominal 12 % | 76,6 % | 1,0 % (2,3 %) | 0,05 % | 22,4 % | 40,9 | 194 |
 | MPC 4 %, gemelo exacto | 69,2 % | 0,4 % (1,5 %) | 0,00 % | 30,4 % | 26,7 | 122 |
 
-![Frontera TIR–TBR](figuras/practica_frontera.png)
+![Frontera TIR–TBR](../archivo/experimentos_intermedios/figuras/practica_frontera.png)
 
-![Por persona](figuras/practica_personas.png)
+![Por persona](../archivo/experimentos_intermedios/figuras/practica_personas.png)
 
 **Qué muestran.**
 
@@ -469,7 +469,7 @@ repitió todo con los 10 adultos del simulador **UVA/Padova** (la versión abier
 ecuaciones: otra absorción de la comida, otra acción de la insulina y producción de glucosa
 hepática. El gemelo del MPC sigue siendo Deichmann, ajustado con el historial de cada adulto. Ese
 modelo no tiene ejercicio, así que se evaluaron 10 días sin sesión por persona
-([`resultados_mpc_practica_uva.md`](resultados_mpc_practica_uva.md)).
+([`resultados_mpc_practica_uva.md`](../archivo/experimentos_intermedios/resultados_mpc_practica_uva.md)).
 
 **Realismo.** Con la terapia titulada, los adultos terminan con una dosis diaria total y un ICR
 cercanos a los de su tabla clínica en simglucose (por ejemplo, el adulto 1: 56 U/día y 8,2 g/U,
@@ -484,9 +484,9 @@ contra 50 U/día y 10 g/U).
 | MPC, límite nominal 4 %, pre-bolo | **96,2 %** | 0,8 % (2,4 %) | 0,00 % | 3,0 % | 43,8 | 153 |
 | Habitual, pre-bolo | 92,8 % | 1,1 % (2,4 %) | 0,09 % | 6,1 % | 28,0 | 37 |
 
-![Frontera con UVA/Padova](figuras/practica_uva_frontera.png)
+![Frontera con UVA/Padova](../archivo/experimentos_intermedios/figuras/practica_uva_frontera.png)
 
-![Por persona con UVA/Padova](figuras/practica_uva_personas.png)
+![Por persona con UVA/Padova](../archivo/experimentos_intermedios/figuras/practica_uva_personas.png)
 
 **Qué muestran.**
 
@@ -500,7 +500,7 @@ contra 50 U/día y 10 g/U).
 
 ## 11. Decisiones tomadas
 
-Ver la tabla completa (M1–M31 y M34) en el [plan del MPC](plan_mpc.md#7-decisiones). Las más importantes:
+Ver la tabla completa (M1–M31 y M34) en el [plan del MPC](../archivo/planes_y_bitacoras/plan_mpc.md#7-decisiones). Las más importantes:
 
 | ID | Decisión |
 |---|---|
@@ -518,9 +518,9 @@ Ver la tabla completa (M1–M31 y M34) en el [plan del MPC](plan_mpc.md#7-decisi
 | M26 | Variante que restringe el tiempo esperado bajo 70 (≤ 4 %) y bajo 54 (≤ 1 %) en vez de la probabilidad de un evento |
 | M27 | Validación «como en la práctica»: personas fijas, terapia titulada, historial, gemelo ajustado solo con el historial y calculadoras de uso común |
 | M28 | Personas de otro modelo (UVA/Padova) para no evaluar con el mismo modelo con que se planifica |
-| M29 | Gemelo oráculo (el límite está en el controlador, no en el modelo); stock de inyecciones e ingestas, presupuesto diario de TBR y otras variantes ([`informe_experimentos_mpc.pdf`](informe_experimentos_mpc.pdf)) |
+| M29 | Gemelo oráculo (el límite está en el controlador, no en el modelo); stock de inyecciones e ingestas, presupuesto diario de TBR y otras variantes ([`informe_experimentos_mpc.pdf`](../archivo/documentos_previos/informe_experimentos_mpc.pdf)) |
 | M30 | Presupuesto de rescates, regla de los 15 inteligente y alarma menos sensible. **Ajuste actual**: `CURRENT_MPC`, `CURRENT_SAFETY` y `CURRENT_CALC` en `mpc/config.py` |
-| M31 | El gemelo y el MPC frente a personas UVA/Padova: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora con stock y rescates gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 ([`informe_uva_gemelo.pdf`](informe_uva_gemelo.pdf)) |
+| M31 | El gemelo y el MPC frente a personas UVA/Padova: personalizar es indispensable; el ajuste actual deja demasiada hipoglicemia en ese mundo y la versión conservadora con stock y rescates gana +7 puntos de TIR a las reglas 500/1800 y 500/1500 ([`informe_uva_gemelo.pdf`](../archivo/documentos_previos/informe_uva_gemelo.pdf)) |
 | M34 | El UKF se ajusta a cada paciente con sus datos (`mpc/tuning.py`); con P001 quedó casi igual a `PLATFORM_15MIN` |
 
 ---

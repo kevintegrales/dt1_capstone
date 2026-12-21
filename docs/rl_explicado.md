@@ -1,7 +1,7 @@
 # El asesor con aprendizaje reforzado (RL), explicado
 
 > Implementación de la **versión 1** del RL de la Propuesta (secc. 4–5) sobre el mismo simulador y el mismo
-> escudo que el MPC. Los resultados están en [`resultados_rl.md`](resultados_rl.md).
+> escudo que el MPC. Los resultados están en [`resultados_rl.md`](../resultados/rl/resultados_rl.md).
 
 ## 1. Idea
 
@@ -88,9 +88,9 @@ $$r_k = -h_{>180} - \lambda_1\,h_{<70} - \lambda_2\,h_{<54} - \lambda_3\,\mathbb
 Exactamente el protocolo del MPC:
 
 - **Mundo de Deichmann**: 300 días (6 pacientes × 5 tipos de día × 10), con las **mismas semillas** que
-  `scripts/mpc_experiments.py`. El paciente «real» tiene parámetros distintos del gemelo y los efectos del mundo
+  `scripts/control_mpc/mpc_experiments.py`. El paciente «real» tiene parámetros distintos del gemelo y los efectos del mundo
   de prueba, y otro sensor. Se ejecuta con `mpc.closed_loop.run_day`, la misma función del MPC.
-- **UVA/Padova**: 150 días (15 personas × 10, sin ejercicio), los mismos de `scripts/uva_gemelo.py`. El RL usa el
+- **UVA/Padova**: 150 días (15 personas × 10, sin ejercicio), los mismos de `scripts/control_mpc/uva_gemelo.py`. El RL usa el
   gemelo ajustado a cada persona solo para su calculadora (CF, ICR) y su IOB.
 - **Criterios** (`mpc/presets.py`): metas (bajo 70 ≤ 4 % en promedio y en el peor paciente, bajo 54 ≤ 1 %) y carga
   realista (≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día). Δ TIR pareado por día con IC 95 % por bootstrap
@@ -113,25 +113,25 @@ Exactamente el protocolo del MPC:
 |---|---|
 | `rl/agent.py` | `RLStrategy`: observación, tabla de acciones, máscara del escudo (misma interfaz que las estrategias del MPC) |
 | `rl/env.py` | `GlucoseEventEnv`: entorno Gymnasium por eventos, aleatorización y recompensa |
-| `scripts/rl_train.py` | Imitación + MaskablePPO-Lagrangiano + currículo; guarda en `modelos_rl/` |
-| `scripts/rl_evaluate.py` | Evalúa en los mismos días que el MPC (Deichmann y `--uva`) |
-| `scripts/rl_reporte.py` | Tablas y figuras frente al MPC |
+| `scripts/control_rl/rl_train.py` | Imitación + MaskablePPO-Lagrangiano + currículo; guarda en `modelos_rl/` |
+| `scripts/control_rl/rl_evaluate.py` | Evalúa en los mismos días que el MPC (Deichmann y `--uva`) |
+| `scripts/control_rl/rl_reporte.py` | Tablas y figuras frente al MPC |
 | `rl/population.py` | Población virtual amplia de Deichmann (160 pacientes: 60 de prueba, 100 de entrenamiento) |
-| `scripts/rl_poblacion.py` | RL, MPC y calculadoras en la población, en Deichmann original y modificado |
-| `scripts/rl_uva.py` | Lo mismo en las personas de UVA/Padova (con edad, peso, TDI, CR y CF) |
-| `scripts/rl_poblacion_reporte.py` | Tablas por mundo, por grupo y correlaciones con los atributos fisiológicos |
+| `scripts/control_rl/rl_poblacion.py` | RL, MPC y calculadoras en la población, en Deichmann original y modificado |
+| `scripts/control_rl/rl_uva.py` | Lo mismo en las personas de UVA/Padova (con edad, peso, TDI, CR y CF) |
+| `scripts/control_rl/rl_poblacion_reporte.py` | Tablas por mundo, por grupo y correlaciones con los atributos fisiológicos |
 | `tests/test_rl.py` | Entorno, máscara y «Δ = 0 = calculadora» |
 
 Para reproducir:
 
 ```bash
 pip install -e ".[dev,rl]"
-python scripts/rl_train.py --nombre v1 --pasos 2500000
-python scripts/rl_evaluate.py --base --modelo modelos_rl/v1/final --nombre "RL v1"
-python scripts/rl_evaluate.py --uva --base --modelo modelos_rl/v1/final --nombre "RL v1"
-python scripts/rl_reporte.py --rl "RL v1"
+python scripts/control_rl/rl_train.py --nombre v1 --pasos 2500000
+python scripts/control_rl/rl_evaluate.py --base --modelo modelos_rl/v1/final --nombre "RL v1"
+python scripts/control_rl/rl_evaluate.py --uva --base --modelo modelos_rl/v1/final --nombre "RL v1"
+python scripts/control_rl/rl_reporte.py --rl "RL v1"
 python -m rl.population 100 60          # calibra las calculadoras de la población
-python scripts/rl_poblacion.py --pacientes 60 --dias 1
-python scripts/rl_uva.py --dias 10      # necesita datos_locales/uva_gemelo/ (scripts/uva_gemelo.py)
-python scripts/rl_poblacion_reporte.py --rl "RL v1"
+python scripts/control_rl/rl_poblacion.py --pacientes 60 --dias 1
+python scripts/control_rl/rl_uva.py --dias 10      # necesita datos_locales/uva_gemelo/ (scripts/control_mpc/uva_gemelo.py)
+python scripts/control_rl/rl_poblacion_reporte.py --rl "RL v1"
 ```

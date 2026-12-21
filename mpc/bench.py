@@ -6,7 +6,7 @@ reglas de juego, en lugar de un script con etapas propias por experimento:
 * **Mismos días para todas las estrategias**: el día sale de la semilla, y la semilla del paciente y del día. Las
   comparaciones son pareadas.
 * **Días de ajuste y días de evaluación** separados (``TUNE`` y ``EVAL``): se elige en unos y se confirma en otros.
-* **Reanudable**: cada día simulado es una fila de ``docs/experimentos/<experimento>/runs.csv``; al volver a correr
+* **Reanudable**: cada día simulado es una fila de ``resultados/<experimento>/runs.csv``; al volver a correr
   solo se simula lo que falta. Sirve para alargar una corrida o para partirla entre la nube y un computador local.
 * **Siempre contra la mejor calculadora** (:func:`best_calculator`): la calculadora con más tiempo en rango entre
   las que cumplen las metas de hipoglicemia, en los mismos días.
@@ -14,9 +14,9 @@ reglas de juego, en lugar de un script con etapas propias por experimento:
 Mundos (:data:`WORLDS`):
 
 * ``deichmann``: los pacientes de :func:`mpc.virtual_patients.cohort` con los efectos ocultos del mundo de prueba,
-  5 tipos de día. Usa las mismas semillas que ``scripts/mpc_experiments.py``: un mismo día da el mismo resultado.
+  5 tipos de día. Usa las mismas semillas que ``scripts/control_mpc/mpc_experiments.py``: un mismo día da el mismo resultado.
 * ``uva``: personas del simulador UVA/Padova (simglucose), sin ejercicio, con el gemelo ajustado a 28 días de
-  historial. Usa las semillas de ``scripts/uva_gemelo.py``.
+  historial. Usa las semillas de ``scripts/control_mpc/uva_gemelo.py``.
 * ``mgipsim``: personas del Hovorka extendido de py-mgipsim, **con** ejercicio (por FC), con el gemelo ajustado a
   28 días de historial como en ``uva``. Las 20 del original y, si se pide, una cohorte sorteada alrededor de ellas.
 
@@ -51,7 +51,8 @@ from .presets import CALCULATORS, get_preset
 from .strategies import CalculatorStrategy, MPCStrategy
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs" / "experimentos"
+OUT = ROOT / "resultados"
+CALIB = OUT / "calibraciones"           # calculadoras ya calibradas, por mundo
 LOCAL = ROOT / "datos_locales"          # caché local (git la ignora)
 
 TUNE, EVAL = "ajuste", "evaluacion"
@@ -135,14 +136,14 @@ class DeichmannWorld:
     """Pacientes del modelo de Deichmann con los efectos ocultos del mundo de prueba (t1dsim/test_world.py)."""
 
     name = "deichmann"
-    bases = {TUNE: 300_000, EVAL: 500_000}       # las de scripts/mpc_experiments.py
+    bases = {TUNE: 300_000, EVAL: 500_000}       # las de scripts/control_mpc/mpc_experiments.py
     sessions = SESSION_TYPES
-    legacy = True                                # reutiliza las calibraciones de scripts/mpc_experiments.py
+    legacy = True                                # reutiliza las calibraciones de scripts/control_mpc/mpc_experiments.py
 
     def __init__(self):
         from .virtual_patients import cohort
         self.patients = cohort()
-        self.calib_path = OUT / "calibracion_deichmann.json"
+        self.calib_path = CALIB / "calibracion_deichmann.json"
         self._calib = None
         self._slots = {}
 
@@ -166,7 +167,7 @@ class DeichmannWorld:
     def calib(self):
         if self._calib is None:
             self._calib = json.loads(self.calib_path.read_text(encoding="utf-8")) if self.calib_path.exists() else {}
-            legacy = ROOT / "docs" / "experimentos_mpc" / "calibracion.json"   # las de scripts/mpc_experiments.py
+            legacy = ROOT / "resultados" / "diseno_mpc" / "calibracion.json"   # las de scripts/control_mpc/mpc_experiments.py
             if self.legacy and legacy.exists():
                 old = json.loads(legacy.read_text(encoding="utf-8"))
                 for k in self.subjects():
@@ -299,7 +300,7 @@ def anchored(calc, ref, bounds):
 
 
 def _anaerobic_library(seed):
-    """Biblioteca (A, T) «ajustada» a sesiones previas (como en scripts/mpc_experiments.py)."""
+    """Biblioteca (A, T) «ajustada» a sesiones previas (como en scripts/control_mpc/mpc_experiments.py)."""
     from t1dsim.anaerobic import AnaerobicFit, AnaerobicLibrary
     rng = np.random.default_rng(seed)
     lib = AnaerobicLibrary()
@@ -344,12 +345,12 @@ class CohortWorld(DeichmannWorld):
             self.patients = [cohort_patient(i) for i in range(n)]
             self.profiles = [covariables(i).perfil for i in range(n)]
             self.ages = [covariables(i).grupo for i in range(n)]
-            self.calib_path = OUT / (calib_file or "calibracion_cohorte_amplia.json")
+            self.calib_path = OUT / calib_file if calib_file else CALIB / "calibracion_cohorte_amplia.json"
             return
         base = self.patients
         self.profiles = [list(PROFILES)[(i // len(base)) % 3] for i in range(n)]   # cada base, en los tres perfiles
         self.patients = [sampled_patient(base[i % len(base)], i) for i in range(n)]
-        self.calib_path = OUT / "calibracion_cohorte.json"
+        self.calib_path = CALIB / "calibracion_cohorte.json"
         if calib_file:   # archivo propio (p. ej. un tramo de pacientes de las pruebas finales); parte de las ya hechas
             self.shared_calib, self.calib_path = self.calib_path, OUT / calib_file
 
@@ -579,11 +580,11 @@ class ExternalWorld:
 class UVAWorld(ExternalWorld):
     """Personas del simulador UVA/Padova (simglucose): otro modelo que el del gemelo, sin ejercicio.
 
-    Reutiliza las cachés de ``scripts/uva_gemelo.py`` (``datos_locales/uva_gemelo``).
+    Reutiliza las cachés de ``scripts/control_mpc/uva_gemelo.py`` (``datos_locales/uva_gemelo``).
     """
 
     name = "uva"
-    bases = {EVAL: 730_000, TUNE: 760_000}       # evaluación: las de scripts/uva_gemelo.py
+    bases = {EVAL: 730_000, TUNE: 760_000}       # evaluación: las de scripts/control_mpc/uva_gemelo.py
     sessions = ("none",)
     cache_name = "uva_gemelo"
 
@@ -618,7 +619,7 @@ class UVAWorld(ExternalWorld):
 
     def _load_prep(self, name):
         old = self._file(name)
-        if old.exists():      # caché de scripts/uva_gemelo.py: (Prepared, extras)
+        if old.exists():      # caché de scripts/control_mpc/uva_gemelo.py: (Prepared, extras)
             return pickle.loads(old.read_bytes())[0]
         return super()._load_prep(name)
 
@@ -1010,7 +1011,7 @@ def calculator_variants(world_name):
 
 
 # ---------------------------------------------------------------------------- resultados anteriores
-# Estrategia con nombre → (etapa, variante) en docs/experimentos_mpc/runs.csv y estrategia en docs/uva_gemelo/runs.csv.
+# Estrategia con nombre → (etapa, variante) en resultados/diseno_mpc/runs.csv y estrategia en resultados/diseno_mpc/uva_gemelo/runs.csv.
 # El corredor reproduce esas simulaciones día por día (tests/test_bench.py), así que se pueden reutilizar.
 LEGACY = {
     "Reglas 500/1800": (("rescates_conf", "reglas 500/1800"), "reglas 500/1800"),
@@ -1033,8 +1034,8 @@ def import_legacy(experiment="base"):
         return list(csv.DictReader(open(path, newline="", encoding="utf-8"))) if path.exists() else []
 
     done = {_key(r) for r in load_runs(experiment)}
-    d_old = read(ROOT / "docs" / "experimentos_mpc" / "runs.csv")
-    u_old = read(ROOT / "docs" / "uva_gemelo" / "runs.csv")
+    d_old = read(ROOT / "resultados" / "diseno_mpc" / "runs.csv")
+    u_old = read(ROOT / "resultados" / "diseno_mpc" / "uva_gemelo" / "runs.csv")
     base = DeichmannWorld.bases[EVAL]
     n = 0
     for name, (d_key, u_key) in LEGACY.items():

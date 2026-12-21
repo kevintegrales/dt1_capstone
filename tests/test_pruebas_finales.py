@@ -1,4 +1,4 @@
-"""Pruebas finales (pruebas_finales/PLAN.md): cohortes reproducibles, anclaje y batería."""
+"""Pruebas finales (archivo/planes_y_bitacoras/pruebas_finales/PLAN.md): cohortes reproducibles, anclaje y batería."""
 
 import sys
 from pathlib import Path

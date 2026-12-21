@@ -1,7 +1,7 @@
 """Predictores de referencia, sin modelo fisiológico (para saber si el gemelo aporta algo).
 
 Un modelo que conoce las comidas y la insulina debería ganarles. Si no les gana, el modelo
-está agregando subidas y bajadas que no ocurren (ver docs/resultados_plataforma.md).
+está agregando subidas y bajadas que no ocurren (ver resultados/gemelo_datos_reales/resultados_plataforma.md).
 
 Día siguiente completo (sin mirar su CGM):
 

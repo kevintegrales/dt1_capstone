@@ -1,8 +1,8 @@
 # El simulador explicado paso a paso
 
 Este documento explica, sin entrar en cada ecuación, **qué se programó, por qué y cómo
-sabemos que funciona**. Acompaña al [plan de implementación](plan_implementacion_simulador.md)
-y a los [resultados de validación](resultados_validacion.md). Los resultados se generan con un
+sabemos que funciona**. Acompaña al [plan de implementación](../archivo/planes_y_bitacoras/plan_implementacion_simulador.md)
+y a los [resultados de validación](../resultados/validacion_simulador/resultados_validacion.md). Los resultados se generan con un
 script: si cambia el código, se vuelven a calcular.
 
 Cada fase tiene el mismo formato:
@@ -405,7 +405,7 @@ Kalman del MPC, con la perturbación $d(t)$, es la versión completa de esta cor
 
 - `t1dsim/data/mcp_client.py` lee el servidor MCP de la plataforma, en modo solo lectura. Las credenciales se pasan por el entorno y nunca entran al repositorio.
 - `t1dsim/data/platform.py` arma un `DayData` por día.
-- `scripts/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](resultados_plataforma.md).
+- `scripts/gemelo/platform_validation.py` repite la validación de esta fase con esos datos. Solo guarda agregados en [`resultados_plataforma.md`](../resultados/gemelo_datos_reales/resultados_plataforma.md).
 - Hay dos pacientes autorizados para IA:
   - **HUPA-0027** (HUPA-UCM, CC BY 4.0). Se usó una ventana de 90 días seguidos con 81 días válidos (y luego una segunda, para el Hallazgo 4).
   - **P001**, un paciente real de la plataforma, autorizado desde el 31-10-2026: 659 días entre enero de 2025 y octubre de 2026, con un sensor de 15 min que desde mediados de 2026 agrega tramos de 5 min, y 59 actividades con FC (Hallazgo 5).
@@ -439,7 +439,7 @@ en todos los horizontes. El Hallazgo 4 explica por qué y cómo se corrigió.
 ### Hallazgo 4: ajustar igual que se predice (D11)
 
 **Diagnóstico.** Se probó una hipótesis a la vez, con los datos de HUPA-0027
-([`resultados_plataforma.md`](resultados_plataforma.md)):
+([`resultados_plataforma.md`](../resultados/gemelo_datos_reales/resultados_plataforma.md)):
 
 | Pregunta | Resultado | Conclusión |
 |---|---|---|
@@ -470,7 +470,7 @@ Así $p_1$, $p_3$ y $G_b$ absorben el comportamiento **promedio** de las comidas
 
 **Resultados** (RMSD en mg/dL). La ventana 2 es otro tramo de 90 días que no se cruza con el
 primero y que **no se usó para decidir** nada: es la prueba independiente
-([`resultados_plataforma_ventana2.md`](resultados_plataforma_ventana2.md)).
+([`resultados_plataforma_ventana2.md`](../resultados/gemelo_datos_reales/resultados_plataforma_ventana2.md)).
 
 | Predecir el día siguiente | Ventana 1 | Ventana 2 |
 |---|---|---|
@@ -490,7 +490,7 @@ primero y que **no se usó para decidir** nada: es la prueba independiente
 | Modelo D11 + filtro de Kalman del MPC, ventana 2 | 16.7 | 28.5 | 39.5 | 45.5 |
 | Persistencia, ventana 2 | 19.3 | 31.2 | 44.8 | 57.4 |
 
-![Plataforma](figuras/plataforma.png)
+![Plataforma](../resultados/gemelo_datos_reales/figuras/plataforma.png)
 
 **Qué significa.**
 
@@ -703,9 +703,9 @@ muestreados en rangos amplios. Sirven para probar robustez, no son modelos valid
 ```bash
 pip install -e ".[dev]"                    # instala t1dsim y las herramientas de prueba
 pytest                                     # corre todas las pruebas (201, ~1 min; 137 del simulador)
-python scripts/make_figures.py             # regenera las figuras de este documento
-python scripts/validation_report.py        # regenera docs/resultados_validacion.md
-python scripts/timing.py                   # mide tiempos
+python scripts/gemelo/make_figures.py             # regenera las figuras de este documento
+python scripts/gemelo/validation_report.py        # regenera resultados/validacion_simulador/resultados_validacion.md
+python scripts/gemelo/timing.py                   # mide tiempos
 python reference/make_reference.py         # regenera las salidas del código original
 ```
 
@@ -786,7 +786,7 @@ Lo que falta es del RL (Anexo B del Informe):
 
 1. **Datos reales del proyecto.**
    - La plataforma ya está conectada y se validó con HUPA-0027 (Hallazgo 3) y P001 (Hallazgo 5).
-   - Falta generar con `scripts/platform_validation.py` el reporte completo de P001, que tiene ejercicio (fuerza y carrera) y días con sensor de 5 min, y sumar más pacientes de HUPA-UCM, idealmente con su FC importada.
+   - Falta generar con `scripts/gemelo/platform_validation.py` el reporte completo de P001, que tiene ejercicio (fuerza y carrera) y días con sensor de 5 min, y sumar más pacientes de HUPA-UCM, idealmente con su FC importada.
    - Falta el peso real de P001 (hoy se suponen 70 kg).
    - Si los números difieren, se ajustarán:
      - las cotas de los parámetros;

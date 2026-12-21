@@ -5,5 +5,5 @@ con máscara de acciones sobre el simulador de Deichmann, como alternativa al MP
   interfaz que las estrategias del MPC, así que se evalúa con :func:`mpc.closed_loop.run_day` en los mismos días.
 * :mod:`rl.env`: entorno Gymnasium por eventos (semi-MDP) con aleatorización de dominio y currículo.
 
-Ver ``docs/rl_explicado.md`` y ``docs/resultados_rl.md``.
+Ver ``docs/rl_explicado.md`` y ``resultados/rl/resultados_rl.md``.
 """

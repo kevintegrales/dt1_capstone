@@ -43,4 +43,4 @@ La terapia titulada, que no usa ningún modelo, queda cerca del óptimo en las c
 3. **Ajustar la duración de la insulina del gemelo:** un factor de tiempo sobre k1–k4, estimado con el historial o según el tipo de insulina. Ataca la causa principal (2.1); falta probarlo.
 4. **No modificar mGIPsim para que se parezca al gemelo:** sirve para medir la robustez del MPC a un modelo mal especificado, junto a Deichmann y UVA/Padova.
 
-*Figura: `scripts/mgipsim_compatibilidad.py`. Detalle: `docs/simuladores_externos.md`. Rama `claude/trusting-mccarthy-gm0fa7`.*
+*Figura: `scripts/control_mpc/mgipsim_compatibilidad.py`. Detalle: `docs/simuladores_externos.md`. Rama `claude/trusting-mccarthy-gm0fa7`.*

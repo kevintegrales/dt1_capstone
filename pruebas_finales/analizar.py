@@ -1,10 +1,10 @@
 """Análisis de las pruebas finales con las metas de ``pruebas_finales/METAS.md``, **por prueba** y por mundo.
 
-    python pruebas_finales/analizar.py --carpeta final/fase1          # resultado preliminar de una fase
-    python pruebas_finales/analizar.py --carpeta final/todo           # después de unir.py
+    python pruebas_finales/analizar.py --carpeta prueba_final/fase1          # resultado preliminar de una fase
+    python pruebas_finales/analizar.py --carpeta prueba_final/todo           # después de unir.py
     python pruebas_finales/analizar.py --carpeta s0/noche --semillas ajuste   # validación (S0)
 
-Escribe ``docs/experimentos/<carpeta>/analisis.md``. Para cada prueba compara solo sus estrategias con sus
+Escribe ``resultados/<carpeta>/analisis.md``. Para cada prueba compara solo sus estrategias con sus
 comparadores, en los días que tienen todos (no con todas las estrategias juntas: ``REVISION.md``, B2):
 
 * **Nivel 1, seguridad**: S1 (promedio bajo 70 ≤ 4 % y bajo 54 ≤ 1 %); S2 (≥ 95 % de las personas cumplen S1, con
@@ -221,7 +221,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--carpeta", required=True, help="carpeta bajo docs/experimentos con runs.csv (o con tramos)")
+    ap.add_argument("--carpeta", required=True, help="carpeta bajo resultados con runs.csv (o con tramos)")
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL)
     args = ap.parse_args()
     base = bench.OUT / args.carpeta

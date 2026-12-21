@@ -2,7 +2,7 @@
 
 R1 (RK4 contra el integrador de referencia en todos los escenarios) está cubierta en
 test_phase1_vanilla.py: cada caso se compara con ambos métodos. R6 (tiempos) se mide con
-scripts/timing.py y se reporta en el documento explicativo.
+scripts/gemelo/timing.py y se reporta en el documento explicativo.
 """
 
 import numpy as np

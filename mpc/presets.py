@@ -3,7 +3,7 @@
 Los criterios con que se reportan son los mismos en los dos mundos (Deichmann y UVA/Padova):
 
 * **Metas clínicas** (consenso CGM): tiempo bajo 70 ≤ 4 % (también en el peor paciente) y bajo 54 ≤ 1 %.
-* **Carga realista** (literatura + 1; ver ``docs/estado_trabajo_mpc.md``): ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día,
+* **Carga realista** (literatura + 1; ver ``archivo/planes_y_bitacoras/estado_trabajo_mpc.md``): ≤ 2 rescates, ≤ 6 bolos y ≤ 3 colaciones al día,
   en promedio. Bolos ≈ 5/día (Hellman et al. 2024; Adolfsson et al. 2022); colaciones 1–2/día (Øverby et al. 2008;
   Li et al. 2018); hipoglicemias ≈ 1/día con CGM en niños (Hill et al. 2023).
 * **Frente a las calculadoras**: diferencia pareada de TIR contra las reglas 500/1800 y contra la calculadora inteligente.

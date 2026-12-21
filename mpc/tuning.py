@@ -6,7 +6,7 @@ min), otra calidad de registro y otra variabilidad, así que la mejor confianza 
 cambian. Aquí se eligen por grilla con el mismo criterio de M19: el pronóstico a 30–240 min
 desde cada lectura (:func:`mpc.forecast.ukf_forecast`), juntando los días de calibración.
 
-Uso típico (lo hace ``scripts/tune_estimator.py``):
+Uso típico (lo hace ``scripts/gemelo/tune_estimator.py``):
 
 1. Personalizar con D11 y la ventana deslizante (``rolling_validation(..., share_unknowns=True)``).
 2. :func:`cases_from_validation` convierte cada día predicho en un :class:`ForecastCase`.

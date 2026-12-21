@@ -56,14 +56,14 @@ y para varias opcionales. Lo que limita ahora es el **crédito**: las fases 1 y 
 30 USD (ver paso 6).
 
 **Lo que no puedes cambiar.** Ni el código ni las estrategias durante una fase. Si algo se ve roto, se detiene, se
-anota en `pruebas_finales/BITACORA.md` y se avisa a Kevin. Cambiar el MPC después de ver resultados de evaluación
+anota en `archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md` y se avisa a Kevin. Cambiar el MPC después de ver resultados de evaluación
 invalida la prueba (`METAS.md`, sección 7).
 
 ---
 
 ## 2. Antes de empezar
 
-- [ ] **S0 está terminada** («S0 TERMINADA» en `pruebas_finales/BITACORA.md`, 2026-11-22): el MPC final, los
+- [ ] **S0 está terminada** («S0 TERMINADA» en `archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md`, 2026-11-22): el MPC final, los
       candidatos de la noche, el arreglo de la dosis en mGIPsim, el anclaje en todos los mundos y las pruebas T11 y
       T12 ya están en la rama `pruebas-finales`.
 - [ ] Un computador con Python 3.11 o más nuevo, git y conexión estable. En Windows, usa **Git Bash** para que los
@@ -141,10 +141,10 @@ terminada:
 ```
 
 Qué revisar:
-1. **0 errores** en todas las personas. Si hay errores, mira `docs/experimentos/final_ajuste/fase0/*/errores.csv`,
+1. **0 errores** en todas las personas. Si hay errores, mira `resultados/prueba_final_piloto/fase0/*/errores.csv`,
    anótalo en la bitácora y avisa. No sigas.
 2. **El tiempo por persona.** Con `python pruebas_finales/fases.py --listar` ves cuánto lleva cada fase. En
-   `docs/experimentos/final_ajuste/fase0/<mundo>_0-3/personas.csv` está la CPU de cada persona. Si el promedio es
+   `resultados/prueba_final_piloto/fase0/<mundo>_0-3/personas.csv` está la CPU de cada persona. Si el promedio es
    más del doble de 0,4 núcleo·h (≈ 50 min por persona), avisa antes de la fase 1: el costo se dispara.
 3. En Modal (https://modal.com → Usage), revisa el **costo real** de la fase 0. Si es más de 3 veces el estimado
    que imprimió el programa, avisa.
@@ -152,7 +152,7 @@ Qué revisar:
 Sube el piloto:
 
 ```bash
-git add docs/experimentos/final_ajuste pruebas_finales/BITACORA.md
+git add resultados/prueba_final_piloto archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md
 ```
 
 ```bash
@@ -183,7 +183,7 @@ modal run pruebas_finales/modal_app.py --fase 1 --limite-usd 22 2>&1 | tee prueb
 - `--limite-usd 22`: el programa deja de lanzar personas cuando el costo **estimado** llega a 22 USD. Lo que
   falte se completa relanzando el mismo comando.
 - **Si se corta** (se apagó el computador, se cayó internet): lanza el mismo comando. Solo corre lo que falta.
-- Cada persona que termina se guarda en `docs/experimentos/final/fase1/<mundo>_30-130/runs.csv`.
+- Cada persona que termina se guarda en `resultados/prueba_final/fase1/<mundo>_30-130/runs.csv`.
 
 Al terminar (la última línea dice `FIN FASE 1`):
 
@@ -200,7 +200,7 @@ python pruebas_finales/unir.py --carpeta final/fase1
 Debe terminar sin errores, con 300 personas. Sube los resultados:
 
 ```bash
-git add docs/experimentos/final pruebas_finales/BITACORA.md
+git add resultados/prueba_final archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md
 ```
 
 ```bash
@@ -217,7 +217,7 @@ Genera el análisis preliminar (tablas por prueba con las metas) y súbelo junto
 python pruebas_finales/analizar.py --carpeta final/fase1
 ```
 
-**Avisa a Kevin.** Él (o una IA) mira el resultado preliminar en `docs/experimentos/final/fase1/analisis.md`. Solo hay dos salidas: seguir con la fase 2, o
+**Avisa a Kevin.** Él (o una IA) mira el resultado preliminar en `resultados/prueba_final/fase1/analisis.md`. Solo hay dos salidas: seguir con la fase 2, o
 detenerse por un error o por un problema de seguridad grave (`METAS.md`, sección 7).
 
 ---
@@ -296,8 +296,8 @@ que las ramas no chocan. No partas un mismo mundo entre dos computadores.
 
 ## 11. Qué subir y qué no
 
-- **Sí:** `docs/experimentos/final/**` (runs.csv, errores.csv, personas.csv, meta.json),
-  `docs/experimentos/final_ajuste/**` y `pruebas_finales/BITACORA.md`. Los registros de `pruebas_finales/logs/`
+- **Sí:** `resultados/prueba_final/**` (runs.csv, errores.csv, personas.csv, meta.json),
+  `resultados/prueba_final_piloto/**` y `archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md`. Los registros de `pruebas_finales/logs/`
   quedan en tu computador; copia a la bitácora lo importante.
 - **Nunca:** `datos_locales/`, `.env`, `secrets/`, el token de Modal ni datos de personas reales.
 
@@ -317,10 +317,10 @@ Tu trabajo es ejecutar las fases EXACTAMENTE como dicen las instrucciones, en or
 qué hace cada comando antes de correrlo.
 Reglas:
 1. No cambies código, estrategias ni configuraciones. Si algo falla, detente, muéstrame el error, anótalo en
-   pruebas_finales/BITACORA.md (fecha, hora, comando, error) y espera mis instrucciones.
+   archivo/planes_y_bitacoras/pruebas_finales/BITACORA.md (fecha, hora, comando, error) y espera mis instrucciones.
 2. Nunca uses --forzar. Nunca subas datos_locales/, .env, secrets/ ni el token de Modal.
 3. Después de cada fase: corre fases.py --listar y unir.py --carpeta final/fase<N>, escribe una entrada en la
-   bitácora (personas, días, errores, horas y costo estimado) y haz commit y push solo de docs/experimentos/final*,
+   bitácora (personas, días, errores, horas y costo estimado) y haz commit y push solo de resultados/final*,
    y la bitácora, en la rama pruebas-finales/resultados.
 4. Antes de la fase 1, confirma conmigo que Kevin escribió «S0 TERMINADA» en la bitácora de origin/pruebas-finales.
 5. Antes de cada fase opcional, pregúntame si seguimos: dime cuántas horas quedan del presupuesto de 48 h y cuánto

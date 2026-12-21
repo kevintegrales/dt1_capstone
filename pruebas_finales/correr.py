@@ -1,9 +1,9 @@
-"""Pruebas finales: corre la batería de pruebas (pruebas_finales/PLAN.md, paso 6) en un tramo de pacientes de un mundo.
+"""Pruebas finales: corre la batería de pruebas (archivo/planes_y_bitacoras/pruebas_finales/PLAN.md, paso 6) en un tramo de pacientes de un mundo.
 
 Todas las estrategias de la batería viven los mismos días; un día de una estrategia se simula una sola vez aunque
 sirva a varias pruebas (T1 a T10 son agrupaciones para el análisis). Los resultados quedan en
 
-    docs/experimentos/final/<mundo>_<desde>-<hasta>/runs.csv
+    resultados/prueba_final/<mundo>_<desde>-<hasta>/runs.csv
 
 y se reanudan si la corrida se corta. Primero se corre toda la prioridad A del tramo, después la B y al final la C.
 
@@ -36,8 +36,8 @@ EXERCISE_DAYS = ("aerobic_low", "aerobic_high", "intervals", "strength")
 ANCHOR = (0.8, 1.25)                 # paso 2: ICR y CF dentro de × [0,8; 1,25] de la terapia titulada
 DAYS = {"cohorte": 30, "uva": 30, "mgipsim": 6}   # 30 días por persona (METAS.md); mgipsim: 6 por tipo (×5)
 SMART = "Calculadora inteligente"
-IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como scripts/fase3.py
-WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de scripts/fase3.py
+IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como archivo/scripts/fase3.py
+WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de archivo/scripts/fase3.py
 
 
 DOSE_CAP = 1.0                       # B1: el MPC nunca pone más insulina que la receta titulada (S0, BITACORA.md)
@@ -143,7 +143,7 @@ def world_kw(world, desde, hasta, poblacion="amplia"):
         raise ValueError(world)
     kw = {"n": hasta, "poblacion": poblacion}
     if world == "cohorte":
-        kw["calib_file"] = f"final/calibracion_cohorte_{poblacion}_{desde}-{hasta}.json"
+        kw["calib_file"] = f"prueba_final/calibracion_cohorte_{poblacion}_{desde}-{hasta}.json"
     return kw
 
 
@@ -165,7 +165,7 @@ def main():
     ap.add_argument("--dias", type=int, default=None, help=f"días por paciente (por defecto {DAYS})")
     ap.add_argument("--semillas", choices=[TUNE, EVAL], default=EVAL)
     ap.add_argument("--procesos", type=int, default=os.cpu_count())
-    ap.add_argument("--experimento", default=None, help="por defecto final/<mundo>_<desde>-<hasta>")
+    ap.add_argument("--experimento", default=None, help="por defecto prueba_final/<mundo>_<desde>-<hasta>")
     ap.add_argument("--poblacion", choices=("amplia", "original"), default="amplia",
                     help="amplia: la de las pruebas finales (mpc/poblacion.py); original: la de las fases anteriores")
     ap.add_argument("--listar", action="store_true", help="solo mostrar la batería")
@@ -182,9 +182,9 @@ def main():
                 print(f"    {v.name}")
         return
 
-    experiment = args.experimento or f"final/{args.mundo}_{args.desde}-{args.hasta}"
+    experiment = args.experimento or f"prueba_final/{args.mundo}_{args.desde}-{args.hasta}"
     if args.semillas == TUNE and args.experimento is None:
-        experiment = f"final_ajuste/{args.mundo}_{args.desde}-{args.hasta}"
+        experiment = f"prueba_final_piloto/{args.mundo}_{args.desde}-{args.hasta}"
     kw = world_kw(args.mundo, args.desde, args.hasta, args.poblacion)
     subjects = bench.get_world(args.mundo, **kw).subjects()[args.desde:args.hasta]
     n_days = args.dias or DAYS[args.mundo]

@@ -8,7 +8,7 @@ Instrucciones completas: ``pruebas_finales/INSTRUCCIONES.md``. En corto:
     modal run pruebas_finales/modal_app.py --fase 2       # pulido
     modal run pruebas_finales/modal_app.py --fase 3 --limite-usd 15   # opcionales, mientras alcance
 
-Los resultados quedan en este computador, en ``docs/experimentos/final/fase<N>/`` (igual que con
+Los resultados quedan en este computador, en ``resultados/prueba_final/fase<N>/`` (igual que con
 ``pruebas_finales/fases.py --local``). Si se corta, se vuelve a lanzar el mismo comando: solo corre lo que falta.
 El código que corre en Modal es el de esta carpeta tal como está ahora (no se descarga de GitHub): no lo cambies a
 mitad de una fase.
@@ -30,9 +30,9 @@ image = (
     .pip_install("numpy>=1.26", "scipy>=1.11", "pandas>=2.0", "numba>=0.59")
     .env({**THREADS, "NUMBA_CACHE_DIR": "/tmp/numba_cache", "PYTHONPATH": REMOTE})
     .add_local_dir(ROOT, remote_path=REMOTE,
-                   ignore=[".git", "**/.git", "datos_locales", "**/__pycache__", "**/*.pdf", "docs/figuras",
-                           "docs/experimentos/final", "docs/experimentos/final_ajuste", "secrets", ".env", "**/.env",
-                           "modelos_rl", "docs/experimentos_rl", "docs/resumen_estado", ".venv"])
+                   ignore=[".git", "**/.git", "datos_locales", "**/__pycache__", "**/*.pdf", "docs", "informe", "archivo",
+                           "resultados/prueba_final", "resultados/prueba_final_piloto", "secrets", ".env", "**/.env",
+                           "modelos_rl", "resultados/rl", "plataforma", ".venv"])
 )
 app = modal.App("dt1-pruebas-finales", image=image)
 

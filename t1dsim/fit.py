@@ -551,7 +551,7 @@ PAPER_SETTINGS = FitSettings(use_sensor_delay=False)            # como el artíc
 RECOMMENDED_SETTINGS = FitSettings(meal_prior_sd=(0.3, 0.4))    # con resorte sobre las comidas
 RECOMMENDED_WINDOW_DAYS = 3                                     # días que se ajustan juntos (p1, p3 comunes)
 # Para pronosticar (decisión D11): ventana de 14 días con comidas y Gb comunes, sin resorte
-# (fit_days(..., share_meals=True, share_Gb=True)). Ver docs/resultados_plataforma.md. Para dosificar,
+# (fit_days(..., share_meals=True, share_Gb=True)). Ver resultados/gemelo_datos_reales/resultados_plataforma.md. Para dosificar,
 # p3 sale de RECOMMENDED_SETTINGS (con comidas libres), no de aquí.
 PREDICTION_SETTINGS = FitSettings()
 PREDICTION_WINDOW_DAYS = 14

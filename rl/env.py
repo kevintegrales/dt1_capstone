@@ -41,7 +41,7 @@ from t1dsim.sensor import SensorModel
 from .agent import N_ACTIONS, RLStrategy
 
 ROOT = Path(__file__).resolve().parent.parent
-CALIB = ROOT / "docs" / "experimentos_mpc" / "calibracion.json"
+CALIB = ROOT / "resultados" / "diseno_mpc" / "calibracion.json"
 # Igual que el mejor MPC (mpc/presets.py, grilla M33): regla de los 15 con 3 lecturas, topes realistas y ≤ 2 colaciones.
 SMART3 = {"rescue_smart": True, "rescue_confirm": 3, "rescue_skip_rising": True}
 RL_SAFETY = SafetyConfig(stock=True, max_injections_stock=6, max_snacks_per_day=2, snacks_exclude_rescues=True)

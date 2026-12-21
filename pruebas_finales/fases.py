@@ -6,7 +6,7 @@ que llama a las mismas funciones.
     python pruebas_finales/fases.py --fase 0 --local --procesos 4 # piloto en este computador
     modal run pruebas_finales/modal_app.py --fase 1               # una fase en Modal
 
-Cada fase y mundo guarda en ``docs/experimentos/final/fase<N>/<mundo>_<desde>-<hasta>/``:
+Cada fase y mundo guarda en ``resultados/prueba_final/fase<N>/<mundo>_<desde>-<hasta>/``:
 ``runs.csv`` (un día por fila), ``errores.csv`` (días que fallaron), ``personas.csv`` (tiempo por persona) y
 ``meta.json`` (versión del código y de la batería). Si se corta, se vuelve a lanzar el mismo comando: solo corre lo
 que falta. Si el código o la batería cambiaron desde que empezó la fase, se detiene (``--forzar`` para seguir).
@@ -57,7 +57,7 @@ PRECIO_NUCLEO_H = 0.055   # USD por núcleo·h en Modal (CPU 0,047 + 1 GiB de me
 
 def carpeta(fase, mundo):
     a, b = FASES[fase]["personas"]
-    raiz = "final_ajuste" if FASES[fase]["semillas"] == TUNE else "final"
+    raiz = "prueba_final_piloto" if FASES[fase]["semillas"] == TUNE else "prueba_final"
     return f"{raiz}/fase{fase}/{mundo}_{a}-{b}"
 
 
@@ -183,7 +183,7 @@ def listar():
         for mundo in MUNDOS:
             hechas = hechas_por_persona(fase, mundo)
             a, b = f["personas"]
-            print(f"    {mundo}: {len(hechas)} de {b - a} personas con resultados → docs/experimentos/{carpeta(fase, mundo)}")
+            print(f"    {mundo}: {len(hechas)} de {b - a} personas con resultados → resultados/{carpeta(fase, mundo)}")
 
 
 def main():

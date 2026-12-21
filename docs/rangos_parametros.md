@@ -40,14 +40,14 @@
 
 ## 3. Prueba rápida en mGIPsim
 
-**Qué se cambió.** Una opción nueva del ajuste, **apagada por defecto**: `FitSettings.p3_prior_sd` (y `p3_ref`), un resorte log-normal sobre p3 hacia el valor de la población, `ln(p3 / p3_ref) / p3_prior_sd`, en las mismas unidades que el error del CGM (`t1dsim/fit.py`). Con varios días se reparte para que cuente una sola vez. La motivación de la literatura: el factor de corrección de los adultos varía cerca de × 3 entre personas (≈ 30–100 mg/dL/U), así que una desviación de 0,5 en logaritmo (IC 95 % ≈ × 0,37–2,7) cubre esa variación sin dejar que p3 caiga 3–30 veces bajo la población, como pasaba. Se probaron dos variantes en `scripts/replay_perfiles.py --variante`:
+**Qué se cambió.** Una opción nueva del ajuste, **apagada por defecto**: `FitSettings.p3_prior_sd` (y `p3_ref`), un resorte log-normal sobre p3 hacia el valor de la población, `ln(p3 / p3_ref) / p3_prior_sd`, en las mismas unidades que el error del CGM (`t1dsim/fit.py`). Con varios días se reparte para que cuente una sola vez. La motivación de la literatura: el factor de corrección de los adultos varía cerca de × 3 entre personas (≈ 30–100 mg/dL/U), así que una desviación de 0,5 en logaritmo (IC 95 % ≈ × 0,37–2,7) cubre esa variación sin dejar que p3 caiga 3–30 veces bajo la población, como pasaba. Se probaron dos variantes en `archivo/scripts/replay_perfiles.py --variante`:
 
 - **`p3`**: resorte sobre p3 con desviación 0,5;
 - **`lit`**: lo mismo y además un resorte sobre las comidas f ≈ 1 ± 0,15 (y tau_m ≈ 45 min, desviación 0,4 en logaritmo).
 
-**Cómo.** `python scripts/replay_perfiles.py --solo-mgipsim --por-perfil 3 --dias 28 --variante {base,p3,lit}`: las mismas 9 personas de mGIPsim que el informe del replay (3 por perfil), 28 días de historial, los 14 días de prueba (15 a 28), ajuste de 14 días con comidas y Gb comunes (D11), 3 puntos de partida, hilos de NUMBA/OMP = 1 por proceso. Resultados en `docs/experimentos/rangos_parametros/`.
+**Cómo.** `python archivo/scripts/replay_perfiles.py --solo-mgipsim --por-perfil 3 --dias 28 --variante {base,p3,lit}`: las mismas 9 personas de mGIPsim que el informe del replay (3 por perfil), 28 días de historial, los 14 días de prueba (15 a 28), ajuste de 14 días con comidas y Gb comunes (D11), 3 puntos de partida, hilos de NUMBA/OMP = 1 por proceso. Resultados en `archivo/experimentos_intermedios/rangos_parametros/`.
 
-La corrida `base` reproduce al decimal la tabla de `docs/replay_perfiles_mgipsim.md`, así que la comparación es limpia. Cómputo: 6,2 + 5,2 + 1,8 min (13 min; la última corrió con la máquina menos cargada).
+La corrida `base` reproduce al decimal la tabla de `archivo/experimentos_intermedios/replay_perfiles_mgipsim.md`, así que la comparación es limpia. Cómputo: 6,2 + 5,2 + 1,8 min (13 min; la última corrió con la máquina menos cargada).
 
 **Todas las personas juntas** (RMSD en mg/dL; «sin futuro» es lo que ve el MPC):
 

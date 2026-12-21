@@ -1,6 +1,6 @@
 """Validación «como en la práctica» (decisión M27): el gemelo sale de los datos de la persona.
 
-En la evaluación de `scripts/mpc_evaluation.py` el paciente «real» se genera desde el gemelo
+En la evaluación de `scripts/control_mpc/mpc_evaluation.py` el paciente «real» se genera desde el gemelo
 (un paciente distinto cada día) y el gemelo nunca se ajusta con datos. Aquí se hace como se
 haría con una persona:
 

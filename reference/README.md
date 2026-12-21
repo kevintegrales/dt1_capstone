@@ -1,6 +1,6 @@
 # Referencia: código, datos y salidas de Deichmann et al. (2023)
 
-Esta carpeta guarda la «respuesta correcta» contra la que se compara nuestra reimplementación del simulador (pruebas V2–V4 del [plan](../docs/plan_implementacion_simulador.md)). Corresponde a las decisiones **D1** (ejecutar el código original) y **D2** (incluir sus datos públicos).
+Esta carpeta guarda la «respuesta correcta» contra la que se compara nuestra reimplementación del simulador (pruebas V2–V4 del [plan](../archivo/planes_y_bitacoras/plan_implementacion_simulador.md)). Corresponde a las decisiones **D1** (ejecutar el código original) y **D2** (incluir sus datos públicos).
 
 ## Qué hay
 

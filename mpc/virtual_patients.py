@@ -13,7 +13,7 @@ Pacientes (decisión M12):
   entre días en el artículo (de 30 a 177 mg/dL); se usa el promedio de los dos días acotado a
   [100, 140] mg/dL, es decir, una basal bien titulada (el asesor es de bolos y carbohidratos);
 * **HUPA-0027**, con la mediana de p1, p3 y Gb de sus ajustes de 3 días
-  (`docs/resultados_plataforma.md`), 70 kg (supuesto) y su basal típica de 19 U/día. Es el
+  (`resultados/gemelo_datos_reales/resultados_plataforma.md`), 70 kg (supuesto) y su basal típica de 19 U/día. Es el
   p3 del ajuste con comidas libres, no el de D11: D11 lo achica por atenuación y sirve para
   pronosticar, no para dosificar (decisión M12b).
 """
@@ -67,7 +67,7 @@ def child(i):
                                                    "Gb_dias": [float(d[2]["Gb"]) for d in days]})
 
 
-# Medianas de los ajustes con ventana de 3 días (docs/resultados_plataforma.md, secc. 5).
+# Medianas de los ajustes con ventana de 3 días (resultados/gemelo_datos_reales/resultados_plataforma.md, secc. 5).
 HUPA_0027 = {"p1": 1.88e-3, "p3": 5.09e-6, "Gb": 119.0, "BW": 70.0, "basal": 19.0, "daily_carbs": 120.0}
 
 

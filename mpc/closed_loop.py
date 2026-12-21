@@ -180,7 +180,7 @@ def irregular_meals(plan, rng, skip=0.12, shift_sd=40.0, max_shift=120.0):
     """El mismo día con comidas menos regulares: cada una se corre (normal, ``shift_sd`` min) y puede no ocurrir.
 
     Los días del mundo de prueba tienen 3 comidas siempre y a horas casi fijas; en los datos reales la comida cae
-    en su ventana habitual (de 2 a 3 h de ancho) solo el 65–80 % de los días (``docs/resultados_ventanas.md``).
+    en su ventana habitual (de 2 a 3 h de ancho) solo el 65–80 % de los días (``resultados/gemelo_datos_reales/resultados_ventanas.md``).
     El ejercicio no se mueve.
     """
     meals = []

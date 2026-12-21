@@ -27,7 +27,7 @@ from mpc.virtual_patients import VirtualPatient, _consistent
 from t1dsim.params import load_original, load_original_table, update
 
 ROOT = Path(__file__).resolve().parent.parent
-CACHE = ROOT / "docs" / "experimentos_rl" / "poblacion.json"
+CACHE = ROOT / "resultados" / "rl" / "poblacion.json"
 SEEDS = {"train": 7_100_000, "test": 7_200_000}
 ADULT_KEYS = ("p1", "p3", "b", "q1", "q2", "q3l", "q4l")
 

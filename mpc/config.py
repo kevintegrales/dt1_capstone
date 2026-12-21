@@ -100,7 +100,7 @@ class EstimatorSettings:
     mode: str = "ukf"                   # "ukf"; "level" = solo reconstrucción + nivel ajustado al CGM (ablación);
                                         # "open_loop" = solo reconstrucción
     # Valores elegidos con el pronóstico a 30–240 min en la primera mitad de la ventana de HUPA-0027
-    # (docs/plan_mpc.md, decisión M3; resultados en docs/resultados_plataforma.md).
+    # (archivo/planes_y_bitacoras/plan_mpc.md, decisión M3; resultados en resultados/gemelo_datos_reales/resultados_plataforma.md).
     R: float = 10.0 ** 2                # varianza del CGM [(mg/dL)²]
     # Desviaciones del ruido de proceso por minuto (escala del estado):
     q_X_rel: float = 0.01               # X: fracción de la acción basal Xb
@@ -128,7 +128,7 @@ class EstimatorSettings:
 
 # Para pronosticar con datos reales cada 15 min y los parámetros D11 (HUPA-0027; decisión M19):
 # confiar casi del todo en la lectura y dejar que d siga la tendencia, que se apaga en 15 min.
-# Elegidos en la primera mitad de la ventana 1; ver docs/resultados_plataforma.md. Con lecturas
+# Elegidos en la primera mitad de la ventana 1; ver resultados/gemelo_datos_reales/resultados_plataforma.md. Con lecturas
 # cada 5 min y más ruido (mundo de prueba) el filtro perseguiría el ruido: el MPC usa los valores
 # por defecto de EstimatorSettings.
 PLATFORM_15MIN = EstimatorSettings(R=4.0 ** 2, q_d=0.8)
@@ -222,7 +222,7 @@ class MPCConfig:
     scenarios: ScenarioSettings = field(default_factory=ScenarioSettings)
 
 
-# Ajuste R1 del MPC (decisiones M29–M30; docs/informe_experimentos_mpc.pdf): el que se usó hasta la Fase 5.
+# Ajuste R1 del MPC (decisiones M29–M30; archivo/documentos_previos/informe_experimentos_mpc.pdf): el que se usó hasta la Fase 5.
 # Restricción en el tiempo bajo 70 con presupuesto diario, alarma predictiva menos sensible, presupuesto de
 # ≈ 3 rescates al día y stock (≤ 8 bolos contando comidas; ≤ 4 ingestas extra). En 300 días del mundo de prueba:
 # TIR 73,7 % contra 71,2 % de la calculadora, 2,7 % bajo 70 contra 4,6 %, 3,6 rescates al día contra 5,0.
@@ -233,7 +233,7 @@ R1_SAFETY = SafetyConfig(stock=True, max_injections_stock=8, max_snacks_per_day=
 R1_CALC = {"rescue_smart": True}   # cambios a la calculadora del paciente: regla de los 15 inteligente
 
 # Ajuste actual del MPC: la versión final («MPC final» en mpc/presets.py), elegida en las Fases 3 y 5
-# (docs/resultados_fase3.md, docs/resultados_fase3_evaluacion.md, docs/resultados_fase5.md). TBR ≤ 4 % en cada
+# (archivo/experimentos_intermedios/resultados_fase3.md, archivo/experimentos_intermedios/resultados_fase3_evaluacion.md, archivo/experimentos_intermedios/resultados_fase5.md). TBR ≤ 4 % en cada
 # decisión, alarma con 3 lecturas, ≤ 1,5 rescates esperados, rescate fijo de la regla en la alarma, ≤ 6 bolos y
 # ≤ 2 colaciones. Resultados simulados.
 CURRENT_MPC = MPCConfig(constraint="tbr", tbr70_max=0.04, tbr54_max=0.01, alarm_cgm_max=75.0, alarm_confirm=3,

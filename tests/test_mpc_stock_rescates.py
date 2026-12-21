@@ -198,7 +198,7 @@ def test_current_tuning_is_the_confirmed_variant(monkeypatch):
     import numba
     # el script fija NUMBA_NUM_THREADS al importarse: se deja el valor actual para no romper las demás pruebas
     monkeypatch.setenv("NUMBA_NUM_THREADS", str(numba.config.NUMBA_NUM_THREADS))
-    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parent.parent / "scripts"))
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parent.parent / "scripts" / "control_mpc"))
     from mpc_experiments import rescue_specs
     from mpc.config import R1_CALC as CURRENT_CALC, R1_MPC as CURRENT_MPC, R1_SAFETY as CURRENT_SAFETY
     sp = next(s for s in rescue_specs() if s["name"] == "R1 + rescates ≤ 3")

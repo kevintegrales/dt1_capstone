@@ -92,12 +92,12 @@ siempre la misma persona (semilla 740 000 + k).
 
 ### Diagnóstico: el gemelo de Deichmann no logra imitar a las personas de mGIPsim
 
-Resumen de 2 páginas con figura: [`compatibilidad_mpc_mgipsim.pdf`](compatibilidad_mpc_mgipsim.pdf) (fuente en `compatibilidad_mpc_mgipsim.md`, figura con `scripts/mgipsim_compatibilidad.py`).
+Resumen de 2 páginas con figura: [`compatibilidad_mpc_mgipsim.pdf`](compatibilidad_mpc_mgipsim.pdf) (fuente en `compatibilidad_mpc_mgipsim.md`, figura con `scripts/control_mpc/mgipsim_compatibilidad.py`).
 
 En una prueba de humo, la calculadora calibrada en el gemelo fue unas 5 veces más agresiva que la habitual
 titulada y dejó mucha hipoglicemia. Se revisó con 4 personas (insulina lenta y rápida), comparando con lo que de
 verdad funciona en cada persona mGIPsim: un barrido del ICR con la calculadora en 6 días sin ejercicio (semillas
-990 000+, distintas de las de evaluación). Nada de esto quedó en `docs/experimentos/`.
+990 000+, distintas de las de evaluación). Nada de esto quedó en `resultados/`.
 
 | Persona | `tmaxI` [min] | Caída de glucosa a las 4 h por 1 U (mGIPsim / gemelo) [mg/dL] | ICR titulado | ICR calibrado en el gemelo | Mejor ICR en la persona (TIR / bajo 70) | Calculadora del gemelo en la persona (TIR / bajo 70) |
 |---|---|---|---|---|---|---|
@@ -147,21 +147,21 @@ la titulación, el historial y el ajuste del gemelo (minutos por persona) y lo g
 
 ```bash
 # las calculadoras y el MPC elegido con las 20 personas del original, 2 días por tipo de sesión
-python scripts/bench.py --experimento mgipsim --mundo mgipsim --estrategias "calculadoras;MPC mejor" --dias 2
+python scripts/control_mpc/bench.py --experimento mgipsim --mundo mgipsim --estrategias "calculadoras;MPC mejor" --dias 2
 
 # prueba rápida: 2 personas, 1 día por tipo
-python scripts/bench.py --experimento mgipsim_prueba --mundo mgipsim --pacientes 2 --dias 1
+python scripts/control_mpc/bench.py --experimento mgipsim_prueba --mundo mgipsim --pacientes 2 --dias 1
 
 # cohorte ampliada: 20 del original + 80 sorteadas
-python scripts/bench.py --experimento mgipsim_cohorte --mundo mgipsim --cohorte-mgipsim 100 --dias 1
+python scripts/control_mpc/bench.py --experimento mgipsim_cohorte --mundo mgipsim --cohorte-mgipsim 100 --dias 1
 
 # resumen (todas las filas del experimento, por mundo)
-python scripts/bench.py --experimento mgipsim --reporte
+python scripts/control_mpc/bench.py --experimento mgipsim --reporte
 ```
 
 Para **comparar los simuladores** con las mismas estrategias, se corre el mismo `--estrategias` en un mismo
 `--experimento` con cada `--mundo` (`deichmann`, `uva`, `mgipsim`): el resumen tiene una tabla por mundo, cada una
-contra la mejor calculadora de ese mundo. `docs/experimentos/<experimento>/runs.csv` guarda un día por fila con la
+contra la mejor calculadora de ese mundo. `resultados/<experimento>/runs.csv` guarda un día por fila con la
 columna `mundo`.
 
 ## Agregar otro simulador
@@ -175,7 +175,7 @@ columna `mundo`.
    basal y carbohidratos del día; y el mundo en `EXTERNAL_WORLDS["<modelo>"]`.
 3. **El mundo del corredor** en `mpc/bench.py`: una subclase de `ExternalWorld` con `name`, `bases` (semillas
    nuevas), `sessions`, `cache_name`, la lista de sujetos y `make_person`; y su entrada en `WORLDS`. Opcional: el
-   título en `WORLD_TITLE` de `scripts/bench.py`.
+   título en `WORLD_TITLE` de `scripts/control_mpc/bench.py`.
 4. **La verificación**: un script en `reference/<modelo>/` que compare la copia con el código original y una
    prueba en `tests/` con esos valores.
 

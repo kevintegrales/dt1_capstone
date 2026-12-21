@@ -3,7 +3,7 @@
 En cada evento (comida, antes del ejercicio, revisión cada 30 min, alarma de glucosa baja y
 hora de dormir) estima el estado del paciente con un filtro de Kalman, simula todas las
 acciones seguras en escenarios inciertos y recomienda la que deja menos tiempo sobre 180 mg/dL
-con probabilidad de hipoglicemia certificada bajo 5 %. Ver ``docs/plan_mpc.md`` y
+con probabilidad de hipoglicemia certificada bajo 5 %. Ver ``archivo/planes_y_bitacoras/plan_mpc.md`` y
 ``docs/mpc_explicado.md``.
 """
 
