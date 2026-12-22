@@ -1,6 +1,6 @@
 """Corre una fase de las pruebas finales en Modal (https://modal.com): una persona por contenedor, muchas a la vez.
 
-Instrucciones completas: ``archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md``. En corto:
+Metas y reglas: ``pruebas_finales/METAS.md``. En corto:
 
     pip install modal && modal token new                  # una vez (abre el navegador para entrar a la cuenta)
     modal run pruebas_finales/modal_app.py --fase 0       # piloto: 3 personas por mundo, días de ajuste

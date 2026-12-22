@@ -117,8 +117,7 @@ Lectura:
   inferior en E1, pero despierta en el 43 % de las noches y no cumple C4. La noche
   cuesta 1,4 puntos de TIR a cambio de 24 puntos menos de noches con despertar (T11).
 - **E3 es negativo en los tres mundos**: el tope «nunca más insulina que la receta» deja al MPC con menos TIR que su
-  política base, que tiene más hipoglucemia (S2 53 %, 74 % y 35 %). Es el costo del tope
-  (`BITACORA.md`, 2026-11-22).
+  política base, que tiene más hipoglucemia (S2 53 %, 74 % y 35 %). Es el costo del tope (B1, `pruebas_finales/METAS.md`).
 
 ## 2. Despertares nocturnos (C4)
 

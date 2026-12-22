@@ -1,4 +1,5 @@
-"""Pruebas finales: corre la batería de pruebas en un tramo de pacientes de un mundo (guía: ``archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md``).
+"""Pruebas finales: corre la batería de pruebas en un tramo de pacientes de un mundo
+(metas y reglas: ``pruebas_finales/METAS.md``; fases: ``pruebas_finales/fases.py``).
 
 Todas las estrategias de la batería viven los mismos días; un día de una estrategia se simula una sola vez aunque
 sirva a varias pruebas (T1 a T10 son agrupaciones para el análisis). Los resultados quedan en
@@ -40,7 +41,7 @@ IRREGULAR = {"meals": {"skip": 0.12, "shift_sd": 40.0}}          # como archivo/
 WORSE_SENSOR = {"tau_s": 20.0, "sensor": {"noise_scale": 1.75}}  # «sensor_peor» de archivo/scripts/fase3.py
 
 
-DOSE_CAP = 1.0                       # B1: el MPC nunca pone más insulina que la receta titulada (S0, BITACORA.md)
+DOSE_CAP = 1.0                       # B1: el MPC nunca pone más insulina que la receta titulada (METAS.md)
 REALISTIC = "sin alarmas de noche"   # calculadoras «realistas»: nadie despierta a la persona (sí el despertar espontáneo)
 # Candidatos de la noche (T11): tope de rescates esperados al dormir y umbral de la alarma nocturna; todos con la
 # colación reservada para dormir (preset «MPC noche»). La fase 1 elige uno (METAS.md, sección 7).

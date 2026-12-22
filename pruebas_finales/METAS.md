@@ -107,7 +107,7 @@ HbA1c ≤ 7 % (205 adultos, centro terciario) [E].
 
 ## 7. Fases y resultados preliminares
 
-Las simulaciones corren por fases (`archivo/planes_y_bitacoras/pruebas_finales/INSTRUCCIONES.md`). Cada fase es un bloque nuevo de personas
+Las simulaciones corren por fases (`pruebas_finales/fases.py`). Cada fase es un bloque nuevo de personas
 y, por cómo se arma la población, una muestra equilibrada de todos los perfiles. La fase 1 (100 por mundo) da un
 resultado preliminar; la fase 2 (200 más) lo completa; las fases 3 a 5 son opcionales.
 
