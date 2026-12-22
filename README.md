@@ -30,7 +30,7 @@ Cada carpeta tiene su propio `README.md` con qué se hizo y para qué sirve.
 | [`plataforma/`](plataforma/README.md) | Espacio reservado para la plataforma de captura de datos, que aún vive en otro repositorio | Integración |
 | [`archivo/`](archivo/README.md) | Material de trabajo: planes, pilotos, borradores y presentaciones. **No es parte del resultado final** | Consulta |
 
-## Del informe al repositorio
+## Conexión entre el repositorio y el reporte final
 
 | Sección del informe | Dónde está | Con qué se genera |
 |---|---|---|
