@@ -1,7 +1,6 @@
 # Asistente digital para la dosificación de insulina en diabetes tipo 1
 
-Repositorio del capstone IMT2116 (PUC, segundo semestre de 2026). Acompaña al **Informe Final**: aquí están el código,
-los resultados y las figuras que el informe cita.
+Repositorio del capstone IMT2116 (PUC, segundo semestre de 2026).
 
 El asistente combina dos piezas:
 
